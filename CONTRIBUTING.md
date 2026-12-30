@@ -313,6 +313,8 @@ If some new things broke too much, or are complex in general, they should be tes
 
 You need to update the check schema. It is located in `teloxide-core/custom_v2.json`. To obtain it, you need to clone the repository https://github.com/teloxide/tba-parser and generate a new schema. Follow the repository README to get the schema and copy the `schema/custom_v2.json` to `teloxide-core/custom_v2.json`, then run the tests!
 
+The optional [generated types and methods](crates/teloxide-codegen/README.md) use the separate snapshot in `crates/teloxide-codegen/schema/api.json`. Follow the linked instructions to refresh and test those crates independently.
+
 #### Step 7:
 
 Finally, update all of the docs! Beware: TBA can be a little secretive about what it updated in the docs.

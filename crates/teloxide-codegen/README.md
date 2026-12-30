@@ -1,0 +1,176 @@
+# Bot API bindings for teloxide
+
+The optional libraries cover all 426 types and 194 methods in the
+[Bot API 10.5 snapshot](schema/api.json) from
+[telers](https://github.com/Desiders/telers/blob/5e8a3e9485cd17b813ca3b14f1d23f65a1b9a66c/telers-codegen/schemas/api.json).
+Both libraries ship Rust source. Applications can build them without
+`teloxide-codegen`, its JSON schema or a build script.
+
+## Use a new method in an existing bot
+
+Keep your usual prelude and import `addon` and the setters where needed.
+The two dependencies must resolve to the same `teloxide-core` package to
+share a `Bot`. For example, point both at the same checkout.
+
+```toml
+[dependencies]
+teloxide = { path = "../teloxide/crates/teloxide" }
+teloxide-methods = { path = "../teloxide/crates/teloxide-methods" }
+```
+
+```rust
+use teloxide::prelude::*;
+use teloxide_methods::{addon, setters::*, types::InputRichMessage};
+
+async fn greet(bot: Bot, msg: Message) -> ResponseResult<()> {
+    let chat = msg.chat.id;
+    bot.send_message(chat, "Hello").await?;
+    addon(&bot)
+        .send_rich_message(chat, InputRichMessage::html("<b>Welcome</b>"))
+        .disable_notification(true)
+        .await?;
+    Ok(())
+}
+```
+
+`addon(&bot)` borrows the configured bot. Requests share its HTTP client,
+token and API URL. Existing calls, dispatcher handlers and adaptors keep
+using core's `Requester` and `Update`. Pass the underlying `Bot` to the
+add-on. Settings on wrapper adaptors such as `DefaultParseMode` apply
+only to calls through those adaptors.
+
+In modules that only use the generated API, `teloxide_methods::prelude::*`
+provides direct calls on `Bot` and the generated `requests::Requester` for
+generic code. Importing both preludes makes common methods ambiguous.
+For data only, depend on `teloxide-types`.
+
+## Use an add-on result with an existing handler
+
+The Rust field is `thread_id` on both sides. Convert the ID when passing
+it to a request from the other crate. Telegram still receives the
+`message_thread_id` key and a numeric RGB value.
+
+```rust
+use teloxide::prelude::*;
+use teloxide_methods::{addon, setters::*, types::Rgb};
+
+async fn open_topic(bot: Bot, chat: ChatId) -> ResponseResult<()> {
+    let topic = addon(&bot)
+        .create_forum_topic(chat, "Rust")
+        .icon_color(Rgb::from_u32(0x6fb9f0))
+        .await?;
+    bot.send_message(chat, topic.name)
+        .message_thread_id(topic.thread_id.into())
+        .await?;
+    Ok(())
+}
+```
+
+## Compatibility
+
+- All Telegram objects, identifiers, payloads and setters belong to the
+  add-on, even where today's fields match core exactly. This lets a future
+  schema change either side independently. IDs can be converted at the
+  boundary. Build compound values such as keyboards with
+  `teloxide_methods::types`. To read new events use
+  `addon(&bot).get_updates()`. Choose one polling loop per bot token.
+- The requests use core's `Bot`, `JsonRequest`, `MultipartRequest` and error
+  handling. The local `InputFile` wraps core's file source. Core owns the
+  reader, file opening, multipart encoding and HTTP transfer. No core patch
+  or second HTTP client is required.
+- The 222 request signatures retain teloxide's separate targets. There are
+  also two historical aliases, `kick_chat_member` and `get_chat_members_count`.
+  `edit_message_text` returns a `Message`, while
+  `edit_message_text_inline` returns `True`. Both call `editMessageText`.
+- Familiar Rust representations include `ForumTopic.thread_id: ThreadId`,
+  `ForumTopic.icon_color: Rgb`, `MessageKind`, `MediaKind` and the nested
+  chat kinds. Older poll and gift replies populate the current wire fields.
+  The legacy fields `correct_option_id` and `last_resale_star_count` are
+  read views populated on decoding and by builders. Use the current
+  fields for serialization. Direct assignments bypass these views.
+  A quiz with several correct answers has no single answer. A resale
+  in TON has no price in Stars.
+- Telegram can omit file sizes and passport selfies. File sizes are
+  `Option<u64>`, selfies are `Option<PassportFile>`, and `TopicId` can
+  hold a 52-bit value. An ephemeral reply without a regular target has a
+  default `MessageId(0)`, omitted from the wire.
+- Use the existing setters `correct_option_id`, `exclude_limited` and
+  `disable_web_page_preview` on their respective requests. They update
+  the new Telegram fields. Direct reads of the removed payload fields
+  need to use the current names. The chat targets of `send_game`,
+  `send_checklist` and `edit_message_checklist` also accept usernames,
+  so generic wrappers need an `Into<Recipient>` bound.
+- `addon(&bot)` accepts existing IDs and file sources as arguments.
+  Generated `Requester` calls and payload constructors take local file
+  IDs directly, preserving expressions like `bot.get_file("abc".into())`.
+  Request builders keep the wire spelling `.message_thread_id(...)`.
+  Read `thread_id` on returned objects, including new events such as
+  `MessageGenerationStopped`.
+
+For large repeatable uploads prefer `InputFile::file(path)`. For a live
+source, move the only `InputFile::read(reader)` into a request and await it
+by value. Core can buffer the complete reader if another clone exists or
+the request uses `send_ref()`. Set the client's timeout to cover the
+entire transfer. The default is 17 seconds.
+
+## Update the bindings
+
+Only maintainers run the generator. From the workspace root, compare the
+candidate with the checked-in snapshot and generated Rust.
+
+```sh
+candidate=../telers/telers-codegen/schemas/api.json
+cargo run --locked -p teloxide-codegen --example check_schema -- "$candidate"
+```
+
+Review the reported fields, subtypes, argument order, constructors, enum
+variants, derived traits and request results. A changed or removed Rust declaration makes
+the comparison exit with a failure so it can be reviewed before replacing
+the snapshot. Also review the [Bot API changelog](https://core.telegram.org/bots/api-changelog)
+for constraints that a field table cannot express.
+
+After updating the snapshot, regenerate both libraries with one command.
+
+```sh
+cp "$candidate" crates/teloxide-codegen/schema/api.json
+cargo run --locked -p teloxide-codegen
+```
+
+Review the two generated files under `teloxide-types/src` and
+`teloxide-methods/src` and commit them together with the schema. Update
+the source link above. The following checks leave the bindings untouched.
+
+```sh
+cargo run --locked -p teloxide-codegen -- --check
+cargo test --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets
+cargo clippy --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets --no-deps -- -D warnings
+```
+
+The generator normalizes both libraries from the same JSON. Ordinary new
+records, fields and requests need no per-name registration. For changes
+requiring Rust-specific decisions, start here.
+
+| Change | Relevant code |
+| --- | --- |
+| Identifier, scalar, URL or timestamp | [Field normalization](src/parser/fields.rs), [IDs](../teloxide-types/src/ids.rs), [scalars](../teloxide-types/src/scalar.rs) |
+| Alternate method targets or results | [Method normalization](src/parser/methods.rs) |
+| Tagged union or mutually exclusive fields | [Union normalization](src/parser/unions.rs) |
+| Chat kinds and identity fields | [Chat generation](src/types/identity.rs) |
+| Message service event, media group or fallback | [Message classification](src/parser/message.rs) |
+| Entity tags and button variants | [Special types](src/types/special.rs) |
+| Constructor, setter or getter | [Type generation](src/types.rs) and [helpers](../teloxide-types/src) |
+
+The schema parser follows references through records, arrays and unions.
+It determines which requests need multipart encoding and which records
+and payloads support `PartialEq`, `Eq` and `Hash`.
+The [upload generator](src/uploads.rs) emits private functions for
+attachments reachable from requests. Empty direct multipart
+object parts use the JSON text `{}` because the core serializer would
+otherwise encode an empty struct as `{{}}`. This is visible as a string
+when inspecting such a multipart payload with `serde_json::to_value`.
+
+[Coverage tests](tests/coverage.rs) verify the generated API against the
+schema and the original request methods. [Compatibility tests](tests/compatibility.rs)
+compare fields, return types, names, receivers and argument counts.
+The runtime suites compile examples for both APIs and exercise JSON and
+multipart requests against local servers. No bot token is required.

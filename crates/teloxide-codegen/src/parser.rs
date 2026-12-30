@@ -48,6 +48,7 @@ struct RawField {
 pub(crate) struct NormalizedSchema {
     pub types: BTreeMap<String, Object>,
     pub methods: Vec<Method>,
+    pub media_fallbacks: BTreeMap<String, String>,
     pub contains_files: BTreeSet<String>,
     pub partial_only: BTreeSet<String>,
 }
@@ -137,6 +138,7 @@ impl Schema {
             );
         }
         let mut schema = NormalizedSchema {
+            media_fallbacks: types.get("Message").map(message::fallbacks).unwrap_or_default(),
             types,
             methods: self.normalize_methods()?,
             contains_files: BTreeSet::new(),

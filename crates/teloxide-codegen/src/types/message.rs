@@ -1,14 +1,13 @@
 //! Render MessageKind and MediaKind from the split Telegram message.
 use std::collections::BTreeMap;
 
-use heck::ToUpperCamelCase;
 use proc_macro2::{Ident, TokenStream};
 use quote::{format_ident, quote};
 
 use super::Member;
 use crate::{
     ident,
-    parser::message::{fallback, getter_name, split_message},
+    parser::message::{getter_name, split_message},
     Field, NormalizedSchema, Object, TypeKind,
 };
 
@@ -112,39 +111,26 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
     for field in parts.envelope {
         envelope.extend(Member::new("Message", field)?.declaration);
     }
-    // Dice and invoices are standalone MessageKind variants in teloxide,
-    // but sendDice and sendInvoice also accept inline keyboards.
-    let markup = parts.common.iter().copied().find(|f| f.name == "reply_markup");
     for field in parts.common {
         common.extend(Member::new("Message", field)?.declaration);
         let mut cases = vec![(quote!(MessageKind::Common(data)), field.required)];
-        if field.name == "reply_markup" {
-            for event in &parts.events {
-                if matches!(event.name.as_str(), "dice" | "invoice") {
-                    let variant = ident(&event.name.to_upper_camel_case())?;
-                    cases.push((quote!(MessageKind::#variant(data)), false));
-                }
+        for event in &parts.events {
+            if event.extras.iter().any(|extra| extra.name == field.name) {
+                let variant = &event.variant;
+                cases.push((quote!(MessageKind::#variant(data)), false));
             }
         }
         getters.extend(getter(field, quote!(&self.kind), cases)?);
     }
 
     let mut events = Variants::default();
-    for field in parts.events {
-        let key = field.name.as_str();
-        let variant = ident(&match key {
-            "pinned_message" => "Pinned".into(),
-            "boost_added" => "ChatBoostAdded".into(),
-            "chat_background_set" => "ChatBackground".into(),
-            "gift" => "GiftInfo".into(),
-            "unique_gift" => "UniqueGiftInfo".into(),
-            _ => key.to_upper_camel_case(),
-        })?;
+    for event in parts.events {
+        let field = event.field;
+        let variant = event.variant;
         let record = format_ident!("Message{variant}");
-        let extras = markup.filter(|_| matches!(key, "dice" | "invoice"));
-        events.push(field, &variant, &record, extras.as_slice())?;
+        events.push(field, &variant, &record, &event.extras)?;
         if matches!(field.kind, TypeKind::Boolean) {
-            let method = getter_name(key)?;
+            let method = getter_name(&field.name)?;
             let predicate = format_ident!("is_{method}");
             getters.extend(quote! {
                 #[must_use]
@@ -183,14 +169,14 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
     let mut accessors = BTreeMap::<&str, (&Field, Vec<_>)>::new();
     for content in parts.media {
         let field = content.field;
-        let variant = ident(&field.name.to_upper_camel_case())?;
+        let variant = content.variant;
         let record = format_ident!("Media{variant}");
         media.push(field, &variant, &record, &content.extras)?;
         let pattern = quote!(Some(MediaKind::#variant(data)));
         for data in std::iter::once(field).chain(content.extras) {
             // As in core, document()/location() only see the primary media.
             // Keep the plain text fallback available on rich messages.
-            if fallback(&field.name) == Some(data.name.as_str()) && data.name != "text" {
+            if schema.media_fallbacks.get(&field.name) == Some(&data.name) && data.name != "text" {
                 continue;
             }
             let required = data.name == field.name

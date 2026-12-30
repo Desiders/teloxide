@@ -5,7 +5,7 @@ use quote::{format_ident, quote};
 use crate::{
     ident,
     parser::message::{getter_name, split_message},
-    NormalizedSchema,
+    NormalizedSchema, TypeKind,
 };
 
 pub(super) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String> {
@@ -49,16 +49,17 @@ pub(super) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         ("forward_origin", "forward_origin"),
         ("reply_to_story", "reply_to_story"),
     ] {
-        messages.message(name, ident(getter)?);
+        messages.message(name, ident(getter)?, true);
     }
-    for field in parts.media.into_iter().map(|m| m.field).chain(parts.events) {
+    for content in parts.media.into_iter().chain(parts.events) {
+        let field = content.field;
         let getter = getter_name(&field.name)?;
         let name = match field.name.as_str() {
             "pinned_message" => "pinned".to_owned(),
             "supergroup_chat_created" => field.name.clone(),
             _ => getter.to_string(),
         };
-        messages.message(&name, getter);
+        messages.message(&name, getter, !matches!(field.kind, TypeKind::Integer(_)));
     }
     let messages = messages.render("Message");
     let updates = updates.render("Update");
@@ -93,12 +94,13 @@ struct Filters {
 }
 
 impl Filters {
-    fn message(&mut self, name: &str, getter: Ident) {
+    fn message(&mut self, name: &str, getter: Ident, borrowed: bool) {
+        let own = borrowed.then(|| quote!(.map(ToOwned::to_owned)));
         self.push(
             format_ident!("filter_{name}"),
             format!(" Applies the [`Message::{getter}`] filter."),
             quote! {
-                dptree::filter_map(|message: Message| message.#getter().map(ToOwned::to_owned))
+                dptree::filter_map(|message: Message| message.#getter() #own)
             },
         );
     }

@@ -1,5 +1,5 @@
 use serde_json::{json, Value};
-use teloxide_codegen::{generate_types, SCHEMA};
+use teloxide_codegen::{generate_dispatcher, generate_types, SCHEMA};
 
 fn entity_schema() -> Value {
     let source: Value = serde_json::from_str(SCHEMA).unwrap();
@@ -98,13 +98,29 @@ fn passport_variants_share_required_fields_and_keep_requested_fields_optional() 
 }
 
 #[test]
-fn new_scalar_message_fields_require_a_layout_even_if_the_description_suggests_one() {
-    let schema = json!({"types":{"Message":{"name":"Message","fields":[{
-        "name":"new_field","types":["String"],"required":false,
-        "description":"Optional. Service message: new field."
-    }]}}});
-    let err = generate_types(&schema.to_string()).unwrap_err();
-    assert!(err.contains("Message.new_field") && err.contains("split_message"), "{err}");
+fn scalar_service_messages_generate_variants_getters_and_filters() {
+    let schema = json!({"types":{
+        "Update":{"name":"Update"},
+        "Message":{"name":"Message","fields":[
+            {"name":"alias_changed","types":["String"],"required":false,
+             "description":"Optional. Service message: the alias changed."},
+            {"name":"caption_removed","types":["Boolean"],"required":false,
+             "description":"Optional. Service message: the caption was removed."},
+            {"name":"rank_awarded","types":["Integer"],"required":false,
+             "description":"Optional. Message is a service message about a new rank."}
+        ]}
+    }})
+    .to_string();
+    let types = generate_types(&schema).unwrap();
+    assert!(types.contains("pub fn alias_changed(&self) -> Option<&str>"));
+    assert!(types.contains("pub fn caption_removed(&self) -> Option<&MessageCaptionRemoved>"));
+    assert!(types.contains("pub fn is_caption_removed(&self) -> bool"));
+    assert!(types.contains("pub fn rank_awarded(&self) -> Option<i64>"));
+    let filters = generate_dispatcher(&schema).unwrap();
+    assert!(filters.contains("message.alias_changed().map(ToOwned::to_owned)"));
+    assert!(filters.contains("message.caption_removed().map(ToOwned::to_owned)"));
+    assert!(filters.contains("message.rank_awarded()"));
+    assert!(!filters.contains("message.rank_awarded().map("));
 }
 
 #[test]

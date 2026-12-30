@@ -273,24 +273,18 @@ impl NormalizedSchema {
             let Some(object) = self.types.get_mut(owner) else { continue };
             let name = format!("{owner}{suffix}");
             let reply = owner == "ExternalReplyInfo";
+            let metadata = crate::compat::record(owner)?;
             let (mut choices, rest): (Vec<_>, _) =
                 std::mem::take(&mut object.fields).into_iter().partition(|field| {
                     if reply {
-                        !matches!(
-                            field.name.as_str(),
-                            "origin"
-                                | "chat"
-                                | "message_id"
-                                | "link_preview_options"
-                                | "has_media_spoiler"
-                        )
+                        !field.required && !metadata.contains_key(&field.name)
                     } else {
                         alternatives.is_empty() || alternatives.contains(&field.name.as_str())
                     }
                 });
             if reply {
                 // A reply may include the same legacy media keys as Message.
-                choices.sort_by_key(|field| super::message::fallback(&field.name).is_none());
+                choices.sort_by_key(|field| !self.media_fallbacks.contains_key(&field.name));
             }
             object.fields = rest;
             object.fields.insert(

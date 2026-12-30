@@ -1,8 +1,8 @@
 //! Additions to multiple [`payloads`].
 //!
-//! [`payloads`]: teloxide_core::payloads
+//! [`payloads`]: crate::payloads
 
-use teloxide_core::{payloads::*, types::*};
+use crate::{payloads::*, types::*};
 
 macro_rules! impl_request_reply_ext {
     ($(($t:ty, $trait:path)),*) => {

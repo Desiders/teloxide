@@ -3,7 +3,9 @@
 use std::{collections::BTreeMap, env, fs, path::PathBuf, process::ExitCode};
 
 use serde::Deserialize;
-use teloxide_codegen::{generate_bindings, SCHEMA};
+use teloxide_codegen::{generate_bindings, read_bindings, SCHEMA};
+
+type Bindings = BTreeMap<PathBuf, String>;
 
 // Compare the raw shape before normalization reorders fields or splits methods.
 #[derive(Deserialize)]
@@ -105,14 +107,17 @@ fn diff(old: &Snapshot, new: &Snapshot) -> String {
 
 // Some Rust decisions (e.g. a constructor's argument order or a tag on
 // MessageEntityKind) have no direct counterpart in the JSON field table.
-fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
+fn file_api(source: &str) -> Result<BTreeMap<String, String>, String> {
     use quote::ToTokens;
     use syn::{ImplItem, Item, TraitItem, Visibility};
 
+    let filter_trait = |name: &syn::Ident| name == "MessageFilterExt" || name == "UpdateFilterExt";
     let mut api = BTreeMap::new();
-    let file = syn::parse_file(source).map_err(|e| e.to_string())?;
-    let mut items = file.items;
-    while let Some(item) = items.pop() {
+    // Rustfmt and prettyplease may choose different trailing commas. Normalize
+    // the syntax before comparing tokens, preserving single-element tuples.
+    let parsed = syn::parse_file(source).map_err(|e| e.to_string())?;
+    let file = syn::parse_file(&prettyplease::unparse(&parsed)).map_err(|e| e.to_string())?;
+    for item in file.items {
         let declaration = match &item {
             Item::Struct(s) => Some((&s.ident, &s.vis, &s.attrs)),
             Item::Enum(e) => Some((&e.ident, &e.vis, &e.attrs)),
@@ -131,30 +136,6 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
             }
         }
         match item {
-            Item::Mod(m)
-                if matches!(
-                    m.ident.to_string().as_str(),
-                    "framework" | "dispatching" | "filter_ext"
-                ) =>
-            {
-                if let Some((_, inner)) = m.content {
-                    items.extend(inner);
-                }
-            }
-            Item::Macro(m)
-                if m.mac.path.is_ident("define_update_ext")
-                    || m.mac.path.is_ident("define_message_ext") =>
-            {
-                let owner =
-                    if m.mac.path.is_ident("define_update_ext") { "Update" } else { "Message" };
-                let filters = m.mac.parse_body_with(
-                    syn::punctuated::Punctuated::<syn::ExprTuple, syn::Token![,]>::parse_terminated
-                ).map_err(|e| e.to_string())?;
-                for entry in filters {
-                    let name = entry.elems.first().ok_or("missing filter name")?.to_token_stream();
-                    api.insert(format!("{owner}::{name}"), entry.to_token_stream().to_string());
-                }
-            }
             Item::Struct(s) if matches!(s.vis, Visibility::Public(_)) => {
                 let owner = s.ident;
                 api.insert(owner.to_string(), "struct".into());
@@ -184,13 +165,19 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
             }
             Item::Impl(i) => {
                 let owner = i.self_ty.to_token_stream();
+                let filters = i.trait_.as_ref().is_some_and(|(_, path, _)| {
+                    path.segments.last().is_some_and(|segment| filter_trait(&segment.ident))
+                });
                 for member in i.items {
                     match member {
-                        ImplItem::Fn(f) if matches!(f.vis, Visibility::Public(_)) => {
-                            api.insert(
-                                format!("{owner}::{}", f.sig.ident),
-                                f.sig.to_token_stream().to_string(),
-                            );
+                        ImplItem::Fn(f) if filters || matches!(f.vis, Visibility::Public(_)) => {
+                            let mut signature = f.sig.to_token_stream();
+                            // All filters have the same return type. The implementation
+                            // also identifies the getter or update variant they select.
+                            if filters {
+                                f.block.to_tokens(&mut signature);
+                            }
+                            api.insert(format!("{owner}::{}", f.sig.ident), signature.to_string());
                         }
                         ImplItem::Type(t) if t.ident == "Output" => {
                             api.insert(
@@ -202,7 +189,7 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
                     }
                 }
             }
-            Item::Trait(t) if matches!(t.vis, Visibility::Public(_)) => {
+            Item::Trait(t) if matches!(t.vis, Visibility::Public(_)) && !filter_trait(&t.ident) => {
                 for member in t.items {
                     if let TraitItem::Fn(f) = member {
                         api.insert(
@@ -218,9 +205,25 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
     Ok(api)
 }
 
-fn compare_api(previous: &str, candidate: &str) -> Result<Vec<String>, String> {
-    let old = public_api(previous)?;
-    let new = public_api(candidate)?;
+fn compare_api(
+    kind: &str,
+    previous: &Bindings,
+    candidate: &Bindings,
+) -> Result<Vec<String>, String> {
+    let root = format!("teloxide-{kind}");
+    let declarations = |files: &Bindings, other: &Bindings| -> Result<_, String> {
+        let mut api = BTreeMap::new();
+        for (path, source) in files {
+            if path.starts_with(&root) && other.get(path) != Some(source) {
+                api.extend(file_api(source).map_err(|e| format!("{}: {e}", path.display()))?);
+            }
+        }
+        Ok(api)
+    };
+    // Compare declarations across all changed files in a crate. Moving a type
+    // between modules is harmless, while a deleted file can remove many APIs.
+    let old = declarations(previous, candidate)?;
+    let new = declarations(candidate, previous)?;
     let mut changes = Vec::new();
     for (name, before) in &old {
         match new.get(name) {
@@ -248,12 +251,11 @@ fn check() -> Result<(), String> {
     let new = serde_json::from_str(&json).map_err(|e| format!("{}: {e}", path.display()))?;
     println!("{}", diff(&old, &new));
 
+    let previous = read_bindings()?;
+    let candidate = generate_bindings(&json)?;
     let mut incompatible = false;
-    for (kind, candidate) in generate_bindings(&json)? {
-        let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-            .join(format!("../teloxide-{kind}/src/generated.rs"));
-        let previous = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-        let changes = compare_api(&previous, &candidate)?;
+    for kind in ["types", "methods", "addon"] {
+        let changes = compare_api(kind, &previous, &candidate)?;
         println!("Generated {kind}, {} public API changes", changes.len());
         for line in changes {
             incompatible |= !line.starts_with('+');
@@ -283,6 +285,10 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    fn bindings(path: &str, source: &str) -> Bindings {
+        Bindings::from([(path.into(), source.into())])
+    }
+
     #[test]
     fn compares_rust_fields_variants_outputs_and_signatures_without_docs() {
         let old = r#"#[derive(Clone, Eq)] pub struct A { pub color: Rgb } pub enum Kind { Bold, Italic }
@@ -294,23 +300,51 @@ mod tests {
             .replace("Bold,", "")
             .replace("ThreadId", "i64")
             .replace("Message;", "True;");
-        let changed = compare_api(old, &new).unwrap().join("\n");
+        let path = "teloxide-types/src/generated/a.rs";
+        let changed =
+            compare_api("types", &bindings(path, old), &bindings(path, &new)).unwrap().join("\n");
         for name in ["A.color", "Kind::Bold", "A::parse", "A::Output", "A: Eq"] {
             assert!(changed.contains(name), "{changed}");
         }
-        assert!(compare_api(old, &format!("/// New docs\n{old}")).unwrap().is_empty());
+        assert_eq!(file_api(old).unwrap(), file_api(&format!("/// New docs\n{old}")).unwrap());
+    }
+
+    #[test]
+    fn compares_files_as_one_api_per_crate() {
+        let mut old = bindings("teloxide-types/src/generated/a.rs", "pub struct A;");
+        old.extend(bindings("teloxide-types/src/generated/b.rs", "pub enum B { X }"));
+        old.extend(bindings("teloxide-methods/src/generated/send.rs", "pub struct Send;"));
+        let new =
+            bindings("teloxide-types/src/generated/shared.rs", "pub enum B { X } pub struct A;");
+        assert!(compare_api("types", &old, &new).unwrap().is_empty());
+        assert_eq!(compare_api("methods", &old, &new).unwrap(), ["- Send"]);
+        assert_eq!(compare_api("methods", &new, &old).unwrap(), ["+ Send"]);
+    }
+
+    #[test]
+    fn ignores_formatting_but_preserves_tuple_types() {
+        let old = "pub enum A { X { id: u32 } } impl A { pub fn new(id: u32) -> Self { todo!() } }";
+        let formatted = old.replace("id: u32", "id: u32,");
+        assert_eq!(file_api(old).unwrap(), file_api(&formatted).unwrap());
+        assert_ne!(file_api(old).unwrap(), file_api(&old.replace("u32", "(u32,)")).unwrap());
     }
 
     #[test]
     fn reports_dispatcher_filter_changes() {
-        let source = "mod framework {pub mod dispatching {mod filter_ext {
-            define_update_ext! { (filter_ping, UpdateKind::Ping, Ping), }
-            define_message_ext! { (filter_text, Message::text), }
-        }}}";
-        let new = source
-            .replace("filter_ping", "filter_pong")
-            .replace("Message::text", "Message::caption");
-        let changes = compare_api(source, &new).unwrap().join("\n");
+        let path = "teloxide-addon/src/filter_ext.rs";
+        let source = "
+            pub trait UpdateFilterExt<Out> { fn filter_ping() -> Handler<Out>; }
+            impl<Out> UpdateFilterExt<Out> for Update {
+                fn filter_ping() -> Handler<Out> { filter(UpdateKind::Ping) }
+            }
+            impl<Out> MessageFilterExt<Out> for Message {
+                fn filter_text() -> Handler<Out> { filter(|message: Message| message.text()) }
+            }";
+        let new =
+            source.replace("filter_ping", "filter_pong").replace("message.text", "message.caption");
+        let changes = compare_api("addon", &bindings(path, source), &bindings(path, &new))
+            .unwrap()
+            .join("\n");
         assert!(changes.contains("- Update::filter_ping"));
         assert!(changes.contains("+ Update::filter_pong"));
         assert!(changes.contains("~ Message::filter_text"));

@@ -231,7 +231,15 @@ fn variant_tag(kind: &syn::ItemEnum, variant: &syn::Variant) -> String {
 #[test]
 fn requester_covers_the_schema_on_every_target() {
     let schema: Schema = serde_json::from_str(SCHEMA).unwrap();
-    let file = syn::parse_file(&generate_methods(SCHEMA).unwrap()).unwrap();
+    let files = teloxide_codegen::read_bindings().unwrap();
+    let mut file = syn::parse_file("").unwrap();
+    for (path, body) in files {
+        if path.starts_with("teloxide-methods/src/generated/payloads")
+            || ["requester.rs", "bot.rs", "addon.rs"].iter().any(|name| path.ends_with(name))
+        {
+            file.items.extend(syn::parse_file(&body).unwrap().items);
+        }
+    }
     let mut records = BTreeMap::new();
     let mut payloads = BTreeMap::new();
     let mut methods = BTreeMap::new();
@@ -590,6 +598,10 @@ fn inner(ty: &Type) -> &Type {
     item
 }
 
+fn is_named(ty: &Type, name: &str) -> bool {
+    matches!(ty, Type::Path(p) if p.path.segments.last().is_some_and(|s| s.ident == name))
+}
+
 fn shape(ty: &Type) -> String {
     match segment(ty).ident.to_string().as_str() {
         "Vec" => format!("Array of {}", shape(inner(ty))),
@@ -608,23 +620,18 @@ fn throttling_matches_core_and_covers_new_message_sends() {
         "fields":[{"name":"chat_id","types":["Integer","String"],"required":true}]
     });
     let methods = generate_methods(&schema.to_string()).unwrap();
-    let mut items = syn::parse_file(&methods).unwrap().items;
     let mut wrapped = BTreeSet::new();
-    while let Some(item) = items.pop() {
-        match item {
-            Item::Mod(m) if m.ident == "core_adaptors" || m.ident == "throttle" => {
-                items.extend(m.content.unwrap().1);
-            }
-            Item::Impl(i) if shape(&i.self_ty) == "Throttle" => {
-                for member in i.items {
-                    if let ImplItem::Type(t) = member {
-                        if shape(&t.ty) == "ThrottlingRequest" {
-                            wrapped.insert(t.ident.to_string().to_snake_case());
-                        }
-                    }
+    for item in syn::parse_file(&methods).unwrap().items {
+        let Item::Impl(i) = item else { continue };
+        if !is_named(&i.self_ty, "Throttle") {
+            continue;
+        }
+        for member in i.items {
+            if let ImplItem::Type(t) = member {
+                if shape(&t.ty) == "ThrottlingRequest" {
+                    wrapped.insert(t.ident.to_string().to_snake_case());
                 }
             }
-            _ => (),
         }
     }
 

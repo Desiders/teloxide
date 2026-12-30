@@ -2,7 +2,7 @@
 //!
 //! [spec]: https://core.telegram.org/bots/api#html-style
 
-use teloxide_core::types::{User, UserId};
+use crate::types::{User, UserId};
 
 /// Applies the bold font style to the string.
 ///

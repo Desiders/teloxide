@@ -55,7 +55,7 @@ use std::{
     fmt::{Display, Formatter, Write},
 };
 
-use teloxide_core::types::{BotCommand, Me};
+use crate::types::{BotCommand, Me};
 #[cfg(feature = "macros")]
 pub use teloxide_macros::BotCommands;
 

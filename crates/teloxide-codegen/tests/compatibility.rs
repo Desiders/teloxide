@@ -34,15 +34,13 @@ fn name(ty: &Type) -> Option<String> {
 }
 
 impl Api {
-    fn directory(dir: &str) -> Self {
-        let mut api = Self::default();
+    fn read_directory(&mut self, dir: &str) {
         for path in fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join(dir)).unwrap() {
             let path = path.unwrap().path();
             if path.extension().is_some_and(|s| s == "rs") {
-                api.read(&syn::parse_file(&fs::read_to_string(path).unwrap()).unwrap().items);
+                self.read(&syn::parse_file(&fs::read_to_string(path).unwrap()).unwrap().items);
             }
         }
-        api
     }
 
     fn exports(&mut self, tree: &UseTree) {
@@ -116,8 +114,11 @@ impl Api {
 
 #[test]
 fn legacy_fields_and_type_methods_keep_their_shapes() {
-    let core = Api::directory("../teloxide-core/src/types");
-    let generated = Api::directory("../teloxide-types/src");
+    let mut core = Api::default();
+    core.read_directory("../teloxide-core/src/types");
+    let mut generated = Api::default();
+    generated.read_directory("../teloxide-types/src");
+    generated.read_directory("../teloxide-types/src/generated");
     let mut missing = Vec::new();
     for ((owner, field), old) in &core.fields {
         let actual_owner = generated.aliases.get(owner).unwrap_or(owner);

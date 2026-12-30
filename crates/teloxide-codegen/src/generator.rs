@@ -39,14 +39,14 @@ impl ToTokens for TypeKind {
             IpAddr => quote!(std::net::IpAddr),
             Mime => quote!(mime::Mime),
             DateTime => quote!(chrono::DateTime<chrono::Utc>),
-            InputFile => quote!(types::InputFile),
+            InputFile => quote!(crate::types::InputFile),
             Telegram(name) => {
                 let name = format_ident!("{name}");
-                quote!(types::#name)
+                quote!(crate::types::#name)
             }
             Scalar(name) => {
                 let name = format_ident!("{name}");
-                quote!(types::#name)
+                quote!(crate::types::#name)
             }
             Array(inner) => quote!(Vec<#inner>),
             Boxed(inner) => quote!(Box<#inner>),
@@ -85,11 +85,11 @@ pub(crate) fn method_attrs(field: &Field) -> TokenStream {
         return quote!(#[serde(flatten)]);
     }
     let serializer = match &field.kind {
-        TypeKind::Scalar("MessageId") => "serialize_message_id",
+        TypeKind::Scalar("MessageId") => "crate::serialize_message_id",
         TypeKind::Array(inner) if **inner == TypeKind::Scalar("MessageId") => {
-            "serialize_message_ids"
+            "crate::serialize_message_ids"
         }
-        TypeKind::Scalar("StickerType") => "serialize_sticker_type",
+        TypeKind::Scalar("StickerType") => "crate::serialize_sticker_type",
         TypeKind::DateTime => return timestamp(field.required),
         _ => return quote!(),
     };
@@ -105,15 +105,22 @@ pub(crate) fn timestamp(required: bool) -> TokenStream {
 }
 
 impl crate::Object {
-    pub fn docs(&self) -> String {
-        markdown(&self.description.join("\n\n"))
+    pub fn docs(&self) -> TokenStream {
+        docs(&self.description.join("\n\n"))
     }
 }
 
 impl Field {
-    pub fn docs(&self) -> String {
-        markdown(&self.description)
+    pub fn docs(&self) -> TokenStream {
+        docs(&self.description)
     }
+}
+
+pub(crate) fn docs(text: &str) -> TokenStream {
+    let text = markdown(text);
+    let lines =
+        text.lines().map(|line| if line.is_empty() { String::new() } else { format!(" {line}") });
+    quote!(#(#[doc = #lines])*)
 }
 
 // Telegram descriptions are plain text. An HTML tag or URL template is
@@ -137,11 +144,13 @@ pub(crate) fn markdown(text: &str) -> String {
         output.push(close);
         output.push_str(&word[token.len()..]);
     }
-    output
+    // After rustfmt wraps a sentence an inline hyphen can start a Markdown list.
+    output.replace(" - ", r" \- ")
 }
 
 #[test]
 fn rustdoc_distinguishes_links_from_telegram_markup() {
+    assert_eq!(markdown("- First - second"), r"- First \- second");
     assert_eq!(
         markdown("Use <pre> or <code>.\nSee (https://telegram.org), https://t.me/<bot_username>."),
         "Use `<pre>` or `<code>`.\nSee (<https://telegram.org>), `https://t.me/<bot_username>`."

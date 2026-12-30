@@ -79,8 +79,8 @@ fn new_tagged_media_and_method_require_no_manual_upload_list() {
         }}
     });
     let types = generate_types(&candidate.to_string()).unwrap();
-    assert!(types.contains("pub video: types::InputFile"));
-    assert!(types.contains("Movie(types::ClipMovie)"));
+    assert!(types.contains("pub video: crate::types::InputFile"));
+    assert!(types.contains("Movie(crate::types::ClipMovie)"));
     assert!(!types.contains("VisitFiles"));
     let methods = generate_methods(&candidate.to_string()).unwrap();
     assert!(methods.contains("impl MultipartPayload for SendClips"));
@@ -190,10 +190,10 @@ fn response_fields_follow_teloxide_names_while_request_setters_use_wire_names() 
     let types = generate_types(&schema).unwrap();
     let methods = generate_methods(&schema).unwrap();
     assert!(types.contains(r#"#[serde(rename = "message_thread_id")]"#));
-    assert!(types.contains("pub thread_id: Option<types::ThreadId>"));
+    assert!(types.contains("pub thread_id: Option<crate::types::ThreadId>"));
     assert!(methods.contains("fn message_thread_id("));
     for src in [types, methods] {
-        assert!(src.contains("pub icon_color: Option<types::Rgb>"));
+        assert!(src.contains("pub icon_color: Option<crate::types::Rgb>"));
     }
 }
 
@@ -222,4 +222,27 @@ fn new_requests_inherit_formatting_through_nested_records() {
     assert!(methods.contains("self.drafts.apply_parse_mode(mode)"));
     assert!(methods.contains("DefaultParseModeRequest<B::SubmitDrafts>"));
     assert!(!methods.contains("DefaultParseModeRequest<B::DeleteDrafts>"));
+}
+
+#[test]
+fn generated_modules_contain_direct_rust_implementations() {
+    let files = teloxide_codegen::read_bindings().unwrap();
+    for (path, code) in &files {
+        for name in [
+            "macro_rules!",
+            "requester_forward!",
+            "download_forward!",
+            "define_update_ext!",
+            "define_message_ext!",
+            "impl_payload!",
+        ] {
+            assert!(!code.contains(name), "{} contains {name}", path.display());
+        }
+    }
+    let methods = std::path::Path::new("teloxide-methods/src/generated");
+    for name in ["cache_me", "throttle", "requester_arc", "default_parse_mode", "erased", "trace"] {
+        let path = methods.join(format!("{name}.rs"));
+        let source = &files[&path];
+        assert!(source.contains("fn send_message<"), "{}", path.display());
+    }
 }

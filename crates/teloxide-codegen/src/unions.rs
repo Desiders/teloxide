@@ -43,7 +43,7 @@ pub(crate) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
             if object.name == "InputRichMessageKind" {
                 let method = ident(key)?;
                 conversions.extend(quote! {
-                    impl InputRichMessage {
+                    impl crate::InputRichMessage {
                         #[must_use]
                         pub fn #method(value: impl Into<#ty>) -> Self {
                             Self::new(#name::#variant_name(value.into()))
@@ -92,7 +92,7 @@ pub(crate) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
     }
     if !media.is_empty() {
         conversions.extend(quote! {
-            impl From<#name> for InputFile {
+            impl From<#name> for crate::InputFile {
                 /// Extract the primary media file, discarding any cover or thumbnail.
                 fn from(value: #name) -> Self {
                     match value { #media }
@@ -141,7 +141,7 @@ pub(crate) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
         }
     });
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, #comparisons #deserialize serde::Serialize)]
         #attr
         pub enum #name { #units #variants }

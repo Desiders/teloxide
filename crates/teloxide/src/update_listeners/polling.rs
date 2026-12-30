@@ -13,10 +13,9 @@ use std::{
 use futures::{ready, stream::Stream};
 use tokio::time::{sleep, Sleep};
 
-use teloxide_core::errors::AsResponseParameters;
-
 use crate::{
     backoff::{exponential_backoff_strategy, BackoffStrategy},
+    errors::AsResponseParameters,
     requests::{HasPayload, Request, Requester},
     stop::{mk_stop_token, StopFlag, StopToken},
     types::{AllowedUpdate, Update},

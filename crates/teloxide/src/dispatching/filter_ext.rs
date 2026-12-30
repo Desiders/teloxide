@@ -149,6 +149,8 @@ define_message_ext! {
 
 macro_rules! define_update_ext {
     ($( ($func:ident, $kind:path, $Allowed:ident) ,)*) => {
+        pub(crate) const ALLOWED_UPDATES: &[AllowedUpdate] = &[$(AllowedUpdate::$Allowed,)*];
+
         define_ext! {
             UpdateFilterExt, Update =>
             $((

@@ -3,10 +3,10 @@
 use std::collections::BTreeMap;
 
 use heck::ToSnakeCase;
-use proc_macro2::TokenStream;
+use proc_macro2::{Ident, TokenStream};
 use quote::{format_ident, quote};
 
-use crate::{ident, Object, TypeKind};
+use crate::{ident, Field, Object, TypeKind};
 
 pub(super) fn generate(
     object: &Object,
@@ -74,8 +74,8 @@ pub(super) fn generate(
             (quote!((#kind)), quote!((#kind { #init })))
         };
         payloads.extend(quote! {
-            impl From<#full> for ChatMember {
-                fn from(value: #full) -> Self {
+            impl From<crate::#full> for ChatMember {
+                fn from(value: crate::#full) -> Self {
                     Self { user: value.user, kind: ChatMemberKind::#kind #value }
                 }
             }
@@ -94,10 +94,10 @@ pub(super) fn generate(
     }
 
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct ChatMember {
-            pub user: User,
+            pub user: crate::User,
             #[serde(flatten)]
             pub kind: ChatMemberKind,
         }
@@ -143,28 +143,76 @@ const LEGACY_BITS: &[&str] = &[
     "send_voice_notes",
 ];
 
-pub(super) fn permissions(object: &Object) -> Result<TokenStream, String> {
-    let docs = object.docs();
+struct Permission<'a> {
+    field: &'a Field,
+    key: &'a str,
+    flag: Ident,
+    index: usize,
+}
+
+fn flags(object: &Object) -> Result<(Ident, Vec<Permission<'_>>), String> {
     let mut next = LEGACY_BITS.len();
-    let mut constants = TokenStream::new();
-    let mut getters = TokenStream::new();
-    let mut fields = TokenStream::new();
-    let mut serialize = TokenStream::new();
-    let mut deserialize = TokenStream::new();
+    let mut flags = Vec::with_capacity(object.fields.len());
     for field in &object.fields {
         let key = field
             .name
             .strip_prefix("can_")
             .filter(|_| field.kind == TypeKind::Boolean)
             .ok_or_else(|| format!("unsupported chat permission: {}", field.name))?;
-        let name = ident(&field.name)?;
         let flag = ident(&key.to_ascii_uppercase())?;
         let index = LEGACY_BITS.iter().position(|&old| key == old).unwrap_or_else(|| {
             next += 1;
             next - 1
         });
-        let doc = field.docs();
-        constants.extend(quote!(#[doc = #doc] const #flag = 1 << #index;));
+        flags.push(Permission { field, key, flag, index });
+    }
+    let bits = match next {
+        0..=16 => "u16",
+        17..=32 => "u32",
+        33..=64 => "u64",
+        _ => return Err("too many ChatPermissions flags".into()),
+    };
+    Ok((ident(bits)?, flags))
+}
+
+// The bitflags! syntax is opaque to Rust formatters.
+pub(crate) fn render_flags(object: &Object) -> Result<String, String> {
+    let (bits, flags) = flags(object)?;
+    let mut output = format!("bitflags::bitflags! {{\n    impl ChatPermissions: {bits} {{\n");
+    for Permission { field, flag, index, .. } in flags {
+        for line in crate::generator::markdown(&field.description).lines() {
+            output.push_str("        ///");
+            if !line.is_empty() {
+                output.push(' ');
+                output.push_str(line);
+            }
+            output.push('\n');
+        }
+        output.push_str(&format!("        const {flag} = 1 << {index};\n\n"));
+    }
+    output.push_str(
+        "        const SEND_MEDIA_MESSAGES = Self::SEND_AUDIOS.bits()
+            | Self::SEND_DOCUMENTS.bits()
+            | Self::SEND_PHOTOS.bits()
+            | Self::SEND_VIDEOS.bits()
+            | Self::SEND_VIDEO_NOTES.bits()
+            | Self::SEND_VOICE_NOTES.bits();
+    }
+}
+",
+    );
+    Ok(output)
+}
+
+pub(super) fn permissions(object: &Object) -> Result<TokenStream, String> {
+    let docs = object.docs();
+    let (bits, flags) = flags(object)?;
+    let mut getters = TokenStream::new();
+    let mut fields = TokenStream::new();
+    let mut serialize = TokenStream::new();
+    let mut deserialize = TokenStream::new();
+    for Permission { field, key, flag, .. } in flags {
+        let name = ident(&field.name)?;
         getters.extend(quote! {
             #[must_use]
             pub fn #name(&self) -> bool { self.contains(Self::#flag) }
@@ -189,28 +237,13 @@ pub(super) fn permissions(object: &Object) -> Result<TokenStream, String> {
             deserialize.extend(quote!(flags.set(Self::#flag, raw.#name);));
         }
     }
-    let bits = match next {
-        0..=16 => quote!(u16),
-        17..=32 => quote!(u32),
-        33..=64 => quote!(u64),
-        _ => return Err("too many ChatPermissions flags".into()),
-    };
 
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         #[serde(from = "ChatPermissionsRaw", into = "ChatPermissionsRaw")]
         pub struct ChatPermissions(#bits);
 
-        bitflags::bitflags! {
-            impl ChatPermissions: #bits {
-                #constants
-                const SEND_MEDIA_MESSAGES = Self::SEND_AUDIOS.bits()
-                    | Self::SEND_DOCUMENTS.bits() | Self::SEND_PHOTOS.bits()
-                    | Self::SEND_VIDEOS.bits() | Self::SEND_VIDEO_NOTES.bits()
-                    | Self::SEND_VOICE_NOTES.bits();
-            }
-        }
         impl ChatPermissions {
             #getters
             #[must_use]

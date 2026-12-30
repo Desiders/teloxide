@@ -7,10 +7,10 @@ use quote::{format_ident, quote};
 
 use crate::{generator, ident, uploads, Field, NormalizedSchema, TypeKind};
 
-pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String> {
+pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenStream)>, String> {
     let (visitors, formatted) = crate::parse_mode::generate(schema);
     let mut forwarding = crate::adaptors::Forwarding::default();
-    let mut payloads = TokenStream::new();
+    let mut files = Vec::new();
     let mut exports = TokenStream::new();
     let mut setters = Vec::new();
     let mut signatures = TokenStream::new();
@@ -27,11 +27,8 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         let setter = format_ident!("{payload}Setters");
         let wire_name = &method.wire_name;
         let output = &method.output;
-        let payload_docs = format!(
-            "{}\n\n[Telegram documentation]({}).",
-            generator::markdown(&method.description.join("\n\n")),
-            method.href
-        );
+        let payload_docs = generator::docs(&method.description.join("\n\n"));
+        let link = format!(" [Telegram documentation]({}).", method.href);
         let method_docs = format!(" For Telegram documentation see [`{payload}`].");
         let multipart = method.fields.iter().any(|field| field.upload);
         let Parameters {
@@ -51,9 +48,8 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             multipart.then_some(schema),
         )?;
         let request = if multipart { quote!(MultipartRequest) } else { quote!(JsonRequest) };
-        if multipart {
-            payloads.extend(uploads::payload(&payload, &method.fields));
-        }
+        let upload = multipart.then(|| uploads::payload(&payload, &method.fields));
+        let setter_docs = format!(" Setters for [`{payload}`].");
         let legacy = legacy_setters(&method.name);
         let comparisons = schema.comparisons(multipart, method.fields.iter().map(|f| &f.kind));
         let default = args.is_empty().then(|| quote!(Default,));
@@ -64,33 +60,43 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
                 }
             }
         });
-        payloads.extend(quote! {
-            #[doc = #payload_docs]
-            #[derive(Clone, Debug, #comparisons #default serde::Serialize)]
-            #[must_use = "Requests do nothing unless sent"]
-            pub struct #payload { #declarations }
+        let multipart_trait = multipart.then(|| quote!(, MultipartPayload));
+        files.push((
+            format!("payloads/{function}"),
+            quote! {
+                use crate::requests::{HasPayload, Payload #multipart_trait};
 
-            impl #payload {
-                #[allow(clippy::too_many_arguments)]
-                pub fn new(#(#params),*) -> Self {
-                    Self { #(#init),* }
+                #payload_docs
+                ///
+                #[doc = #link]
+                #[derive(Clone, Debug, #comparisons #default serde::Serialize)]
+                #[must_use = "Requests do nothing unless sent"]
+                pub struct #payload { #declarations }
+
+                impl #payload {
+                    #[allow(clippy::too_many_arguments)]
+                    pub fn new(#(#params),*) -> Self {
+                        Self { #(#init),* }
+                    }
                 }
-            }
 
-            impl Payload for #payload {
-                type Output = #output;
-                const NAME: &'static str = #wire_name;
-                #timeout
-            }
+                impl Payload for #payload {
+                    type Output = #output;
+                    const NAME: &'static str = #wire_name;
+                    #timeout
+                }
 
-            #[doc = concat!("Setters for [`", stringify!(#payload), "`].")]
-            #[allow(clippy::wrong_self_convention)]
-            pub trait #setter: HasPayload<Payload = #payload> + Sized {
-                #fields
-                #legacy
-            }
-            impl<P: HasPayload<Payload = #payload>> #setter for P {}
-        });
+                #upload
+
+                #[doc = #setter_docs]
+                #[allow(clippy::wrong_self_convention)]
+                pub trait #setter: HasPayload<Payload = #payload> + Sized {
+                    #fields
+                    #legacy
+                }
+                impl<P: HasPayload<Payload = #payload>> #setter for P {}
+            },
+        ));
         let execute = quote!(#request::new(self.clone(), #payload::new(#(#args),*)));
 
         let generics = (!generics.is_empty()).then(|| quote!(<#(#generics),*>));
@@ -118,7 +124,10 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
                 Requester::#function(self.0, #(#addon_args),*)
             }
         });
-        exports.extend(quote!(pub use super::{#payload, #setter};));
+        exports.extend(quote! {
+            mod #function;
+            pub use #function::{#payload, #setter};
+        });
 
         // Core retains two historical spellings that Telegram no longer lists.
         // Reuse the canonical types and request so the wire name stays current.
@@ -132,19 +141,20 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             let legacy_payload = ident(&alias.to_upper_camel_case())?;
             let legacy_setter = format_ident!("{legacy_payload}Setters");
             exports.extend(quote! {
-                pub use super::{#payload as #legacy_payload, #setter as #legacy_setter};
+                pub use #function::{#payload as #legacy_payload, #setter as #legacy_setter};
             });
+            let alias_docs = format!(" Alias for [`Self::{function}`].");
             let alias_signature = quote! {
                 fn #legacy #generics (&self, #(#inputs),*) -> Self::#legacy_payload
             };
             forwarding.push(&legacy, &legacy_payload, &alias_signature, &args, false, false);
             signatures.extend(quote! {
                 type #legacy_payload: Request<Payload = #payload, Err = Self::Err>;
-                #[doc = concat!("Alias for [`Self::", stringify!(#function), "`].")]
+                #[doc = #alias_docs]
                 #alias_signature;
             });
             addon.extend(quote! {
-                #[doc = concat!("Alias for [`Self::", stringify!(#function), "`].")]
+                #[doc = #alias_docs]
                 pub fn #legacy #generics (self, #(#addon_inputs),*) -> #request<#payload> {
                     self.#function(#(#args),*)
                 }
@@ -159,39 +169,56 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         setters.push(setter);
     }
 
-    let forwarding = forwarding.render()?;
-    Ok(quote! {
-        #payloads
-        #visitors
-        #forwarding
-
-        /// Arguments and setters for each generated request.
-        pub mod payloads {
+    files.push((
+        "payloads/mod".into(),
+        quote! {
             #exports
             /// Import the setter traits without introducing their names.
             pub mod setters {
                 pub use super::{#(#setters as _,)*};
             }
-        }
+        },
+    ));
+    files.push((
+        "requester".into(),
+        quote! {
+            use crate::{payloads::*, requests::Request};
 
-        /// Telegram Bot API requests for the generated payloads.
-        #[allow(clippy::too_many_arguments)]
-        pub trait Requester {
-            /// Error type returned by every request.
-            type Err: std::error::Error + Send + teloxide_core::errors::AsResponseParameters;
-            #signatures
-        }
+            /// Telegram Bot API requests for the generated payloads.
+            #[allow(clippy::too_many_arguments)]
+            pub trait Requester {
+                /// Error type returned by every request.
+                type Err: std::error::Error + Send + teloxide_core::errors::AsResponseParameters;
+                #signatures
+            }
+        },
+    ));
+    files.push((
+        "addon".into(),
+        quote! {
+            use crate::{payloads::*, requests::{JsonRequest, MultipartRequest, Requester}, Addon};
 
-        #[allow(clippy::too_many_arguments)]
-        impl Addon<'_> {
-            #addon
-        }
+            #[allow(clippy::too_many_arguments)]
+            impl Addon<'_> {
+                #addon
+            }
+        },
+    ));
+    files.push((
+        "bot".into(),
+        quote! {
+            use crate::{payloads::*, requests::{JsonRequest, MultipartRequest, Requester}};
 
-        impl Requester for teloxide_core::Bot {
-            type Err = teloxide_core::RequestError;
-            #implementations
-        }
-    })
+            impl Requester for teloxide_core::Bot {
+                type Err = teloxide_core::RequestError;
+                #implementations
+            }
+        },
+    ));
+    files.push(("attachments".into(), uploads::helpers(schema)));
+    files.push(("default_parse_modes".into(), visitors));
+    files.extend(forwarding.render()?);
+    Ok(files)
 }
 
 // Keep old source-level names without serializing removed API fields.
@@ -259,9 +286,9 @@ impl Parameters {
                     }) =>
                 {
                     if field.required {
-                        quote!(#[serde(serialize_with = "serialize_multipart_object")])
+                        quote!(#[serde(serialize_with = "crate::serialize_multipart_object")])
                     } else {
-                        quote!(#[serde(serialize_with = "serialize_optional_multipart_object")])
+                        quote!(#[serde(serialize_with = "crate::serialize_optional_multipart_object")])
                     }
                 }
                 _ => generator::method_attrs(field),
@@ -269,7 +296,7 @@ impl Parameters {
             let doc = field.docs();
             let poll_period = (method, wire) == ("sendPoll", "open_period");
             let (bound, value) = if (method, wire) == ("setGameScore", "chat_id") {
-                (Some(quote!(Into<game_score::Target>)), quote!(#name.into().0))
+                (Some(quote!(Into<crate::game_score::Target>)), quote!(#name.into().0))
             } else if poll_period {
                 // Core accepted u16. The Bot API now allows durations beyond
                 // that range. TryInto also accepts unsuffixed integer literals.
@@ -329,7 +356,7 @@ impl Parameters {
                 )
             };
             result.declarations.extend(quote! {
-                #[doc = #doc] #rename #attr #declaration,
+                #doc #rename #attr #declaration,
             });
             let (setter_generic, setter_ty) = match bound {
                 Some(bound) => (quote!(<T: #bound>), quote!(T)),

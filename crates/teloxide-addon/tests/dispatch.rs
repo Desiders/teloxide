@@ -11,8 +11,9 @@ use teloxide_addon as teloxide;
 #[cfg(feature = "macros")]
 #[tokio::test]
 async fn commands_receive_the_generated_bot_profile_and_message() {
-    use teloxide::{sugar::request::RequestReplyExt, utils::command::BotCommands};
-    use teloxide_core::types::BotFullInfo;
+    use teloxide::{
+        sugar::request::RequestReplyExt, types::BotFullInfo, utils::command::BotCommands,
+    };
 
     #[derive(Clone, BotCommands)]
     #[command(rename_rule = "lowercase")]
@@ -38,7 +39,7 @@ async fn commands_receive_the_generated_bot_profile_and_message() {
         "supports_guest_queries": true
     }))
     .unwrap();
-    let update: teloxide_core::types::Update = from_value(json!({
+    let update: Update = from_value(json!({
         "update_id": 1, "message": {
             "message_id": 7, "date": 123, "chat": {"id": 42, "type": "private"},
             "text": "/start@TestBot"
@@ -68,7 +69,7 @@ async fn callback_dialogue_and_edit_target_the_same_chat() {
     let _dispatcher = Dispatcher::builder(bot.clone(), handler.clone())
         .dependencies(dptree::deps![storage.clone()])
         .build();
-    let update: teloxide_core::types::Update = from_value(json!({
+    let update: Update = from_value(json!({
         "update_id": 2, "callback_query": {
             "id": "q", "chat_instance": "chat", "data": "done",
             "from": {"id": 42, "first_name": "Ann", "is_bot": false},

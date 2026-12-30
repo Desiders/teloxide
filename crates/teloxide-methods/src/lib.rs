@@ -36,11 +36,10 @@ pub mod prelude {
 }
 
 // Keep the original root imports usable without introducing another trait.
-pub use self::{payloads::setters, Requester as BotMethods};
+pub use self::Requester as BotMethods;
 
-use requests::{HasPayload, JsonRequest, MultipartPayload, MultipartRequest, Payload, Request};
-
-include!("generated.rs");
+mod generated;
+pub use generated::{payloads, payloads::*, Requester};
 
 // setGameScore used u32 in core. Accept those calls without requiring
 // global integer conversions on core's ChatId or narrowing modern IDs.

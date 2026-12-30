@@ -6,7 +6,7 @@ use crate::{
     error_handlers::{ErrorHandler, LoggingErrorHandler},
     requests::{Request, Requester},
     stop::StopToken,
-    types::{Update, UpdateKind},
+    types::{Me, Update, UpdateKind},
     update_listeners::{self, UpdateListener},
 };
 
@@ -221,11 +221,7 @@ where
         dptree::type_check(
             handler.sig(),
             &dependencies,
-            &[
-                dptree::Type::of::<R>(),
-                dptree::Type::of::<teloxide_core::types::Update>(),
-                dptree::Type::of::<teloxide_core::types::Me>(),
-            ],
+            &[dptree::Type::of::<R>(), dptree::Type::of::<Update>(), dptree::Type::of::<Me>()],
         );
 
         // If the `ctrlc_handler` feature is not enabled, don't emit a warning.

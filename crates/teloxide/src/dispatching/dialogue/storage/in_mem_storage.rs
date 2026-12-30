@@ -1,7 +1,7 @@
 use super::Storage;
+use crate::types::ChatId;
 use futures::future::BoxFuture;
 use std::{collections::HashMap, sync::Arc};
-use teloxide_core::types::ChatId;
 use thiserror::Error;
 use tokio::sync::Mutex;
 

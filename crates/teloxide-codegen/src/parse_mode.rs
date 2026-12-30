@@ -118,7 +118,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> (TokenStream, BTreeSet<Stri
         let name = format_ident!("{}", method.name.to_upper_camel_case());
         payloads.insert(name.to_string());
         implementations.extend(quote! {
-            impl ApplyParseMode for super::#name {
+            impl ApplyParseMode for crate::#name {
                 fn apply_parse_mode(&mut self, mode: types::ParseMode) { #body }
             }
         });
@@ -161,25 +161,23 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> (TokenStream, BTreeSet<Stri
         });
     }
     let helpers = quote! {
-        mod default_parse_modes {
-            use crate::{adaptors::ApplyParseMode, types};
-            impl<T: ApplyParseMode> ApplyParseMode for Option<T> {
-                fn apply_parse_mode(&mut self, mode: types::ParseMode) {
-                    if let Some(item) = self { item.apply_parse_mode(mode); }
-                }
+        use crate::{adaptors::ApplyParseMode, types};
+        impl<T: ApplyParseMode> ApplyParseMode for Option<T> {
+            fn apply_parse_mode(&mut self, mode: types::ParseMode) {
+                if let Some(item) = self { item.apply_parse_mode(mode); }
             }
-            impl<T: ApplyParseMode> ApplyParseMode for Vec<T> {
-                fn apply_parse_mode(&mut self, mode: types::ParseMode) {
-                    for item in self { item.apply_parse_mode(mode); }
-                }
-            }
-            impl<T: ApplyParseMode> ApplyParseMode for Box<T> {
-                fn apply_parse_mode(&mut self, mode: types::ParseMode) {
-                    (**self).apply_parse_mode(mode);
-                }
-            }
-            #implementations
         }
+        impl<T: ApplyParseMode> ApplyParseMode for Vec<T> {
+            fn apply_parse_mode(&mut self, mode: types::ParseMode) {
+                for item in self { item.apply_parse_mode(mode); }
+            }
+        }
+        impl<T: ApplyParseMode> ApplyParseMode for Box<T> {
+            fn apply_parse_mode(&mut self, mode: types::ParseMode) {
+                (**self).apply_parse_mode(mode);
+            }
+        }
+        #implementations
     };
     (helpers, payloads)
 }

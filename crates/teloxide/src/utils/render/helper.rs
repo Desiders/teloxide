@@ -1,7 +1,7 @@
 //! A helpful trait for rendering text/caption and entities back to HTML or
 //! Markdown.
 
-use teloxide_core::types::Message;
+use crate::types::Message;
 
 use super::Renderer;
 

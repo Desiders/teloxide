@@ -146,8 +146,7 @@ async fn setup_webhook<R>(bot: R, options: &mut Options) -> Result<(), R::Err>
 where
     R: Requester,
 {
-    use crate::requests::Request;
-    use teloxide_core::requests::HasPayload;
+    use crate::requests::{HasPayload, Request};
 
     let secret = options.get_or_gen_secret_token().to_owned();
     let &mut Options {

@@ -1,4 +1,5 @@
 use super::{serializer::Serializer, Storage};
+use crate::types::ChatId;
 use deadpool_redis::{redis, CreatePoolError, PoolError, Runtime};
 use futures::future::BoxFuture;
 use redis::AsyncCommands;
@@ -8,7 +9,6 @@ use std::{
     fmt::{Debug, Display},
     sync::Arc,
 };
-use teloxide_core::types::ChatId;
 use thiserror::Error;
 
 /// An error returned from [`RedisStorage`].

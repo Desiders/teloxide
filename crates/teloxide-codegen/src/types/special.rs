@@ -41,16 +41,16 @@ fn bot_info(object: &Object, objects: &BTreeMap<String, Object>) -> Result<Token
         fields.extend(super::Member::new(&object.name, field)?.declaration);
     }
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct BotFullInfo {
             #[serde(flatten, deserialize_with = "crate::user::deserialize_bot")]
-            pub user: User,
+            pub user: crate::User,
             #fields
         }
 
         impl std::ops::Deref for BotFullInfo {
-            type Target = User;
+            type Target = crate::User;
 
             fn deref(&self) -> &Self::Target {
                 &self.user
@@ -114,9 +114,9 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
         if let Some(chat) = chat {
             chats.extend(quote!(UpdateKind::#variant(data) => #chat,));
         }
-        let docs = crate::generator::markdown(field.description.trim_start_matches("Optional. "));
+        let docs = crate::generator::docs(field.description.trim_start_matches("Optional. "));
         variants.extend(quote! {
-            #[doc = #docs]
+            #docs
             #[serde(rename = #key)]
             #variant(#ty),
         });
@@ -128,11 +128,11 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
 
     let docs = object.docs();
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct Update {
             #[serde(rename = "update_id")]
-            pub id: types::UpdateId,
+            pub id: crate::types::UpdateId,
             #[serde(flatten)]
             pub kind: UpdateKind,
         }
@@ -140,7 +140,7 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
         impl Update {
             /// The user whose action triggered the update, when known.
             #[must_use]
-            pub fn from(&self) -> Option<&User> {
+            pub fn from(&self) -> Option<&crate::User> {
                 match &self.kind {
                     #users
                     _ => None,
@@ -148,8 +148,8 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
             }
 
             /// Users referenced by this update, including nested messages.
-            pub fn mentioned_users(&self) -> impl Iterator<Item = &User> {
-                let users: Box<dyn Iterator<Item = &User> + Send + Sync + '_> = match &self.kind {
+            pub fn mentioned_users(&self) -> impl Iterator<Item = &crate::User> {
+                let users: Box<dyn Iterator<Item = &crate::User> + Send + Sync + '_> = match &self.kind {
                     #mentions
                     _ => Box::new(self.from().into_iter()),
                 };
@@ -158,7 +158,7 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
 
             /// The chat containing the update, when available.
             #[must_use]
-            pub fn chat(&self) -> Option<&Chat> {
+            pub fn chat(&self) -> Option<&crate::Chat> {
                 match &self.kind {
                     #chats
                     _ => None,
@@ -282,7 +282,7 @@ fn entity(object: &Object) -> Result<TokenStream, String> {
     }
     let docs = object.docs();
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct MessageEntity {
             #[serde(flatten)]
@@ -307,7 +307,7 @@ fn entity(object: &Object) -> Result<TokenStream, String> {
             #constructors
 
             #[must_use]
-            pub fn text_mention_id(user_id: types::UserId, offset: usize, length: usize) -> Self {
+            pub fn text_mention_id(user_id: crate::types::UserId, offset: usize, length: usize) -> Self {
                 Self::text_link(user_id.url(), offset, length)
             }
 
@@ -342,11 +342,12 @@ pub(super) fn serialize_choice<'a>(
     arms: TokenStream,
     fields: impl Iterator<Item = &'a crate::Field>,
 ) -> Result<TokenStream, String> {
+    let struct_name = name.to_string();
     let mut count = quote!(1);
     let mut rest = TokenStream::new();
     for field in fields {
         let key = &field.name;
-        let id = field.rust_name(&name.to_string())?;
+        let id = field.rust_name(&struct_name)?;
         if field.required {
             count.extend(quote!(+ 1));
             rest.extend(quote!(state.serialize_field(#key, &self.#id)?;));
@@ -361,7 +362,7 @@ pub(super) fn serialize_choice<'a>(
         impl serde::Serialize for #name {
             fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
                 use serde::ser::SerializeStruct;
-                let mut state = serializer.serialize_struct(stringify!(#name), #count)?;
+                let mut state = serializer.serialize_struct(#struct_name, #count)?;
                 match &self.#choice { #arms }
                 #rest
                 state.end()
@@ -384,7 +385,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
     let mut setters = TokenStream::new();
     for field in &object.fields {
         let key = field.name.as_str();
-        let docs = crate::generator::markdown(field.description.trim_start_matches("Optional. "));
+        let docs = crate::generator::docs(field.description.trim_start_matches("Optional. "));
         if key == "text" {
             continue;
         }
@@ -392,7 +393,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
             let id = ident(key)?;
             let ty = &field.kind;
             metadata.extend(quote! {
-                #[doc = #docs]
+                #docs
                 #[serde(skip_serializing_if = "Option::is_none")]
                 pub #id: Option<#ty>,
             });
@@ -424,7 +425,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
         }
         if keyboard && matches!(field.kind, TypeKind::Boolean) {
             variants.extend(quote! {
-                #[doc = #docs]
+                #docs
                 #[serde(rename = #key, serialize_with = "ButtonRequest::serialize_flag",
                         deserialize_with = "ButtonRequest::deserialize_flag")]
                 #variant,
@@ -432,7 +433,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
             continue;
         }
         let (ty, generic, param, value) = if key == "pay" {
-            (quote!(types::True), quote!(), quote!(), quote!(types::True))
+            (quote!(crate::types::True), quote!(), quote!(), quote!(crate::types::True))
         } else {
             let ty = &field.kind;
             let (bound, value) = generator::argument(field, &ident("value")?);
@@ -443,7 +444,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
             (quote!(#ty), generic, param, value)
         };
         variants.extend(quote! {
-            #[doc = #docs]
+            #docs
             #[serde(rename = #key)]
             #variant(#ty),
         });
@@ -482,7 +483,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
             serializer.serialize_bool(true)
         }
         fn deserialize_flag<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<(), D::Error> {
-            <types::True as serde::Deserialize>::deserialize(deserializer).map(|_| ())
+            <crate::types::True as serde::Deserialize>::deserialize(deserializer).map(|_| ())
         }
     });
     let deserialize = format!("{kind}::deserialize_action");
@@ -494,7 +495,7 @@ fn button(object: &Object) -> Result<TokenStream, String> {
     let docs = object.docs();
     Ok(quote! {
         #serialize
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Deserialize)]
         pub struct #name {
             pub text: #text_ty,

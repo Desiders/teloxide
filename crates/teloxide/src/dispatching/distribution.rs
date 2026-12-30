@@ -1,4 +1,4 @@
-use teloxide_core::types::{ChatId, Update};
+use crate::types::{ChatId, Update};
 
 /// Default distribution key for dispatching.
 #[derive(Debug, Hash, PartialEq, Eq, Clone)]

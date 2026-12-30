@@ -1,7 +1,8 @@
 //! Compile the original bots as modules so their entry points never run.
-//! The manifest also binds `teloxide_core` to the generated methods crate.
 
 extern crate teloxide_addon as teloxide;
+// The original examples import both crates by their published names.
+extern crate teloxide_methods as teloxide_core;
 
 macro_rules! examples {
     ($($module:ident => $path:literal,)*) => {

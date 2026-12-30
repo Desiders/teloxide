@@ -5,10 +5,10 @@ use std::{
     sync::Arc,
 };
 
+use crate::types::ChatId;
 use futures::future::BoxFuture;
 use serde::{de::DeserializeOwned, Serialize};
 use sqlx::postgres::{PgPool, PgPoolOptions};
-use teloxide_core::types::ChatId;
 use thiserror::Error;
 
 use super::{serializer::Serializer, Storage};

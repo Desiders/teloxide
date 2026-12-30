@@ -5,6 +5,7 @@ use crate as types;
 
 mod compat;
 mod files;
+mod generated;
 mod ids;
 mod input;
 mod media;
@@ -17,6 +18,7 @@ mod wire;
 
 pub use compat::*;
 pub use files::{FileMeta, InputFile};
+pub use generated::*;
 pub use ids::*;
 pub use input::*;
 pub use media::*;
@@ -50,8 +52,6 @@ impl From<teloxide_core::types::TopicId> for TopicId {
         Self(i64::from(id.0))
     }
 }
-
-include!("generated.rs");
 
 impl std::ops::Deref for File {
     type Target = FileMeta;

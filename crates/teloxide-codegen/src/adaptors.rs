@@ -32,25 +32,21 @@ impl Forwarding {
             type #payload = B::#payload;
             #signature { Requester::#function(&**self, #(#args),*) }
         });
-        // Core hooks accept name/type pairs but only use the names. The
-        // generated signature already declares every parameter's type.
+        let forward = quote! {
+            type #payload = B::#payload;
+            #signature { #call }
+        };
         if function != "get_me" {
-            self.cache.extend(quote! {
-                type #payload = $ty!(#payload);
-                #signature { $body!(#function self (#(#args: _),*)) }
-            });
+            self.cache.extend(forward.clone());
         }
         if throttled {
             self.throttle_bounds.extend(quote!(B::#payload: Clone + Send + Sync + 'static,));
             self.throttle.extend(quote! {
                 type #payload = ThrottlingRequest<B::#payload>;
-                #signature { f!(#function self (#(#args: _),*)) }
+                #signature { self.wrap_request(#call, |p| (&p.chat_id).into()) }
             });
         } else {
-            self.throttle.extend(quote! {
-                type #payload = B::#payload;
-                #signature { #call }
-            });
+            self.throttle.extend(forward.clone());
         }
         if formatted {
             self.clone_bounds.extend(quote!(B::#payload: Clone,));
@@ -64,10 +60,7 @@ impl Forwarding {
                 }
             });
         } else {
-            self.parse_mode.extend(quote! {
-                type #payload = B::#payload;
-                #signature { #call }
-            });
+            self.parse_mode.extend(forward);
         }
         self.trace.extend(quote! {
             type #payload = TraceRequest<B::#payload>;
@@ -89,7 +82,7 @@ impl Forwarding {
         });
     }
 
-    pub fn render(self) -> Result<TokenStream, String> {
+    pub fn render(self) -> Result<Vec<(String, TokenStream)>, String> {
         let Self {
             cache,
             throttle,
@@ -102,26 +95,30 @@ impl Forwarding {
             dynamic,
             erase_impl,
         } = self;
-        let core = crate::core_adaptors::generate(cache, throttle, throttle_bounds)?;
-        Ok(quote! {
-            #core
-            mod forwarding {
-                use super::*;
-                use crate::adaptors::{DefaultParseMode, DefaultParseModeRequest};
+        let mut files = crate::core_adaptors::generate(cache, throttle, throttle_bounds)?;
+        for (name, ty) in [
+            ("requester_ref", quote!(&B)),
+            ("requester_mut", quote!(&mut B)),
+            ("requester_box", quote!(Box<B>)),
+            ("requester_arc", quote!(std::sync::Arc<B>)),
+            ("requester_rc", quote!(std::rc::Rc<B>)),
+        ] {
+            files.push((
+                name.into(),
+                quote! {
+                    use crate::Requester;
 
-                macro_rules! forward_pointer {
-                    ($pointer:ty) => {
-                        impl<B: Requester + ?Sized> Requester for $pointer {
-                            type Err = B::Err;
-                            #pointer
-                        }
-                    };
-                }
-                forward_pointer!(&B);
-                forward_pointer!(&mut B);
-                forward_pointer!(Box<B>);
-                forward_pointer!(std::sync::Arc<B>);
-                forward_pointer!(std::rc::Rc<B>);
+                    impl<B: Requester + ?Sized> Requester for #ty {
+                        type Err = B::Err;
+                        #pointer
+                    }
+                },
+            ));
+        }
+        files.push((
+            "default_parse_mode".into(),
+            quote! {
+                use crate::{adaptors::{DefaultParseMode, DefaultParseModeRequest}, Requester};
 
                 impl<B: Requester> Requester for DefaultParseMode<B>
                 where #clone_bounds
@@ -129,33 +126,42 @@ impl Forwarding {
                     type Err = B::Err;
                     #parse_mode
                 }
+            },
+        ));
+        files.push((
+            "trace".into(),
+            quote! {
+                use crate::{adaptors::{Trace, TraceRequest}, Requester};
 
-                #[cfg(feature = "trace_adaptor")]
-                use crate::adaptors::{Trace, TraceRequest};
-                #[cfg(feature = "trace_adaptor")]
                 impl<B: Requester> Requester for Trace<B> {
                     type Err = B::Err;
                     #trace
                 }
+            },
+        ));
+        files.push((
+            "erased".into(),
+            quote! {
+                use crate::{
+                    adaptors::erased::{ErasedRequest, ErasedRequester},
+                    payloads,
+                    requests::{Request, Requester},
+                };
 
-                #[cfg(feature = "erased")]
-                use crate::adaptors::erased::{ErasedRequest, ErasedRequester};
-                #[cfg(feature = "erased")]
                 pub(crate) trait Erasable<'a, E> {
                     #dynamic
                 }
-                #[cfg(feature = "erased")]
                 impl<'a, B: Requester<Err = E> + 'a, E> Erasable<'a, E> for B {
                     #erase_impl
                 }
-                #[cfg(feature = "erased")]
                 impl<'a, E> Requester for ErasedRequester<'a, E>
                 where E: std::error::Error + Send + teloxide_core::errors::AsResponseParameters
                 {
                     type Err = E;
                     #erased
                 }
-            }
-        })
+            },
+        ));
+        Ok(files)
     }
 }

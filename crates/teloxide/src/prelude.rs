@@ -11,7 +11,7 @@ pub use crate::dispatching::{
 #[cfg(feature = "ctrlc_handler")]
 pub use crate::repls::CommandReplExt as _;
 
-pub use teloxide_core::{
+pub use crate::{
     requests::ResponseResult,
     types::{
         CallbackQuery, ChatMemberUpdated, ChosenInlineResult, InlineQuery, Message, Poll,
@@ -20,6 +20,6 @@ pub use teloxide_core::{
 };
 
 #[doc(no_inline)]
-pub use teloxide_core::prelude::*;
+pub use crate::api_prelude::*;
 
 pub use dptree::{self, prelude::*};

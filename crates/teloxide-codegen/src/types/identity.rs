@@ -105,7 +105,7 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
     let groups = full.then(|| super::record(&groups, schema)).transpose()?;
     let supergroups = super::record(&supergroups, schema)?;
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #derives
         pub struct #name {
             #envelope
@@ -141,14 +141,14 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
         #supergroups
 
         impl #name {
-            fn public(&self) -> Option<&#public> {
+            pub(crate) fn public(&self) -> Option<&#public> {
                 match &self.kind {
                     #kind::Public(chat) => Some(chat),
                     #kind::Private(_) => None,
                 }
             }
 
-            fn private(&self) -> Option<&#private> {
+            pub(crate) fn private(&self) -> Option<&#private> {
                 match &self.kind {
                     #kind::Private(chat) => Some(chat),
                     #kind::Public(_) => None,

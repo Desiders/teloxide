@@ -1,6 +1,6 @@
 //! Utils for rendering HTML and Markdown output.
 
-use teloxide_core::types::{MessageEntity, MessageEntityKind as MEK};
+use crate::types::{MessageEntity, MessageEntityKind as MEK};
 
 use tag::*;
 

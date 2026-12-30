@@ -5,13 +5,16 @@ mod message;
 mod passport;
 mod special;
 
+use heck::ToSnakeCase;
 use proc_macro2::{Ident, TokenStream};
 use quote::quote;
 
 use crate::{generator, ident, unions, Field, NormalizedSchema, Object, TypeKind};
 
-pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String> {
-    let mut output = TokenStream::new();
+pub(crate) use member::render_flags;
+
+pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenStream)>, String> {
+    let mut output = Vec::with_capacity(schema.types.len());
     for (name, object) in &schema.types {
         let tokens = match name.as_str() {
             "BotCommandScope" | "MenuButton" | "MessageOrigin" | "ReactionType" => {
@@ -38,7 +41,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
                 None => record(object, schema)?,
             },
         };
-        output.extend(tokens);
+        output.push((ident(&name.to_snake_case())?.to_string(), tokens));
     }
     Ok(output)
 }
@@ -55,7 +58,7 @@ fn choice(object: &Object) -> Result<TokenStream, String> {
             return Err("unsupported KeyboardButtonPollType fields".into());
         }
         return Ok(quote! {
-            #[doc = #docs]
+            #docs
             #[derive(Clone, Debug, Default, Eq, Hash, PartialEq, serde::Serialize)]
             #[serde(tag = "type", rename_all = "snake_case")]
             pub enum KeyboardButtonPollType {
@@ -77,10 +80,10 @@ fn choice(object: &Object) -> Result<TokenStream, String> {
         let variant = ident(&key.to_upper_camel_case())?;
         let ty = &field.kind;
         let doc = field.docs();
-        variants.extend(quote!(#[doc = #doc] #[serde(rename = #key)] #variant(#ty),));
+        variants.extend(quote!(#doc #[serde(rename = #key)] #variant(#ty),));
     }
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         pub enum ResponseParameters { #variants }
     })
@@ -89,7 +92,8 @@ fn choice(object: &Object) -> Result<TokenStream, String> {
 fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, String> {
     let owner = object.name.as_str();
     let name = ident(owner)?;
-    let docs = format!("{}\n\n[The official docs]({}).", object.docs(), object.href);
+    let description = object.docs();
+    let link = format!(" [The official docs]({}).", object.href);
     let tag_attr = object.tag.as_ref().map(|tag| {
         let key = &tag.key;
         let value = &tag.value;
@@ -129,7 +133,7 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
         let id = &member.id;
         members.push(quote!(#id));
         if field.kind == TypeKind::Scalar("True") {
-            initializers.push(quote!(#id: types::True));
+            initializers.push(quote!(#id: crate::types::True));
             continue;
         }
         let ty = &field.kind;
@@ -172,13 +176,13 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
             let default = match &field.kind {
                 _ if (owner, key) == ("KeyboardButtonRequestUsers", "max_quantity") => quote!(1),
                 _ if member.optional => quote!(None),
-                TypeKind::Scalar("MessageId") => quote!(types::MessageId::default()),
+                TypeKind::Scalar("MessageId") => quote!(crate::types::MessageId::default()),
                 TypeKind::Boolean => quote!(false),
                 TypeKind::String => quote!(String::new()),
                 TypeKind::Array(_) => quote!(Vec::new()),
                 TypeKind::Telegram(name) if name == "OrderInfo" => {
                     const_constructor = false;
-                    quote!(types::OrderInfo::default())
+                    quote!(crate::types::OrderInfo::default())
                 }
                 _ => return Err(format!("{owner}.{key}: no default value")),
             };
@@ -341,7 +345,7 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
             };
             let variant = ident(&variant.name)?;
             arms.extend(
-                quote!(InputRichMessageKind::#variant(v) => state.serialize_field(#key, v)?,),
+                quote!(crate::InputRichMessageKind::#variant(v) => state.serialize_field(#key, v)?,),
             );
         }
         let fields = object.fields.iter().filter(|f| !f.flatten);
@@ -374,7 +378,9 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
     });
     Ok(quote! {
         #extra
-        #[doc = #docs]
+        #description
+        ///
+        #[doc = #link]
         #[derive(Clone, Debug, #comparisons #default_derive #copy #deserialize #serialize)]
         #tag_attr
         #choice_attr
@@ -552,7 +558,7 @@ impl Member {
         } else {
             quote!(#visibility #id: #ty,)
         };
-        let declaration = quote!(#[doc = #doc] #rename #attrs #decl);
+        let declaration = quote!(#doc #rename #attrs #decl);
         Ok(Self { id, optional, declaration })
     }
 }
@@ -587,9 +593,9 @@ fn named_union(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream
         let init = (!names.is_empty()).then(|| quote!({ #(#names),* }));
         variants.extend(quote!(#[serde(rename = #wire)] #variant #body,));
         conversions.extend(quote! {
-            impl From<#ty> for #name {
-                fn from(value: #ty) -> Self {
-                    let #ty { #(#names),* } = value;
+            impl From<crate::#ty> for #name {
+                fn from(value: crate::#ty) -> Self {
+                    let crate::#ty { #(#names),* } = value;
                     Self::#variant #init
                 }
             }
@@ -597,7 +603,7 @@ fn named_union(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream
     }
     let comparisons = schema.comparisons(object.upload, object.members());
     let definition = quote! {
-            #[doc = #docs]
+            #docs
             #[derive(Clone, Debug, #comparisons serde::Serialize, serde::Deserialize)]
             #[serde(tag = "type")]
             pub enum #name { #variants }

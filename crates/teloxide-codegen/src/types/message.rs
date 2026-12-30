@@ -28,7 +28,7 @@ impl Variants {
         extras: &[&Field],
     ) -> Result<(), String> {
         let key = &field.name;
-        let docs = crate::generator::markdown(field.description.trim_start_matches("Optional. "));
+        let docs = crate::generator::docs(field.description.trim_start_matches("Optional. "));
         let mut primary = field.clone();
         primary.required = true;
         if matches!(primary.kind, TypeKind::Boolean) {
@@ -49,7 +49,7 @@ impl Variants {
             }
         }
         self.records.extend(quote! {
-            #[doc = #docs]
+            #docs
             #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
             pub struct #record { #fields }
         });
@@ -173,7 +173,7 @@ pub(super) fn generate(object: &Object) -> Result<TokenStream, String> {
     let mut media = Variants::default();
     if !parts.migration.is_empty() {
         let keys = parts.migration.iter().map(|field| &field.name);
-        media.variants.extend(quote!(Migration(ChatMigration),));
+        media.variants.extend(quote!(Migration(crate::ChatMigration),));
         media.dispatch.extend(quote! {
             if [#(#keys),*].iter().any(|key| value.get(*key).is_some()) {
                 return serde_json::from_value(value).map(Self::Migration).map_err(serde::de::Error::custom);
@@ -205,7 +205,7 @@ pub(super) fn generate(object: &Object) -> Result<TokenStream, String> {
     let Variants { records: media_records, variants: media, dispatch: media_dispatch } = media;
     let docs = object.docs();
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct Message {
             #envelope

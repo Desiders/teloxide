@@ -26,14 +26,14 @@ redis-storage = ["deadpool-redis"]
 cbor-serializer = ["serde_cbor"]
 bincode-serializer = ["bincode"]
 tracing = ["dep:tracing"]
-native-tls = ["teloxide-core/native-tls"]
-rustls = ["teloxide-core/rustls"]
-rustls-native-roots = ["teloxide-core/rustls-native-roots"]
-cache-me = ["teloxide-core/cache_me"]
-throttle = ["teloxide-core/throttle"]
-trace-adaptor = ["teloxide-core/trace_adaptor"]
-erased = ["teloxide-core/erased"]
-nightly = ["teloxide-core/nightly"]
+native-tls = ["teloxide-methods/native-tls"]
+rustls = ["teloxide-methods/rustls"]
+rustls-native-roots = ["teloxide-methods/rustls-native-roots"]
+cache-me = ["teloxide-methods/cache_me"]
+throttle = ["teloxide-methods/throttle"]
+trace-adaptor = ["teloxide-methods/trace_adaptor"]
+erased = ["teloxide-methods/erased"]
+nightly = ["teloxide-methods/nightly"]
 full = [
     "cache-me",
     "throttle",
@@ -52,7 +52,7 @@ full = [
 ]
 
 [dependencies]
-teloxide-core = { package = "teloxide-methods", path = "../teloxide-methods", default-features = false }
+teloxide-methods = { path = "../teloxide-methods", default-features = false }
 teloxide-macros = { path = "../teloxide-macros", optional = true }
 
 serde_json = "1.0"

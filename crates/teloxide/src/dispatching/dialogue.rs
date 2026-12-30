@@ -105,8 +105,8 @@ pub use self::{PostgresStorage, PostgresStorageError};
 pub use get_chat_id::GetChatId;
 pub use storage::*;
 
+use crate::types::ChatId;
 use dptree::Handler;
-use teloxide_core::types::ChatId;
 
 use std::{fmt::Debug, marker::PhantomData, sync::Arc};
 

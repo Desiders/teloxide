@@ -2,7 +2,7 @@
 //!
 //! [spec]: https://core.telegram.org/bots/api#markdownv2-style
 
-use teloxide_core::types::{User, UserId};
+use crate::types::{User, UserId};
 
 pub(super) const ESCAPE_CHARS: [char; 19] = [
     '\\', '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!',

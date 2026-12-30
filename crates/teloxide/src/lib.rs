@@ -136,6 +136,9 @@
 #[cfg(feature = "ctrlc_handler")]
 pub use repls::{repl, repl_with_listener};
 
+#[path = "dispatching/filter_ext.rs"]
+mod filter_ext;
+
 pub mod backoff;
 pub mod dispatching;
 pub mod error_handlers;
@@ -147,6 +150,7 @@ pub mod sugar;
 pub mod update_listeners;
 pub mod utils;
 
+use teloxide_core::prelude as api_prelude;
 #[doc(inline)]
 pub use teloxide_core::*;
 

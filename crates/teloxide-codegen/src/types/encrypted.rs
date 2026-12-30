@@ -79,7 +79,7 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
         }
     }
     Ok(quote! {
-        #[doc = #docs]
+        #docs
         #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
         pub struct EncryptedPassportElement {
             #hash

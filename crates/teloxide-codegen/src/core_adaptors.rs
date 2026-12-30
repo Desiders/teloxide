@@ -1,9 +1,9 @@
 //! Compile core's adaptors against the generated Requester. Their queues,
 //! caches and request futures are private to core. Only the forwarding
 //! implementations depend on the exact set of Bot API methods.
-use proc_macro2::TokenStream;
+use proc_macro2::{Ident, TokenStream};
 use quote::quote;
-use syn::Item;
+use syn::{ImplItem, Item, UseTree};
 
 use crate::{parser::Method, TypeKind};
 
@@ -21,29 +21,60 @@ fn source(name: &str, text: &str) -> Result<Vec<Item>, String> {
     syn::parse_file(text).map(|file| file.items).map_err(|e| format!("core {name}: {e}"))
 }
 
-fn core_macro(source_file: &str, name: &str) -> Result<syn::ItemMacro, String> {
-    source(name, source_file)?
-        .into_iter()
-        .find_map(|item| match item {
-            Item::Macro(m) if m.ident.as_ref().is_some_and(|id| id == name) => Some(m),
-            _ => None,
+// Keep core's get_me implementation and futures. Only the forwarding
+// macro and its imports depend on the original Requester signatures.
+fn cache_me(forward: TokenStream) -> Result<Vec<Item>, String> {
+    let mut items =
+        source("cache_me", include_str!("../../teloxide-core/src/adaptors/cache_me.rs"))?;
+    items.retain(|item| match item {
+        Item::Macro(_) => false,
+        Item::Use(u) => !matches!(&u.tree, UseTree::Path(p) if p.ident == "url"),
+        _ => true,
+    });
+    let requester = items
+        .iter_mut()
+        .find_map(|item| {
+            let Item::Impl(block) = item else { return None };
+            let (_, path, _) = block.trait_.as_ref()?;
+            path.is_ident("Requester").then_some(block)
         })
-        .ok_or_else(|| format!("core: missing {name} macro"))
+        .ok_or("core: missing Requester impl for CacheMe")?;
+    requester.items.retain(|i| !matches!(i, ImplItem::Macro(_)));
+    requester.items.push(ImplItem::Verbatim(forward));
+    Ok(items)
+}
+
+fn download(adaptor: Ident) -> TokenStream {
+    quote! {
+        impl<B: crate::net::Download> crate::net::Download for #adaptor<B> {
+            type Err<'dst> = B::Err<'dst>;
+            type Fut<'dst> = B::Fut<'dst>;
+            type StreamErr = B::StreamErr;
+            type Stream = B::Stream;
+
+            fn download_file<'dst>(
+                &self,
+                path: &'dst str,
+                destination: &'dst mut (dyn tokio::io::AsyncWrite + Unpin + std::marker::Send),
+            ) -> Self::Fut<'dst> {
+                self.inner().download_file(path, destination)
+            }
+
+            fn download_file_stream(&self, path: &str) -> Self::Stream {
+                self.inner().download_file_stream(path)
+            }
+        }
+    }
 }
 
 pub(super) fn generate(
     cache: TokenStream,
     throttle: TokenStream,
     bounds: TokenStream,
-) -> Result<TokenStream, String> {
-    let download =
-        core_macro(include_str!("../../teloxide-core/src/local_macros.rs"), "download_forward")?;
-    // The core hook constructs ThrottlingRequest, including the late-bound
-    // chat lookup. Keep working with the final payload after all setters.
-    let wrap = core_macro(
-        include_str!("../../teloxide-core/src/adaptors/throttle/requester_impl.rs"),
-        "f",
-    )?;
+) -> Result<Vec<(String, TokenStream)>, String> {
+    let cache = cache_me(cache)?;
+    let cache_download = download(syn::parse_quote!(CacheMe));
+    let throttle_download = download(syn::parse_quote!(Throttle));
     // Keep the worker, request, settings and lock as ordinary Rust modules.
     // Replace the single module which lists core's methods and Clone bounds.
     let mut root =
@@ -54,40 +85,49 @@ pub(super) fn generate(
         .ok_or("core: missing throttle::requester_impl")?;
     root.remove(index);
 
-    Ok(quote! {
-        #[cfg(any(feature = "cache_me", feature = "throttle"))]
-        #[path = "../../teloxide-core/src/adaptors"]
-        mod core_adaptors {
-            #download
+    for item in &mut root {
+        if let Item::Mod(module) = item {
+            let path = format!("../../../teloxide-core/src/adaptors/throttle/{}.rs", module.ident);
+            module.attrs.push(syn::parse_quote!(#[path = #path]));
+        }
+    }
 
-            #[cfg(feature = "cache_me")]
-            #[allow(unused_imports)]
-            pub mod cache_me {
-                use crate::{types, game_score};
-                // CacheMe implements get_me itself. Use its forwarding hooks
-                // for the rest of the generated API, including new methods.
-                macro_rules! requester_forward {
-                    ($($method:ident),* $(,)? => $body:ident, $ty:ident) => {
-                        #cache
-                    };
-                }
-                include!(concat!(env!("CARGO_MANIFEST_DIR"), "/../teloxide-core/src/adaptors/cache_me.rs"));
-            }
-
-            #[cfg(feature = "throttle")]
-            pub mod throttle {
+    Ok(vec![
+        (
+            "cache_me".into(),
+            quote! {
+                #(#cache)*
+                #cache_download
+            },
+        ),
+        (
+            "throttle".into(),
+            quote! {
                 #(#root)*
                 use std::sync::Arc;
-                use crate::{types, game_score, requests::HasPayload};
-                #wrap
+                use crate::requests::HasPayload;
+
+                impl<B> Throttle<B> {
+                    fn wrap_request<R: HasPayload>(
+                        &self,
+                        request: R,
+                        chat_id: fn(&R::Payload) -> ChatIdHash,
+                    ) -> ThrottlingRequest<R> {
+                        ThrottlingRequest {
+                            request: Arc::new(request),
+                            chat_id,
+                            worker: self.queue.clone(),
+                        }
+                    }
+                }
                 impl<B: Requester> Requester for Throttle<B>
                 where #bounds
                 {
                     type Err = B::Err;
                     #throttle
                 }
-                download_forward! { B Throttle<B> { this => this.inner() } }
-            }
-        }
-    })
+                #throttle_download
+            },
+        ),
+    ])
 }

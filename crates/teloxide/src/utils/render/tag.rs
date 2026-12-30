@@ -1,6 +1,6 @@
 use std::cmp::Ordering;
 
-use teloxide_core::types::CustomEmojiId;
+use crate::types::CustomEmojiId;
 
 #[derive(Clone)]
 pub struct Tag<'a> {

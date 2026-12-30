@@ -33,12 +33,12 @@ impl Mode {
     fn visit(self, kind: &TypeKind, value: TokenStream) -> TokenStream {
         match kind {
             TypeKind::InputFile => match self {
-                Self::Copy => quote!(into(types::InputFile::clone(#value).into());),
+                Self::Copy => quote!(into(crate::types::InputFile::clone(#value).into());),
                 // Core serializes the payload before moving the attachments.
                 // Only a placeholder remains in the discarded request.
                 Self::Move => quote!(into(std::mem::replace(
                     #value,
-                    types::InputFile::file_id(types::FileId::default()),
+                    crate::types::InputFile::file_id(crate::types::FileId::default()),
                 ).into());),
             },
             TypeKind::Array(item) => {
@@ -48,7 +48,7 @@ impl Mode {
             TypeKind::Boxed(inner) => self.visit(inner, value),
             TypeKind::Telegram(name) => {
                 let function = self.function(name);
-                quote!(attachments::#function(#value, into);)
+                quote!(crate::generated::attachments::#function(#value, into);)
             }
             _ => unreachable!("only file-bearing fields are traversed"),
         }
@@ -91,7 +91,7 @@ impl Mode {
             quote!(match value { #(#arms)* })
         };
         quote! {
-            pub(super) fn #function(value: &#mutable types::#ty, into: &mut dyn FnMut(teloxide_core::types::InputFile)) {
+            pub(crate) fn #function(value: &#mutable types::#ty, into: &mut dyn FnMut(teloxide_core::types::InputFile)) {
                 #body
             }
         }
@@ -126,10 +126,8 @@ pub(crate) fn helpers(schema: &NormalizedSchema) -> TokenStream {
         return quote!();
     }
     quote! {
-        mod attachments {
-            use super::{attachments, types};
-            #functions
-        }
+        use crate::types;
+        #functions
     }
 }
 

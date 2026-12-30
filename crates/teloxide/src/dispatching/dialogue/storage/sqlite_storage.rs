@@ -1,4 +1,5 @@
 use super::{serializer::Serializer, Storage};
+use crate::types::ChatId;
 use futures::future::BoxFuture;
 use serde::{de::DeserializeOwned, Serialize};
 use sqlx::{sqlite::SqlitePool, Executor};
@@ -8,7 +9,6 @@ use std::{
     str,
     sync::Arc,
 };
-use teloxide_core::types::ChatId;
 use thiserror::Error;
 
 /// A persistent dialogue storage based on [SQLite](https://www.sqlite.org/).

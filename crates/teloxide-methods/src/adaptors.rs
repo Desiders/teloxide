@@ -7,9 +7,9 @@ use crate::{
 };
 
 #[cfg(feature = "cache_me")]
-pub use crate::core_adaptors::cache_me::{self, CacheMe};
+pub use crate::generated::cache_me::{self, CacheMe};
 #[cfg(feature = "throttle")]
-pub use crate::core_adaptors::throttle::{self, Throttle};
+pub use crate::generated::throttle::{self, Throttle};
 
 /// Requester that fills in missing modes when a message is sent.
 ///
@@ -58,7 +58,7 @@ pub mod erased {
 /// requests and their futures, including multipart requests.
 #[cfg(feature = "erased")]
 pub struct ErasedRequester<'a, E> {
-    pub(crate) inner: std::sync::Arc<dyn crate::forwarding::Erasable<'a, E> + 'a>,
+    pub(crate) inner: std::sync::Arc<dyn crate::generated::erased::Erasable<'a, E> + 'a>,
 }
 
 #[cfg(feature = "erased")]

@@ -12,8 +12,8 @@ mod sqlite_storage;
 #[cfg(any(feature = "postgres-storage-nativetls", feature = "postgres-storage-rustls"))]
 mod postgres_storage;
 
+use crate::types::ChatId;
 use futures::future::BoxFuture;
-use teloxide_core::types::ChatId;
 
 pub use self::{
     in_mem_storage::{InMemStorage, InMemStorageError},

@@ -108,6 +108,9 @@ fn extended_private_chat_exposes_users_in_the_pinned_message() {
         "id": 11, "type":"private", "first_name":"Ann", "last_name":"Lee", "username":"ann",
         "bio":"Hi!", "has_private_forwards":true,
         "rating":{"level":2, "rating":140, "current_level_rating":100},
+        "first_profile_audio":{"file_id":"song","file_unique_id":"audio","duration":5},
+        "ton_wallet_card":{"address":"wallet","amount":"0","stickers":[]},
+        "active_usernames":["ann"], "share_theme":{"type":"emoji","emojis":[]},
         "personal_chat": {"type":"channel","id":-5,"title":"Blog"},
         "pinned_message": {
             "message_id": 8, "chat": common::private_chat(11), "date":1234,
@@ -116,7 +119,11 @@ fn extended_private_chat_exposes_users_in_the_pinned_message() {
     }));
     let ChatFullInfoKind::Private(private) = &info.kind else { panic!("expected private chat") };
     assert_eq!(private.personal_chat.as_deref().unwrap().title(), Some("Blog"));
-    assert_eq!(info.rating.as_ref().unwrap().level, 2);
+    assert_eq!(private.rating.as_ref().unwrap().level, 2);
+    assert_eq!(private.first_profile_audio.as_ref().unwrap().duration.seconds(), 5);
+    assert_eq!(private.ton_wallet_card.as_ref().unwrap().address, "wallet");
+    assert_eq!(private.active_usernames.as_ref().unwrap(), &["ann"]);
+    assert!(private.share_theme.is_some());
     assert_eq!(info.first_name(), reference.first_name());
     assert_eq!(info.last_name(), reference.last_name());
     assert_eq!(info.is_private(), reference.is_private());
@@ -180,13 +187,15 @@ fn anonymous_actors_keep_user_and_chat_helpers() {
 fn full_channel_and_group_keep_their_distinct_kinds() {
     let (info, _) = chat(json!({
         "id":-10, "type":"channel", "title":"News", "can_send_paid_media":true,
-        "linked_chat_id": -20, "active_usernames":["news"]
+        "linked_chat_id": -20, "active_usernames":["news"],
+        "share_theme":{"type":"emoji","emojis":[]}
     }));
     assert!(info.is_channel());
     let ChatFullInfoKind::Public(public) = info.kind else { panic!("expected public chat") };
     let ChatFullInfoPublicKind::Channel(channel) = public.kind else { panic!("expected channel") };
     assert_eq!(channel.linked_chat_id, Some(-20));
     assert!(channel.can_send_paid_media);
+    assert!(channel.share_theme.is_some());
     assert_eq!(channel.active_usernames.unwrap(), ["news"]);
 
     let (info, _) = chat(json!({"id":-1, "type":"group", "title":"Family"}));

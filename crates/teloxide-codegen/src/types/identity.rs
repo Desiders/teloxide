@@ -1,10 +1,32 @@
 //! Map Telegram's flat Chat and ChatFullInfo records to teloxide's nested
 //! private, public and public-kind records. New common fields remain visible
 //! on the outer record.
+use std::collections::BTreeSet;
+
 use proc_macro2::TokenStream;
 use quote::{format_ident, quote};
 
-use crate::{ident, parser::Tag, NormalizedSchema, Object, TypeKind};
+use crate::{compat, ident, parser::Tag, NormalizedSchema, Object, TypeKind};
+
+// Only read an explicit list like "for private chats, supergroups and
+// channels". A field can mention another chat without belonging to it.
+fn chat_kinds(description: &str) -> BTreeSet<&'static str> {
+    let mut kinds = BTreeSet::new();
+    for list in description.to_ascii_lowercase().split("for ").skip(1) {
+        for word in list.split_whitespace() {
+            let kind = match word.trim_end_matches([',', ';', '.']) {
+                "private" => "private",
+                "group" | "groups" => "group",
+                "supergroup" | "supergroups" => "supergroup",
+                "channel" | "channels" => "channel",
+                "chat" | "chats" | "and" | "or" => continue,
+                _ => break,
+            };
+            kinds.insert(kind);
+        }
+    }
+    kinds
+}
 
 pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, String> {
     let full = object.name == "ChatFullInfo";
@@ -34,57 +56,48 @@ pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
     let mut channels = record(&channel);
     let mut groups = record(&group);
     let mut supergroups = record(&supergroup);
+    let outer = compat::record(&object.name)?;
+    let shared = compat::record(&public.to_string())?;
+    let mut variants = [
+        ("private", &mut direct),
+        ("group", &mut groups),
+        ("supergroup", &mut supergroups),
+        ("channel", &mut channels),
+    ];
     for field in &object.fields {
-        match field.name.as_str() {
-            "type" => {}
-            "title"
-            | "description"
-            | "invite_link"
-            | "has_protected_content"
-            | "available_reactions" => {
-                common.extend(super::Member::new(&object.name, field)?.declaration)
-            }
-            "username" | "active_usernames" => {
-                direct.fields.push(field.clone());
-                channels.fields.push(field.clone());
-                supergroups.fields.push(field.clone());
-            }
-            "first_name"
-            | "last_name"
-            | "bio"
-            | "has_private_forwards"
-            | "has_restricted_voice_and_video_messages"
-            | "personal_chat"
-            | "birthdate"
-            | "business_intro"
-            | "business_location"
-            | "business_opening_hours" => direct.fields.push(field.clone()),
-            "is_forum"
-            | "is_direct_messages"
-            | "parent_chat"
-            | "sticker_set_name"
-            | "can_set_sticker_set"
-            | "custom_emoji_sticker_set_name"
-            | "slow_mode_delay"
-            | "unrestrict_boost_count"
-            | "location"
-            | "join_to_send_messages"
-            | "join_by_request" => supergroups.fields.push(field.clone()),
-            "permissions" => {
-                groups.fields.push(field.clone());
-                supergroups.fields.push(field.clone());
-            }
-            "linked_chat_id" => {
-                channels.fields.push(field.clone());
-                supergroups.fields.push(field.clone());
-            }
-            "can_send_paid_media" => channels.fields.push(field.clone()),
+        let key = field.name.as_str();
+        match key {
+            "type" => continue,
             "kind" => return Err(format!("{name}.kind conflicts with {kind}")),
-            _ => {
-                if field.name == "accent_color_id" && field.required {
-                    envelope.extend(quote!(#[serde(default)]));
+            _ => {}
+        }
+        let mut kinds = BTreeSet::new();
+        if !field.required && !outer.contains_key(key) {
+            kinds = chat_kinds(&field.description);
+            for (tag, variant) in &variants {
+                if compat::record(&variant.name)?.contains_key(key) {
+                    kinds.insert(*tag);
                 }
-                envelope.extend(super::Member::new(&object.name, field)?.declaration);
+            }
+            // PublicChatKind::Group is a unit variant. Preserve it by storing
+            // group fields on the enclosing ChatPublic record.
+            if !full && kinds.contains("group") {
+                kinds.extend(["supergroup", "channel"]);
+            }
+        }
+        let all_public = kinds.len() + 1 == variants.len() && !kinds.contains("private");
+        if shared.contains_key(key) || all_public {
+            common.extend(super::Member::new(&object.name, field)?.declaration);
+        } else if kinds.is_empty() || kinds.len() == variants.len() {
+            if key == "accent_color_id" && field.required {
+                envelope.extend(quote!(#[serde(default)]));
+            }
+            envelope.extend(super::Member::new(&object.name, field)?.declaration);
+        } else {
+            for (tag, variant) in &mut variants {
+                if kinds.contains(*tag) {
+                    variant.fields.push(field.clone());
+                }
             }
         }
     }

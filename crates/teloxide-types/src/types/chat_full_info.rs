@@ -62,13 +62,6 @@ pub struct ChatFullInfo {
     /// available only to chat administrators
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub has_visible_history: bool,
-    /// Optional. For private chats, the rating of the user if any
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rating: Option<crate::types::UserRating>,
-    /// Optional. For private chats, the first audio added to the profile of the
-    /// user
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub first_profile_audio: Option<crate::types::Audio>,
     /// Optional. The color scheme based on a unique gift that must be used for
     /// the chat's name, message replies and link previews
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -84,15 +77,6 @@ pub struct ChatFullInfo {
     /// Optional. The Community to which the chat belongs
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub community: Option<crate::types::Community>,
-    /// Optional. For private chats, the TON wallet card of the user, which is
-    /// shown on their profile page
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ton_wallet_card: Option<crate::types::TonWalletCard>,
-    /// Optional. For private chats, supergroups and channels, the theme of the
-    /// screen for sharing a link to the user or the chat; omitted if the
-    /// default theme is used
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub share_theme: Option<crate::types::ChatShareTheme>,
     #[serde(flatten)]
     pub kind: ChatFullInfoKind,
 }
@@ -192,6 +176,22 @@ impl<'de> serde::Deserialize<'de> for ChatFullInfoPrivate {
             /// chat
             #[serde(default, skip_serializing_if = "std::ops::Not::not")]
             pub has_restricted_voice_and_video_messages: bool,
+            /// Optional. For private chats, the rating of the user if any
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub rating: Option<crate::types::UserRating>,
+            /// Optional. For private chats, the first audio added to the
+            /// profile of the user
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub first_profile_audio: Option<crate::types::Audio>,
+            /// Optional. For private chats, the TON wallet card of the user,
+            /// which is shown on their profile page
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub ton_wallet_card: Option<crate::types::TonWalletCard>,
+            /// Optional. For private chats, supergroups and channels, the theme
+            /// of the screen for sharing a link to the user or the chat;
+            /// omitted if the default theme is used
+            #[serde(default, skip_serializing_if = "Option::is_none")]
+            pub share_theme: Option<crate::types::ChatShareTheme>,
         }
         let Wire {
             username,
@@ -206,6 +206,10 @@ impl<'de> serde::Deserialize<'de> for ChatFullInfoPrivate {
             bio,
             has_private_forwards,
             has_restricted_voice_and_video_messages,
+            rating,
+            first_profile_audio,
+            ton_wallet_card,
+            share_theme,
             ..
         } = Wire::deserialize(deserializer)?;
         Ok(Self {
@@ -221,6 +225,10 @@ impl<'de> serde::Deserialize<'de> for ChatFullInfoPrivate {
             bio,
             has_private_forwards,
             has_restricted_voice_and_video_messages,
+            rating,
+            first_profile_audio,
+            ton_wallet_card,
+            share_theme,
         })
     }
 }
@@ -274,6 +282,22 @@ pub struct ChatFullInfoPrivate {
     /// sending voice and video note messages in the private chat
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub has_restricted_voice_and_video_messages: bool,
+    /// Optional. For private chats, the rating of the user if any
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rating: Option<crate::types::UserRating>,
+    /// Optional. For private chats, the first audio added to the profile of the
+    /// user
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub first_profile_audio: Option<crate::types::Audio>,
+    /// Optional. For private chats, the TON wallet card of the user, which is
+    /// shown on their profile page
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ton_wallet_card: Option<crate::types::TonWalletCard>,
+    /// Optional. For private chats, supergroups and channels, the theme of the
+    /// screen for sharing a link to the user or the chat; omitted if the
+    /// default theme is used
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share_theme: Option<crate::types::ChatShareTheme>,
 }
 
 impl ChatFullInfoPrivate {
@@ -293,6 +317,10 @@ impl ChatFullInfoPrivate {
             bio: None,
             has_private_forwards: false,
             has_restricted_voice_and_video_messages: false,
+            rating: None,
+            first_profile_audio: None,
+            ton_wallet_card: None,
+            share_theme: None,
         }
     }
 
@@ -373,11 +401,35 @@ impl ChatFullInfoPrivate {
         self.has_restricted_voice_and_video_messages = has_restricted_voice_and_video_messages;
         self
     }
+
+    #[must_use]
+    pub fn rating(mut self, rating: crate::types::UserRating) -> Self {
+        self.rating = Some(rating);
+        self
+    }
+
+    #[must_use]
+    pub fn first_profile_audio(mut self, first_profile_audio: crate::types::Audio) -> Self {
+        self.first_profile_audio = Some(first_profile_audio);
+        self
+    }
+
+    #[must_use]
+    pub fn ton_wallet_card(mut self, ton_wallet_card: crate::types::TonWalletCard) -> Self {
+        self.ton_wallet_card = Some(ton_wallet_card);
+        self
+    }
+
+    #[must_use]
+    pub fn share_theme(mut self, share_theme: crate::types::ChatShareTheme) -> Self {
+        self.share_theme = Some(share_theme);
+        self
+    }
 }
 
 ///
 /// [The official docs](https://core.telegram.org/bots/api#chatfullinfo).
-#[derive(Clone, Debug, PartialEq, Eq, Hash, Default, serde::Deserialize, serde::Serialize)]
+#[derive(Clone, Debug, PartialEq, Default, serde::Deserialize, serde::Serialize)]
 pub struct ChatFullInfoPublicChannel {
     /// Optional. Username, for private chats, supergroups and channels if
     /// available
@@ -399,6 +451,11 @@ pub struct ChatFullInfoPublicChannel {
     /// double-precision float type is safe for storing this identifier.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub linked_chat_id: Option<i64>,
+    /// Optional. For private chats, supergroups and channels, the theme of the
+    /// screen for sharing a link to the user or the chat; omitted if the
+    /// default theme is used
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share_theme: Option<crate::types::ChatShareTheme>,
 }
 
 impl ChatFullInfoPublicChannel {
@@ -410,6 +467,7 @@ impl ChatFullInfoPublicChannel {
             active_usernames: None,
             can_send_paid_media: false,
             linked_chat_id: None,
+            share_theme: None,
         }
     }
 
@@ -434,6 +492,12 @@ impl ChatFullInfoPublicChannel {
     #[must_use]
     pub const fn linked_chat_id(mut self, linked_chat_id: i64) -> Self {
         self.linked_chat_id = Some(linked_chat_id);
+        self
+    }
+
+    #[must_use]
+    pub fn share_theme(mut self, share_theme: crate::types::ChatShareTheme) -> Self {
+        self.share_theme = Some(share_theme);
         self
     }
 }
@@ -526,6 +590,11 @@ pub struct ChatFullInfoPublicSupergroup {
     /// connected
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<crate::types::ChatLocation>,
+    /// Optional. For private chats, supergroups and channels, the theme of the
+    /// screen for sharing a link to the user or the chat; omitted if the
+    /// default theme is used
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share_theme: Option<crate::types::ChatShareTheme>,
 }
 
 impl ChatFullInfoPublicSupergroup {
@@ -548,6 +617,7 @@ impl ChatFullInfoPublicSupergroup {
             custom_emoji_sticker_set_name: None,
             linked_chat_id: None,
             location: None,
+            share_theme: None,
         }
     }
 
@@ -641,6 +711,12 @@ impl ChatFullInfoPublicSupergroup {
     #[must_use]
     pub fn location(mut self, location: crate::types::ChatLocation) -> Self {
         self.location = Some(location);
+        self
+    }
+
+    #[must_use]
+    pub fn share_theme(mut self, share_theme: crate::types::ChatShareTheme) -> Self {
+        self.share_theme = Some(share_theme);
         self
     }
 }

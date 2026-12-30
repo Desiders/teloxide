@@ -597,3 +597,63 @@ fn shape(ty: &Type) -> String {
         name => name.to_owned(),
     }
 }
+
+#[test]
+fn throttling_matches_core_and_covers_new_message_sends() {
+    use serde_json::{json, Value};
+
+    let mut schema: Value = serde_json::from_str(SCHEMA).unwrap();
+    schema["methods"]["sendExample"] = json!({
+        "name":"sendExample", "returns":["Message"],
+        "fields":[{"name":"chat_id","types":["Integer","String"],"required":true}]
+    });
+    let methods = generate_methods(&schema.to_string()).unwrap();
+    let mut items = syn::parse_file(&methods).unwrap().items;
+    let mut wrapped = BTreeSet::new();
+    while let Some(item) = items.pop() {
+        match item {
+            Item::Mod(m) if m.ident == "core_adaptors" || m.ident == "throttle" => {
+                items.extend(m.content.unwrap().1);
+            }
+            Item::Impl(i) if shape(&i.self_ty) == "Throttle" => {
+                for member in i.items {
+                    if let ImplItem::Type(t) = member {
+                        if shape(&t.ty) == "ThrottlingRequest" {
+                            wrapped.insert(t.ident.to_string().to_snake_case());
+                        }
+                    }
+                }
+            }
+            _ => (),
+        }
+    }
+
+    let core = include_str!("../../teloxide-core/src/adaptors/throttle/requester_impl.rs")
+        .split_whitespace()
+        .collect::<String>();
+    for (hooks, expected) in [("f,fty", true), ("fid,ftyid", false)] {
+        let (before, _) = core.split_once(&format!("=>{hooks}}}")).unwrap();
+        let (_, list) = before.rsplit_once("requester_forward!{").unwrap();
+        for name in list.split(',').filter(|name| !name.is_empty()) {
+            assert_eq!(wrapped.contains(name), expected, "throttle policy for {name}");
+        }
+    }
+    for name in [
+        "send_live_photo",
+        "send_rich_message",
+        "send_widget",
+        "send_shared_widget",
+        "send_example",
+    ] {
+        assert!(wrapped.contains(name), "missing throttle for {name}");
+    }
+    for name in [
+        "send_chat_action",
+        "send_message_draft",
+        "send_message_ephemeral",
+        "edit_message_text",
+        "get_me",
+    ] {
+        assert!(!wrapped.contains(name), "unexpected throttle for {name}");
+    }
+}

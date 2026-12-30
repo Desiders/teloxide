@@ -6,6 +6,11 @@ use crate::{
     types::ParseMode,
 };
 
+#[cfg(feature = "cache_me")]
+pub use crate::core_adaptors::cache_me::{self, CacheMe};
+#[cfg(feature = "throttle")]
+pub use crate::core_adaptors::throttle::{self, Throttle};
+
 /// Requester that fills in missing modes when a message is sent.
 ///
 /// The constructor and getter use the same [`ParseMode`] as the payloads.
@@ -72,6 +77,27 @@ impl<E> Clone for ErasedRequester<'_, E> {
 
 /// Adapt a generated requester without changing the configured HTTP client.
 pub trait RequesterExt: Requester {
+    /// Cache successful `get_me` responses across clones.
+    #[cfg(feature = "cache_me")]
+    #[must_use]
+    fn cache_me(self) -> CacheMe<Self>
+    where
+        Self: Sized,
+    {
+        CacheMe::new(self)
+    }
+
+    /// Spawn the rate-limit worker for messages sent to chats.
+    #[cfg(feature = "throttle")]
+    #[must_use]
+    fn throttle(self, limits: throttle::Limits) -> Throttle<Self>
+    where
+        Self: Sized + Clone + Send + Sync + 'static,
+        Self::GetChat: Send,
+    {
+        Throttle::new_spawn(self, limits)
+    }
+
     /// Log requests and responses with the selected verbosity.
     #[cfg(feature = "trace_adaptor")]
     #[must_use]

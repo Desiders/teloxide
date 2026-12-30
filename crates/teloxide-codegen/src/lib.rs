@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod adaptors;
+mod core_adaptors;
 mod generator;
 mod methods;
 mod parse_mode;

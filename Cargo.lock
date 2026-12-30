@@ -2951,8 +2951,11 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "chrono",
+ "either",
  "futures",
  "log",
+ "once_cell",
+ "pin-project",
  "serde",
  "serde_json",
  "teloxide",
@@ -2960,6 +2963,7 @@ dependencies = [
  "teloxide-types",
  "tokio",
  "url",
+ "vecrem",
 ]
 
 [[package]]

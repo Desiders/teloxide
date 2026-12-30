@@ -5,6 +5,9 @@ use quote::quote;
 
 #[derive(Default)]
 pub(super) struct Forwarding {
+    cache: TokenStream,
+    throttle: TokenStream,
+    throttle_bounds: TokenStream,
     pointer: TokenStream,
     parse_mode: TokenStream,
     clone_bounds: TokenStream,
@@ -22,12 +25,33 @@ impl Forwarding {
         signature: &TokenStream,
         args: &[Ident],
         formatted: bool,
+        throttled: bool,
     ) {
         let call = quote!(Requester::#function(self.inner(), #(#args),*));
         self.pointer.extend(quote! {
             type #payload = B::#payload;
             #signature { Requester::#function(&**self, #(#args),*) }
         });
+        // Core hooks accept name/type pairs but only use the names. The
+        // generated signature already declares every parameter's type.
+        if function != "get_me" {
+            self.cache.extend(quote! {
+                type #payload = $ty!(#payload);
+                #signature { $body!(#function self (#(#args: _),*)) }
+            });
+        }
+        if throttled {
+            self.throttle_bounds.extend(quote!(B::#payload: Clone + Send + Sync + 'static,));
+            self.throttle.extend(quote! {
+                type #payload = ThrottlingRequest<B::#payload>;
+                #signature { f!(#function self (#(#args: _),*)) }
+            });
+        } else {
+            self.throttle.extend(quote! {
+                type #payload = B::#payload;
+                #signature { #call }
+            });
+        }
         if formatted {
             self.clone_bounds.extend(quote!(B::#payload: Clone,));
             self.parse_mode.extend(quote! {
@@ -65,9 +89,22 @@ impl Forwarding {
         });
     }
 
-    pub fn render(self) -> TokenStream {
-        let Self { pointer, parse_mode, clone_bounds, trace, erased, dynamic, erase_impl } = self;
-        quote! {
+    pub fn render(self) -> Result<TokenStream, String> {
+        let Self {
+            cache,
+            throttle,
+            throttle_bounds,
+            pointer,
+            parse_mode,
+            clone_bounds,
+            trace,
+            erased,
+            dynamic,
+            erase_impl,
+        } = self;
+        let core = crate::core_adaptors::generate(cache, throttle, throttle_bounds)?;
+        Ok(quote! {
+            #core
             mod forwarding {
                 use super::*;
                 use crate::adaptors::{DefaultParseMode, DefaultParseModeRequest};
@@ -119,6 +156,6 @@ impl Forwarding {
                     #erased
                 }
             }
-        }
+        })
     }
 }

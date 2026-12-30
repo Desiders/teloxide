@@ -57,7 +57,7 @@ in submodules. Keep your existing `use teloxide::prelude::*;`.
 
 ```toml
 [dependencies]
-teloxide = { package = "teloxide-addon", path = "../teloxide/crates/teloxide-addon", features = ["macros"] }
+teloxide = { package = "teloxide-addon", path = "../teloxide/crates/teloxide-addon", features = ["macros", "throttle", "cache-me"] }
 ```
 
 For direct imports such as `teloxide_core::adaptors::DefaultParseMode`
@@ -75,8 +75,40 @@ or JSON fixtures when testing handlers.
 
 This package uses the framework's existing update filters. For newer
 events without a matching filter, use the generated `get_updates`
-request directly. The `throttle` and `cache-me` adaptors are only
-available with the original framework.
+request directly.
+
+### Throttle sends and cache the bot profile
+
+Enable `throttle` and `cache-me` on `teloxide-addon` as shown above, or
+`throttle` and `cache_me` on `teloxide-methods`. Both packages expose
+the adaptors through `RequesterExt` in their preludes.
+
+```rust
+use teloxide::{adaptors::throttle::Limits, prelude::*};
+
+#[tokio::main]
+async fn main() -> ResponseResult<()> {
+    let bot = Bot::from_env().throttle(Limits::default()).cache_me();
+    let me = bot.get_me().await?;
+    let handler = Update::filter_message().endpoint(|msg: Message| async move {
+        log::info!("Message in {}", msg.chat.id);
+        respond(())
+    });
+    log::info!("Listening as {}", me.username());
+    Dispatcher::builder(bot, handler).build().dispatch().await;
+    Ok(())
+}
+```
+
+The cache holds the generated bot profile after a successful `get_me`.
+Clones share it until `clear()` detaches the calling clone. Throttling
+uses core's worker, per-chat limits and retry policy. Create it inside a
+Tokio runtime. To control the worker yourself, use `Throttle::with_settings`
+and spawn the returned future. The default retry policy uses `send_ref`
+so core can replay requests. For a one-shot video stream, use
+`Throttle::spawn_with_settings(bot, Settings::default().no_retry())`
+and send the request by value. Import both types from
+`teloxide::adaptors::throttle` in the add-on.
 
 ## Use an add-on result with an existing handler
 
@@ -177,6 +209,7 @@ the source link above. The following checks leave the bindings untouched.
 ```sh
 cargo run --locked -p teloxide-codegen -- --check
 cargo test --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets
+cargo test --locked -p teloxide-methods --features throttle,cache_me --test bot_adaptors --test multipart
 cargo test --locked -p teloxide-addon --features full --test examples --test dispatch
 cargo clippy --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets --no-deps -- -D warnings
 ```
@@ -190,11 +223,17 @@ requiring Rust-specific decisions, start here.
 | Identifier, scalar, URL or timestamp | [Field normalization](src/parser/fields.rs), [IDs](../teloxide-types/src/ids.rs), [scalars](../teloxide-types/src/scalar.rs) |
 | Alternate method targets or results | [Method normalization](src/parser/methods.rs) |
 | Tagged union or mutually exclusive fields | [Union normalization](src/parser/unions.rs) |
+| Cache and throttle forwarding | [Core adaptors](src/core_adaptors.rs) |
 | Requester adaptors and default formatting | [Forwarding](src/adaptors.rs) and [input traversal](src/parse_mode.rs) |
 | Chat kinds and identity fields | [Chat generation](src/types/identity.rs) |
 | Message service event, media group or fallback | [Message classification](src/parser/message.rs) |
 | Entity tags and button variants | [Special types](src/types/special.rs) |
 | Constructor, setter or getter | [Type generation](src/types.rs) and [helpers](../teloxide-types/src) |
+
+Requests with a required chat recipient that send, forward or copy a
+message and return messages or message IDs join the throttle queue.
+Other calls, including chat actions and drafts, pass through. Review the
+policy if Telegram introduces a different target or result shape.
 
 The schema parser follows references through records, arrays and unions.
 It determines which requests need multipart encoding and which records

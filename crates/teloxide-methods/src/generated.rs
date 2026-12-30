@@ -22371,6 +22371,3221 @@ mod default_parse_modes {
         }
     }
 }
+#[cfg(any(feature = "cache_me", feature = "throttle"))]
+#[path = "../../teloxide-core/src/adaptors"]
+mod core_adaptors {
+    macro_rules! download_forward {
+        ($T:ident $S:ty { $this:ident => $inner:expr }) => {
+            impl <$T : $crate::net::Download > $crate::net::Download for $S { type Err
+            <'dst > = <$T as $crate::net::Download >::Err <'dst >; type Fut <'dst > = <$T
+            as $crate::net::Download >::Fut <'dst >; fn download_file <'dst > (& self,
+            path : &'dst str, destination : &'dst mut (dyn tokio::io::AsyncWrite +
+            core::marker::Unpin + core::marker::Send),) -> Self::Fut <'dst > { let $this
+            = self; ($inner).download_file(path, destination) } type StreamErr = <$T as
+            $crate::net::Download >::StreamErr; type Stream = <$T as
+            $crate::net::Download >::Stream; fn download_file_stream(& self, path : &
+            str) -> Self::Stream { let $this = self; ($inner).download_file_stream(path)
+            } }
+        };
+    }
+    #[cfg(feature = "cache_me")]
+    #[allow(unused_imports)]
+    pub mod cache_me {
+        use crate::{types, game_score};
+        macro_rules! requester_forward {
+            ($($method:ident),* $(,)? => $body:ident, $ty:ident) => {
+                type AddStickerToSet = $ty ! (AddStickerToSet); fn add_sticker_to_set <
+                T0 : Into < String > > (& self, user_id : types::UserId, name : T0,
+                sticker : types::InputSticker) -> Self::AddStickerToSet { $body !
+                (add_sticker_to_set self(user_id : _, name : _, sticker : _)) } type
+                AnswerCallbackQuery = $ty ! (AnswerCallbackQuery); fn
+                answer_callback_query(& self, callback_query_id : types::CallbackQueryId)
+                -> Self::AnswerCallbackQuery { $body ! (answer_callback_query
+                self(callback_query_id : _)) } type AnswerChatJoinRequestQuery = $ty !
+                (AnswerChatJoinRequestQuery); fn answer_chat_join_request_query < T0 :
+                Into < String >, T1 : Into < String > > (& self,
+                chat_join_request_query_id : T0, result : T1) ->
+                Self::AnswerChatJoinRequestQuery { $body !
+                (answer_chat_join_request_query self(chat_join_request_query_id : _,
+                result : _)) } type AnswerGuestQuery = $ty ! (AnswerGuestQuery); fn
+                answer_guest_query < T0 : Into < String > > (& self, guest_query_id : T0,
+                result : types::InlineQueryResult) -> Self::AnswerGuestQuery { $body !
+                (answer_guest_query self(guest_query_id : _, result : _)) } type
+                AnswerInlineQuery = $ty ! (AnswerInlineQuery); fn answer_inline_query <
+                T0 : IntoIterator < Item = types::InlineQueryResult > > (& self,
+                inline_query_id : types::InlineQueryId, results : T0) ->
+                Self::AnswerInlineQuery { $body ! (answer_inline_query
+                self(inline_query_id : _, results : _)) } type AnswerPreCheckoutQuery =
+                $ty ! (AnswerPreCheckoutQuery); fn answer_pre_checkout_query(& self,
+                pre_checkout_query_id : types::PreCheckoutQueryId, ok : bool) ->
+                Self::AnswerPreCheckoutQuery { $body ! (answer_pre_checkout_query
+                self(pre_checkout_query_id : _, ok : _)) } type AnswerShippingQuery = $ty
+                ! (AnswerShippingQuery); fn answer_shipping_query(& self,
+                shipping_query_id : types::ShippingQueryId, ok : bool) ->
+                Self::AnswerShippingQuery { $body ! (answer_shipping_query
+                self(shipping_query_id : _, ok : _)) } type AnswerWebAppQuery = $ty !
+                (AnswerWebAppQuery); fn answer_web_app_query < T0 : Into < String > > (&
+                self, web_app_query_id : T0, result : types::InlineQueryResult) ->
+                Self::AnswerWebAppQuery { $body ! (answer_web_app_query
+                self(web_app_query_id : _, result : _)) } type AnswerWidgetQuery = $ty !
+                (AnswerWidgetQuery); fn answer_widget_query < T0 : Into < String > > (&
+                self, widget_query_id : T0) -> Self::AnswerWidgetQuery { $body !
+                (answer_widget_query self(widget_query_id : _)) } type
+                ApproveChatJoinRequest = $ty ! (ApproveChatJoinRequest); fn
+                approve_chat_join_request < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, user_id : types::UserId) -> Self::ApproveChatJoinRequest {
+                $body ! (approve_chat_join_request self(chat_id : _, user_id : _)) } type
+                ApproveSuggestedPost = $ty ! (ApproveSuggestedPost); fn
+                approve_suggested_post < T0 : Into < types::ChatId > > (& self, chat_id :
+                T0, message_id : types::MessageId) -> Self::ApproveSuggestedPost { $body
+                ! (approve_suggested_post self(chat_id : _, message_id : _)) } type
+                BanChatMember = $ty ! (BanChatMember); fn ban_chat_member < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, user_id : types::UserId) ->
+                Self::BanChatMember { $body ! (ban_chat_member self(chat_id : _, user_id
+                : _)) } type KickChatMember = $ty ! (KickChatMember); fn kick_chat_member
+                < T0 : Into < types::Recipient > > (& self, chat_id : T0, user_id :
+                types::UserId) -> Self::KickChatMember { $body ! (kick_chat_member
+                self(chat_id : _, user_id : _)) } type BanChatSenderChat = $ty !
+                (BanChatSenderChat); fn ban_chat_sender_chat < T0 : Into <
+                types::Recipient >, T1 : Into < types::ChatId > > (& self, chat_id : T0,
+                sender_chat_id : T1) -> Self::BanChatSenderChat { $body !
+                (ban_chat_sender_chat self(chat_id : _, sender_chat_id : _)) } type Close
+                = $ty ! (Close); fn close(& self,) -> Self::Close { $body ! (close
+                self()) } type CloseForumTopic = $ty ! (CloseForumTopic); fn
+                close_forum_topic < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, message_thread_id : types::ThreadId) -> Self::CloseForumTopic { $body
+                ! (close_forum_topic self(chat_id : _, message_thread_id : _)) } type
+                CloseGeneralForumTopic = $ty ! (CloseGeneralForumTopic); fn
+                close_general_forum_topic < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::CloseGeneralForumTopic { $body !
+                (close_general_forum_topic self(chat_id : _)) } type ConvertGiftToStars =
+                $ty ! (ConvertGiftToStars); fn convert_gift_to_stars(& self,
+                business_connection_id : types::BusinessConnectionId, owned_gift_id :
+                types::OwnedGiftId) -> Self::ConvertGiftToStars { $body !
+                (convert_gift_to_stars self(business_connection_id : _, owned_gift_id :
+                _)) } type CopyMessage = $ty ! (CopyMessage); fn copy_message < T0 : Into
+                < types::Recipient >, T1 : Into < types::Recipient > > (& self, chat_id :
+                T0, from_chat_id : T1, message_id : types::MessageId) ->
+                Self::CopyMessage { $body ! (copy_message self(chat_id : _, from_chat_id
+                : _, message_id : _)) } type CopyMessages = $ty ! (CopyMessages); fn
+                copy_messages < T0 : Into < types::Recipient >, T1 : Into <
+                types::Recipient >, T2 : IntoIterator < Item = types::MessageId > > (&
+                self, chat_id : T0, from_chat_id : T1, message_ids : T2) ->
+                Self::CopyMessages { $body ! (copy_messages self(chat_id : _,
+                from_chat_id : _, message_ids : _)) } type CreateChatInviteLink = $ty !
+                (CreateChatInviteLink); fn create_chat_invite_link < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::CreateChatInviteLink
+                { $body ! (create_chat_invite_link self(chat_id : _)) } type
+                CreateChatSubscriptionInviteLink = $ty !
+                (CreateChatSubscriptionInviteLink); fn
+                create_chat_subscription_invite_link < T0 : Into < types::Recipient > >
+                (& self, chat_id : T0, subscription_period : impl Into < types::Seconds
+                >, subscription_price : u32) -> Self::CreateChatSubscriptionInviteLink {
+                $body ! (create_chat_subscription_invite_link self(chat_id : _,
+                subscription_period : _, subscription_price : _)) } type CreateForumTopic
+                = $ty ! (CreateForumTopic); fn create_forum_topic < T0 : Into <
+                types::Recipient >, T1 : Into < String > > (& self, chat_id : T0, name :
+                T1) -> Self::CreateForumTopic { $body ! (create_forum_topic self(chat_id
+                : _, name : _)) } type CreateInvoiceLink = $ty ! (CreateInvoiceLink); fn
+                create_invoice_link < T0 : Into < String >, T1 : Into < String >, T2 :
+                Into < String >, T3 : Into < String >, T4 : IntoIterator < Item =
+                types::LabeledPrice > > (& self, title : T0, description : T1, payload :
+                T2, currency : T3, prices : T4) -> Self::CreateInvoiceLink { $body !
+                (create_invoice_link self(title : _, description : _, payload : _,
+                currency : _, prices : _)) } type CreateNewStickerSet = $ty !
+                (CreateNewStickerSet); fn create_new_sticker_set < T0 : Into < String >,
+                T1 : Into < String >, T2 : IntoIterator < Item = types::InputSticker > >
+                (& self, user_id : types::UserId, name : T0, title : T1, stickers : T2)
+                -> Self::CreateNewStickerSet { $body ! (create_new_sticker_set
+                self(user_id : _, name : _, title : _, stickers : _)) } type
+                DeclineChatJoinRequest = $ty ! (DeclineChatJoinRequest); fn
+                decline_chat_join_request < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, user_id : types::UserId) -> Self::DeclineChatJoinRequest {
+                $body ! (decline_chat_join_request self(chat_id : _, user_id : _)) } type
+                DeclineSuggestedPost = $ty ! (DeclineSuggestedPost); fn
+                decline_suggested_post < T0 : Into < types::ChatId > > (& self, chat_id :
+                T0, message_id : types::MessageId) -> Self::DeclineSuggestedPost { $body
+                ! (decline_suggested_post self(chat_id : _, message_id : _)) } type
+                DeleteAllMessageReactions = $ty ! (DeleteAllMessageReactions); fn
+                delete_all_message_reactions < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, user_id : types::UserId) -> Self::DeleteAllMessageReactions
+                { $body ! (delete_all_message_reactions self(chat_id : _, user_id : _)) }
+                type DeleteAllMessageReactionsChat = $ty !
+                (DeleteAllMessageReactionsChat); fn delete_all_message_reactions_chat <
+                T0 : Into < types::Recipient >, T1 : Into < types::ChatId > > (& self,
+                chat_id : T0, actor_chat_id : T1) -> Self::DeleteAllMessageReactionsChat
+                { $body ! (delete_all_message_reactions_chat self(chat_id : _,
+                actor_chat_id : _)) } type DeleteBusinessAccountGift = $ty !
+                (DeleteBusinessAccountGift); fn delete_business_account_gift(& self,
+                business_connection_id : types::BusinessConnectionId, owned_gift_id :
+                types::OwnedGiftId) -> Self::DeleteBusinessAccountGift { $body !
+                (delete_business_account_gift self(business_connection_id : _,
+                owned_gift_id : _)) } type DeleteBusinessMessages = $ty !
+                (DeleteBusinessMessages); fn delete_business_messages < T0 : IntoIterator
+                < Item = types::MessageId > > (& self, business_connection_id :
+                types::BusinessConnectionId, message_ids : T0) ->
+                Self::DeleteBusinessMessages { $body ! (delete_business_messages
+                self(business_connection_id : _, message_ids : _)) } type DeleteChatPhoto
+                = $ty ! (DeleteChatPhoto); fn delete_chat_photo < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::DeleteChatPhoto {
+                $body ! (delete_chat_photo self(chat_id : _)) } type DeleteChatStickerSet
+                = $ty ! (DeleteChatStickerSet); fn delete_chat_sticker_set < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::DeleteChatStickerSet
+                { $body ! (delete_chat_sticker_set self(chat_id : _)) } type
+                DeleteEphemeralMessage = $ty ! (DeleteEphemeralMessage); fn
+                delete_ephemeral_message < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, receiver_user_id : types::UserId, ephemeral_message_id :
+                i64) -> Self::DeleteEphemeralMessage { $body ! (delete_ephemeral_message
+                self(chat_id : _, receiver_user_id : _, ephemeral_message_id : _)) } type
+                DeleteForumTopic = $ty ! (DeleteForumTopic); fn delete_forum_topic < T0 :
+                Into < types::Recipient > > (& self, chat_id : T0, message_thread_id :
+                types::ThreadId) -> Self::DeleteForumTopic { $body ! (delete_forum_topic
+                self(chat_id : _, message_thread_id : _)) } type DeleteMessage = $ty !
+                (DeleteMessage); fn delete_message < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, message_id : types::MessageId) -> Self::DeleteMessage
+                { $body ! (delete_message self(chat_id : _, message_id : _)) } type
+                DeleteMessageReaction = $ty ! (DeleteMessageReaction); fn
+                delete_message_reaction < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, message_id : types::MessageId, user_id : types::UserId) ->
+                Self::DeleteMessageReaction { $body ! (delete_message_reaction
+                self(chat_id : _, message_id : _, user_id : _)) } type
+                DeleteMessageReactionChat = $ty ! (DeleteMessageReactionChat); fn
+                delete_message_reaction_chat < T0 : Into < types::Recipient >, T1 : Into
+                < types::ChatId > > (& self, chat_id : T0, message_id : types::MessageId,
+                actor_chat_id : T1) -> Self::DeleteMessageReactionChat { $body !
+                (delete_message_reaction_chat self(chat_id : _, message_id : _,
+                actor_chat_id : _)) } type DeleteMessages = $ty ! (DeleteMessages); fn
+                delete_messages < T0 : Into < types::Recipient >, T1 : IntoIterator <
+                Item = types::MessageId > > (& self, chat_id : T0, message_ids : T1) ->
+                Self::DeleteMessages { $body ! (delete_messages self(chat_id : _,
+                message_ids : _)) } type DeleteMyCommands = $ty ! (DeleteMyCommands); fn
+                delete_my_commands(& self,) -> Self::DeleteMyCommands { $body !
+                (delete_my_commands self()) } type DeleteStickerFromSet = $ty !
+                (DeleteStickerFromSet); fn delete_sticker_from_set < T0 : Into < String >
+                > (& self, sticker : T0) -> Self::DeleteStickerFromSet { $body !
+                (delete_sticker_from_set self(sticker : _)) } type DeleteStickerSet = $ty
+                ! (DeleteStickerSet); fn delete_sticker_set < T0 : Into < String > > (&
+                self, name : T0) -> Self::DeleteStickerSet { $body ! (delete_sticker_set
+                self(name : _)) } type DeleteStory = $ty ! (DeleteStory); fn
+                delete_story(& self, business_connection_id :
+                types::BusinessConnectionId, story_id : types::StoryId) ->
+                Self::DeleteStory { $body ! (delete_story self(business_connection_id :
+                _, story_id : _)) } type DeleteWebhook = $ty ! (DeleteWebhook); fn
+                delete_webhook(& self,) -> Self::DeleteWebhook { $body ! (delete_webhook
+                self()) } type EditChatInviteLink = $ty ! (EditChatInviteLink); fn
+                edit_chat_invite_link < T0 : Into < types::Recipient >, T1 : Into <
+                String > > (& self, chat_id : T0, invite_link : T1) ->
+                Self::EditChatInviteLink { $body ! (edit_chat_invite_link self(chat_id :
+                _, invite_link : _)) } type EditChatSubscriptionInviteLink = $ty !
+                (EditChatSubscriptionInviteLink); fn edit_chat_subscription_invite_link <
+                T0 : Into < types::Recipient >, T1 : Into < String > > (& self, chat_id :
+                T0, invite_link : T1) -> Self::EditChatSubscriptionInviteLink { $body !
+                (edit_chat_subscription_invite_link self(chat_id : _, invite_link : _)) }
+                type EditEphemeralMessageCaption = $ty ! (EditEphemeralMessageCaption);
+                fn edit_ephemeral_message_caption < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, receiver_user_id : types::UserId,
+                ephemeral_message_id : i64) -> Self::EditEphemeralMessageCaption { $body
+                ! (edit_ephemeral_message_caption self(chat_id : _, receiver_user_id : _,
+                ephemeral_message_id : _)) } type EditEphemeralMessageMedia = $ty !
+                (EditEphemeralMessageMedia); fn edit_ephemeral_message_media < T0 : Into
+                < types::Recipient > > (& self, chat_id : T0, receiver_user_id :
+                types::UserId, ephemeral_message_id : i64, media : types::InputMedia) ->
+                Self::EditEphemeralMessageMedia { $body ! (edit_ephemeral_message_media
+                self(chat_id : _, receiver_user_id : _, ephemeral_message_id : _, media :
+                _)) } type EditEphemeralMessageReplyMarkup = $ty !
+                (EditEphemeralMessageReplyMarkup); fn edit_ephemeral_message_reply_markup
+                < T0 : Into < types::Recipient > > (& self, chat_id : T0,
+                receiver_user_id : types::UserId, ephemeral_message_id : i64) ->
+                Self::EditEphemeralMessageReplyMarkup { $body !
+                (edit_ephemeral_message_reply_markup self(chat_id : _, receiver_user_id :
+                _, ephemeral_message_id : _)) } type EditEphemeralMessageText = $ty !
+                (EditEphemeralMessageText); fn edit_ephemeral_message_text < T0 : Into <
+                types::Recipient >, T1 : Into < String > > (& self, chat_id : T0,
+                receiver_user_id : types::UserId, ephemeral_message_id : i64, text : T1)
+                -> Self::EditEphemeralMessageText { $body ! (edit_ephemeral_message_text
+                self(chat_id : _, receiver_user_id : _, ephemeral_message_id : _, text :
+                _)) } type EditEphemeralMessageTextRich = $ty !
+                (EditEphemeralMessageTextRich); fn edit_ephemeral_message_text_rich < T0
+                : Into < types::Recipient > > (& self, chat_id : T0, receiver_user_id :
+                types::UserId, ephemeral_message_id : i64, rich_message :
+                types::InputRichMessage) -> Self::EditEphemeralMessageTextRich { $body !
+                (edit_ephemeral_message_text_rich self(chat_id : _, receiver_user_id : _,
+                ephemeral_message_id : _, rich_message : _)) } type EditForumTopic = $ty
+                ! (EditForumTopic); fn edit_forum_topic < T0 : Into < types::Recipient >
+                > (& self, chat_id : T0, message_thread_id : types::ThreadId) ->
+                Self::EditForumTopic { $body ! (edit_forum_topic self(chat_id : _,
+                message_thread_id : _)) } type EditGeneralForumTopic = $ty !
+                (EditGeneralForumTopic); fn edit_general_forum_topic < T0 : Into <
+                types::Recipient >, T1 : Into < String > > (& self, chat_id : T0, name :
+                T1) -> Self::EditGeneralForumTopic { $body ! (edit_general_forum_topic
+                self(chat_id : _, name : _)) } type EditMessageCaption = $ty !
+                (EditMessageCaption); fn edit_message_caption < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, message_id :
+                types::MessageId) -> Self::EditMessageCaption { $body !
+                (edit_message_caption self(chat_id : _, message_id : _)) } type
+                EditMessageCaptionInline = $ty ! (EditMessageCaptionInline); fn
+                edit_message_caption_inline < T0 : Into < String > > (& self,
+                inline_message_id : T0) -> Self::EditMessageCaptionInline { $body !
+                (edit_message_caption_inline self(inline_message_id : _)) } type
+                EditMessageChecklist = $ty ! (EditMessageChecklist); fn
+                edit_message_checklist < T0 : Into < types::Recipient > > (& self,
+                business_connection_id : types::BusinessConnectionId, chat_id : T0,
+                message_id : types::MessageId, checklist : types::InputChecklist) ->
+                Self::EditMessageChecklist { $body ! (edit_message_checklist
+                self(business_connection_id : _, chat_id : _, message_id : _, checklist :
+                _)) } type EditMessageLiveLocation = $ty ! (EditMessageLiveLocation); fn
+                edit_message_live_location < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, message_id : types::MessageId, latitude : f64, longitude :
+                f64) -> Self::EditMessageLiveLocation { $body !
+                (edit_message_live_location self(chat_id : _, message_id : _, latitude :
+                _, longitude : _)) } type EditMessageLiveLocationInline = $ty !
+                (EditMessageLiveLocationInline); fn edit_message_live_location_inline <
+                T0 : Into < String > > (& self, inline_message_id : T0, latitude : f64,
+                longitude : f64) -> Self::EditMessageLiveLocationInline { $body !
+                (edit_message_live_location_inline self(inline_message_id : _, latitude :
+                _, longitude : _)) } type EditMessageMedia = $ty ! (EditMessageMedia); fn
+                edit_message_media < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, message_id : types::MessageId, media : types::InputMedia) ->
+                Self::EditMessageMedia { $body ! (edit_message_media self(chat_id : _,
+                message_id : _, media : _)) } type EditMessageMediaInline = $ty !
+                (EditMessageMediaInline); fn edit_message_media_inline < T0 : Into <
+                String > > (& self, inline_message_id : T0, media : types::InputMedia) ->
+                Self::EditMessageMediaInline { $body ! (edit_message_media_inline
+                self(inline_message_id : _, media : _)) } type EditMessageReplyMarkup =
+                $ty ! (EditMessageReplyMarkup); fn edit_message_reply_markup < T0 : Into
+                < types::Recipient > > (& self, chat_id : T0, message_id :
+                types::MessageId) -> Self::EditMessageReplyMarkup { $body !
+                (edit_message_reply_markup self(chat_id : _, message_id : _)) } type
+                EditMessageReplyMarkupInline = $ty ! (EditMessageReplyMarkupInline); fn
+                edit_message_reply_markup_inline < T0 : Into < String > > (& self,
+                inline_message_id : T0) -> Self::EditMessageReplyMarkupInline { $body !
+                (edit_message_reply_markup_inline self(inline_message_id : _)) } type
+                EditMessageText = $ty ! (EditMessageText); fn edit_message_text < T0 :
+                Into < types::Recipient >, T1 : Into < String > > (& self, chat_id : T0,
+                message_id : types::MessageId, text : T1) -> Self::EditMessageText {
+                $body ! (edit_message_text self(chat_id : _, message_id : _, text : _)) }
+                type EditMessageTextRich = $ty ! (EditMessageTextRich); fn
+                edit_message_text_rich < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, message_id : types::MessageId, rich_message :
+                types::InputRichMessage) -> Self::EditMessageTextRich { $body !
+                (edit_message_text_rich self(chat_id : _, message_id : _, rich_message :
+                _)) } type EditMessageTextInline = $ty ! (EditMessageTextInline); fn
+                edit_message_text_inline < T0 : Into < String >, T1 : Into < String > >
+                (& self, inline_message_id : T0, text : T1) ->
+                Self::EditMessageTextInline { $body ! (edit_message_text_inline
+                self(inline_message_id : _, text : _)) } type EditMessageTextInlineRich =
+                $ty ! (EditMessageTextInlineRich); fn edit_message_text_inline_rich < T0
+                : Into < String > > (& self, inline_message_id : T0, rich_message :
+                types::InputRichMessage) -> Self::EditMessageTextInlineRich { $body !
+                (edit_message_text_inline_rich self(inline_message_id : _, rich_message :
+                _)) } type EditMessageWidgetData = $ty ! (EditMessageWidgetData); fn
+                edit_message_widget_data < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, message_id : types::MessageId) ->
+                Self::EditMessageWidgetData { $body ! (edit_message_widget_data
+                self(chat_id : _, message_id : _)) } type EditMessageWidgetDataInline =
+                $ty ! (EditMessageWidgetDataInline); fn edit_message_widget_data_inline <
+                T0 : Into < String > > (& self, inline_message_id : T0) ->
+                Self::EditMessageWidgetDataInline { $body !
+                (edit_message_widget_data_inline self(inline_message_id : _)) } type
+                EditSharedWidgetData = $ty ! (EditSharedWidgetData); fn
+                edit_shared_widget_data < T0 : Into < String >, T1 : Into < String > > (&
+                self, widget_id : T0, public_data : T1) -> Self::EditSharedWidgetData {
+                $body ! (edit_shared_widget_data self(widget_id : _, public_data : _)) }
+                type EditStory = $ty ! (EditStory); fn edit_story(& self,
+                business_connection_id : types::BusinessConnectionId, story_id :
+                types::StoryId, content : types::InputStoryContent) -> Self::EditStory {
+                $body ! (edit_story self(business_connection_id : _, story_id : _,
+                content : _)) } type EditUserStarSubscription = $ty !
+                (EditUserStarSubscription); fn edit_user_star_subscription(& self,
+                user_id : types::UserId, telegram_payment_charge_id :
+                types::TelegramTransactionId, is_canceled : bool) ->
+                Self::EditUserStarSubscription { $body ! (edit_user_star_subscription
+                self(user_id : _, telegram_payment_charge_id : _, is_canceled : _)) }
+                type ExportChatInviteLink = $ty ! (ExportChatInviteLink); fn
+                export_chat_invite_link < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::ExportChatInviteLink { $body !
+                (export_chat_invite_link self(chat_id : _)) } type ForwardMessage = $ty !
+                (ForwardMessage); fn forward_message < T0 : Into < types::Recipient >, T1
+                : Into < types::Recipient > > (& self, chat_id : T0, from_chat_id : T1,
+                message_id : types::MessageId) -> Self::ForwardMessage { $body !
+                (forward_message self(chat_id : _, from_chat_id : _, message_id : _)) }
+                type ForwardMessages = $ty ! (ForwardMessages); fn forward_messages < T0
+                : Into < types::Recipient >, T1 : Into < types::Recipient >, T2 :
+                IntoIterator < Item = types::MessageId > > (& self, chat_id : T0,
+                from_chat_id : T1, message_ids : T2) -> Self::ForwardMessages { $body !
+                (forward_messages self(chat_id : _, from_chat_id : _, message_ids : _)) }
+                type GetAvailableGifts = $ty ! (GetAvailableGifts); fn
+                get_available_gifts(& self,) -> Self::GetAvailableGifts { $body !
+                (get_available_gifts self()) } type GetBusinessAccountGifts = $ty !
+                (GetBusinessAccountGifts); fn get_business_account_gifts(& self,
+                business_connection_id : types::BusinessConnectionId) ->
+                Self::GetBusinessAccountGifts { $body ! (get_business_account_gifts
+                self(business_connection_id : _)) } type GetBusinessAccountStarBalance =
+                $ty ! (GetBusinessAccountStarBalance); fn
+                get_business_account_star_balance(& self, business_connection_id :
+                types::BusinessConnectionId) -> Self::GetBusinessAccountStarBalance {
+                $body ! (get_business_account_star_balance self(business_connection_id :
+                _)) } type GetBusinessConnection = $ty ! (GetBusinessConnection); fn
+                get_business_connection(& self, business_connection_id :
+                types::BusinessConnectionId) -> Self::GetBusinessConnection { $body !
+                (get_business_connection self(business_connection_id : _)) } type GetChat
+                = $ty ! (GetChat); fn get_chat < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0) -> Self::GetChat { $body ! (get_chat self(chat_id :
+                _)) } type GetChatAdministrators = $ty ! (GetChatAdministrators); fn
+                get_chat_administrators < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::GetChatAdministrators { $body !
+                (get_chat_administrators self(chat_id : _)) } type GetChatGifts = $ty !
+                (GetChatGifts); fn get_chat_gifts < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0) -> Self::GetChatGifts { $body ! (get_chat_gifts
+                self(chat_id : _)) } type GetChatMember = $ty ! (GetChatMember); fn
+                get_chat_member < T0 : Into < types::Recipient > > (& self, chat_id : T0,
+                user_id : types::UserId) -> Self::GetChatMember { $body !
+                (get_chat_member self(chat_id : _, user_id : _)) } type
+                GetChatMemberCount = $ty ! (GetChatMemberCount); fn get_chat_member_count
+                < T0 : Into < types::Recipient > > (& self, chat_id : T0) ->
+                Self::GetChatMemberCount { $body ! (get_chat_member_count self(chat_id :
+                _)) } type GetChatMembersCount = $ty ! (GetChatMembersCount); fn
+                get_chat_members_count < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::GetChatMembersCount { $body !
+                (get_chat_members_count self(chat_id : _)) } type GetChatMenuButton = $ty
+                ! (GetChatMenuButton); fn get_chat_menu_button(& self,) ->
+                Self::GetChatMenuButton { $body ! (get_chat_menu_button self()) } type
+                GetChatShareThemeBackdrops = $ty ! (GetChatShareThemeBackdrops); fn
+                get_chat_share_theme_backdrops(& self,) ->
+                Self::GetChatShareThemeBackdrops { $body !
+                (get_chat_share_theme_backdrops self()) } type GetCustomEmojiStickers =
+                $ty ! (GetCustomEmojiStickers); fn get_custom_emoji_stickers < T0 :
+                IntoIterator < Item = types::CustomEmojiId > > (& self, custom_emoji_ids
+                : T0) -> Self::GetCustomEmojiStickers { $body !
+                (get_custom_emoji_stickers self(custom_emoji_ids : _)) } type GetFile =
+                $ty ! (GetFile); fn get_file(& self, file_id : types::FileId) ->
+                Self::GetFile { $body ! (get_file self(file_id : _)) } type
+                GetForumTopicIconStickers = $ty ! (GetForumTopicIconStickers); fn
+                get_forum_topic_icon_stickers(& self,) -> Self::GetForumTopicIconStickers
+                { $body ! (get_forum_topic_icon_stickers self()) } type GetGameHighScores
+                = $ty ! (GetGameHighScores); fn get_game_high_scores < T0 : Into <
+                types::TargetMessage > > (& self, user_id : types::UserId, target : T0)
+                -> Self::GetGameHighScores { $body ! (get_game_high_scores self(user_id :
+                _, target : _)) } type GetManagedBotAccessSettings = $ty !
+                (GetManagedBotAccessSettings); fn get_managed_bot_access_settings(& self,
+                user_id : types::UserId) -> Self::GetManagedBotAccessSettings { $body !
+                (get_managed_bot_access_settings self(user_id : _)) } type
+                GetManagedBotToken = $ty ! (GetManagedBotToken); fn
+                get_managed_bot_token(& self, user_id : types::UserId) ->
+                Self::GetManagedBotToken { $body ! (get_managed_bot_token self(user_id :
+                _)) } type GetMyCommands = $ty ! (GetMyCommands); fn get_my_commands(&
+                self,) -> Self::GetMyCommands { $body ! (get_my_commands self()) } type
+                GetMyDefaultAdministratorRights = $ty !
+                (GetMyDefaultAdministratorRights); fn
+                get_my_default_administrator_rights(& self,) ->
+                Self::GetMyDefaultAdministratorRights { $body !
+                (get_my_default_administrator_rights self()) } type GetMyDescription =
+                $ty ! (GetMyDescription); fn get_my_description(& self,) ->
+                Self::GetMyDescription { $body ! (get_my_description self()) } type
+                GetMyName = $ty ! (GetMyName); fn get_my_name(& self,) -> Self::GetMyName
+                { $body ! (get_my_name self()) } type GetMyShortDescription = $ty !
+                (GetMyShortDescription); fn get_my_short_description(& self,) ->
+                Self::GetMyShortDescription { $body ! (get_my_short_description self()) }
+                type GetMyStarBalance = $ty ! (GetMyStarBalance); fn
+                get_my_star_balance(& self,) -> Self::GetMyStarBalance { $body !
+                (get_my_star_balance self()) } type GetStarTransactions = $ty !
+                (GetStarTransactions); fn get_star_transactions(& self,) ->
+                Self::GetStarTransactions { $body ! (get_star_transactions self()) } type
+                GetStickerSet = $ty ! (GetStickerSet); fn get_sticker_set < T0 : Into <
+                String > > (& self, name : T0) -> Self::GetStickerSet { $body !
+                (get_sticker_set self(name : _)) } type GetUniqueGift = $ty !
+                (GetUniqueGift); fn get_unique_gift < T0 : Into < String > > (& self,
+                name : T0) -> Self::GetUniqueGift { $body ! (get_unique_gift self(name :
+                _)) } type GetUpdates = $ty ! (GetUpdates); fn get_updates(& self,) ->
+                Self::GetUpdates { $body ! (get_updates self()) } type GetUserChatBoosts
+                = $ty ! (GetUserChatBoosts); fn get_user_chat_boosts < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, user_id : types::UserId) ->
+                Self::GetUserChatBoosts { $body ! (get_user_chat_boosts self(chat_id : _,
+                user_id : _)) } type GetUserGifts = $ty ! (GetUserGifts); fn
+                get_user_gifts(& self, user_id : types::UserId) -> Self::GetUserGifts {
+                $body ! (get_user_gifts self(user_id : _)) } type
+                GetUserPersonalChatMessages = $ty ! (GetUserPersonalChatMessages); fn
+                get_user_personal_chat_messages(& self, user_id : types::UserId, limit :
+                u8) -> Self::GetUserPersonalChatMessages { $body !
+                (get_user_personal_chat_messages self(user_id : _, limit : _)) } type
+                GetUserProfileAudios = $ty ! (GetUserProfileAudios); fn
+                get_user_profile_audios(& self, user_id : types::UserId) ->
+                Self::GetUserProfileAudios { $body ! (get_user_profile_audios
+                self(user_id : _)) } type GetUserProfilePhotos = $ty !
+                (GetUserProfilePhotos); fn get_user_profile_photos(& self, user_id :
+                types::UserId) -> Self::GetUserProfilePhotos { $body !
+                (get_user_profile_photos self(user_id : _)) } type GetWebhookInfo = $ty !
+                (GetWebhookInfo); fn get_webhook_info(& self,) -> Self::GetWebhookInfo {
+                $body ! (get_webhook_info self()) } type GiftPremiumSubscription = $ty !
+                (GiftPremiumSubscription); fn gift_premium_subscription(& self, user_id :
+                types::UserId, month_count : u8, star_count : u32) ->
+                Self::GiftPremiumSubscription { $body ! (gift_premium_subscription
+                self(user_id : _, month_count : _, star_count : _)) } type
+                HideGeneralForumTopic = $ty ! (HideGeneralForumTopic); fn
+                hide_general_forum_topic < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::HideGeneralForumTopic { $body !
+                (hide_general_forum_topic self(chat_id : _)) } type LeaveChat = $ty !
+                (LeaveChat); fn leave_chat < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::LeaveChat { $body ! (leave_chat self(chat_id : _))
+                } type LogOut = $ty ! (LogOut); fn log_out(& self,) -> Self::LogOut {
+                $body ! (log_out self()) } type PinChatMessage = $ty ! (PinChatMessage);
+                fn pin_chat_message < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, message_id : types::MessageId) -> Self::PinChatMessage { $body !
+                (pin_chat_message self(chat_id : _, message_id : _)) } type PostStory =
+                $ty ! (PostStory); fn post_story(& self, business_connection_id :
+                types::BusinessConnectionId, content : types::InputStoryContent,
+                active_period : impl Into < types::Seconds >) -> Self::PostStory { $body
+                ! (post_story self(business_connection_id : _, content : _, active_period
+                : _)) } type PromoteChatMember = $ty ! (PromoteChatMember); fn
+                promote_chat_member < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, user_id : types::UserId) -> Self::PromoteChatMember { $body !
+                (promote_chat_member self(chat_id : _, user_id : _)) } type
+                ReadBusinessMessage = $ty ! (ReadBusinessMessage); fn
+                read_business_message < T0 : Into < types::ChatId > > (& self,
+                business_connection_id : types::BusinessConnectionId, chat_id : T0,
+                message_id : types::MessageId) -> Self::ReadBusinessMessage { $body !
+                (read_business_message self(business_connection_id : _, chat_id : _,
+                message_id : _)) } type RefundStarPayment = $ty ! (RefundStarPayment); fn
+                refund_star_payment(& self, user_id : types::UserId,
+                telegram_payment_charge_id : types::TelegramTransactionId) ->
+                Self::RefundStarPayment { $body ! (refund_star_payment self(user_id : _,
+                telegram_payment_charge_id : _)) } type RemoveBusinessAccountProfilePhoto
+                = $ty ! (RemoveBusinessAccountProfilePhoto); fn
+                remove_business_account_profile_photo(& self, business_connection_id :
+                types::BusinessConnectionId) -> Self::RemoveBusinessAccountProfilePhoto {
+                $body ! (remove_business_account_profile_photo
+                self(business_connection_id : _)) } type RemoveChatVerification = $ty !
+                (RemoveChatVerification); fn remove_chat_verification < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) ->
+                Self::RemoveChatVerification { $body ! (remove_chat_verification
+                self(chat_id : _)) } type RemoveMyProfilePhoto = $ty !
+                (RemoveMyProfilePhoto); fn remove_my_profile_photo(& self,) ->
+                Self::RemoveMyProfilePhoto { $body ! (remove_my_profile_photo self()) }
+                type RemoveUserVerification = $ty ! (RemoveUserVerification); fn
+                remove_user_verification(& self, user_id : types::UserId) ->
+                Self::RemoveUserVerification { $body ! (remove_user_verification
+                self(user_id : _)) } type ReopenForumTopic = $ty ! (ReopenForumTopic); fn
+                reopen_forum_topic < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, message_thread_id : types::ThreadId) -> Self::ReopenForumTopic {
+                $body ! (reopen_forum_topic self(chat_id : _, message_thread_id : _)) }
+                type ReopenGeneralForumTopic = $ty ! (ReopenGeneralForumTopic); fn
+                reopen_general_forum_topic < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0) -> Self::ReopenGeneralForumTopic { $body !
+                (reopen_general_forum_topic self(chat_id : _)) } type
+                ReplaceManagedBotToken = $ty ! (ReplaceManagedBotToken); fn
+                replace_managed_bot_token(& self, user_id : types::UserId) ->
+                Self::ReplaceManagedBotToken { $body ! (replace_managed_bot_token
+                self(user_id : _)) } type ReplaceStickerInSet = $ty !
+                (ReplaceStickerInSet); fn replace_sticker_in_set < T0 : Into < String >,
+                T1 : Into < String > > (& self, user_id : types::UserId, name : T0,
+                old_sticker : T1, sticker : types::InputSticker) ->
+                Self::ReplaceStickerInSet { $body ! (replace_sticker_in_set self(user_id
+                : _, name : _, old_sticker : _, sticker : _)) } type RepostStory = $ty !
+                (RepostStory); fn repost_story < T0 : Into < types::ChatId > > (& self,
+                business_connection_id : types::BusinessConnectionId, from_chat_id : T0,
+                from_story_id : types::StoryId, active_period : impl Into <
+                types::Seconds >) -> Self::RepostStory { $body ! (repost_story
+                self(business_connection_id : _, from_chat_id : _, from_story_id : _,
+                active_period : _)) } type RestrictChatMember = $ty !
+                (RestrictChatMember); fn restrict_chat_member < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, user_id : types::UserId,
+                permissions : types::ChatPermissions) -> Self::RestrictChatMember { $body
+                ! (restrict_chat_member self(chat_id : _, user_id : _, permissions : _))
+                } type RevokeChatInviteLink = $ty ! (RevokeChatInviteLink); fn
+                revoke_chat_invite_link < T0 : Into < types::Recipient >, T1 : Into <
+                String > > (& self, chat_id : T0, invite_link : T1) ->
+                Self::RevokeChatInviteLink { $body ! (revoke_chat_invite_link
+                self(chat_id : _, invite_link : _)) } type SavePreparedInlineMessage =
+                $ty ! (SavePreparedInlineMessage); fn save_prepared_inline_message(&
+                self, user_id : types::UserId, result : types::InlineQueryResult) ->
+                Self::SavePreparedInlineMessage { $body ! (save_prepared_inline_message
+                self(user_id : _, result : _)) } type SavePreparedKeyboardButton = $ty !
+                (SavePreparedKeyboardButton); fn save_prepared_keyboard_button(& self,
+                user_id : types::UserId, button : types::KeyboardButton) ->
+                Self::SavePreparedKeyboardButton { $body ! (save_prepared_keyboard_button
+                self(user_id : _, button : _)) } type SendAnimation = $ty !
+                (SendAnimation); fn send_animation < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, animation : types::InputFile) -> Self::SendAnimation
+                { $body ! (send_animation self(chat_id : _, animation : _)) } type
+                SendAnimationEphemeral = $ty ! (SendAnimationEphemeral); fn
+                send_animation_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, animation : types::InputFile) ->
+                Self::SendAnimationEphemeral { $body ! (send_animation_ephemeral
+                self(ephemeral_message_parameters : _, animation : _)) } type SendAudio =
+                $ty ! (SendAudio); fn send_audio < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, audio : types::InputFile) -> Self::SendAudio { $body
+                ! (send_audio self(chat_id : _, audio : _)) } type SendAudioEphemeral =
+                $ty ! (SendAudioEphemeral); fn send_audio_ephemeral(& self,
+                ephemeral_message_parameters : types::EphemeralMessageParameters, audio :
+                types::InputFile) -> Self::SendAudioEphemeral { $body !
+                (send_audio_ephemeral self(ephemeral_message_parameters : _, audio : _))
+                } type SendChatAction = $ty ! (SendChatAction); fn send_chat_action < T0
+                : Into < types::Recipient > > (& self, chat_id : T0, action : impl Into <
+                types::ChatAction >) -> Self::SendChatAction { $body ! (send_chat_action
+                self(chat_id : _, action : _)) } type SendChatJoinRequestWebApp = $ty !
+                (SendChatJoinRequestWebApp); fn send_chat_join_request_web_app < T0 :
+                Into < String >, T1 : Into < String > > (& self,
+                chat_join_request_query_id : T0, web_app_url : T1) ->
+                Self::SendChatJoinRequestWebApp { $body ! (send_chat_join_request_web_app
+                self(chat_join_request_query_id : _, web_app_url : _)) } type
+                SendChecklist = $ty ! (SendChecklist); fn send_checklist < T0 : Into <
+                types::Recipient > > (& self, business_connection_id :
+                types::BusinessConnectionId, chat_id : T0, checklist :
+                types::InputChecklist) -> Self::SendChecklist { $body ! (send_checklist
+                self(business_connection_id : _, chat_id : _, checklist : _)) } type
+                SendContact = $ty ! (SendContact); fn send_contact < T0 : Into <
+                types::Recipient >, T1 : Into < String >, T2 : Into < String > > (& self,
+                chat_id : T0, phone_number : T1, first_name : T2) -> Self::SendContact {
+                $body ! (send_contact self(chat_id : _, phone_number : _, first_name :
+                _)) } type SendContactEphemeral = $ty ! (SendContactEphemeral); fn
+                send_contact_ephemeral < T0 : Into < String >, T1 : Into < String > > (&
+                self, ephemeral_message_parameters : types::EphemeralMessageParameters,
+                phone_number : T0, first_name : T1) -> Self::SendContactEphemeral { $body
+                ! (send_contact_ephemeral self(ephemeral_message_parameters : _,
+                phone_number : _, first_name : _)) } type SendDice = $ty ! (SendDice); fn
+                send_dice < T0 : Into < types::Recipient > > (& self, chat_id : T0) ->
+                Self::SendDice { $body ! (send_dice self(chat_id : _)) } type
+                SendDocument = $ty ! (SendDocument); fn send_document < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, document : types::InputFile)
+                -> Self::SendDocument { $body ! (send_document self(chat_id : _, document
+                : _)) } type SendDocumentEphemeral = $ty ! (SendDocumentEphemeral); fn
+                send_document_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, document : types::InputFile) ->
+                Self::SendDocumentEphemeral { $body ! (send_document_ephemeral
+                self(ephemeral_message_parameters : _, document : _)) } type SendGame =
+                $ty ! (SendGame); fn send_game < T0 : Into < types::Recipient >, T1 :
+                Into < String > > (& self, chat_id : T0, game_short_name : T1) ->
+                Self::SendGame { $body ! (send_game self(chat_id : _, game_short_name :
+                _)) } type SendGift = $ty ! (SendGift); fn send_gift(& self, user_id :
+                types::UserId, gift_id : types::GiftId) -> Self::SendGift { $body !
+                (send_gift self(user_id : _, gift_id : _)) } type SendGiftChat = $ty !
+                (SendGiftChat); fn send_gift_chat < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, gift_id : types::GiftId) -> Self::SendGiftChat {
+                $body ! (send_gift_chat self(chat_id : _, gift_id : _)) } type
+                SendInvoice = $ty ! (SendInvoice); fn send_invoice < T0 : Into <
+                types::Recipient >, T1 : Into < String >, T2 : Into < String >, T3 : Into
+                < String >, T4 : Into < String >, T5 : IntoIterator < Item =
+                types::LabeledPrice > > (& self, chat_id : T0, title : T1, description :
+                T2, payload : T3, currency : T4, prices : T5) -> Self::SendInvoice {
+                $body ! (send_invoice self(chat_id : _, title : _, description : _,
+                payload : _, currency : _, prices : _)) } type SendLivePhoto = $ty !
+                (SendLivePhoto); fn send_live_photo < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, live_photo : types::InputFile, photo :
+                types::InputFile) -> Self::SendLivePhoto { $body ! (send_live_photo
+                self(chat_id : _, live_photo : _, photo : _)) } type
+                SendLivePhotoEphemeral = $ty ! (SendLivePhotoEphemeral); fn
+                send_live_photo_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, live_photo : types::InputFile, photo :
+                types::InputFile) -> Self::SendLivePhotoEphemeral { $body !
+                (send_live_photo_ephemeral self(ephemeral_message_parameters : _,
+                live_photo : _, photo : _)) } type SendLocation = $ty ! (SendLocation);
+                fn send_location < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, latitude : f64, longitude : f64) -> Self::SendLocation { $body !
+                (send_location self(chat_id : _, latitude : _, longitude : _)) } type
+                SendLocationEphemeral = $ty ! (SendLocationEphemeral); fn
+                send_location_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, latitude : f64, longitude : f64) ->
+                Self::SendLocationEphemeral { $body ! (send_location_ephemeral
+                self(ephemeral_message_parameters : _, latitude : _, longitude : _)) }
+                type SendMediaGroup = $ty ! (SendMediaGroup); fn send_media_group < T0 :
+                Into < types::Recipient >, T1 : IntoIterator < Item = types::InputMedia >
+                > (& self, chat_id : T0, media : T1) -> Self::SendMediaGroup { $body !
+                (send_media_group self(chat_id : _, media : _)) } type SendMessage = $ty
+                ! (SendMessage); fn send_message < T0 : Into < types::Recipient >, T1 :
+                Into < String > > (& self, chat_id : T0, text : T1) -> Self::SendMessage
+                { $body ! (send_message self(chat_id : _, text : _)) } type
+                SendMessageEphemeral = $ty ! (SendMessageEphemeral); fn
+                send_message_ephemeral < T0 : Into < String > > (& self,
+                ephemeral_message_parameters : types::EphemeralMessageParameters, text :
+                T0) -> Self::SendMessageEphemeral { $body ! (send_message_ephemeral
+                self(ephemeral_message_parameters : _, text : _)) } type SendMessageDraft
+                = $ty ! (SendMessageDraft); fn send_message_draft < T0 : Into <
+                types::ChatId > > (& self, chat_id : T0, draft_id : i64) ->
+                Self::SendMessageDraft { $body ! (send_message_draft self(chat_id : _,
+                draft_id : _)) } type SendPaidMedia = $ty ! (SendPaidMedia); fn
+                send_paid_media < T0 : Into < types::Recipient >, T1 : IntoIterator <
+                Item = types::InputPaidMedia > > (& self, chat_id : T0, star_count : u32,
+                media : T1) -> Self::SendPaidMedia { $body ! (send_paid_media
+                self(chat_id : _, star_count : _, media : _)) } type SendPhoto = $ty !
+                (SendPhoto); fn send_photo < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, photo : types::InputFile) -> Self::SendPhoto { $body !
+                (send_photo self(chat_id : _, photo : _)) } type SendPhotoEphemeral = $ty
+                ! (SendPhotoEphemeral); fn send_photo_ephemeral(& self,
+                ephemeral_message_parameters : types::EphemeralMessageParameters, photo :
+                types::InputFile) -> Self::SendPhotoEphemeral { $body !
+                (send_photo_ephemeral self(ephemeral_message_parameters : _, photo : _))
+                } type SendPoll = $ty ! (SendPoll); fn send_poll < T0 : Into <
+                types::Recipient >, T1 : Into < String >, T2 : IntoIterator < Item =
+                types::InputPollOption > > (& self, chat_id : T0, question : T1, options
+                : T2) -> Self::SendPoll { $body ! (send_poll self(chat_id : _, question :
+                _, options : _)) } type SendRichMessage = $ty ! (SendRichMessage); fn
+                send_rich_message < T0 : Into < types::Recipient > > (& self, chat_id :
+                T0, rich_message : types::InputRichMessage) -> Self::SendRichMessage {
+                $body ! (send_rich_message self(chat_id : _, rich_message : _)) } type
+                SendRichMessageEphemeral = $ty ! (SendRichMessageEphemeral); fn
+                send_rich_message_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, rich_message :
+                types::InputRichMessage) -> Self::SendRichMessageEphemeral { $body !
+                (send_rich_message_ephemeral self(ephemeral_message_parameters : _,
+                rich_message : _)) } type SendRichMessageDraft = $ty !
+                (SendRichMessageDraft); fn send_rich_message_draft < T0 : Into <
+                types::ChatId > > (& self, chat_id : T0, draft_id : i64, rich_message :
+                types::InputRichMessage) -> Self::SendRichMessageDraft { $body !
+                (send_rich_message_draft self(chat_id : _, draft_id : _, rich_message :
+                _)) } type SendSharedWidget = $ty ! (SendSharedWidget); fn
+                send_shared_widget < T0 : Into < types::Recipient >, T1 : Into < String >
+                > (& self, chat_id : T0, widget_id : T1) -> Self::SendSharedWidget {
+                $body ! (send_shared_widget self(chat_id : _, widget_id : _)) } type
+                SendSticker = $ty ! (SendSticker); fn send_sticker < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, sticker : types::InputFile)
+                -> Self::SendSticker { $body ! (send_sticker self(chat_id : _, sticker :
+                _)) } type SendStickerEphemeral = $ty ! (SendStickerEphemeral); fn
+                send_sticker_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, sticker : types::InputFile) ->
+                Self::SendStickerEphemeral { $body ! (send_sticker_ephemeral
+                self(ephemeral_message_parameters : _, sticker : _)) } type SendVenue =
+                $ty ! (SendVenue); fn send_venue < T0 : Into < types::Recipient >, T1 :
+                Into < String >, T2 : Into < String > > (& self, chat_id : T0, latitude :
+                f64, longitude : f64, title : T1, address : T2) -> Self::SendVenue {
+                $body ! (send_venue self(chat_id : _, latitude : _, longitude : _, title
+                : _, address : _)) } type SendVenueEphemeral = $ty !
+                (SendVenueEphemeral); fn send_venue_ephemeral < T0 : Into < String >, T1
+                : Into < String > > (& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, latitude : f64, longitude : f64, title
+                : T0, address : T1) -> Self::SendVenueEphemeral { $body !
+                (send_venue_ephemeral self(ephemeral_message_parameters : _, latitude :
+                _, longitude : _, title : _, address : _)) } type SendVideo = $ty !
+                (SendVideo); fn send_video < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, video : types::InputFile) -> Self::SendVideo { $body !
+                (send_video self(chat_id : _, video : _)) } type SendVideoEphemeral = $ty
+                ! (SendVideoEphemeral); fn send_video_ephemeral(& self,
+                ephemeral_message_parameters : types::EphemeralMessageParameters, video :
+                types::InputFile) -> Self::SendVideoEphemeral { $body !
+                (send_video_ephemeral self(ephemeral_message_parameters : _, video : _))
+                } type SendVideoNote = $ty ! (SendVideoNote); fn send_video_note < T0 :
+                Into < types::Recipient > > (& self, chat_id : T0, video_note :
+                types::InputFile) -> Self::SendVideoNote { $body ! (send_video_note
+                self(chat_id : _, video_note : _)) } type SendVideoNoteEphemeral = $ty !
+                (SendVideoNoteEphemeral); fn send_video_note_ephemeral(& self,
+                ephemeral_message_parameters : types::EphemeralMessageParameters,
+                video_note : types::InputFile) -> Self::SendVideoNoteEphemeral { $body !
+                (send_video_note_ephemeral self(ephemeral_message_parameters : _,
+                video_note : _)) } type SendVoice = $ty ! (SendVoice); fn send_voice < T0
+                : Into < types::Recipient > > (& self, chat_id : T0, voice :
+                types::InputFile) -> Self::SendVoice { $body ! (send_voice self(chat_id :
+                _, voice : _)) } type SendVoiceEphemeral = $ty ! (SendVoiceEphemeral); fn
+                send_voice_ephemeral(& self, ephemeral_message_parameters :
+                types::EphemeralMessageParameters, voice : types::InputFile) ->
+                Self::SendVoiceEphemeral { $body ! (send_voice_ephemeral
+                self(ephemeral_message_parameters : _, voice : _)) } type SendWidget =
+                $ty ! (SendWidget); fn send_widget < T0 : Into < types::Recipient >, T1 :
+                Into < String > > (& self, chat_id : T0, html : T1) -> Self::SendWidget {
+                $body ! (send_widget self(chat_id : _, html : _)) } type
+                SetBusinessAccountBio = $ty ! (SetBusinessAccountBio); fn
+                set_business_account_bio(& self, business_connection_id :
+                types::BusinessConnectionId) -> Self::SetBusinessAccountBio { $body !
+                (set_business_account_bio self(business_connection_id : _)) } type
+                SetBusinessAccountGiftSettings = $ty ! (SetBusinessAccountGiftSettings);
+                fn set_business_account_gift_settings(& self, business_connection_id :
+                types::BusinessConnectionId, show_gift_button : bool, accepted_gift_types
+                : types::AcceptedGiftTypes) -> Self::SetBusinessAccountGiftSettings {
+                $body ! (set_business_account_gift_settings self(business_connection_id :
+                _, show_gift_button : _, accepted_gift_types : _)) } type
+                SetBusinessAccountName = $ty ! (SetBusinessAccountName); fn
+                set_business_account_name < T0 : Into < String > > (& self,
+                business_connection_id : types::BusinessConnectionId, first_name : T0) ->
+                Self::SetBusinessAccountName { $body ! (set_business_account_name
+                self(business_connection_id : _, first_name : _)) } type
+                SetBusinessAccountProfilePhoto = $ty ! (SetBusinessAccountProfilePhoto);
+                fn set_business_account_profile_photo(& self, business_connection_id :
+                types::BusinessConnectionId, photo : types::InputProfilePhoto) ->
+                Self::SetBusinessAccountProfilePhoto { $body !
+                (set_business_account_profile_photo self(business_connection_id : _,
+                photo : _)) } type SetBusinessAccountUsername = $ty !
+                (SetBusinessAccountUsername); fn set_business_account_username(& self,
+                business_connection_id : types::BusinessConnectionId) ->
+                Self::SetBusinessAccountUsername { $body ! (set_business_account_username
+                self(business_connection_id : _)) } type SetChatAdministratorCustomTitle
+                = $ty ! (SetChatAdministratorCustomTitle); fn
+                set_chat_administrator_custom_title < T0 : Into < types::Recipient >, T1
+                : Into < String > > (& self, chat_id : T0, user_id : types::UserId,
+                custom_title : T1) -> Self::SetChatAdministratorCustomTitle { $body !
+                (set_chat_administrator_custom_title self(chat_id : _, user_id : _,
+                custom_title : _)) } type SetChatDescription = $ty !
+                (SetChatDescription); fn set_chat_description < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::SetChatDescription {
+                $body ! (set_chat_description self(chat_id : _)) } type SetChatMemberTag
+                = $ty ! (SetChatMemberTag); fn set_chat_member_tag < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, user_id : types::UserId) ->
+                Self::SetChatMemberTag { $body ! (set_chat_member_tag self(chat_id : _,
+                user_id : _)) } type SetChatMenuButton = $ty ! (SetChatMenuButton); fn
+                set_chat_menu_button(& self,) -> Self::SetChatMenuButton { $body !
+                (set_chat_menu_button self()) } type SetChatPermissions = $ty !
+                (SetChatPermissions); fn set_chat_permissions < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, permissions :
+                types::ChatPermissions) -> Self::SetChatPermissions { $body !
+                (set_chat_permissions self(chat_id : _, permissions : _)) } type
+                SetChatPhoto = $ty ! (SetChatPhoto); fn set_chat_photo < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0, photo : types::InputFile) ->
+                Self::SetChatPhoto { $body ! (set_chat_photo self(chat_id : _, photo :
+                _)) } type SetChatStickerSet = $ty ! (SetChatStickerSet); fn
+                set_chat_sticker_set < T0 : Into < types::Recipient >, T1 : Into < String
+                > > (& self, chat_id : T0, sticker_set_name : T1) ->
+                Self::SetChatStickerSet { $body ! (set_chat_sticker_set self(chat_id : _,
+                sticker_set_name : _)) } type SetChatTitle = $ty ! (SetChatTitle); fn
+                set_chat_title < T0 : Into < types::Recipient >, T1 : Into < String > >
+                (& self, chat_id : T0, title : T1) -> Self::SetChatTitle { $body !
+                (set_chat_title self(chat_id : _, title : _)) } type
+                SetCustomEmojiStickerSetThumbnail = $ty !
+                (SetCustomEmojiStickerSetThumbnail); fn
+                set_custom_emoji_sticker_set_thumbnail < T0 : Into < String > > (& self,
+                name : T0) -> Self::SetCustomEmojiStickerSetThumbnail { $body !
+                (set_custom_emoji_sticker_set_thumbnail self(name : _)) } type
+                SetGameScore = $ty ! (SetGameScore); fn set_game_score(& self, user_id :
+                types::UserId, score : u64, chat_id : impl Into < game_score::Target >,
+                message_id : types::MessageId) -> Self::SetGameScore { $body !
+                (set_game_score self(user_id : _, score : _, chat_id : _, message_id :
+                _)) } type SetGameScoreInline = $ty ! (SetGameScoreInline); fn
+                set_game_score_inline < T0 : Into < String > > (& self, user_id :
+                types::UserId, score : u64, inline_message_id : T0) ->
+                Self::SetGameScoreInline { $body ! (set_game_score_inline self(user_id :
+                _, score : _, inline_message_id : _)) } type SetManagedBotAccessSettings
+                = $ty ! (SetManagedBotAccessSettings); fn
+                set_managed_bot_access_settings(& self, user_id : types::UserId,
+                is_access_restricted : bool) -> Self::SetManagedBotAccessSettings { $body
+                ! (set_managed_bot_access_settings self(user_id : _, is_access_restricted
+                : _)) } type SetMessageReaction = $ty ! (SetMessageReaction); fn
+                set_message_reaction < T0 : Into < types::Recipient > > (& self, chat_id
+                : T0, message_id : types::MessageId) -> Self::SetMessageReaction { $body
+                ! (set_message_reaction self(chat_id : _, message_id : _)) } type
+                SetMyCommands = $ty ! (SetMyCommands); fn set_my_commands < T0 :
+                IntoIterator < Item = types::BotCommand > > (& self, commands : T0) ->
+                Self::SetMyCommands { $body ! (set_my_commands self(commands : _)) } type
+                SetMyDefaultAdministratorRights = $ty !
+                (SetMyDefaultAdministratorRights); fn
+                set_my_default_administrator_rights(& self,) ->
+                Self::SetMyDefaultAdministratorRights { $body !
+                (set_my_default_administrator_rights self()) } type SetMyDescription =
+                $ty ! (SetMyDescription); fn set_my_description(& self,) ->
+                Self::SetMyDescription { $body ! (set_my_description self()) } type
+                SetMyName = $ty ! (SetMyName); fn set_my_name(& self,) -> Self::SetMyName
+                { $body ! (set_my_name self()) } type SetMyProfilePhoto = $ty !
+                (SetMyProfilePhoto); fn set_my_profile_photo(& self, photo :
+                types::InputProfilePhoto) -> Self::SetMyProfilePhoto { $body !
+                (set_my_profile_photo self(photo : _)) } type SetMySettings = $ty !
+                (SetMySettings); fn set_my_settings(& self,) -> Self::SetMySettings {
+                $body ! (set_my_settings self()) } type SetMyShortDescription = $ty !
+                (SetMyShortDescription); fn set_my_short_description(& self,) ->
+                Self::SetMyShortDescription { $body ! (set_my_short_description self()) }
+                type SetPassportDataErrors = $ty ! (SetPassportDataErrors); fn
+                set_passport_data_errors < T0 : IntoIterator < Item =
+                types::PassportElementError > > (& self, user_id : types::UserId, errors
+                : T0) -> Self::SetPassportDataErrors { $body ! (set_passport_data_errors
+                self(user_id : _, errors : _)) } type SetStickerEmojiList = $ty !
+                (SetStickerEmojiList); fn set_sticker_emoji_list < T0 : Into < String >,
+                T1 : IntoIterator < Item = String > > (& self, sticker : T0, emoji_list :
+                T1) -> Self::SetStickerEmojiList { $body ! (set_sticker_emoji_list
+                self(sticker : _, emoji_list : _)) } type SetStickerKeywords = $ty !
+                (SetStickerKeywords); fn set_sticker_keywords < T0 : Into < String > > (&
+                self, sticker : T0) -> Self::SetStickerKeywords { $body !
+                (set_sticker_keywords self(sticker : _)) } type SetStickerMaskPosition =
+                $ty ! (SetStickerMaskPosition); fn set_sticker_mask_position < T0 : Into
+                < String > > (& self, sticker : T0) -> Self::SetStickerMaskPosition {
+                $body ! (set_sticker_mask_position self(sticker : _)) } type
+                SetStickerPositionInSet = $ty ! (SetStickerPositionInSet); fn
+                set_sticker_position_in_set < T0 : Into < String > > (& self, sticker :
+                T0, position : u32) -> Self::SetStickerPositionInSet { $body !
+                (set_sticker_position_in_set self(sticker : _, position : _)) } type
+                SetStickerSetThumbnail = $ty ! (SetStickerSetThumbnail); fn
+                set_sticker_set_thumbnail < T0 : Into < String > > (& self, name : T0,
+                user_id : types::UserId, format : types::StickerFormat) ->
+                Self::SetStickerSetThumbnail { $body ! (set_sticker_set_thumbnail
+                self(name : _, user_id : _, format : _)) } type SetStickerSetTitle = $ty
+                ! (SetStickerSetTitle); fn set_sticker_set_title < T0 : Into < String >,
+                T1 : Into < String > > (& self, name : T0, title : T1) ->
+                Self::SetStickerSetTitle { $body ! (set_sticker_set_title self(name : _,
+                title : _)) } type SetUserEmojiStatus = $ty ! (SetUserEmojiStatus); fn
+                set_user_emoji_status(& self, user_id : types::UserId) ->
+                Self::SetUserEmojiStatus { $body ! (set_user_emoji_status self(user_id :
+                _)) } type SetWebhook = $ty ! (SetWebhook); fn set_webhook(& self, url :
+                url::Url) -> Self::SetWebhook { $body ! (set_webhook self(url : _)) }
+                type StopMessageLiveLocation = $ty ! (StopMessageLiveLocation); fn
+                stop_message_live_location < T0 : Into < types::Recipient > > (& self,
+                chat_id : T0, message_id : types::MessageId) ->
+                Self::StopMessageLiveLocation { $body ! (stop_message_live_location
+                self(chat_id : _, message_id : _)) } type StopMessageLiveLocationInline =
+                $ty ! (StopMessageLiveLocationInline); fn
+                stop_message_live_location_inline < T0 : Into < String > > (& self,
+                inline_message_id : T0) -> Self::StopMessageLiveLocationInline { $body !
+                (stop_message_live_location_inline self(inline_message_id : _)) } type
+                StopPoll = $ty ! (StopPoll); fn stop_poll < T0 : Into < types::Recipient
+                > > (& self, chat_id : T0, message_id : types::MessageId) ->
+                Self::StopPoll { $body ! (stop_poll self(chat_id : _, message_id : _)) }
+                type TransferBusinessAccountStars = $ty ! (TransferBusinessAccountStars);
+                fn transfer_business_account_stars(& self, business_connection_id :
+                types::BusinessConnectionId, star_count : u32) ->
+                Self::TransferBusinessAccountStars { $body !
+                (transfer_business_account_stars self(business_connection_id : _,
+                star_count : _)) } type TransferGift = $ty ! (TransferGift); fn
+                transfer_gift < T0 : Into < types::ChatId > > (& self,
+                business_connection_id : types::BusinessConnectionId, owned_gift_id :
+                types::OwnedGiftId, new_owner_chat_id : T0) -> Self::TransferGift { $body
+                ! (transfer_gift self(business_connection_id : _, owned_gift_id : _,
+                new_owner_chat_id : _)) } type UnbanChatMember = $ty ! (UnbanChatMember);
+                fn unban_chat_member < T0 : Into < types::Recipient > > (& self, chat_id
+                : T0, user_id : types::UserId) -> Self::UnbanChatMember { $body !
+                (unban_chat_member self(chat_id : _, user_id : _)) } type
+                UnbanChatSenderChat = $ty ! (UnbanChatSenderChat); fn
+                unban_chat_sender_chat < T0 : Into < types::Recipient >, T1 : Into <
+                types::ChatId > > (& self, chat_id : T0, sender_chat_id : T1) ->
+                Self::UnbanChatSenderChat { $body ! (unban_chat_sender_chat self(chat_id
+                : _, sender_chat_id : _)) } type UnhideGeneralForumTopic = $ty !
+                (UnhideGeneralForumTopic); fn unhide_general_forum_topic < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) ->
+                Self::UnhideGeneralForumTopic { $body ! (unhide_general_forum_topic
+                self(chat_id : _)) } type UnpinAllChatMessages = $ty !
+                (UnpinAllChatMessages); fn unpin_all_chat_messages < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::UnpinAllChatMessages
+                { $body ! (unpin_all_chat_messages self(chat_id : _)) } type
+                UnpinAllForumTopicMessages = $ty ! (UnpinAllForumTopicMessages); fn
+                unpin_all_forum_topic_messages < T0 : Into < types::Recipient > > (&
+                self, chat_id : T0, message_thread_id : types::ThreadId) ->
+                Self::UnpinAllForumTopicMessages { $body !
+                (unpin_all_forum_topic_messages self(chat_id : _, message_thread_id : _))
+                } type UnpinAllGeneralForumTopicMessages = $ty !
+                (UnpinAllGeneralForumTopicMessages); fn
+                unpin_all_general_forum_topic_messages < T0 : Into < types::Recipient > >
+                (& self, chat_id : T0) -> Self::UnpinAllGeneralForumTopicMessages { $body
+                ! (unpin_all_general_forum_topic_messages self(chat_id : _)) } type
+                UnpinChatMessage = $ty ! (UnpinChatMessage); fn unpin_chat_message < T0 :
+                Into < types::Recipient > > (& self, chat_id : T0) ->
+                Self::UnpinChatMessage { $body ! (unpin_chat_message self(chat_id : _)) }
+                type UpgradeGift = $ty ! (UpgradeGift); fn upgrade_gift(& self,
+                business_connection_id : types::BusinessConnectionId, owned_gift_id :
+                types::OwnedGiftId) -> Self::UpgradeGift { $body ! (upgrade_gift
+                self(business_connection_id : _, owned_gift_id : _)) } type
+                UploadStickerFile = $ty ! (UploadStickerFile); fn upload_sticker_file(&
+                self, user_id : types::UserId, sticker : types::InputFile, sticker_format
+                : types::StickerFormat) -> Self::UploadStickerFile { $body !
+                (upload_sticker_file self(user_id : _, sticker : _, sticker_format : _))
+                } type VerifyChat = $ty ! (VerifyChat); fn verify_chat < T0 : Into <
+                types::Recipient > > (& self, chat_id : T0) -> Self::VerifyChat { $body !
+                (verify_chat self(chat_id : _)) } type VerifyUser = $ty ! (VerifyUser);
+                fn verify_user(& self, user_id : types::UserId) -> Self::VerifyUser {
+                $body ! (verify_user self(user_id : _)) }
+            };
+        }
+        include!(
+            concat!(env!("CARGO_MANIFEST_DIR"),
+            "/../teloxide-core/src/adaptors/cache_me.rs")
+        );
+    }
+    #[cfg(feature = "throttle")]
+    pub mod throttle {
+        /// `ThrottlingRequest` and `ThrottlingSend` structures
+        mod request;
+        /// Lock that allows requests to wait until they are allowed to be sent
+        mod request_lock;
+        /// `Settings` and `Limits` structures
+        mod settings;
+        /// "Worker" that checks the limits
+        mod worker;
+        use std::{future::Future, hash::{Hash, Hasher}};
+        use tokio::sync::{mpsc, oneshot::{self}};
+        use crate::{errors::AsResponseParameters, requests::Requester, types::*};
+        use self::{
+            request_lock::{channel, RequestLock},
+            worker::{worker, FreezeUntil, InfoMessage},
+        };
+        pub use request::{ThrottlingRequest, ThrottlingSend};
+        pub use settings::{Limits, Settings};
+        /// Automatic request limits respecting mechanism.
+        ///
+        /// Telegram has strict [limits], which, if exceeded will sooner or later cause
+        /// `RequestError::RetryAfter(_)` errors. These errors can cause users of your
+        /// bot to never receive responses from the bot or receive them in a wrong
+        /// order.
+        ///
+        /// This bot wrapper automatically checks for limits, suspending requests until
+        /// they could be sent without exceeding limits (request order in chats is not
+        /// changed).
+        ///
+        /// It's recommended to use this wrapper before other wrappers (i.e.:
+        /// `SomeWrapper<Throttle<Bot>>` not `Throttle<SomeWrapper<Bot>>`) because if
+        /// done otherwise inner wrappers may cause `Throttle` to miscalculate limits
+        /// usage.
+        ///
+        /// [limits]: https://core.telegram.org/bots/faq#my-bot-is-hitting-limits-how-do-i-avoid-this
+        ///
+        /// ## Examples
+        ///
+        /// ```no_run (throttle fails to spawn task without tokio runtime)
+        /// use teloxide_core::{adaptors::throttle::Limits, requests::RequesterExt, Bot};
+        ///
+        /// let bot = Bot::new("TOKEN")
+        ///     .throttle(Limits::default());
+        ///
+        /// /* send many requests here */
+        /// ```
+        ///
+        /// ## Note about send-by-@channelusername
+        ///
+        /// Telegram have limits on sending messages to _the same chat_. To check them
+        /// we store `chat_id`s of several last requests. _However_ there is no good way
+        /// to tell if given `ChatId::Id(x)` corresponds to the same chat as
+        /// `ChatId::ChannelUsername(u)`.
+        ///
+        /// Our current approach is to just give up and check `chat_id_a == chat_id_b`.
+        /// This may give incorrect results.
+        ///
+        /// As such, we encourage not to use `ChatId::ChannelUsername(u)` with this bot
+        /// wrapper.
+        #[derive(Clone, Debug)]
+        pub struct Throttle<B> {
+            bot: B,
+            queue: mpsc::Sender<(ChatIdHash, RequestLock)>,
+            info_tx: mpsc::Sender<InfoMessage>,
+        }
+        impl<B> Throttle<B> {
+            /// Creates new [`Throttle`] alongside with worker future.
+            ///
+            /// Note: [`Throttle`] will only send requests if returned worker is
+            /// polled/spawned/awaited.
+            pub fn new(bot: B, limits: Limits) -> (Self, impl Future<Output = ()>)
+            where
+                B: Requester + Clone,
+                B::Err: AsResponseParameters,
+            {
+                let settings = Settings {
+                    limits,
+                    ..<_>::default()
+                };
+                Self::with_settings(bot, settings)
+            }
+            /// Creates new [`Throttle`] alongside with worker future.
+            ///
+            /// Note: [`Throttle`] will only send requests if returned worker is
+            /// polled/spawned/awaited.
+            pub fn with_settings(
+                bot: B,
+                settings: Settings,
+            ) -> (Self, impl Future<Output = ()>)
+            where
+                B: Requester + Clone,
+                B::Err: AsResponseParameters,
+            {
+                let (tx, rx) = mpsc::channel(
+                    settings.limits.messages_per_sec_overall as usize,
+                );
+                let (info_tx, info_rx) = mpsc::channel(2);
+                let worker = worker(settings, rx, info_rx, bot.clone());
+                let this = Self { bot, queue: tx, info_tx };
+                (this, worker)
+            }
+            /// Creates new [`Throttle`] spawning the worker with `tokio::spawn`
+            ///
+            /// Note: it's recommended to use [`RequesterExt::throttle`] instead.
+            ///
+            /// [`RequesterExt::throttle`]: crate::requests::RequesterExt::throttle
+            pub fn new_spawn(bot: B, limits: Limits) -> Self
+            where
+                B: Requester + Clone + Send + Sync + 'static,
+                B::Err: AsResponseParameters,
+                B::GetChat: Send,
+            {
+                let (this, worker) = Self::new(bot, limits);
+                tokio::spawn(worker);
+                this
+            }
+            /// Creates new [`Throttle`] spawning the worker with `tokio::spawn`
+            pub fn spawn_with_settings(bot: B, settings: Settings) -> Self
+            where
+                B: Requester + Clone + Send + Sync + 'static,
+                B::Err: AsResponseParameters,
+                B::GetChat: Send,
+            {
+                let (this, worker) = Self::with_settings(bot, settings);
+                tokio::spawn(worker);
+                this
+            }
+            /// Allows to access inner bot
+            pub fn inner(&self) -> &B {
+                &self.bot
+            }
+            /// Unwraps inner bot
+            pub fn into_inner(self) -> B {
+                self.bot
+            }
+            /// Returns currently used [`Limits`].
+            pub async fn limits(&self) -> Limits {
+                const WORKER_DIED: &str = "worker died before last `Throttle` instance";
+                let (tx, rx) = oneshot::channel();
+                self.info_tx
+                    .send(InfoMessage::GetLimits {
+                        response: tx,
+                    })
+                    .await
+                    .expect(WORKER_DIED);
+                rx.await.expect(WORKER_DIED)
+            }
+            /// Sets new limits.
+            ///
+            /// Note: changes may not be applied immediately.
+            pub async fn set_limits(&self, new: Limits) {
+                let (tx, rx) = oneshot::channel();
+                self.info_tx
+                    .send(InfoMessage::SetLimits {
+                        new,
+                        response: tx,
+                    })
+                    .await
+                    .ok();
+                rx.await.ok();
+            }
+        }
+        /// An ID used in the worker.
+        ///
+        /// It is used instead of `ChatId` to make copying cheap even in case of
+        /// usernames. (It is just a hashed username.)
+        #[derive(Debug, Copy, Clone, Hash, Eq, PartialEq)]
+        enum ChatIdHash {
+            Id(ChatId),
+            ChannelUsernameHash(u64),
+        }
+        impl ChatIdHash {
+            fn is_channel_or_supergroup(&self) -> bool {
+                match self {
+                    &Self::Id(id) => id.is_channel_or_supergroup(),
+                    Self::ChannelUsernameHash(_) => true,
+                }
+            }
+        }
+        impl From<&ChatId> for ChatIdHash {
+            fn from(value: &ChatId) -> Self {
+                ChatIdHash::Id(*value)
+            }
+        }
+        impl From<&Recipient> for ChatIdHash {
+            fn from(value: &Recipient) -> Self {
+                match value {
+                    Recipient::Id(id) => ChatIdHash::Id(*id),
+                    Recipient::ChannelUsername(username) => {
+                        let mut hasher = std::collections::hash_map::DefaultHasher::new();
+                        username.hash(&mut hasher);
+                        let hash = hasher.finish();
+                        ChatIdHash::ChannelUsernameHash(hash)
+                    }
+                }
+            }
+        }
+        use std::sync::Arc;
+        use crate::{types, game_score, requests::HasPayload};
+        macro_rules! f {
+            ($m:ident $this:ident ($($arg:ident : $T:ty),*)) => {
+                ThrottlingRequest { request : Arc::new($this .inner().$m ($($arg),*)),
+                chat_id : | p | (& p.payload_ref().chat_id).into(), worker : $this .queue
+                .clone(), }
+            };
+        }
+        impl<B: Requester> Requester for Throttle<B>
+        where
+            B::CopyMessage: Clone + Send + Sync + 'static,
+            B::CopyMessages: Clone + Send + Sync + 'static,
+            B::ForwardMessage: Clone + Send + Sync + 'static,
+            B::ForwardMessages: Clone + Send + Sync + 'static,
+            B::SendAnimation: Clone + Send + Sync + 'static,
+            B::SendAudio: Clone + Send + Sync + 'static,
+            B::SendChecklist: Clone + Send + Sync + 'static,
+            B::SendContact: Clone + Send + Sync + 'static,
+            B::SendDice: Clone + Send + Sync + 'static,
+            B::SendDocument: Clone + Send + Sync + 'static,
+            B::SendGame: Clone + Send + Sync + 'static,
+            B::SendInvoice: Clone + Send + Sync + 'static,
+            B::SendLivePhoto: Clone + Send + Sync + 'static,
+            B::SendLocation: Clone + Send + Sync + 'static,
+            B::SendMediaGroup: Clone + Send + Sync + 'static,
+            B::SendMessage: Clone + Send + Sync + 'static,
+            B::SendPaidMedia: Clone + Send + Sync + 'static,
+            B::SendPhoto: Clone + Send + Sync + 'static,
+            B::SendPoll: Clone + Send + Sync + 'static,
+            B::SendRichMessage: Clone + Send + Sync + 'static,
+            B::SendSharedWidget: Clone + Send + Sync + 'static,
+            B::SendSticker: Clone + Send + Sync + 'static,
+            B::SendVenue: Clone + Send + Sync + 'static,
+            B::SendVideo: Clone + Send + Sync + 'static,
+            B::SendVideoNote: Clone + Send + Sync + 'static,
+            B::SendVoice: Clone + Send + Sync + 'static,
+            B::SendWidget: Clone + Send + Sync + 'static,
+        {
+            type Err = B::Err;
+            type AddStickerToSet = B::AddStickerToSet;
+            fn add_sticker_to_set<T0: Into<String>>(
+                &self,
+                user_id: types::UserId,
+                name: T0,
+                sticker: types::InputSticker,
+            ) -> Self::AddStickerToSet {
+                Requester::add_sticker_to_set(self.inner(), user_id, name, sticker)
+            }
+            type AnswerCallbackQuery = B::AnswerCallbackQuery;
+            fn answer_callback_query(
+                &self,
+                callback_query_id: types::CallbackQueryId,
+            ) -> Self::AnswerCallbackQuery {
+                Requester::answer_callback_query(self.inner(), callback_query_id)
+            }
+            type AnswerChatJoinRequestQuery = B::AnswerChatJoinRequestQuery;
+            fn answer_chat_join_request_query<T0: Into<String>, T1: Into<String>>(
+                &self,
+                chat_join_request_query_id: T0,
+                result: T1,
+            ) -> Self::AnswerChatJoinRequestQuery {
+                Requester::answer_chat_join_request_query(
+                    self.inner(),
+                    chat_join_request_query_id,
+                    result,
+                )
+            }
+            type AnswerGuestQuery = B::AnswerGuestQuery;
+            fn answer_guest_query<T0: Into<String>>(
+                &self,
+                guest_query_id: T0,
+                result: types::InlineQueryResult,
+            ) -> Self::AnswerGuestQuery {
+                Requester::answer_guest_query(self.inner(), guest_query_id, result)
+            }
+            type AnswerInlineQuery = B::AnswerInlineQuery;
+            fn answer_inline_query<T0: IntoIterator<Item = types::InlineQueryResult>>(
+                &self,
+                inline_query_id: types::InlineQueryId,
+                results: T0,
+            ) -> Self::AnswerInlineQuery {
+                Requester::answer_inline_query(self.inner(), inline_query_id, results)
+            }
+            type AnswerPreCheckoutQuery = B::AnswerPreCheckoutQuery;
+            fn answer_pre_checkout_query(
+                &self,
+                pre_checkout_query_id: types::PreCheckoutQueryId,
+                ok: bool,
+            ) -> Self::AnswerPreCheckoutQuery {
+                Requester::answer_pre_checkout_query(
+                    self.inner(),
+                    pre_checkout_query_id,
+                    ok,
+                )
+            }
+            type AnswerShippingQuery = B::AnswerShippingQuery;
+            fn answer_shipping_query(
+                &self,
+                shipping_query_id: types::ShippingQueryId,
+                ok: bool,
+            ) -> Self::AnswerShippingQuery {
+                Requester::answer_shipping_query(self.inner(), shipping_query_id, ok)
+            }
+            type AnswerWebAppQuery = B::AnswerWebAppQuery;
+            fn answer_web_app_query<T0: Into<String>>(
+                &self,
+                web_app_query_id: T0,
+                result: types::InlineQueryResult,
+            ) -> Self::AnswerWebAppQuery {
+                Requester::answer_web_app_query(self.inner(), web_app_query_id, result)
+            }
+            type AnswerWidgetQuery = B::AnswerWidgetQuery;
+            fn answer_widget_query<T0: Into<String>>(
+                &self,
+                widget_query_id: T0,
+            ) -> Self::AnswerWidgetQuery {
+                Requester::answer_widget_query(self.inner(), widget_query_id)
+            }
+            type ApproveChatJoinRequest = B::ApproveChatJoinRequest;
+            fn approve_chat_join_request<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::ApproveChatJoinRequest {
+                Requester::approve_chat_join_request(self.inner(), chat_id, user_id)
+            }
+            type ApproveSuggestedPost = B::ApproveSuggestedPost;
+            fn approve_suggested_post<T0: Into<types::ChatId>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::ApproveSuggestedPost {
+                Requester::approve_suggested_post(self.inner(), chat_id, message_id)
+            }
+            type BanChatMember = B::BanChatMember;
+            fn ban_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::BanChatMember {
+                Requester::ban_chat_member(self.inner(), chat_id, user_id)
+            }
+            type KickChatMember = B::KickChatMember;
+            fn kick_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::KickChatMember {
+                Requester::kick_chat_member(self.inner(), chat_id, user_id)
+            }
+            type BanChatSenderChat = B::BanChatSenderChat;
+            fn ban_chat_sender_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
+                &self,
+                chat_id: T0,
+                sender_chat_id: T1,
+            ) -> Self::BanChatSenderChat {
+                Requester::ban_chat_sender_chat(self.inner(), chat_id, sender_chat_id)
+            }
+            type Close = B::Close;
+            fn close(&self) -> Self::Close {
+                Requester::close(self.inner())
+            }
+            type CloseForumTopic = B::CloseForumTopic;
+            fn close_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_thread_id: types::ThreadId,
+            ) -> Self::CloseForumTopic {
+                Requester::close_forum_topic(self.inner(), chat_id, message_thread_id)
+            }
+            type CloseGeneralForumTopic = B::CloseGeneralForumTopic;
+            fn close_general_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::CloseGeneralForumTopic {
+                Requester::close_general_forum_topic(self.inner(), chat_id)
+            }
+            type ConvertGiftToStars = B::ConvertGiftToStars;
+            fn convert_gift_to_stars(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                owned_gift_id: types::OwnedGiftId,
+            ) -> Self::ConvertGiftToStars {
+                Requester::convert_gift_to_stars(
+                    self.inner(),
+                    business_connection_id,
+                    owned_gift_id,
+                )
+            }
+            type CopyMessage = ThrottlingRequest<B::CopyMessage>;
+            fn copy_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                from_chat_id: T1,
+                message_id: types::MessageId,
+            ) -> Self::CopyMessage {
+                f!(copy_message self(chat_id : _, from_chat_id : _, message_id : _))
+            }
+            type CopyMessages = ThrottlingRequest<B::CopyMessages>;
+            fn copy_messages<
+                T0: Into<types::Recipient>,
+                T1: Into<types::Recipient>,
+                T2: IntoIterator<Item = types::MessageId>,
+            >(
+                &self,
+                chat_id: T0,
+                from_chat_id: T1,
+                message_ids: T2,
+            ) -> Self::CopyMessages {
+                f!(copy_messages self(chat_id : _, from_chat_id : _, message_ids : _))
+            }
+            type CreateChatInviteLink = B::CreateChatInviteLink;
+            fn create_chat_invite_link<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::CreateChatInviteLink {
+                Requester::create_chat_invite_link(self.inner(), chat_id)
+            }
+            type CreateChatSubscriptionInviteLink = B::CreateChatSubscriptionInviteLink;
+            fn create_chat_subscription_invite_link<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                subscription_period: impl Into<types::Seconds>,
+                subscription_price: u32,
+            ) -> Self::CreateChatSubscriptionInviteLink {
+                Requester::create_chat_subscription_invite_link(
+                    self.inner(),
+                    chat_id,
+                    subscription_period,
+                    subscription_price,
+                )
+            }
+            type CreateForumTopic = B::CreateForumTopic;
+            fn create_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                name: T1,
+            ) -> Self::CreateForumTopic {
+                Requester::create_forum_topic(self.inner(), chat_id, name)
+            }
+            type CreateInvoiceLink = B::CreateInvoiceLink;
+            fn create_invoice_link<
+                T0: Into<String>,
+                T1: Into<String>,
+                T2: Into<String>,
+                T3: Into<String>,
+                T4: IntoIterator<Item = types::LabeledPrice>,
+            >(
+                &self,
+                title: T0,
+                description: T1,
+                payload: T2,
+                currency: T3,
+                prices: T4,
+            ) -> Self::CreateInvoiceLink {
+                Requester::create_invoice_link(
+                    self.inner(),
+                    title,
+                    description,
+                    payload,
+                    currency,
+                    prices,
+                )
+            }
+            type CreateNewStickerSet = B::CreateNewStickerSet;
+            fn create_new_sticker_set<
+                T0: Into<String>,
+                T1: Into<String>,
+                T2: IntoIterator<Item = types::InputSticker>,
+            >(
+                &self,
+                user_id: types::UserId,
+                name: T0,
+                title: T1,
+                stickers: T2,
+            ) -> Self::CreateNewStickerSet {
+                Requester::create_new_sticker_set(
+                    self.inner(),
+                    user_id,
+                    name,
+                    title,
+                    stickers,
+                )
+            }
+            type DeclineChatJoinRequest = B::DeclineChatJoinRequest;
+            fn decline_chat_join_request<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::DeclineChatJoinRequest {
+                Requester::decline_chat_join_request(self.inner(), chat_id, user_id)
+            }
+            type DeclineSuggestedPost = B::DeclineSuggestedPost;
+            fn decline_suggested_post<T0: Into<types::ChatId>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::DeclineSuggestedPost {
+                Requester::decline_suggested_post(self.inner(), chat_id, message_id)
+            }
+            type DeleteAllMessageReactions = B::DeleteAllMessageReactions;
+            fn delete_all_message_reactions<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::DeleteAllMessageReactions {
+                Requester::delete_all_message_reactions(self.inner(), chat_id, user_id)
+            }
+            type DeleteAllMessageReactionsChat = B::DeleteAllMessageReactionsChat;
+            fn delete_all_message_reactions_chat<
+                T0: Into<types::Recipient>,
+                T1: Into<types::ChatId>,
+            >(
+                &self,
+                chat_id: T0,
+                actor_chat_id: T1,
+            ) -> Self::DeleteAllMessageReactionsChat {
+                Requester::delete_all_message_reactions_chat(
+                    self.inner(),
+                    chat_id,
+                    actor_chat_id,
+                )
+            }
+            type DeleteBusinessAccountGift = B::DeleteBusinessAccountGift;
+            fn delete_business_account_gift(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                owned_gift_id: types::OwnedGiftId,
+            ) -> Self::DeleteBusinessAccountGift {
+                Requester::delete_business_account_gift(
+                    self.inner(),
+                    business_connection_id,
+                    owned_gift_id,
+                )
+            }
+            type DeleteBusinessMessages = B::DeleteBusinessMessages;
+            fn delete_business_messages<T0: IntoIterator<Item = types::MessageId>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                message_ids: T0,
+            ) -> Self::DeleteBusinessMessages {
+                Requester::delete_business_messages(
+                    self.inner(),
+                    business_connection_id,
+                    message_ids,
+                )
+            }
+            type DeleteChatPhoto = B::DeleteChatPhoto;
+            fn delete_chat_photo<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::DeleteChatPhoto {
+                Requester::delete_chat_photo(self.inner(), chat_id)
+            }
+            type DeleteChatStickerSet = B::DeleteChatStickerSet;
+            fn delete_chat_sticker_set<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::DeleteChatStickerSet {
+                Requester::delete_chat_sticker_set(self.inner(), chat_id)
+            }
+            type DeleteEphemeralMessage = B::DeleteEphemeralMessage;
+            fn delete_ephemeral_message<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+            ) -> Self::DeleteEphemeralMessage {
+                Requester::delete_ephemeral_message(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                )
+            }
+            type DeleteForumTopic = B::DeleteForumTopic;
+            fn delete_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_thread_id: types::ThreadId,
+            ) -> Self::DeleteForumTopic {
+                Requester::delete_forum_topic(self.inner(), chat_id, message_thread_id)
+            }
+            type DeleteMessage = B::DeleteMessage;
+            fn delete_message<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::DeleteMessage {
+                Requester::delete_message(self.inner(), chat_id, message_id)
+            }
+            type DeleteMessageReaction = B::DeleteMessageReaction;
+            fn delete_message_reaction<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                user_id: types::UserId,
+            ) -> Self::DeleteMessageReaction {
+                Requester::delete_message_reaction(
+                    self.inner(),
+                    chat_id,
+                    message_id,
+                    user_id,
+                )
+            }
+            type DeleteMessageReactionChat = B::DeleteMessageReactionChat;
+            fn delete_message_reaction_chat<
+                T0: Into<types::Recipient>,
+                T1: Into<types::ChatId>,
+            >(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                actor_chat_id: T1,
+            ) -> Self::DeleteMessageReactionChat {
+                Requester::delete_message_reaction_chat(
+                    self.inner(),
+                    chat_id,
+                    message_id,
+                    actor_chat_id,
+                )
+            }
+            type DeleteMessages = B::DeleteMessages;
+            fn delete_messages<
+                T0: Into<types::Recipient>,
+                T1: IntoIterator<Item = types::MessageId>,
+            >(&self, chat_id: T0, message_ids: T1) -> Self::DeleteMessages {
+                Requester::delete_messages(self.inner(), chat_id, message_ids)
+            }
+            type DeleteMyCommands = B::DeleteMyCommands;
+            fn delete_my_commands(&self) -> Self::DeleteMyCommands {
+                Requester::delete_my_commands(self.inner())
+            }
+            type DeleteStickerFromSet = B::DeleteStickerFromSet;
+            fn delete_sticker_from_set<T0: Into<String>>(
+                &self,
+                sticker: T0,
+            ) -> Self::DeleteStickerFromSet {
+                Requester::delete_sticker_from_set(self.inner(), sticker)
+            }
+            type DeleteStickerSet = B::DeleteStickerSet;
+            fn delete_sticker_set<T0: Into<String>>(
+                &self,
+                name: T0,
+            ) -> Self::DeleteStickerSet {
+                Requester::delete_sticker_set(self.inner(), name)
+            }
+            type DeleteStory = B::DeleteStory;
+            fn delete_story(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                story_id: types::StoryId,
+            ) -> Self::DeleteStory {
+                Requester::delete_story(self.inner(), business_connection_id, story_id)
+            }
+            type DeleteWebhook = B::DeleteWebhook;
+            fn delete_webhook(&self) -> Self::DeleteWebhook {
+                Requester::delete_webhook(self.inner())
+            }
+            type EditChatInviteLink = B::EditChatInviteLink;
+            fn edit_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                invite_link: T1,
+            ) -> Self::EditChatInviteLink {
+                Requester::edit_chat_invite_link(self.inner(), chat_id, invite_link)
+            }
+            type EditChatSubscriptionInviteLink = B::EditChatSubscriptionInviteLink;
+            fn edit_chat_subscription_invite_link<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+            >(
+                &self,
+                chat_id: T0,
+                invite_link: T1,
+            ) -> Self::EditChatSubscriptionInviteLink {
+                Requester::edit_chat_subscription_invite_link(
+                    self.inner(),
+                    chat_id,
+                    invite_link,
+                )
+            }
+            type EditEphemeralMessageCaption = B::EditEphemeralMessageCaption;
+            fn edit_ephemeral_message_caption<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+            ) -> Self::EditEphemeralMessageCaption {
+                Requester::edit_ephemeral_message_caption(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                )
+            }
+            type EditEphemeralMessageMedia = B::EditEphemeralMessageMedia;
+            fn edit_ephemeral_message_media<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+                media: types::InputMedia,
+            ) -> Self::EditEphemeralMessageMedia {
+                Requester::edit_ephemeral_message_media(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                    media,
+                )
+            }
+            type EditEphemeralMessageReplyMarkup = B::EditEphemeralMessageReplyMarkup;
+            fn edit_ephemeral_message_reply_markup<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+            ) -> Self::EditEphemeralMessageReplyMarkup {
+                Requester::edit_ephemeral_message_reply_markup(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                )
+            }
+            type EditEphemeralMessageText = B::EditEphemeralMessageText;
+            fn edit_ephemeral_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+                text: T1,
+            ) -> Self::EditEphemeralMessageText {
+                Requester::edit_ephemeral_message_text(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                    text,
+                )
+            }
+            type EditEphemeralMessageTextRich = B::EditEphemeralMessageTextRich;
+            fn edit_ephemeral_message_text_rich<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                receiver_user_id: types::UserId,
+                ephemeral_message_id: i64,
+                rich_message: types::InputRichMessage,
+            ) -> Self::EditEphemeralMessageTextRich {
+                Requester::edit_ephemeral_message_text_rich(
+                    self.inner(),
+                    chat_id,
+                    receiver_user_id,
+                    ephemeral_message_id,
+                    rich_message,
+                )
+            }
+            type EditForumTopic = B::EditForumTopic;
+            fn edit_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_thread_id: types::ThreadId,
+            ) -> Self::EditForumTopic {
+                Requester::edit_forum_topic(self.inner(), chat_id, message_thread_id)
+            }
+            type EditGeneralForumTopic = B::EditGeneralForumTopic;
+            fn edit_general_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                name: T1,
+            ) -> Self::EditGeneralForumTopic {
+                Requester::edit_general_forum_topic(self.inner(), chat_id, name)
+            }
+            type EditMessageCaption = B::EditMessageCaption;
+            fn edit_message_caption<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::EditMessageCaption {
+                Requester::edit_message_caption(self.inner(), chat_id, message_id)
+            }
+            type EditMessageCaptionInline = B::EditMessageCaptionInline;
+            fn edit_message_caption_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+            ) -> Self::EditMessageCaptionInline {
+                Requester::edit_message_caption_inline(self.inner(), inline_message_id)
+            }
+            type EditMessageChecklist = B::EditMessageChecklist;
+            fn edit_message_checklist<T0: Into<types::Recipient>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                chat_id: T0,
+                message_id: types::MessageId,
+                checklist: types::InputChecklist,
+            ) -> Self::EditMessageChecklist {
+                Requester::edit_message_checklist(
+                    self.inner(),
+                    business_connection_id,
+                    chat_id,
+                    message_id,
+                    checklist,
+                )
+            }
+            type EditMessageLiveLocation = B::EditMessageLiveLocation;
+            fn edit_message_live_location<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                latitude: f64,
+                longitude: f64,
+            ) -> Self::EditMessageLiveLocation {
+                Requester::edit_message_live_location(
+                    self.inner(),
+                    chat_id,
+                    message_id,
+                    latitude,
+                    longitude,
+                )
+            }
+            type EditMessageLiveLocationInline = B::EditMessageLiveLocationInline;
+            fn edit_message_live_location_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+                latitude: f64,
+                longitude: f64,
+            ) -> Self::EditMessageLiveLocationInline {
+                Requester::edit_message_live_location_inline(
+                    self.inner(),
+                    inline_message_id,
+                    latitude,
+                    longitude,
+                )
+            }
+            type EditMessageMedia = B::EditMessageMedia;
+            fn edit_message_media<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                media: types::InputMedia,
+            ) -> Self::EditMessageMedia {
+                Requester::edit_message_media(self.inner(), chat_id, message_id, media)
+            }
+            type EditMessageMediaInline = B::EditMessageMediaInline;
+            fn edit_message_media_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+                media: types::InputMedia,
+            ) -> Self::EditMessageMediaInline {
+                Requester::edit_message_media_inline(
+                    self.inner(),
+                    inline_message_id,
+                    media,
+                )
+            }
+            type EditMessageReplyMarkup = B::EditMessageReplyMarkup;
+            fn edit_message_reply_markup<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::EditMessageReplyMarkup {
+                Requester::edit_message_reply_markup(self.inner(), chat_id, message_id)
+            }
+            type EditMessageReplyMarkupInline = B::EditMessageReplyMarkupInline;
+            fn edit_message_reply_markup_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+            ) -> Self::EditMessageReplyMarkupInline {
+                Requester::edit_message_reply_markup_inline(
+                    self.inner(),
+                    inline_message_id,
+                )
+            }
+            type EditMessageText = B::EditMessageText;
+            fn edit_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                text: T1,
+            ) -> Self::EditMessageText {
+                Requester::edit_message_text(self.inner(), chat_id, message_id, text)
+            }
+            type EditMessageTextRich = B::EditMessageTextRich;
+            fn edit_message_text_rich<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+                rich_message: types::InputRichMessage,
+            ) -> Self::EditMessageTextRich {
+                Requester::edit_message_text_rich(
+                    self.inner(),
+                    chat_id,
+                    message_id,
+                    rich_message,
+                )
+            }
+            type EditMessageTextInline = B::EditMessageTextInline;
+            fn edit_message_text_inline<T0: Into<String>, T1: Into<String>>(
+                &self,
+                inline_message_id: T0,
+                text: T1,
+            ) -> Self::EditMessageTextInline {
+                Requester::edit_message_text_inline(
+                    self.inner(),
+                    inline_message_id,
+                    text,
+                )
+            }
+            type EditMessageTextInlineRich = B::EditMessageTextInlineRich;
+            fn edit_message_text_inline_rich<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+                rich_message: types::InputRichMessage,
+            ) -> Self::EditMessageTextInlineRich {
+                Requester::edit_message_text_inline_rich(
+                    self.inner(),
+                    inline_message_id,
+                    rich_message,
+                )
+            }
+            type EditMessageWidgetData = B::EditMessageWidgetData;
+            fn edit_message_widget_data<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::EditMessageWidgetData {
+                Requester::edit_message_widget_data(self.inner(), chat_id, message_id)
+            }
+            type EditMessageWidgetDataInline = B::EditMessageWidgetDataInline;
+            fn edit_message_widget_data_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+            ) -> Self::EditMessageWidgetDataInline {
+                Requester::edit_message_widget_data_inline(
+                    self.inner(),
+                    inline_message_id,
+                )
+            }
+            type EditSharedWidgetData = B::EditSharedWidgetData;
+            fn edit_shared_widget_data<T0: Into<String>, T1: Into<String>>(
+                &self,
+                widget_id: T0,
+                public_data: T1,
+            ) -> Self::EditSharedWidgetData {
+                Requester::edit_shared_widget_data(self.inner(), widget_id, public_data)
+            }
+            type EditStory = B::EditStory;
+            fn edit_story(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                story_id: types::StoryId,
+                content: types::InputStoryContent,
+            ) -> Self::EditStory {
+                Requester::edit_story(
+                    self.inner(),
+                    business_connection_id,
+                    story_id,
+                    content,
+                )
+            }
+            type EditUserStarSubscription = B::EditUserStarSubscription;
+            fn edit_user_star_subscription(
+                &self,
+                user_id: types::UserId,
+                telegram_payment_charge_id: types::TelegramTransactionId,
+                is_canceled: bool,
+            ) -> Self::EditUserStarSubscription {
+                Requester::edit_user_star_subscription(
+                    self.inner(),
+                    user_id,
+                    telegram_payment_charge_id,
+                    is_canceled,
+                )
+            }
+            type ExportChatInviteLink = B::ExportChatInviteLink;
+            fn export_chat_invite_link<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::ExportChatInviteLink {
+                Requester::export_chat_invite_link(self.inner(), chat_id)
+            }
+            type ForwardMessage = ThrottlingRequest<B::ForwardMessage>;
+            fn forward_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                from_chat_id: T1,
+                message_id: types::MessageId,
+            ) -> Self::ForwardMessage {
+                f!(forward_message self(chat_id : _, from_chat_id : _, message_id : _))
+            }
+            type ForwardMessages = ThrottlingRequest<B::ForwardMessages>;
+            fn forward_messages<
+                T0: Into<types::Recipient>,
+                T1: Into<types::Recipient>,
+                T2: IntoIterator<Item = types::MessageId>,
+            >(
+                &self,
+                chat_id: T0,
+                from_chat_id: T1,
+                message_ids: T2,
+            ) -> Self::ForwardMessages {
+                f!(forward_messages self(chat_id : _, from_chat_id : _, message_ids : _))
+            }
+            type GetAvailableGifts = B::GetAvailableGifts;
+            fn get_available_gifts(&self) -> Self::GetAvailableGifts {
+                Requester::get_available_gifts(self.inner())
+            }
+            type GetBusinessAccountGifts = B::GetBusinessAccountGifts;
+            fn get_business_account_gifts(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::GetBusinessAccountGifts {
+                Requester::get_business_account_gifts(
+                    self.inner(),
+                    business_connection_id,
+                )
+            }
+            type GetBusinessAccountStarBalance = B::GetBusinessAccountStarBalance;
+            fn get_business_account_star_balance(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::GetBusinessAccountStarBalance {
+                Requester::get_business_account_star_balance(
+                    self.inner(),
+                    business_connection_id,
+                )
+            }
+            type GetBusinessConnection = B::GetBusinessConnection;
+            fn get_business_connection(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::GetBusinessConnection {
+                Requester::get_business_connection(self.inner(), business_connection_id)
+            }
+            type GetChat = B::GetChat;
+            fn get_chat<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::GetChat {
+                Requester::get_chat(self.inner(), chat_id)
+            }
+            type GetChatAdministrators = B::GetChatAdministrators;
+            fn get_chat_administrators<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::GetChatAdministrators {
+                Requester::get_chat_administrators(self.inner(), chat_id)
+            }
+            type GetChatGifts = B::GetChatGifts;
+            fn get_chat_gifts<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::GetChatGifts {
+                Requester::get_chat_gifts(self.inner(), chat_id)
+            }
+            type GetChatMember = B::GetChatMember;
+            fn get_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::GetChatMember {
+                Requester::get_chat_member(self.inner(), chat_id, user_id)
+            }
+            type GetChatMemberCount = B::GetChatMemberCount;
+            fn get_chat_member_count<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::GetChatMemberCount {
+                Requester::get_chat_member_count(self.inner(), chat_id)
+            }
+            type GetChatMembersCount = B::GetChatMembersCount;
+            fn get_chat_members_count<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::GetChatMembersCount {
+                Requester::get_chat_members_count(self.inner(), chat_id)
+            }
+            type GetChatMenuButton = B::GetChatMenuButton;
+            fn get_chat_menu_button(&self) -> Self::GetChatMenuButton {
+                Requester::get_chat_menu_button(self.inner())
+            }
+            type GetChatShareThemeBackdrops = B::GetChatShareThemeBackdrops;
+            fn get_chat_share_theme_backdrops(
+                &self,
+            ) -> Self::GetChatShareThemeBackdrops {
+                Requester::get_chat_share_theme_backdrops(self.inner())
+            }
+            type GetCustomEmojiStickers = B::GetCustomEmojiStickers;
+            fn get_custom_emoji_stickers<T0: IntoIterator<Item = types::CustomEmojiId>>(
+                &self,
+                custom_emoji_ids: T0,
+            ) -> Self::GetCustomEmojiStickers {
+                Requester::get_custom_emoji_stickers(self.inner(), custom_emoji_ids)
+            }
+            type GetFile = B::GetFile;
+            fn get_file(&self, file_id: types::FileId) -> Self::GetFile {
+                Requester::get_file(self.inner(), file_id)
+            }
+            type GetForumTopicIconStickers = B::GetForumTopicIconStickers;
+            fn get_forum_topic_icon_stickers(&self) -> Self::GetForumTopicIconStickers {
+                Requester::get_forum_topic_icon_stickers(self.inner())
+            }
+            type GetGameHighScores = B::GetGameHighScores;
+            fn get_game_high_scores<T0: Into<types::TargetMessage>>(
+                &self,
+                user_id: types::UserId,
+                target: T0,
+            ) -> Self::GetGameHighScores {
+                Requester::get_game_high_scores(self.inner(), user_id, target)
+            }
+            type GetManagedBotAccessSettings = B::GetManagedBotAccessSettings;
+            fn get_managed_bot_access_settings(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::GetManagedBotAccessSettings {
+                Requester::get_managed_bot_access_settings(self.inner(), user_id)
+            }
+            type GetManagedBotToken = B::GetManagedBotToken;
+            fn get_managed_bot_token(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::GetManagedBotToken {
+                Requester::get_managed_bot_token(self.inner(), user_id)
+            }
+            type GetMe = B::GetMe;
+            fn get_me(&self) -> Self::GetMe {
+                Requester::get_me(self.inner())
+            }
+            type GetMyCommands = B::GetMyCommands;
+            fn get_my_commands(&self) -> Self::GetMyCommands {
+                Requester::get_my_commands(self.inner())
+            }
+            type GetMyDefaultAdministratorRights = B::GetMyDefaultAdministratorRights;
+            fn get_my_default_administrator_rights(
+                &self,
+            ) -> Self::GetMyDefaultAdministratorRights {
+                Requester::get_my_default_administrator_rights(self.inner())
+            }
+            type GetMyDescription = B::GetMyDescription;
+            fn get_my_description(&self) -> Self::GetMyDescription {
+                Requester::get_my_description(self.inner())
+            }
+            type GetMyName = B::GetMyName;
+            fn get_my_name(&self) -> Self::GetMyName {
+                Requester::get_my_name(self.inner())
+            }
+            type GetMyShortDescription = B::GetMyShortDescription;
+            fn get_my_short_description(&self) -> Self::GetMyShortDescription {
+                Requester::get_my_short_description(self.inner())
+            }
+            type GetMyStarBalance = B::GetMyStarBalance;
+            fn get_my_star_balance(&self) -> Self::GetMyStarBalance {
+                Requester::get_my_star_balance(self.inner())
+            }
+            type GetStarTransactions = B::GetStarTransactions;
+            fn get_star_transactions(&self) -> Self::GetStarTransactions {
+                Requester::get_star_transactions(self.inner())
+            }
+            type GetStickerSet = B::GetStickerSet;
+            fn get_sticker_set<T0: Into<String>>(
+                &self,
+                name: T0,
+            ) -> Self::GetStickerSet {
+                Requester::get_sticker_set(self.inner(), name)
+            }
+            type GetUniqueGift = B::GetUniqueGift;
+            fn get_unique_gift<T0: Into<String>>(
+                &self,
+                name: T0,
+            ) -> Self::GetUniqueGift {
+                Requester::get_unique_gift(self.inner(), name)
+            }
+            type GetUpdates = B::GetUpdates;
+            fn get_updates(&self) -> Self::GetUpdates {
+                Requester::get_updates(self.inner())
+            }
+            type GetUserChatBoosts = B::GetUserChatBoosts;
+            fn get_user_chat_boosts<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::GetUserChatBoosts {
+                Requester::get_user_chat_boosts(self.inner(), chat_id, user_id)
+            }
+            type GetUserGifts = B::GetUserGifts;
+            fn get_user_gifts(&self, user_id: types::UserId) -> Self::GetUserGifts {
+                Requester::get_user_gifts(self.inner(), user_id)
+            }
+            type GetUserPersonalChatMessages = B::GetUserPersonalChatMessages;
+            fn get_user_personal_chat_messages(
+                &self,
+                user_id: types::UserId,
+                limit: u8,
+            ) -> Self::GetUserPersonalChatMessages {
+                Requester::get_user_personal_chat_messages(self.inner(), user_id, limit)
+            }
+            type GetUserProfileAudios = B::GetUserProfileAudios;
+            fn get_user_profile_audios(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::GetUserProfileAudios {
+                Requester::get_user_profile_audios(self.inner(), user_id)
+            }
+            type GetUserProfilePhotos = B::GetUserProfilePhotos;
+            fn get_user_profile_photos(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::GetUserProfilePhotos {
+                Requester::get_user_profile_photos(self.inner(), user_id)
+            }
+            type GetWebhookInfo = B::GetWebhookInfo;
+            fn get_webhook_info(&self) -> Self::GetWebhookInfo {
+                Requester::get_webhook_info(self.inner())
+            }
+            type GiftPremiumSubscription = B::GiftPremiumSubscription;
+            fn gift_premium_subscription(
+                &self,
+                user_id: types::UserId,
+                month_count: u8,
+                star_count: u32,
+            ) -> Self::GiftPremiumSubscription {
+                Requester::gift_premium_subscription(
+                    self.inner(),
+                    user_id,
+                    month_count,
+                    star_count,
+                )
+            }
+            type HideGeneralForumTopic = B::HideGeneralForumTopic;
+            fn hide_general_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::HideGeneralForumTopic {
+                Requester::hide_general_forum_topic(self.inner(), chat_id)
+            }
+            type LeaveChat = B::LeaveChat;
+            fn leave_chat<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::LeaveChat {
+                Requester::leave_chat(self.inner(), chat_id)
+            }
+            type LogOut = B::LogOut;
+            fn log_out(&self) -> Self::LogOut {
+                Requester::log_out(self.inner())
+            }
+            type PinChatMessage = B::PinChatMessage;
+            fn pin_chat_message<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::PinChatMessage {
+                Requester::pin_chat_message(self.inner(), chat_id, message_id)
+            }
+            type PostStory = B::PostStory;
+            fn post_story(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                content: types::InputStoryContent,
+                active_period: impl Into<types::Seconds>,
+            ) -> Self::PostStory {
+                Requester::post_story(
+                    self.inner(),
+                    business_connection_id,
+                    content,
+                    active_period,
+                )
+            }
+            type PromoteChatMember = B::PromoteChatMember;
+            fn promote_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::PromoteChatMember {
+                Requester::promote_chat_member(self.inner(), chat_id, user_id)
+            }
+            type ReadBusinessMessage = B::ReadBusinessMessage;
+            fn read_business_message<T0: Into<types::ChatId>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::ReadBusinessMessage {
+                Requester::read_business_message(
+                    self.inner(),
+                    business_connection_id,
+                    chat_id,
+                    message_id,
+                )
+            }
+            type RefundStarPayment = B::RefundStarPayment;
+            fn refund_star_payment(
+                &self,
+                user_id: types::UserId,
+                telegram_payment_charge_id: types::TelegramTransactionId,
+            ) -> Self::RefundStarPayment {
+                Requester::refund_star_payment(
+                    self.inner(),
+                    user_id,
+                    telegram_payment_charge_id,
+                )
+            }
+            type RemoveBusinessAccountProfilePhoto = B::RemoveBusinessAccountProfilePhoto;
+            fn remove_business_account_profile_photo(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::RemoveBusinessAccountProfilePhoto {
+                Requester::remove_business_account_profile_photo(
+                    self.inner(),
+                    business_connection_id,
+                )
+            }
+            type RemoveChatVerification = B::RemoveChatVerification;
+            fn remove_chat_verification<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::RemoveChatVerification {
+                Requester::remove_chat_verification(self.inner(), chat_id)
+            }
+            type RemoveMyProfilePhoto = B::RemoveMyProfilePhoto;
+            fn remove_my_profile_photo(&self) -> Self::RemoveMyProfilePhoto {
+                Requester::remove_my_profile_photo(self.inner())
+            }
+            type RemoveUserVerification = B::RemoveUserVerification;
+            fn remove_user_verification(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::RemoveUserVerification {
+                Requester::remove_user_verification(self.inner(), user_id)
+            }
+            type ReopenForumTopic = B::ReopenForumTopic;
+            fn reopen_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_thread_id: types::ThreadId,
+            ) -> Self::ReopenForumTopic {
+                Requester::reopen_forum_topic(self.inner(), chat_id, message_thread_id)
+            }
+            type ReopenGeneralForumTopic = B::ReopenGeneralForumTopic;
+            fn reopen_general_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::ReopenGeneralForumTopic {
+                Requester::reopen_general_forum_topic(self.inner(), chat_id)
+            }
+            type ReplaceManagedBotToken = B::ReplaceManagedBotToken;
+            fn replace_managed_bot_token(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::ReplaceManagedBotToken {
+                Requester::replace_managed_bot_token(self.inner(), user_id)
+            }
+            type ReplaceStickerInSet = B::ReplaceStickerInSet;
+            fn replace_sticker_in_set<T0: Into<String>, T1: Into<String>>(
+                &self,
+                user_id: types::UserId,
+                name: T0,
+                old_sticker: T1,
+                sticker: types::InputSticker,
+            ) -> Self::ReplaceStickerInSet {
+                Requester::replace_sticker_in_set(
+                    self.inner(),
+                    user_id,
+                    name,
+                    old_sticker,
+                    sticker,
+                )
+            }
+            type RepostStory = B::RepostStory;
+            fn repost_story<T0: Into<types::ChatId>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                from_chat_id: T0,
+                from_story_id: types::StoryId,
+                active_period: impl Into<types::Seconds>,
+            ) -> Self::RepostStory {
+                Requester::repost_story(
+                    self.inner(),
+                    business_connection_id,
+                    from_chat_id,
+                    from_story_id,
+                    active_period,
+                )
+            }
+            type RestrictChatMember = B::RestrictChatMember;
+            fn restrict_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+                permissions: types::ChatPermissions,
+            ) -> Self::RestrictChatMember {
+                Requester::restrict_chat_member(
+                    self.inner(),
+                    chat_id,
+                    user_id,
+                    permissions,
+                )
+            }
+            type RevokeChatInviteLink = B::RevokeChatInviteLink;
+            fn revoke_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                invite_link: T1,
+            ) -> Self::RevokeChatInviteLink {
+                Requester::revoke_chat_invite_link(self.inner(), chat_id, invite_link)
+            }
+            type SavePreparedInlineMessage = B::SavePreparedInlineMessage;
+            fn save_prepared_inline_message(
+                &self,
+                user_id: types::UserId,
+                result: types::InlineQueryResult,
+            ) -> Self::SavePreparedInlineMessage {
+                Requester::save_prepared_inline_message(self.inner(), user_id, result)
+            }
+            type SavePreparedKeyboardButton = B::SavePreparedKeyboardButton;
+            fn save_prepared_keyboard_button(
+                &self,
+                user_id: types::UserId,
+                button: types::KeyboardButton,
+            ) -> Self::SavePreparedKeyboardButton {
+                Requester::save_prepared_keyboard_button(self.inner(), user_id, button)
+            }
+            type SendAnimation = ThrottlingRequest<B::SendAnimation>;
+            fn send_animation<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                animation: types::InputFile,
+            ) -> Self::SendAnimation {
+                f!(send_animation self(chat_id : _, animation : _))
+            }
+            type SendAnimationEphemeral = B::SendAnimationEphemeral;
+            fn send_animation_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                animation: types::InputFile,
+            ) -> Self::SendAnimationEphemeral {
+                Requester::send_animation_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    animation,
+                )
+            }
+            type SendAudio = ThrottlingRequest<B::SendAudio>;
+            fn send_audio<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                audio: types::InputFile,
+            ) -> Self::SendAudio {
+                f!(send_audio self(chat_id : _, audio : _))
+            }
+            type SendAudioEphemeral = B::SendAudioEphemeral;
+            fn send_audio_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                audio: types::InputFile,
+            ) -> Self::SendAudioEphemeral {
+                Requester::send_audio_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    audio,
+                )
+            }
+            type SendChatAction = B::SendChatAction;
+            fn send_chat_action<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                action: impl Into<types::ChatAction>,
+            ) -> Self::SendChatAction {
+                Requester::send_chat_action(self.inner(), chat_id, action)
+            }
+            type SendChatJoinRequestWebApp = B::SendChatJoinRequestWebApp;
+            fn send_chat_join_request_web_app<T0: Into<String>, T1: Into<String>>(
+                &self,
+                chat_join_request_query_id: T0,
+                web_app_url: T1,
+            ) -> Self::SendChatJoinRequestWebApp {
+                Requester::send_chat_join_request_web_app(
+                    self.inner(),
+                    chat_join_request_query_id,
+                    web_app_url,
+                )
+            }
+            type SendChecklist = ThrottlingRequest<B::SendChecklist>;
+            fn send_checklist<T0: Into<types::Recipient>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                chat_id: T0,
+                checklist: types::InputChecklist,
+            ) -> Self::SendChecklist {
+                f!(
+                    send_checklist self(business_connection_id : _, chat_id : _,
+                    checklist : _)
+                )
+            }
+            type SendContact = ThrottlingRequest<B::SendContact>;
+            fn send_contact<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+                T2: Into<String>,
+            >(
+                &self,
+                chat_id: T0,
+                phone_number: T1,
+                first_name: T2,
+            ) -> Self::SendContact {
+                f!(send_contact self(chat_id : _, phone_number : _, first_name : _))
+            }
+            type SendContactEphemeral = B::SendContactEphemeral;
+            fn send_contact_ephemeral<T0: Into<String>, T1: Into<String>>(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                phone_number: T0,
+                first_name: T1,
+            ) -> Self::SendContactEphemeral {
+                Requester::send_contact_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    phone_number,
+                    first_name,
+                )
+            }
+            type SendDice = ThrottlingRequest<B::SendDice>;
+            fn send_dice<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::SendDice {
+                f!(send_dice self(chat_id : _))
+            }
+            type SendDocument = ThrottlingRequest<B::SendDocument>;
+            fn send_document<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                document: types::InputFile,
+            ) -> Self::SendDocument {
+                f!(send_document self(chat_id : _, document : _))
+            }
+            type SendDocumentEphemeral = B::SendDocumentEphemeral;
+            fn send_document_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                document: types::InputFile,
+            ) -> Self::SendDocumentEphemeral {
+                Requester::send_document_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    document,
+                )
+            }
+            type SendGame = ThrottlingRequest<B::SendGame>;
+            fn send_game<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                game_short_name: T1,
+            ) -> Self::SendGame {
+                f!(send_game self(chat_id : _, game_short_name : _))
+            }
+            type SendGift = B::SendGift;
+            fn send_gift(
+                &self,
+                user_id: types::UserId,
+                gift_id: types::GiftId,
+            ) -> Self::SendGift {
+                Requester::send_gift(self.inner(), user_id, gift_id)
+            }
+            type SendGiftChat = B::SendGiftChat;
+            fn send_gift_chat<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                gift_id: types::GiftId,
+            ) -> Self::SendGiftChat {
+                Requester::send_gift_chat(self.inner(), chat_id, gift_id)
+            }
+            type SendInvoice = ThrottlingRequest<B::SendInvoice>;
+            fn send_invoice<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+                T2: Into<String>,
+                T3: Into<String>,
+                T4: Into<String>,
+                T5: IntoIterator<Item = types::LabeledPrice>,
+            >(
+                &self,
+                chat_id: T0,
+                title: T1,
+                description: T2,
+                payload: T3,
+                currency: T4,
+                prices: T5,
+            ) -> Self::SendInvoice {
+                f!(
+                    send_invoice self(chat_id : _, title : _, description : _, payload :
+                    _, currency : _, prices : _)
+                )
+            }
+            type SendLivePhoto = ThrottlingRequest<B::SendLivePhoto>;
+            fn send_live_photo<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                live_photo: types::InputFile,
+                photo: types::InputFile,
+            ) -> Self::SendLivePhoto {
+                f!(send_live_photo self(chat_id : _, live_photo : _, photo : _))
+            }
+            type SendLivePhotoEphemeral = B::SendLivePhotoEphemeral;
+            fn send_live_photo_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                live_photo: types::InputFile,
+                photo: types::InputFile,
+            ) -> Self::SendLivePhotoEphemeral {
+                Requester::send_live_photo_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    live_photo,
+                    photo,
+                )
+            }
+            type SendLocation = ThrottlingRequest<B::SendLocation>;
+            fn send_location<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                latitude: f64,
+                longitude: f64,
+            ) -> Self::SendLocation {
+                f!(send_location self(chat_id : _, latitude : _, longitude : _))
+            }
+            type SendLocationEphemeral = B::SendLocationEphemeral;
+            fn send_location_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                latitude: f64,
+                longitude: f64,
+            ) -> Self::SendLocationEphemeral {
+                Requester::send_location_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    latitude,
+                    longitude,
+                )
+            }
+            type SendMediaGroup = ThrottlingRequest<B::SendMediaGroup>;
+            fn send_media_group<
+                T0: Into<types::Recipient>,
+                T1: IntoIterator<Item = types::InputMedia>,
+            >(&self, chat_id: T0, media: T1) -> Self::SendMediaGroup {
+                f!(send_media_group self(chat_id : _, media : _))
+            }
+            type SendMessage = ThrottlingRequest<B::SendMessage>;
+            fn send_message<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                text: T1,
+            ) -> Self::SendMessage {
+                f!(send_message self(chat_id : _, text : _))
+            }
+            type SendMessageEphemeral = B::SendMessageEphemeral;
+            fn send_message_ephemeral<T0: Into<String>>(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                text: T0,
+            ) -> Self::SendMessageEphemeral {
+                Requester::send_message_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    text,
+                )
+            }
+            type SendMessageDraft = B::SendMessageDraft;
+            fn send_message_draft<T0: Into<types::ChatId>>(
+                &self,
+                chat_id: T0,
+                draft_id: i64,
+            ) -> Self::SendMessageDraft {
+                Requester::send_message_draft(self.inner(), chat_id, draft_id)
+            }
+            type SendPaidMedia = ThrottlingRequest<B::SendPaidMedia>;
+            fn send_paid_media<
+                T0: Into<types::Recipient>,
+                T1: IntoIterator<Item = types::InputPaidMedia>,
+            >(&self, chat_id: T0, star_count: u32, media: T1) -> Self::SendPaidMedia {
+                f!(send_paid_media self(chat_id : _, star_count : _, media : _))
+            }
+            type SendPhoto = ThrottlingRequest<B::SendPhoto>;
+            fn send_photo<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                photo: types::InputFile,
+            ) -> Self::SendPhoto {
+                f!(send_photo self(chat_id : _, photo : _))
+            }
+            type SendPhotoEphemeral = B::SendPhotoEphemeral;
+            fn send_photo_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                photo: types::InputFile,
+            ) -> Self::SendPhotoEphemeral {
+                Requester::send_photo_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    photo,
+                )
+            }
+            type SendPoll = ThrottlingRequest<B::SendPoll>;
+            fn send_poll<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+                T2: IntoIterator<Item = types::InputPollOption>,
+            >(&self, chat_id: T0, question: T1, options: T2) -> Self::SendPoll {
+                f!(send_poll self(chat_id : _, question : _, options : _))
+            }
+            type SendRichMessage = ThrottlingRequest<B::SendRichMessage>;
+            fn send_rich_message<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                rich_message: types::InputRichMessage,
+            ) -> Self::SendRichMessage {
+                f!(send_rich_message self(chat_id : _, rich_message : _))
+            }
+            type SendRichMessageEphemeral = B::SendRichMessageEphemeral;
+            fn send_rich_message_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                rich_message: types::InputRichMessage,
+            ) -> Self::SendRichMessageEphemeral {
+                Requester::send_rich_message_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    rich_message,
+                )
+            }
+            type SendRichMessageDraft = B::SendRichMessageDraft;
+            fn send_rich_message_draft<T0: Into<types::ChatId>>(
+                &self,
+                chat_id: T0,
+                draft_id: i64,
+                rich_message: types::InputRichMessage,
+            ) -> Self::SendRichMessageDraft {
+                Requester::send_rich_message_draft(
+                    self.inner(),
+                    chat_id,
+                    draft_id,
+                    rich_message,
+                )
+            }
+            type SendSharedWidget = ThrottlingRequest<B::SendSharedWidget>;
+            fn send_shared_widget<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                widget_id: T1,
+            ) -> Self::SendSharedWidget {
+                f!(send_shared_widget self(chat_id : _, widget_id : _))
+            }
+            type SendSticker = ThrottlingRequest<B::SendSticker>;
+            fn send_sticker<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                sticker: types::InputFile,
+            ) -> Self::SendSticker {
+                f!(send_sticker self(chat_id : _, sticker : _))
+            }
+            type SendStickerEphemeral = B::SendStickerEphemeral;
+            fn send_sticker_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                sticker: types::InputFile,
+            ) -> Self::SendStickerEphemeral {
+                Requester::send_sticker_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    sticker,
+                )
+            }
+            type SendVenue = ThrottlingRequest<B::SendVenue>;
+            fn send_venue<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+                T2: Into<String>,
+            >(
+                &self,
+                chat_id: T0,
+                latitude: f64,
+                longitude: f64,
+                title: T1,
+                address: T2,
+            ) -> Self::SendVenue {
+                f!(
+                    send_venue self(chat_id : _, latitude : _, longitude : _, title : _,
+                    address : _)
+                )
+            }
+            type SendVenueEphemeral = B::SendVenueEphemeral;
+            fn send_venue_ephemeral<T0: Into<String>, T1: Into<String>>(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                latitude: f64,
+                longitude: f64,
+                title: T0,
+                address: T1,
+            ) -> Self::SendVenueEphemeral {
+                Requester::send_venue_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    latitude,
+                    longitude,
+                    title,
+                    address,
+                )
+            }
+            type SendVideo = ThrottlingRequest<B::SendVideo>;
+            fn send_video<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                video: types::InputFile,
+            ) -> Self::SendVideo {
+                f!(send_video self(chat_id : _, video : _))
+            }
+            type SendVideoEphemeral = B::SendVideoEphemeral;
+            fn send_video_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                video: types::InputFile,
+            ) -> Self::SendVideoEphemeral {
+                Requester::send_video_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    video,
+                )
+            }
+            type SendVideoNote = ThrottlingRequest<B::SendVideoNote>;
+            fn send_video_note<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                video_note: types::InputFile,
+            ) -> Self::SendVideoNote {
+                f!(send_video_note self(chat_id : _, video_note : _))
+            }
+            type SendVideoNoteEphemeral = B::SendVideoNoteEphemeral;
+            fn send_video_note_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                video_note: types::InputFile,
+            ) -> Self::SendVideoNoteEphemeral {
+                Requester::send_video_note_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    video_note,
+                )
+            }
+            type SendVoice = ThrottlingRequest<B::SendVoice>;
+            fn send_voice<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                voice: types::InputFile,
+            ) -> Self::SendVoice {
+                f!(send_voice self(chat_id : _, voice : _))
+            }
+            type SendVoiceEphemeral = B::SendVoiceEphemeral;
+            fn send_voice_ephemeral(
+                &self,
+                ephemeral_message_parameters: types::EphemeralMessageParameters,
+                voice: types::InputFile,
+            ) -> Self::SendVoiceEphemeral {
+                Requester::send_voice_ephemeral(
+                    self.inner(),
+                    ephemeral_message_parameters,
+                    voice,
+                )
+            }
+            type SendWidget = ThrottlingRequest<B::SendWidget>;
+            fn send_widget<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                html: T1,
+            ) -> Self::SendWidget {
+                f!(send_widget self(chat_id : _, html : _))
+            }
+            type SetBusinessAccountBio = B::SetBusinessAccountBio;
+            fn set_business_account_bio(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::SetBusinessAccountBio {
+                Requester::set_business_account_bio(self.inner(), business_connection_id)
+            }
+            type SetBusinessAccountGiftSettings = B::SetBusinessAccountGiftSettings;
+            fn set_business_account_gift_settings(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                show_gift_button: bool,
+                accepted_gift_types: types::AcceptedGiftTypes,
+            ) -> Self::SetBusinessAccountGiftSettings {
+                Requester::set_business_account_gift_settings(
+                    self.inner(),
+                    business_connection_id,
+                    show_gift_button,
+                    accepted_gift_types,
+                )
+            }
+            type SetBusinessAccountName = B::SetBusinessAccountName;
+            fn set_business_account_name<T0: Into<String>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                first_name: T0,
+            ) -> Self::SetBusinessAccountName {
+                Requester::set_business_account_name(
+                    self.inner(),
+                    business_connection_id,
+                    first_name,
+                )
+            }
+            type SetBusinessAccountProfilePhoto = B::SetBusinessAccountProfilePhoto;
+            fn set_business_account_profile_photo(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                photo: types::InputProfilePhoto,
+            ) -> Self::SetBusinessAccountProfilePhoto {
+                Requester::set_business_account_profile_photo(
+                    self.inner(),
+                    business_connection_id,
+                    photo,
+                )
+            }
+            type SetBusinessAccountUsername = B::SetBusinessAccountUsername;
+            fn set_business_account_username(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+            ) -> Self::SetBusinessAccountUsername {
+                Requester::set_business_account_username(
+                    self.inner(),
+                    business_connection_id,
+                )
+            }
+            type SetChatAdministratorCustomTitle = B::SetChatAdministratorCustomTitle;
+            fn set_chat_administrator_custom_title<
+                T0: Into<types::Recipient>,
+                T1: Into<String>,
+            >(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+                custom_title: T1,
+            ) -> Self::SetChatAdministratorCustomTitle {
+                Requester::set_chat_administrator_custom_title(
+                    self.inner(),
+                    chat_id,
+                    user_id,
+                    custom_title,
+                )
+            }
+            type SetChatDescription = B::SetChatDescription;
+            fn set_chat_description<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::SetChatDescription {
+                Requester::set_chat_description(self.inner(), chat_id)
+            }
+            type SetChatMemberTag = B::SetChatMemberTag;
+            fn set_chat_member_tag<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::SetChatMemberTag {
+                Requester::set_chat_member_tag(self.inner(), chat_id, user_id)
+            }
+            type SetChatMenuButton = B::SetChatMenuButton;
+            fn set_chat_menu_button(&self) -> Self::SetChatMenuButton {
+                Requester::set_chat_menu_button(self.inner())
+            }
+            type SetChatPermissions = B::SetChatPermissions;
+            fn set_chat_permissions<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                permissions: types::ChatPermissions,
+            ) -> Self::SetChatPermissions {
+                Requester::set_chat_permissions(self.inner(), chat_id, permissions)
+            }
+            type SetChatPhoto = B::SetChatPhoto;
+            fn set_chat_photo<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                photo: types::InputFile,
+            ) -> Self::SetChatPhoto {
+                Requester::set_chat_photo(self.inner(), chat_id, photo)
+            }
+            type SetChatStickerSet = B::SetChatStickerSet;
+            fn set_chat_sticker_set<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                sticker_set_name: T1,
+            ) -> Self::SetChatStickerSet {
+                Requester::set_chat_sticker_set(self.inner(), chat_id, sticker_set_name)
+            }
+            type SetChatTitle = B::SetChatTitle;
+            fn set_chat_title<T0: Into<types::Recipient>, T1: Into<String>>(
+                &self,
+                chat_id: T0,
+                title: T1,
+            ) -> Self::SetChatTitle {
+                Requester::set_chat_title(self.inner(), chat_id, title)
+            }
+            type SetCustomEmojiStickerSetThumbnail = B::SetCustomEmojiStickerSetThumbnail;
+            fn set_custom_emoji_sticker_set_thumbnail<T0: Into<String>>(
+                &self,
+                name: T0,
+            ) -> Self::SetCustomEmojiStickerSetThumbnail {
+                Requester::set_custom_emoji_sticker_set_thumbnail(self.inner(), name)
+            }
+            type SetGameScore = B::SetGameScore;
+            fn set_game_score(
+                &self,
+                user_id: types::UserId,
+                score: u64,
+                chat_id: impl Into<game_score::Target>,
+                message_id: types::MessageId,
+            ) -> Self::SetGameScore {
+                Requester::set_game_score(
+                    self.inner(),
+                    user_id,
+                    score,
+                    chat_id,
+                    message_id,
+                )
+            }
+            type SetGameScoreInline = B::SetGameScoreInline;
+            fn set_game_score_inline<T0: Into<String>>(
+                &self,
+                user_id: types::UserId,
+                score: u64,
+                inline_message_id: T0,
+            ) -> Self::SetGameScoreInline {
+                Requester::set_game_score_inline(
+                    self.inner(),
+                    user_id,
+                    score,
+                    inline_message_id,
+                )
+            }
+            type SetManagedBotAccessSettings = B::SetManagedBotAccessSettings;
+            fn set_managed_bot_access_settings(
+                &self,
+                user_id: types::UserId,
+                is_access_restricted: bool,
+            ) -> Self::SetManagedBotAccessSettings {
+                Requester::set_managed_bot_access_settings(
+                    self.inner(),
+                    user_id,
+                    is_access_restricted,
+                )
+            }
+            type SetMessageReaction = B::SetMessageReaction;
+            fn set_message_reaction<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::SetMessageReaction {
+                Requester::set_message_reaction(self.inner(), chat_id, message_id)
+            }
+            type SetMyCommands = B::SetMyCommands;
+            fn set_my_commands<T0: IntoIterator<Item = types::BotCommand>>(
+                &self,
+                commands: T0,
+            ) -> Self::SetMyCommands {
+                Requester::set_my_commands(self.inner(), commands)
+            }
+            type SetMyDefaultAdministratorRights = B::SetMyDefaultAdministratorRights;
+            fn set_my_default_administrator_rights(
+                &self,
+            ) -> Self::SetMyDefaultAdministratorRights {
+                Requester::set_my_default_administrator_rights(self.inner())
+            }
+            type SetMyDescription = B::SetMyDescription;
+            fn set_my_description(&self) -> Self::SetMyDescription {
+                Requester::set_my_description(self.inner())
+            }
+            type SetMyName = B::SetMyName;
+            fn set_my_name(&self) -> Self::SetMyName {
+                Requester::set_my_name(self.inner())
+            }
+            type SetMyProfilePhoto = B::SetMyProfilePhoto;
+            fn set_my_profile_photo(
+                &self,
+                photo: types::InputProfilePhoto,
+            ) -> Self::SetMyProfilePhoto {
+                Requester::set_my_profile_photo(self.inner(), photo)
+            }
+            type SetMySettings = B::SetMySettings;
+            fn set_my_settings(&self) -> Self::SetMySettings {
+                Requester::set_my_settings(self.inner())
+            }
+            type SetMyShortDescription = B::SetMyShortDescription;
+            fn set_my_short_description(&self) -> Self::SetMyShortDescription {
+                Requester::set_my_short_description(self.inner())
+            }
+            type SetPassportDataErrors = B::SetPassportDataErrors;
+            fn set_passport_data_errors<
+                T0: IntoIterator<Item = types::PassportElementError>,
+            >(&self, user_id: types::UserId, errors: T0) -> Self::SetPassportDataErrors {
+                Requester::set_passport_data_errors(self.inner(), user_id, errors)
+            }
+            type SetStickerEmojiList = B::SetStickerEmojiList;
+            fn set_sticker_emoji_list<T0: Into<String>, T1: IntoIterator<Item = String>>(
+                &self,
+                sticker: T0,
+                emoji_list: T1,
+            ) -> Self::SetStickerEmojiList {
+                Requester::set_sticker_emoji_list(self.inner(), sticker, emoji_list)
+            }
+            type SetStickerKeywords = B::SetStickerKeywords;
+            fn set_sticker_keywords<T0: Into<String>>(
+                &self,
+                sticker: T0,
+            ) -> Self::SetStickerKeywords {
+                Requester::set_sticker_keywords(self.inner(), sticker)
+            }
+            type SetStickerMaskPosition = B::SetStickerMaskPosition;
+            fn set_sticker_mask_position<T0: Into<String>>(
+                &self,
+                sticker: T0,
+            ) -> Self::SetStickerMaskPosition {
+                Requester::set_sticker_mask_position(self.inner(), sticker)
+            }
+            type SetStickerPositionInSet = B::SetStickerPositionInSet;
+            fn set_sticker_position_in_set<T0: Into<String>>(
+                &self,
+                sticker: T0,
+                position: u32,
+            ) -> Self::SetStickerPositionInSet {
+                Requester::set_sticker_position_in_set(self.inner(), sticker, position)
+            }
+            type SetStickerSetThumbnail = B::SetStickerSetThumbnail;
+            fn set_sticker_set_thumbnail<T0: Into<String>>(
+                &self,
+                name: T0,
+                user_id: types::UserId,
+                format: types::StickerFormat,
+            ) -> Self::SetStickerSetThumbnail {
+                Requester::set_sticker_set_thumbnail(self.inner(), name, user_id, format)
+            }
+            type SetStickerSetTitle = B::SetStickerSetTitle;
+            fn set_sticker_set_title<T0: Into<String>, T1: Into<String>>(
+                &self,
+                name: T0,
+                title: T1,
+            ) -> Self::SetStickerSetTitle {
+                Requester::set_sticker_set_title(self.inner(), name, title)
+            }
+            type SetUserEmojiStatus = B::SetUserEmojiStatus;
+            fn set_user_emoji_status(
+                &self,
+                user_id: types::UserId,
+            ) -> Self::SetUserEmojiStatus {
+                Requester::set_user_emoji_status(self.inner(), user_id)
+            }
+            type SetWebhook = B::SetWebhook;
+            fn set_webhook(&self, url: url::Url) -> Self::SetWebhook {
+                Requester::set_webhook(self.inner(), url)
+            }
+            type StopMessageLiveLocation = B::StopMessageLiveLocation;
+            fn stop_message_live_location<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::StopMessageLiveLocation {
+                Requester::stop_message_live_location(self.inner(), chat_id, message_id)
+            }
+            type StopMessageLiveLocationInline = B::StopMessageLiveLocationInline;
+            fn stop_message_live_location_inline<T0: Into<String>>(
+                &self,
+                inline_message_id: T0,
+            ) -> Self::StopMessageLiveLocationInline {
+                Requester::stop_message_live_location_inline(
+                    self.inner(),
+                    inline_message_id,
+                )
+            }
+            type StopPoll = B::StopPoll;
+            fn stop_poll<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_id: types::MessageId,
+            ) -> Self::StopPoll {
+                Requester::stop_poll(self.inner(), chat_id, message_id)
+            }
+            type TransferBusinessAccountStars = B::TransferBusinessAccountStars;
+            fn transfer_business_account_stars(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                star_count: u32,
+            ) -> Self::TransferBusinessAccountStars {
+                Requester::transfer_business_account_stars(
+                    self.inner(),
+                    business_connection_id,
+                    star_count,
+                )
+            }
+            type TransferGift = B::TransferGift;
+            fn transfer_gift<T0: Into<types::ChatId>>(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                owned_gift_id: types::OwnedGiftId,
+                new_owner_chat_id: T0,
+            ) -> Self::TransferGift {
+                Requester::transfer_gift(
+                    self.inner(),
+                    business_connection_id,
+                    owned_gift_id,
+                    new_owner_chat_id,
+                )
+            }
+            type UnbanChatMember = B::UnbanChatMember;
+            fn unban_chat_member<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                user_id: types::UserId,
+            ) -> Self::UnbanChatMember {
+                Requester::unban_chat_member(self.inner(), chat_id, user_id)
+            }
+            type UnbanChatSenderChat = B::UnbanChatSenderChat;
+            fn unban_chat_sender_chat<
+                T0: Into<types::Recipient>,
+                T1: Into<types::ChatId>,
+            >(&self, chat_id: T0, sender_chat_id: T1) -> Self::UnbanChatSenderChat {
+                Requester::unban_chat_sender_chat(self.inner(), chat_id, sender_chat_id)
+            }
+            type UnhideGeneralForumTopic = B::UnhideGeneralForumTopic;
+            fn unhide_general_forum_topic<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::UnhideGeneralForumTopic {
+                Requester::unhide_general_forum_topic(self.inner(), chat_id)
+            }
+            type UnpinAllChatMessages = B::UnpinAllChatMessages;
+            fn unpin_all_chat_messages<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::UnpinAllChatMessages {
+                Requester::unpin_all_chat_messages(self.inner(), chat_id)
+            }
+            type UnpinAllForumTopicMessages = B::UnpinAllForumTopicMessages;
+            fn unpin_all_forum_topic_messages<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+                message_thread_id: types::ThreadId,
+            ) -> Self::UnpinAllForumTopicMessages {
+                Requester::unpin_all_forum_topic_messages(
+                    self.inner(),
+                    chat_id,
+                    message_thread_id,
+                )
+            }
+            type UnpinAllGeneralForumTopicMessages = B::UnpinAllGeneralForumTopicMessages;
+            fn unpin_all_general_forum_topic_messages<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::UnpinAllGeneralForumTopicMessages {
+                Requester::unpin_all_general_forum_topic_messages(self.inner(), chat_id)
+            }
+            type UnpinChatMessage = B::UnpinChatMessage;
+            fn unpin_chat_message<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::UnpinChatMessage {
+                Requester::unpin_chat_message(self.inner(), chat_id)
+            }
+            type UpgradeGift = B::UpgradeGift;
+            fn upgrade_gift(
+                &self,
+                business_connection_id: types::BusinessConnectionId,
+                owned_gift_id: types::OwnedGiftId,
+            ) -> Self::UpgradeGift {
+                Requester::upgrade_gift(
+                    self.inner(),
+                    business_connection_id,
+                    owned_gift_id,
+                )
+            }
+            type UploadStickerFile = B::UploadStickerFile;
+            fn upload_sticker_file(
+                &self,
+                user_id: types::UserId,
+                sticker: types::InputFile,
+                sticker_format: types::StickerFormat,
+            ) -> Self::UploadStickerFile {
+                Requester::upload_sticker_file(
+                    self.inner(),
+                    user_id,
+                    sticker,
+                    sticker_format,
+                )
+            }
+            type VerifyChat = B::VerifyChat;
+            fn verify_chat<T0: Into<types::Recipient>>(
+                &self,
+                chat_id: T0,
+            ) -> Self::VerifyChat {
+                Requester::verify_chat(self.inner(), chat_id)
+            }
+            type VerifyUser = B::VerifyUser;
+            fn verify_user(&self, user_id: types::UserId) -> Self::VerifyUser {
+                Requester::verify_user(self.inner(), user_id)
+            }
+        }
+        download_forward! {
+            B Throttle < B > { this => this.inner() }
+        }
+    }
+}
 mod forwarding {
     use super::*;
     use crate::adaptors::{DefaultParseMode, DefaultParseModeRequest};

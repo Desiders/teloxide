@@ -7,6 +7,19 @@ license.workspace = true
 publish = false
 
 [features]
+cache_me = ["dep:futures", "dep:once_cell", "dep:pin-project", "dep:tokio"]
+throttle = [
+    "teloxide-core/throttle",
+    "dep:either",
+    "dep:futures",
+    "dep:log",
+    "dep:pin-project",
+    "dep:tokio",
+    "tokio/rt",
+    "tokio/sync",
+    "tokio/time",
+    "dep:vecrem",
+]
 erased = ["teloxide-core/erased"]
 trace_adaptor = ["teloxide-core/trace_adaptor", "dep:futures", "dep:log"]
 native-tls = ["teloxide-core/native-tls"]
@@ -15,6 +28,11 @@ rustls-native-roots = ["teloxide-core/rustls-native-roots"]
 nightly = ["teloxide-core/nightly"]
 
 [dependencies]
+either = { version = "1", optional = true }
+once_cell = { version = "1", optional = true }
+pin-project = { version = "1", optional = true }
+tokio = { version = "1.39", features = ["io-util"], optional = true }
+vecrem = { version = "0.1", optional = true }
 futures = { version = "0.3", optional = true }
 log = { version = "0.4", optional = true }
 serde = { version = "1", features = ["derive"] }

@@ -82,15 +82,28 @@ async fn empty_and_populated_objects_are_json_parts() {
 
 #[tokio::test]
 async fn owned_media_group_streams_video_before_the_reader_reaches_eof() {
-    check_video_stream(false).await;
+    check_video_stream(false, std::convert::identity).await;
 }
 
 #[tokio::test]
 async fn borrowed_video_can_be_replayed() {
-    check_video_stream(true).await;
+    check_video_stream(true, std::convert::identity).await;
 }
 
-async fn check_video_stream(replay: bool) {
+#[cfg(feature = "throttle")]
+fn without_retries(bot: Bot) -> teloxide_methods::adaptors::Throttle<Bot> {
+    use teloxide_methods::adaptors::throttle::{Settings, Throttle};
+
+    Throttle::spawn_with_settings(bot, Settings::default().no_retry())
+}
+
+#[cfg(feature = "throttle")]
+#[tokio::test]
+async fn throttle_without_retries_streams_before_eof() {
+    check_video_stream(false, without_retries).await;
+}
+
+async fn check_video_stream<R: BotMethods>(replay: bool, adapt: impl FnOnce(Bot) -> R) {
     // A single-owner upload must reach the server before EOF. For send_ref
     // core controls how much data it caches before starting the first send.
     const CHUNK: usize = 64 * 1024;
@@ -116,6 +129,7 @@ async fn check_video_stream(replay: bool) {
         }),
     );
     let (bot, server) = mock_bot(api).await;
+    let bot = adapt(bot);
     let (mut producer, reader) = duplex(CHUNK);
     let file = InputFile::read(reader).file_name("video.mp4");
     let media = [
@@ -387,6 +401,8 @@ async fn stream_video<const SIZE: u64>(bot: Bot) {
         }),
     );
     let (bot, server) = serve(api, bot).await;
+    #[cfg(feature = "throttle")]
+    let bot = without_retries(bot);
     let video = InputFile::read(tokio::io::repeat(0x55).take(SIZE)).file_name("movie.mp4");
     let message = bot.send_video(ChatId(42), video).await.unwrap();
     let Some(MediaKind::Video(media)) = message.media_kind() else { panic!("expected video") };

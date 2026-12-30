@@ -97,6 +97,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             &signature,
             &args,
             formatted.contains(&payload.to_string()),
+            crate::core_adaptors::throttled(method),
         );
         signatures.extend(quote! {
             type #payload: Request<Payload = #payload, Err = Self::Err>;
@@ -132,7 +133,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             let alias_signature = quote! {
                 fn #legacy #generics (&self, #(#inputs),*) -> Self::#legacy_payload
             };
-            forwarding.push(&legacy, &legacy_payload, &alias_signature, &args, false);
+            forwarding.push(&legacy, &legacy_payload, &alias_signature, &args, false, false);
             signatures.extend(quote! {
                 type #legacy_payload: Request<Payload = #payload, Err = Self::Err>;
                 #[doc = concat!("Alias for [`Self::", stringify!(#function), "`].")]
@@ -154,7 +155,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         setters.push(setter);
     }
 
-    let forwarding = forwarding.render();
+    let forwarding = forwarding.render()?;
     Ok(quote! {
         #payloads
         #visitors

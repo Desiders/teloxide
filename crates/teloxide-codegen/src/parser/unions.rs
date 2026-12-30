@@ -1,4 +1,4 @@
-//! Resolve subtype names and discriminators before either emitter sees them.
+//! Resolve subtype names and discriminators.
 use std::{cmp::Reverse, collections::BTreeSet};
 
 use heck::ToUpperCamelCase;

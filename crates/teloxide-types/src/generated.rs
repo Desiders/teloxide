@@ -67,19 +67,16 @@ impl AffiliateInfo {
             nanostar_amount: None,
         }
     }
-    ///Optional. The bot or the user that received an affiliate commission if it was received by a bot or a user
     #[must_use]
     pub fn affiliate_user(mut self, affiliate_user: types::User) -> Self {
         self.affiliate_user = Some(affiliate_user);
         self
     }
-    ///Optional. The chat that received an affiliate commission if it was received by a chat
     #[must_use]
     pub fn affiliate_chat(mut self, affiliate_chat: types::Chat) -> Self {
         self.affiliate_chat = Some(affiliate_chat);
         self
     }
-    ///Optional. The number of 1/1000000000 shares of Telegram Stars received by the affiliate; from -999999999 to 999999999; can be negative for refunds
     #[must_use]
     pub const fn nanostar_amount(mut self, nanostar_amount: i64) -> Self {
         self.nanostar_amount = Some(nanostar_amount);
@@ -111,19 +108,16 @@ pub struct Animation {
     pub mime_type: Option<mime::Mime>,
 }
 impl Animation {
-    ///Optional. Animation thumbnail as defined by the sender
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Original animation filename as defined by the sender
     #[must_use]
     pub fn file_name<T: Into<String>>(mut self, file_name: T) -> Self {
         self.file_name = Some(file_name.into());
         self
     }
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = Some(mime_type);
@@ -196,31 +190,26 @@ pub struct Audio {
     pub thumbnail: Option<types::PhotoSize>,
 }
 impl Audio {
-    ///Optional. Performer of the audio as defined by the sender or by audio tags
     #[must_use]
     pub fn performer<T: Into<String>>(mut self, performer: T) -> Self {
         self.performer = Some(performer.into());
         self
     }
-    ///Optional. Title of the audio as defined by the sender or by audio tags
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Original filename as defined by the sender
     #[must_use]
     pub fn file_name<T: Into<String>>(mut self, file_name: T) -> Self {
         self.file_name = Some(file_name.into());
         self
     }
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = Some(mime_type);
         self
     }
-    ///Optional. Thumbnail of the album cover to which the music file belongs
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
@@ -636,13 +625,11 @@ impl BackgroundTypePattern {
             is_moving: false,
         }
     }
-    ///Optional. True, if the background fill must be applied only to the pattern itself. All other pixels are black in this case. For dark themes only.
     #[must_use]
     pub const fn is_inverted(mut self, is_inverted: bool) -> Self {
         self.is_inverted = is_inverted;
         self
     }
-    ///Optional. True, if the background moves slightly when the device is tilted
     #[must_use]
     pub const fn is_moving(mut self, is_moving: bool) -> Self {
         self.is_moving = is_moving;
@@ -715,13 +702,11 @@ impl BackgroundTypeWallpaper {
             is_moving: false,
         }
     }
-    ///Optional. True, if the wallpaper is downscaled to fit in a 450x450 square and then box-blurred with radius 12
     #[must_use]
     pub const fn is_blurred(mut self, is_blurred: bool) -> Self {
         self.is_blurred = is_blurred;
         self
     }
-    ///Optional. True, if the background moves slightly when the device is tilted
     #[must_use]
     pub const fn is_moving(mut self, is_moving: bool) -> Self {
         self.is_moving = is_moving;
@@ -747,7 +732,6 @@ impl Birthdate {
     pub const fn new(day: u8, month: u8) -> Self {
         Self { day, month, year: None }
     }
-    ///Optional. Year of the user's birth
     #[must_use]
     pub const fn year(mut self, year: u32) -> Self {
         self.year = Some(year);
@@ -774,7 +758,6 @@ impl BotAccessSettings {
             added_users: None,
         }
     }
-    ///Optional. The list of other users who have access to the bot if the access is restricted
     #[must_use]
     pub fn added_users<T: IntoIterator<Item = types::User>>(
         mut self,
@@ -810,19 +793,16 @@ impl BotCommand {
             is_ephemeral: None,
         }
     }
-    ///Text of the command; 1-32 characters. Can contain only lowercase English letters, digits and underscores.
     #[must_use]
     pub fn command<T: Into<String>>(mut self, command: T) -> Self {
         self.command = command.into();
         self
     }
-    ///Description of the command; 1-256 characters
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = description.into();
         self
     }
-    ///Optional. True, if the command sends an ephemeral message, which can be seen only by the sender of the message and the bot
     #[must_use]
     pub const fn is_ephemeral(mut self, is_ephemeral: bool) -> Self {
         self.is_ephemeral = Some(is_ephemeral);
@@ -1367,19 +1347,16 @@ impl BusinessBotRights {
             can_manage_stories: false,
         }
     }
-    ///Optional. True, if the bot can send and edit messages in the private chats that had incoming messages in the last 24 hours
     #[must_use]
     pub const fn can_reply(mut self, can_reply: bool) -> Self {
         self.can_reply = can_reply;
         self
     }
-    ///Optional. True, if the bot can mark incoming private messages as read
     #[must_use]
     pub const fn can_read_messages(mut self, can_read_messages: bool) -> Self {
         self.can_read_messages = can_read_messages;
         self
     }
-    ///Optional. True, if the bot can delete messages sent by the bot
     #[must_use]
     pub const fn can_delete_sent_messages(
         mut self,
@@ -1388,7 +1365,6 @@ impl BusinessBotRights {
         self.can_delete_sent_messages = can_delete_sent_messages;
         self
     }
-    ///Optional. True, if the bot can delete all private messages in managed chats
     #[must_use]
     pub const fn can_delete_all_messages(
         mut self,
@@ -1397,31 +1373,26 @@ impl BusinessBotRights {
         self.can_delete_all_messages = can_delete_all_messages;
         self
     }
-    ///Optional. True, if the bot can edit the first and last name of the business account
     #[must_use]
     pub const fn can_edit_name(mut self, can_edit_name: bool) -> Self {
         self.can_edit_name = can_edit_name;
         self
     }
-    ///Optional. True, if the bot can edit the bio of the business account
     #[must_use]
     pub const fn can_edit_bio(mut self, can_edit_bio: bool) -> Self {
         self.can_edit_bio = can_edit_bio;
         self
     }
-    ///Optional. True, if the bot can edit the profile photo of the business account
     #[must_use]
     pub const fn can_edit_profile_photo(mut self, can_edit_profile_photo: bool) -> Self {
         self.can_edit_profile_photo = can_edit_profile_photo;
         self
     }
-    ///Optional. True, if the bot can edit the username of the business account
     #[must_use]
     pub const fn can_edit_username(mut self, can_edit_username: bool) -> Self {
         self.can_edit_username = can_edit_username;
         self
     }
-    ///Optional. True, if the bot can change the privacy settings pertaining to gifts for the business account
     #[must_use]
     pub const fn can_change_gift_settings(
         mut self,
@@ -1430,7 +1401,6 @@ impl BusinessBotRights {
         self.can_change_gift_settings = can_change_gift_settings;
         self
     }
-    ///Optional. True, if the bot can view gifts and the amount of Telegram Stars owned by the business account
     #[must_use]
     pub const fn can_view_gifts_and_stars(
         mut self,
@@ -1439,7 +1409,6 @@ impl BusinessBotRights {
         self.can_view_gifts_and_stars = can_view_gifts_and_stars;
         self
     }
-    ///Optional. True, if the bot can convert regular gifts owned by the business account to Telegram Stars
     #[must_use]
     pub const fn can_convert_gifts_to_stars(
         mut self,
@@ -1448,7 +1417,6 @@ impl BusinessBotRights {
         self.can_convert_gifts_to_stars = can_convert_gifts_to_stars;
         self
     }
-    ///Optional. True, if the bot can transfer and upgrade gifts owned by the business account
     #[must_use]
     pub const fn can_transfer_and_upgrade_gifts(
         mut self,
@@ -1457,13 +1425,11 @@ impl BusinessBotRights {
         self.can_transfer_and_upgrade_gifts = can_transfer_and_upgrade_gifts;
         self
     }
-    ///Optional. True, if the bot can transfer Telegram Stars received by the business account to its own account, or use them to upgrade and transfer gifts
     #[must_use]
     pub const fn can_transfer_stars(mut self, can_transfer_stars: bool) -> Self {
         self.can_transfer_stars = can_transfer_stars;
         self
     }
-    ///Optional. True, if the bot can post, edit and delete stories on behalf of the business account
     #[must_use]
     pub const fn can_manage_stories(mut self, can_manage_stories: bool) -> Self {
         self.can_manage_stories = can_manage_stories;
@@ -1509,7 +1475,6 @@ impl BusinessConnection {
             is_enabled,
         }
     }
-    ///Optional. Rights of the business bot
     #[must_use]
     pub fn rights(mut self, rights: types::BusinessBotRights) -> Self {
         self.rights = Some(rights);
@@ -1541,19 +1506,16 @@ impl BusinessIntro {
             sticker: None,
         }
     }
-    ///Optional. Title text of the business intro
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Message text of the business intro
     #[must_use]
     pub fn message<T: Into<String>>(mut self, message: T) -> Self {
         self.message = Some(message.into());
         self
     }
-    ///Optional. Sticker of the business intro
     #[must_use]
     pub fn sticker(mut self, sticker: types::Sticker) -> Self {
         self.sticker = Some(sticker);
@@ -1580,7 +1542,6 @@ impl BusinessLocation {
             location: None,
         }
     }
-    ///Optional. Location of the business
     #[must_use]
     pub fn location(mut self, location: types::Location) -> Self {
         self.location = Some(location);
@@ -1721,25 +1682,21 @@ impl CallbackQuery {
             game_short_name: None,
         }
     }
-    ///Optional. Message sent by the bot with the callback button that originated the query
     #[must_use]
     pub fn message(mut self, message: types::MaybeInaccessibleMessage) -> Self {
         self.message = Some(message);
         self
     }
-    ///Optional. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter callback_query_mode of the method setMySettings.
     #[must_use]
     pub fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.inline_message_id = Some(inline_message_id.into());
         self
     }
-    ///Optional. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
     #[must_use]
     pub fn data<T: Into<String>>(mut self, data: T) -> Self {
         self.data = Some(data.into());
         self
     }
-    ///Optional. Short name of a Game to be returned, serves as the unique identifier for the game
     #[must_use]
     pub fn game_short_name<T: Into<String>>(mut self, game_short_name: T) -> Self {
         self.game_short_name = Some(game_short_name.into());
@@ -1834,19 +1791,16 @@ impl ChatPrivate {
             last_name: None,
         }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. First name of the other party in a private chat
     #[must_use]
     pub fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.first_name = Some(first_name.into());
         self
     }
-    ///Optional. Last name of the other party in a private chat
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
@@ -1877,7 +1831,6 @@ impl PublicChatChannel {
     pub const fn new() -> Self {
         Self { username: None }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
@@ -1918,19 +1871,16 @@ impl PublicChatSupergroup {
             is_direct_messages: false,
         }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. True, if the supergroup chat is a forum (has topics enabled)
     #[must_use]
     pub const fn is_forum(mut self, is_forum: bool) -> Self {
         self.is_forum = is_forum;
         self
     }
-    ///Optional. True, if the chat is the direct messages chat of a channel
     #[must_use]
     pub const fn is_direct_messages(mut self, is_direct_messages: bool) -> Self {
         self.is_direct_messages = is_direct_messages;
@@ -2087,31 +2037,26 @@ impl ChatAdministratorRights {
             can_send_welcome_messages,
         }
     }
-    ///Optional. True, if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
     #[must_use]
     pub const fn can_post_messages(mut self, can_post_messages: bool) -> Self {
         self.can_post_messages = Some(can_post_messages);
         self
     }
-    ///Optional. True, if the administrator can edit messages of other users and can pin messages; for channels only
     #[must_use]
     pub const fn can_edit_messages(mut self, can_edit_messages: bool) -> Self {
         self.can_edit_messages = Some(can_edit_messages);
         self
     }
-    ///Optional. True, if the user is allowed to pin messages; for groups and supergroups only
     #[must_use]
     pub const fn can_pin_messages(mut self, can_pin_messages: bool) -> Self {
         self.can_pin_messages = Some(can_pin_messages);
         self
     }
-    ///Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
     #[must_use]
     pub const fn can_manage_topics(mut self, can_manage_topics: bool) -> Self {
         self.can_manage_topics = Some(can_manage_topics);
         self
     }
-    ///Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
     #[must_use]
     pub const fn can_manage_direct_messages(
         mut self,
@@ -2120,7 +2065,6 @@ impl ChatAdministratorRights {
         self.can_manage_direct_messages = can_manage_direct_messages;
         self
     }
-    ///Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only
     #[must_use]
     pub const fn can_manage_tags(mut self, can_manage_tags: bool) -> Self {
         self.can_manage_tags = Some(can_manage_tags);
@@ -2383,19 +2327,16 @@ impl ChatBoostSourceGiveaway {
             is_unclaimed: false,
         }
     }
-    ///Optional. User that won the prize in the giveaway if any; for Telegram Premium giveaways only
     #[must_use]
     pub fn user(mut self, user: types::User) -> Self {
         self.user = Some(user);
         self
     }
-    ///Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
     #[must_use]
     pub const fn prize_star_count(mut self, prize_star_count: u32) -> Self {
         self.prize_star_count = Some(prize_star_count);
         self
     }
-    ///Optional. True, if the giveaway was completed, but there was no user to win the prize
     #[must_use]
     pub const fn is_unclaimed(mut self, is_unclaimed: bool) -> Self {
         self.is_unclaimed = is_unclaimed;
@@ -2704,25 +2645,21 @@ impl ChatFullInfoPrivate {
             has_restricted_voice_and_video_messages: false,
         }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. First name of the other party in a private chat
     #[must_use]
     pub fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.first_name = Some(first_name.into());
         self
     }
-    ///Optional. Last name of the other party in a private chat
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels
     #[must_use]
     pub fn active_usernames<T: IntoIterator<Item = String>>(
         mut self,
@@ -2731,19 +2668,16 @@ impl ChatFullInfoPrivate {
         self.active_usernames = Some(active_usernames.into_iter().collect());
         self
     }
-    ///Optional. For private chats, the date of birth of the user
     #[must_use]
     pub fn birthdate(mut self, birthdate: types::Birthdate) -> Self {
         self.birthdate = Some(birthdate);
         self
     }
-    ///Optional. For private chats with business accounts, the intro of the business
     #[must_use]
     pub fn business_intro(mut self, business_intro: types::BusinessIntro) -> Self {
         self.business_intro = Some(business_intro);
         self
     }
-    ///Optional. For private chats with business accounts, the location of the business
     #[must_use]
     pub fn business_location(
         mut self,
@@ -2752,7 +2686,6 @@ impl ChatFullInfoPrivate {
         self.business_location = Some(business_location);
         self
     }
-    ///Optional. For private chats with business accounts, the opening hours of the business
     #[must_use]
     pub fn business_opening_hours(
         mut self,
@@ -2761,25 +2694,21 @@ impl ChatFullInfoPrivate {
         self.business_opening_hours = Some(business_opening_hours);
         self
     }
-    ///Optional. For private chats, the personal channel of the user
     #[must_use]
     pub fn personal_chat(mut self, personal_chat: Box<types::Chat>) -> Self {
         self.personal_chat = Some(personal_chat);
         self
     }
-    ///Optional. Bio of the other party in a private chat
     #[must_use]
     pub fn bio<T: Into<String>>(mut self, bio: T) -> Self {
         self.bio = Some(bio.into());
         self
     }
-    ///Optional. True, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user
     #[must_use]
     pub const fn has_private_forwards(mut self, has_private_forwards: bool) -> Self {
         self.has_private_forwards = has_private_forwards;
         self
     }
-    ///Optional. True, if the privacy settings of the other party restrict sending voice and video note messages in the private chat
     #[must_use]
     pub const fn has_restricted_voice_and_video_messages(
         mut self,
@@ -2827,13 +2756,11 @@ impl ChatFullInfoPublicChannel {
             linked_chat_id: None,
         }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels
     #[must_use]
     pub fn active_usernames<T: IntoIterator<Item = String>>(
         mut self,
@@ -2842,13 +2769,11 @@ impl ChatFullInfoPublicChannel {
         self.active_usernames = Some(active_usernames.into_iter().collect());
         self
     }
-    ///Optional. True, if paid media messages can be sent or forwarded to the channel chat. The field is available only for channel chats.
     #[must_use]
     pub const fn can_send_paid_media(mut self, can_send_paid_media: bool) -> Self {
         self.can_send_paid_media = can_send_paid_media;
         self
     }
-    ///Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     #[must_use]
     pub const fn linked_chat_id(mut self, linked_chat_id: i64) -> Self {
         self.linked_chat_id = Some(linked_chat_id);
@@ -2879,7 +2804,6 @@ impl ChatFullInfoPublicGroup {
     pub const fn new() -> Self {
         Self { permissions: None }
     }
-    ///Optional. Default chat member permissions, for groups and supergroups
     #[must_use]
     pub fn permissions(mut self, permissions: types::ChatPermissions) -> Self {
         self.permissions = Some(permissions);
@@ -2959,25 +2883,21 @@ impl ChatFullInfoPublicSupergroup {
             location: None,
         }
     }
-    ///Optional. Username, for private chats, supergroups and channels if available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. True, if the supergroup chat is a forum (has topics enabled)
     #[must_use]
     pub const fn is_forum(mut self, is_forum: bool) -> Self {
         self.is_forum = is_forum;
         self
     }
-    ///Optional. True, if the chat is the direct messages chat of a channel
     #[must_use]
     pub const fn is_direct_messages(mut self, is_direct_messages: bool) -> Self {
         self.is_direct_messages = is_direct_messages;
         self
     }
-    ///Optional. If non-empty, the list of all active chat usernames; for private chats, supergroups and channels
     #[must_use]
     pub fn active_usernames<T: IntoIterator<Item = String>>(
         mut self,
@@ -2986,55 +2906,46 @@ impl ChatFullInfoPublicSupergroup {
         self.active_usernames = Some(active_usernames.into_iter().collect());
         self
     }
-    ///Optional. Information about the corresponding channel chat; for direct messages chats only
     #[must_use]
     pub fn parent_chat(mut self, parent_chat: types::Chat) -> Self {
         self.parent_chat = Some(parent_chat);
         self
     }
-    ///Optional. True, if users need to join the supergroup before they can send messages
     #[must_use]
     pub const fn join_to_send_messages(mut self, join_to_send_messages: bool) -> Self {
         self.join_to_send_messages = join_to_send_messages;
         self
     }
-    ///Optional. True, if all users directly joining the supergroup without using an invite link need to be approved by supergroup administrators
     #[must_use]
     pub const fn join_by_request(mut self, join_by_request: bool) -> Self {
         self.join_by_request = join_by_request;
         self
     }
-    ///Optional. Default chat member permissions, for groups and supergroups
     #[must_use]
     pub fn permissions(mut self, permissions: types::ChatPermissions) -> Self {
         self.permissions = Some(permissions);
         self
     }
-    ///Optional. For supergroups, the minimum allowed delay between consecutive messages sent by each unprivileged user; in seconds
     #[must_use]
     pub const fn slow_mode_delay(mut self, slow_mode_delay: types::Seconds) -> Self {
         self.slow_mode_delay = Some(slow_mode_delay);
         self
     }
-    ///Optional. For supergroups, the minimum number of boosts that a non-administrator user needs to add in order to ignore slow mode and chat permissions
     #[must_use]
     pub const fn unrestrict_boost_count(mut self, unrestrict_boost_count: u16) -> Self {
         self.unrestrict_boost_count = Some(unrestrict_boost_count);
         self
     }
-    ///Optional. For supergroups, name of the group sticker set
     #[must_use]
     pub fn sticker_set_name<T: Into<String>>(mut self, sticker_set_name: T) -> Self {
         self.sticker_set_name = Some(sticker_set_name.into());
         self
     }
-    ///Optional. True, if the bot can change the group sticker set
     #[must_use]
     pub const fn can_set_sticker_set(mut self, can_set_sticker_set: bool) -> Self {
         self.can_set_sticker_set = can_set_sticker_set;
         self
     }
-    ///Optional. For supergroups, the name of the group's custom emoji sticker set. Custom emoji from this set can be used by all users and bots in the group.
     #[must_use]
     pub fn custom_emoji_sticker_set_name<T: Into<String>>(
         mut self,
@@ -3043,13 +2954,11 @@ impl ChatFullInfoPublicSupergroup {
         self.custom_emoji_sticker_set_name = Some(custom_emoji_sticker_set_name.into());
         self
     }
-    ///Optional. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
     #[must_use]
     pub const fn linked_chat_id(mut self, linked_chat_id: i64) -> Self {
         self.linked_chat_id = Some(linked_chat_id);
         self
     }
-    ///Optional. For supergroups, the location to which the supergroup is connected
     #[must_use]
     pub fn location(mut self, location: types::ChatLocation) -> Self {
         self.location = Some(location);
@@ -3183,13 +3092,11 @@ impl ChatInviteLink {
             subscription_price: None,
         }
     }
-    ///Optional. Invite link name
     #[must_use]
     pub fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.name = Some(name.into());
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the link will expire or has expired
     #[must_use]
     pub fn expire_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -3198,13 +3105,11 @@ impl ChatInviteLink {
         self.expire_date = Some(expire_date.into());
         self
     }
-    ///Optional. The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
     #[must_use]
     pub const fn member_limit(mut self, member_limit: u32) -> Self {
         self.member_limit = Some(member_limit);
         self
     }
-    ///Optional. Number of pending join requests created using this link
     #[must_use]
     pub const fn pending_join_request_count(
         mut self,
@@ -3213,13 +3118,11 @@ impl ChatInviteLink {
         self.pending_join_request_count = Some(pending_join_request_count);
         self
     }
-    ///Optional. The number of seconds the subscription will be active for before the next payment
     #[must_use]
     pub const fn subscription_period(mut self, subscription_period: u32) -> Self {
         self.subscription_period = Some(subscription_period);
         self
     }
-    ///Optional. The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat using the link
     #[must_use]
     pub const fn subscription_price(mut self, subscription_price: u32) -> Self {
         self.subscription_price = Some(subscription_price);
@@ -3269,19 +3172,16 @@ impl ChatJoinRequest {
             query_id: None,
         }
     }
-    ///Optional. Bio of the user
     #[must_use]
     pub fn bio<T: Into<String>>(mut self, bio: T) -> Self {
         self.bio = Some(bio.into());
         self
     }
-    ///Optional. Chat invite link that was used by the user to send the join request
     #[must_use]
     pub fn invite_link(mut self, invite_link: types::ChatInviteLink) -> Self {
         self.invite_link = Some(invite_link);
         self
     }
-    ///Optional. Identifier of the join request query; for bots assigned to process join requests only. If present, then the bot must call sendChatJoinRequestWebApp or directly call answerChatJoinRequestQuery within 10 seconds.
     #[must_use]
     pub fn query_id<T: Into<String>>(mut self, query_id: T) -> Self {
         self.query_id = Some(query_id.into());
@@ -4009,31 +3909,26 @@ impl ChatMemberAdministrator {
             custom_title: None,
         }
     }
-    ///Optional. True, if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
     #[must_use]
     pub const fn can_post_messages(mut self, can_post_messages: bool) -> Self {
         self.can_post_messages = can_post_messages;
         self
     }
-    ///Optional. True, if the administrator can edit messages of other users and can pin messages; for channels only
     #[must_use]
     pub const fn can_edit_messages(mut self, can_edit_messages: bool) -> Self {
         self.can_edit_messages = can_edit_messages;
         self
     }
-    ///Optional. True, if the user is allowed to pin messages; for groups and supergroups only
     #[must_use]
     pub const fn can_pin_messages(mut self, can_pin_messages: bool) -> Self {
         self.can_pin_messages = can_pin_messages;
         self
     }
-    ///Optional. True, if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
     #[must_use]
     pub const fn can_manage_topics(mut self, can_manage_topics: bool) -> Self {
         self.can_manage_topics = can_manage_topics;
         self
     }
-    ///Optional. True, if the administrator can manage direct messages of the channel and decline suggested posts; for channels only
     #[must_use]
     pub const fn can_manage_direct_messages(
         mut self,
@@ -4042,13 +3937,11 @@ impl ChatMemberAdministrator {
         self.can_manage_direct_messages = can_manage_direct_messages;
         self
     }
-    ///Optional. True, if the administrator can edit the tags of regular members; for groups and supergroups only
     #[must_use]
     pub const fn can_manage_tags(mut self, can_manage_tags: bool) -> Self {
         self.can_manage_tags = can_manage_tags;
         self
     }
-    ///Optional. Custom title for this user
     #[must_use]
     pub fn custom_title<T: Into<String>>(mut self, custom_title: T) -> Self {
         self.custom_title = Some(custom_title.into());
@@ -4182,13 +4075,11 @@ impl ChatMemberMember {
             until_date: None,
         }
     }
-    ///Optional. Tag of the member
     #[must_use]
     pub fn tag<T: Into<String>>(mut self, tag: T) -> Self {
         self.tag = Some(tag.into());
         self
     }
-    ///Optional. Date when the user's subscription will expire; Unix time
     #[must_use]
     pub fn until_date(mut self, until_date: types::UntilDate) -> Self {
         self.until_date = Some(until_date);
@@ -4250,7 +4141,6 @@ impl ChatMemberOwner {
             custom_title: None,
         }
     }
-    ///Optional. Custom title for this user
     #[must_use]
     pub fn custom_title<T: Into<String>>(mut self, custom_title: T) -> Self {
         self.custom_title = Some(custom_title.into());
@@ -4458,7 +4348,6 @@ impl ChatMemberRestricted {
             until_date,
         }
     }
-    ///Optional. Tag of the member
     #[must_use]
     pub fn tag<T: Into<String>>(mut self, tag: T) -> Self {
         self.tag = Some(tag.into());
@@ -4512,19 +4401,16 @@ impl ChatMemberUpdated {
             via_chat_folder_invite_link: false,
         }
     }
-    ///Optional. Chat invite link, which was used by the user to join the chat; for joining by invite link events only
     #[must_use]
     pub fn invite_link(mut self, invite_link: types::ChatInviteLink) -> Self {
         self.invite_link = Some(invite_link);
         self
     }
-    ///Optional. True, if the user joined the chat after sending a direct join request without using an invite link and being approved by an administrator
     #[must_use]
     pub const fn via_join_request(mut self, via_join_request: bool) -> Self {
         self.via_join_request = via_join_request;
         self
     }
-    ///Optional. True, if the user joined the chat via a chat folder invite link
     #[must_use]
     pub const fn via_chat_folder_invite_link(
         mut self,
@@ -4573,7 +4459,6 @@ impl ChatOwnerLeft {
     pub const fn new() -> Self {
         Self { new_owner: None }
     }
-    ///Optional. The user who will become the new owner of the chat if the previous owner does not return to the chat
     #[must_use]
     pub fn new_owner(mut self, new_owner: types::User) -> Self {
         self.new_owner = Some(new_owner);
@@ -4939,7 +4824,6 @@ impl ChatShareThemeEmoji {
             background_backdrop_id: None,
         }
     }
-    ///Optional. Identifier of the backdrop used as the background; omitted if the default background is used. Use getChatShareThemeBackdrops to get details about the backdrop.
     #[must_use]
     pub const fn background_backdrop_id(mut self, background_backdrop_id: i64) -> Self {
         self.background_backdrop_id = Some(background_backdrop_id);
@@ -5016,19 +4900,16 @@ impl ChatShared {
             photo: None,
         }
     }
-    ///Optional. Title of the chat, if the title was requested by the bot
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Username of the chat, if the username was requested by the bot and available
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. Available sizes of the chat photo, if the photo was requested by the bot
     #[must_use]
     pub fn photo<T: IntoIterator<Item = types::PhotoSize>>(mut self, photo: T) -> Self {
         self.photo = Some(photo.into_iter().collect());
@@ -5069,7 +4950,6 @@ impl Checklist {
             others_can_mark_tasks_as_done: false,
         }
     }
-    ///Optional. Special entities that appear in the checklist title
     #[must_use]
     pub fn title_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -5078,13 +4958,11 @@ impl Checklist {
         self.title_entities = Some(title_entities.into_iter().collect());
         self
     }
-    ///Optional. True, if users other than the creator of the list can add tasks to the list
     #[must_use]
     pub const fn others_can_add_tasks(mut self, others_can_add_tasks: bool) -> Self {
         self.others_can_add_tasks = others_can_add_tasks;
         self
     }
-    ///Optional. True, if users other than the creator of the list can mark tasks as done or not done
     #[must_use]
     pub const fn others_can_mark_tasks_as_done(
         mut self,
@@ -5130,7 +5008,6 @@ impl ChecklistTask {
             completion_date: None,
         }
     }
-    ///Optional. Special entities that appear in the task text
     #[must_use]
     pub fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -5139,19 +5016,16 @@ impl ChecklistTask {
         self.text_entities = Some(text_entities.into_iter().collect());
         self
     }
-    ///Optional. User that completed the task; omitted if the task wasn't completed by a user
     #[must_use]
     pub fn completed_by_user(mut self, completed_by_user: types::User) -> Self {
         self.completed_by_user = Some(completed_by_user);
         self
     }
-    ///Optional. Chat that completed the task; omitted if the task wasn't completed by a chat
     #[must_use]
     pub fn completed_by_chat(mut self, completed_by_chat: types::Chat) -> Self {
         self.completed_by_chat = Some(completed_by_chat);
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the task was completed; 0 if the task wasn't completed
     #[must_use]
     pub fn completion_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -5181,7 +5055,6 @@ impl ChecklistTasksAdded {
             tasks: tasks.into_iter().collect(),
         }
     }
-    ///Optional. Message containing the checklist to which the tasks were added. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn checklist_message(mut self, checklist_message: Box<types::Message>) -> Self {
         self.checklist_message = Some(checklist_message);
@@ -5213,13 +5086,11 @@ impl ChecklistTasksDone {
             marked_as_not_done_task_ids: None,
         }
     }
-    ///Optional. Message containing the checklist whose tasks were marked as done or not done. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn checklist_message(mut self, checklist_message: Box<types::Message>) -> Self {
         self.checklist_message = Some(checklist_message);
         self
     }
-    ///Optional. Identifiers of the tasks that were marked as done
     #[must_use]
     pub fn marked_as_done_task_ids<T: IntoIterator<Item = types::ChecklistTaskId>>(
         mut self,
@@ -5230,7 +5101,6 @@ impl ChecklistTasksDone {
         );
         self
     }
-    ///Optional. Identifiers of the tasks that were marked as not done
     #[must_use]
     pub fn marked_as_not_done_task_ids<T: IntoIterator<Item = types::ChecklistTaskId>>(
         mut self,
@@ -5278,13 +5148,11 @@ impl ChosenInlineResult {
             query: query.into(),
         }
     }
-    ///Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
     #[must_use]
     pub fn location(mut self, location: types::Location) -> Self {
         self.location = Some(location);
         self
     }
-    ///Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will also be received in callback queries and can be used to edit the message.
     #[must_use]
     pub fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.inline_message_id = Some(inline_message_id.into());
@@ -5393,19 +5261,16 @@ impl Contact {
             vcard: None,
         }
     }
-    ///Optional. Contact's last name
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
     #[must_use]
     pub fn user_id(mut self, user_id: types::UserId) -> Self {
         self.user_id = Some(user_id);
         self
     }
-    ///Optional. Additional data about the contact in the form of a vCard
     #[must_use]
     pub fn vcard<T: Into<String>>(mut self, vcard: T) -> Self {
         self.vcard = Some(vcard.into());
@@ -5464,7 +5329,6 @@ impl DirectMessagePriceChanged {
             direct_message_star_count: None,
         }
     }
-    ///Optional. The new number of Telegram Stars that must be paid by users for each direct message sent to the channel. Does not apply to users who have been exempted by administrators. Defaults to 0.
     #[must_use]
     pub const fn direct_message_star_count(
         mut self,
@@ -5494,7 +5358,6 @@ impl DirectMessagesTopic {
             user: None,
         }
     }
-    ///Optional. Information about the user that created the topic. Currently, it is always present.
     #[must_use]
     pub fn user(mut self, user: types::User) -> Self {
         self.user = Some(user);
@@ -5541,19 +5404,16 @@ pub struct Document {
     pub mime_type: Option<mime::Mime>,
 }
 impl Document {
-    ///Optional. Document thumbnail as defined by the sender
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Original filename as defined by the sender
     #[must_use]
     pub fn file_name<T: Into<String>>(mut self, file_name: T) -> Self {
         self.file_name = Some(file_name.into());
         self
     }
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = Some(mime_type);
@@ -5782,13 +5642,11 @@ impl EncryptedPassportElementPassport {
             translation: None,
         }
     }
-    ///Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn selfie(mut self, selfie: types::PassportFile) -> Self {
         self.selfie = Some(selfie);
         self
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -5832,13 +5690,11 @@ impl EncryptedPassportElementDriverLicense {
             translation: None,
         }
     }
-    ///Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn selfie(mut self, selfie: types::PassportFile) -> Self {
         self.selfie = Some(selfie);
         self
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -5882,13 +5738,11 @@ impl EncryptedPassportElementIdentityCard {
             translation: None,
         }
     }
-    ///Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn selfie(mut self, selfie: types::PassportFile) -> Self {
         self.selfie = Some(selfie);
         self
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -5925,13 +5779,11 @@ impl EncryptedPassportElementInternalPassport {
             translation: None,
         }
     }
-    ///Optional. Encrypted file with the selfie of the user holding a document, provided by the user; available if requested for "passport", "driver_license", "identity_card" and "internal_passport". The file can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn selfie(mut self, selfie: types::PassportFile) -> Self {
         self.selfie = Some(selfie);
         self
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -5976,7 +5828,6 @@ impl EncryptedPassportElementUtilityBill {
             translation: None,
         }
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -6006,7 +5857,6 @@ impl EncryptedPassportElementBankStatement {
             translation: None,
         }
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -6036,7 +5886,6 @@ impl EncryptedPassportElementRentalAgreement {
             translation: None,
         }
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -6066,7 +5915,6 @@ impl EncryptedPassportElementPassportRegistration {
             translation: None,
         }
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -6096,7 +5944,6 @@ impl EncryptedPassportElementTemporaryRegistration {
             translation: None,
         }
     }
-    ///Optional. Array of encrypted files with translated versions of documents provided by the user; available if requested for "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration" and "temporary_registration" types. Files can be decrypted and verified using the accompanying EncryptedCredentials.
     #[must_use]
     pub fn translation<T: IntoIterator<Item = types::PassportFile>>(
         mut self,
@@ -6172,13 +6019,11 @@ impl EphemeralMessageParameters {
             replace_callback_query_message: None,
         }
     }
-    ///Optional. Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter chat_id of the method is ignored. If specified together with callback_query_id, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
     #[must_use]
     pub fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.receiver_user_id = Some(receiver_user_id);
         self
     }
-    ///Optional. Identifier of the callback query which triggered the message, if any. If specified and receiver_user_id is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
     #[must_use]
     pub fn callback_query_id(
         mut self,
@@ -6187,7 +6032,6 @@ impl EphemeralMessageParameters {
         self.callback_query_id = Some(callback_query_id);
         self
     }
-    ///Optional. Pass True if the ephemeral message must be shown in place of the original message. Must be False for callback queries from ephemeral messages, which must be edited using regular editEphemeralMessage... methods.
     #[must_use]
     pub const fn replace_callback_query_message(
         mut self,
@@ -6237,19 +6081,16 @@ impl ExternalReplyInfo {
             kind,
         }
     }
-    ///Optional. Chat the original message belongs to. Available only if the chat is a supergroup or a channel.
     #[must_use]
     pub fn chat(mut self, chat: types::Chat) -> Self {
         self.chat = Some(chat);
         self
     }
-    ///Optional. Unique message identifier inside the original chat. Available only if the original chat is a supergroup or a channel.
     #[must_use]
     pub fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.message_id = Some(message_id);
         self
     }
-    ///Optional. Options used for link preview generation for the original message, if it is a text message
     #[must_use]
     pub fn link_preview_options(
         mut self,
@@ -6258,7 +6099,6 @@ impl ExternalReplyInfo {
         self.link_preview_options = Some(link_preview_options);
         self
     }
-    ///Optional. True, if the message media is covered by a spoiler animation
     #[must_use]
     pub const fn has_media_spoiler(mut self, has_media_spoiler: bool) -> Self {
         self.has_media_spoiler = has_media_spoiler;
@@ -6452,7 +6292,6 @@ pub struct File {
     pub path: String,
 }
 impl File {
-    ///Optional. File path. Use `https://api.telegram.org/file/bot<token>/<file_path>` to get the file.
     #[must_use]
     pub fn path<T: Into<String>>(mut self, path: T) -> Self {
         self.path = path.into();
@@ -6492,7 +6331,6 @@ impl ForceReply {
             selective: false,
         }
     }
-    ///Optional. The placeholder to be shown in the input field when the reply is active; 1-64 characters
     #[must_use]
     pub fn input_field_placeholder<T: Into<Option<String>>>(
         mut self,
@@ -6501,7 +6339,7 @@ impl ForceReply {
         self.input_field_placeholder = input_field_placeholder.into();
         self
     }
-    ///Optional. Use this parameter if you want to force reply from specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
+    /// Sets `selective` to `true`.
     #[must_use]
     pub const fn selective(mut self) -> Self {
         self.selective = true;
@@ -6543,7 +6381,6 @@ impl ForumTopic {
             is_name_implicit: None,
         }
     }
-    ///Optional. Unique identifier of the custom emoji shown as the topic icon
     #[must_use]
     pub fn icon_custom_emoji_id(
         mut self,
@@ -6552,7 +6389,6 @@ impl ForumTopic {
         self.icon_custom_emoji_id = Some(icon_custom_emoji_id);
         self
     }
-    ///Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be changed by the bot
     #[must_use]
     pub const fn is_name_implicit(mut self, is_name_implicit: bool) -> Self {
         self.is_name_implicit = Some(is_name_implicit);
@@ -6607,7 +6443,6 @@ impl ForumTopicCreated {
             is_name_implicit: None,
         }
     }
-    ///Optional. Unique identifier of the custom emoji shown as the topic icon
     #[must_use]
     pub fn icon_custom_emoji_id(
         mut self,
@@ -6616,7 +6451,6 @@ impl ForumTopicCreated {
         self.icon_custom_emoji_id = Some(icon_custom_emoji_id);
         self
     }
-    ///Optional. True, if the name of the topic wasn't specified explicitly by its creator and likely needs to be changed by the bot
     #[must_use]
     pub const fn is_name_implicit(mut self, is_name_implicit: bool) -> Self {
         self.is_name_implicit = Some(is_name_implicit);
@@ -6653,13 +6487,11 @@ impl ForumTopicEdited {
             icon_custom_emoji_id: None,
         }
     }
-    ///Optional. New name of the topic, if it was edited
     #[must_use]
     pub fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.name = Some(name.into());
         self
     }
-    ///Optional. New identifier of the custom emoji shown as the topic icon, if it was edited; an empty string if the icon was removed
     #[must_use]
     pub fn icon_custom_emoji_id(
         mut self,
@@ -6728,13 +6560,11 @@ impl Game {
             animation: None,
         }
     }
-    ///Optional. Brief description of the game or high scores included in the game message. Can be automatically edited to include current high scores for the game when the bot calls setGameScore, or manually edited using editMessageText. 0-4096 characters.
     #[must_use]
     pub fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.text = Some(text.into());
         self
     }
-    ///Optional. Special entities that appear in text, such as usernames, URLs, bot commands, etc.
     #[must_use]
     pub fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -6743,7 +6573,6 @@ impl Game {
         self.text_entities = Some(text_entities.into_iter().collect());
         self
     }
-    ///Optional. Animation that will be displayed in the game message in chats. Upload via BotFather.
     #[must_use]
     pub fn animation(mut self, animation: types::Animation) -> Self {
         self.animation = Some(animation);
@@ -6877,43 +6706,36 @@ impl Gift {
             publisher_chat: None,
         }
     }
-    ///Optional. The number of Telegram Stars that must be paid to upgrade the gift to a unique one
     #[must_use]
     pub const fn upgrade_star_count(mut self, upgrade_star_count: u32) -> Self {
         self.upgrade_star_count = Some(upgrade_star_count);
         self
     }
-    ///Optional. True, if the gift can only be purchased by Telegram Premium subscribers
     #[must_use]
     pub const fn is_premium(mut self, is_premium: bool) -> Self {
         self.is_premium = Some(is_premium);
         self
     }
-    ///Optional. True, if the gift can be used (after being upgraded) to customize a user's appearance
     #[must_use]
     pub const fn has_colors(mut self, has_colors: bool) -> Self {
         self.has_colors = Some(has_colors);
         self
     }
-    ///Optional. The total number of gifts of this type that can be sent by all users; for limited gifts only
     #[must_use]
     pub const fn total_count(mut self, total_count: u32) -> Self {
         self.total_count = Some(total_count);
         self
     }
-    ///Optional. The number of remaining gifts of this type that can be sent by all users; for limited gifts only
     #[must_use]
     pub const fn remaining_count(mut self, remaining_count: u32) -> Self {
         self.remaining_count = Some(remaining_count);
         self
     }
-    ///Optional. The total number of gifts of this type that can be sent by the bot; for limited gifts only
     #[must_use]
     pub const fn personal_total_count(mut self, personal_total_count: i64) -> Self {
         self.personal_total_count = Some(personal_total_count);
         self
     }
-    ///Optional. The number of remaining gifts of this type that can be sent by the bot; for limited gifts only
     #[must_use]
     pub const fn personal_remaining_count(
         mut self,
@@ -6922,13 +6744,11 @@ impl Gift {
         self.personal_remaining_count = Some(personal_remaining_count);
         self
     }
-    ///Optional. Background of the gift
     #[must_use]
     pub fn background(mut self, background: types::GiftBackground) -> Self {
         self.background = Some(background);
         self
     }
-    ///Optional. The total number of different unique gifts that can be obtained by upgrading the gift
     #[must_use]
     pub const fn unique_gift_variant_count(
         mut self,
@@ -6937,7 +6757,6 @@ impl Gift {
         self.unique_gift_variant_count = Some(unique_gift_variant_count);
         self
     }
-    ///Optional. Information about the chat that published the gift
     #[must_use]
     pub fn publisher_chat(mut self, publisher_chat: types::Chat) -> Self {
         self.publisher_chat = Some(publisher_chat);
@@ -7019,19 +6838,16 @@ impl GiftInfo {
             unique_gift_number: None,
         }
     }
-    ///Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
     #[must_use]
     pub fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.owned_gift_id = Some(owned_gift_id);
         self
     }
-    ///Optional. Number of Telegram Stars that can be claimed by the receiver by converting the gift; omitted if conversion to Telegram Stars is impossible
     #[must_use]
     pub const fn convert_star_count(mut self, convert_star_count: u32) -> Self {
         self.convert_star_count = Some(convert_star_count);
         self
     }
-    ///Optional. Number of Telegram Stars that were prepaid for the ability to upgrade the gift
     #[must_use]
     pub const fn prepaid_upgrade_star_count(
         mut self,
@@ -7040,25 +6856,21 @@ impl GiftInfo {
         self.prepaid_upgrade_star_count = Some(prepaid_upgrade_star_count);
         self
     }
-    ///Optional. True, if the gift's upgrade was purchased after the gift was sent
     #[must_use]
     pub const fn is_upgrade_separate(mut self, is_upgrade_separate: bool) -> Self {
         self.is_upgrade_separate = is_upgrade_separate;
         self
     }
-    ///Optional. True, if the gift can be upgraded to a unique gift
     #[must_use]
     pub const fn can_be_upgraded(mut self, can_be_upgraded: bool) -> Self {
         self.can_be_upgraded = can_be_upgraded;
         self
     }
-    ///Optional. Text of the message that was added to the gift
     #[must_use]
     pub fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.text = Some(text.into());
         self
     }
-    ///Optional. Special entities that appear in the text
     #[must_use]
     pub fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -7067,13 +6879,11 @@ impl GiftInfo {
         self.entities = Some(entities.into_iter().collect());
         self
     }
-    ///Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
     #[must_use]
     pub const fn is_private(mut self, is_private: bool) -> Self {
         self.is_private = is_private;
         self
     }
-    ///Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
     #[must_use]
     pub const fn unique_gift_number(mut self, unique_gift_number: i64) -> Self {
         self.unique_gift_number = Some(unique_gift_number);
@@ -7147,25 +6957,21 @@ impl Giveaway {
             premium_subscription_month_count: None,
         }
     }
-    ///Optional. True, if only users who join the chats after the giveaway started should be eligible to win
     #[must_use]
     pub const fn only_new_members(mut self, only_new_members: bool) -> Self {
         self.only_new_members = only_new_members;
         self
     }
-    ///Optional. True, if the list of giveaway winners will be visible to everyone
     #[must_use]
     pub const fn has_public_winners(mut self, has_public_winners: bool) -> Self {
         self.has_public_winners = has_public_winners;
         self
     }
-    ///Optional. Description of an additional giveaway prize
     #[must_use]
     pub fn prize_description<T: Into<String>>(mut self, prize_description: T) -> Self {
         self.prize_description = Some(prize_description.into());
         self
     }
-    ///Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which eligible users for the giveaway must come. If empty, then all users can participate in the giveaway. Users with a phone number that was bought on Fragment can always participate in giveaways.
     #[must_use]
     pub fn country_codes<T: IntoIterator<Item = types::CountryCode>>(
         mut self,
@@ -7174,13 +6980,11 @@ impl Giveaway {
         self.country_codes = Some(country_codes.into_iter().collect());
         self
     }
-    ///Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
     #[must_use]
     pub const fn prize_star_count(mut self, prize_star_count: u32) -> Self {
         self.prize_star_count = Some(prize_star_count);
         self
     }
-    ///Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for; for Telegram Premium giveaways only
     #[must_use]
     pub const fn premium_subscription_month_count(
         mut self,
@@ -7218,19 +7022,16 @@ impl GiveawayCompleted {
             is_star_giveaway: false,
         }
     }
-    ///Optional. Number of undistributed prizes
     #[must_use]
     pub const fn unclaimed_prize_count(mut self, unclaimed_prize_count: u32) -> Self {
         self.unclaimed_prize_count = Some(unclaimed_prize_count);
         self
     }
-    ///Optional. Message with the giveaway that was completed, if it wasn't deleted
     #[must_use]
     pub fn giveaway_message(mut self, giveaway_message: Box<types::Message>) -> Self {
         self.giveaway_message = Some(giveaway_message);
         self
     }
-    ///Optional. True, if the giveaway is a Telegram Star giveaway. Otherwise, currently, the giveaway is a Telegram Premium giveaway.
     #[must_use]
     pub const fn is_star_giveaway(mut self, is_star_giveaway: bool) -> Self {
         self.is_star_giveaway = is_star_giveaway;
@@ -7261,7 +7062,6 @@ impl GiveawayCreated {
     pub const fn new() -> Self {
         Self { prize_star_count: None }
     }
-    ///Optional. The number of Telegram Stars to be split between giveaway winners; for Telegram Star giveaways only
     #[must_use]
     pub const fn prize_star_count(mut self, prize_star_count: u32) -> Self {
         self.prize_star_count = Some(prize_star_count);
@@ -7335,19 +7135,16 @@ impl GiveawayWinners {
             prize_description: None,
         }
     }
-    ///Optional. The number of other chats the user had to join in order to be eligible for the giveaway
     #[must_use]
     pub const fn additional_chat_count(mut self, additional_chat_count: u16) -> Self {
         self.additional_chat_count = Some(additional_chat_count);
         self
     }
-    ///Optional. The number of Telegram Stars that were split between giveaway winners; for Telegram Star giveaways only
     #[must_use]
     pub const fn prize_star_count(mut self, prize_star_count: u32) -> Self {
         self.prize_star_count = Some(prize_star_count);
         self
     }
-    ///Optional. The number of months the Telegram Premium subscription won from the giveaway will be active for; for Telegram Premium giveaways only
     #[must_use]
     pub const fn premium_subscription_month_count(
         mut self,
@@ -7356,25 +7153,21 @@ impl GiveawayWinners {
         self.premium_subscription_month_count = Some(premium_subscription_month_count);
         self
     }
-    ///Optional. Number of undistributed prizes
     #[must_use]
     pub const fn unclaimed_prize_count(mut self, unclaimed_prize_count: u32) -> Self {
         self.unclaimed_prize_count = Some(unclaimed_prize_count);
         self
     }
-    ///Optional. True, if only users who had joined the chats after the giveaway started were eligible to win
     #[must_use]
     pub const fn only_new_members(mut self, only_new_members: bool) -> Self {
         self.only_new_members = only_new_members;
         self
     }
-    ///Optional. True, if the giveaway was canceled because the payment for it was refunded
     #[must_use]
     pub const fn was_refunded(mut self, was_refunded: bool) -> Self {
         self.was_refunded = was_refunded;
         self
     }
-    ///Optional. Description of an additional giveaway prize
     #[must_use]
     pub fn prize_description<T: Into<String>>(mut self, prize_description: T) -> Self {
         self.prize_description = Some(prize_description.into());
@@ -7570,7 +7363,6 @@ pub struct InlineKeyboardMarkup {
     pub force_reply: Option<bool>,
 }
 impl InlineKeyboardMarkup {
-    ///Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'. The value of the field can't be changed when the inline keyboard is edited.
     #[must_use]
     pub const fn force_reply(mut self, force_reply: bool) -> Self {
         self.force_reply = Some(force_reply);
@@ -7615,13 +7407,11 @@ impl InlineQuery {
             location: None,
         }
     }
-    ///Optional. Type of the chat from which the inline query was sent. Can be either "sender" for a private chat with the inline query sender, "private", "group", "supergroup", or "channel". The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
     #[must_use]
     pub fn chat_type(mut self, chat_type: types::ChatType) -> Self {
         self.chat_type = Some(chat_type);
         self
     }
-    ///Optional. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter needs_inline_query_location of the method setMySettings
     #[must_use]
     pub fn location(mut self, location: types::Location) -> Self {
         self.location = Some(location);
@@ -8035,19 +7825,16 @@ impl InlineQueryResultArticle {
             thumbnail_height: None,
         }
     }
-    ///Unique identifier for this result, 1-64 Bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Title of the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Content of the message to be sent
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -8056,37 +7843,31 @@ impl InlineQueryResultArticle {
         self.input_message_content = input_message_content;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. URL of the result
     #[must_use]
     pub fn url(mut self, url: url::Url) -> Self {
         self.url = Some(url);
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Url of the thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = Some(thumbnail_url);
         self
     }
-    ///Optional. Thumbnail width
     #[must_use]
     pub const fn thumbnail_width(mut self, thumbnail_width: u32) -> Self {
         self.thumbnail_width = Some(thumbnail_width);
         self
     }
-    ///Optional. Thumbnail height
     #[must_use]
     pub const fn thumbnail_height(mut self, thumbnail_height: u32) -> Self {
         self.thumbnail_height = Some(thumbnail_height);
@@ -8216,37 +7997,31 @@ impl InlineQueryResultAudio {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL for the audio file
     #[must_use]
     pub fn audio_url(mut self, audio_url: url::Url) -> Self {
         self.audio_url = audio_url;
         self
     }
-    ///Title
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8255,25 +8030,21 @@ impl InlineQueryResultAudio {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Performer
     #[must_use]
     pub fn performer<T: Into<String>>(mut self, performer: T) -> Self {
         self.performer = Some(performer.into());
         self
     }
-    ///Optional. Audio duration in seconds
     #[must_use]
     pub const fn audio_duration(mut self, audio_duration: types::Seconds) -> Self {
         self.audio_duration = Some(audio_duration);
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the audio
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -8377,31 +8148,26 @@ impl InlineQueryResultCachedAudio {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier for the audio file
     #[must_use]
     pub fn audio_file_id(mut self, audio_file_id: types::FileId) -> Self {
         self.audio_file_id = audio_file_id;
         self
     }
-    ///Optional. Caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8410,13 +8176,11 @@ impl InlineQueryResultCachedAudio {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the audio
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -8540,43 +8304,36 @@ impl InlineQueryResultCachedDocument {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///A valid file identifier for the file
     #[must_use]
     pub fn document_file_id(mut self, document_file_id: types::FileId) -> Self {
         self.document_file_id = document_file_id;
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the document caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8585,13 +8342,11 @@ impl InlineQueryResultCachedDocument {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the file
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -8713,37 +8468,31 @@ impl InlineQueryResultCachedGif {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier for the GIF file
     #[must_use]
     pub fn gif_file_id(mut self, gif_file_id: types::FileId) -> Self {
         self.gif_file_id = gif_file_id;
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Caption of the GIF file to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8752,7 +8501,6 @@ impl InlineQueryResultCachedGif {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -8761,13 +8509,11 @@ impl InlineQueryResultCachedGif {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the GIF animation
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -8889,37 +8635,31 @@ impl InlineQueryResultCachedMpeg4Gif {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier for the MPEG4 file
     #[must_use]
     pub fn mpeg4_file_id(mut self, mpeg4_file_id: types::FileId) -> Self {
         self.mpeg4_file_id = mpeg4_file_id;
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Caption of the MPEG-4 file to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8928,7 +8668,6 @@ impl InlineQueryResultCachedMpeg4Gif {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -8937,13 +8676,11 @@ impl InlineQueryResultCachedMpeg4Gif {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the video animation
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9074,43 +8811,36 @@ impl InlineQueryResultCachedPhoto {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier of the photo
     #[must_use]
     pub fn photo_file_id(mut self, photo_file_id: types::FileId) -> Self {
         self.photo_file_id = photo_file_id;
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -9119,7 +8849,6 @@ impl InlineQueryResultCachedPhoto {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -9128,13 +8857,11 @@ impl InlineQueryResultCachedPhoto {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the photo
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9207,25 +8934,21 @@ impl InlineQueryResultCachedSticker {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier of the sticker
     #[must_use]
     pub fn sticker_file_id(mut self, sticker_file_id: types::FileId) -> Self {
         self.sticker_file_id = sticker_file_id;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the sticker
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9358,43 +9081,36 @@ impl InlineQueryResultCachedVideo {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier for the video file
     #[must_use]
     pub fn video_file_id(mut self, video_file_id: types::FileId) -> Self {
         self.video_file_id = video_file_id;
         self
     }
-    ///Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the video caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -9403,7 +9119,6 @@ impl InlineQueryResultCachedVideo {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -9412,13 +9127,11 @@ impl InlineQueryResultCachedVideo {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the video
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9533,37 +9246,31 @@ impl InlineQueryResultCachedVoice {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid file identifier for the voice message
     #[must_use]
     pub fn voice_file_id(mut self, voice_file_id: types::FileId) -> Self {
         self.voice_file_id = voice_file_id;
         self
     }
-    ///Voice message title
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -9572,13 +9279,11 @@ impl InlineQueryResultCachedVoice {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the voice message
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9711,43 +9416,36 @@ impl InlineQueryResultContact {
             thumbnail_height: None,
         }
     }
-    ///Unique identifier for this result, 1-64 Bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Contact's phone number
     #[must_use]
     pub fn phone_number<T: Into<String>>(mut self, phone_number: T) -> Self {
         self.phone_number = phone_number.into();
         self
     }
-    ///Contact's first name
     #[must_use]
     pub fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.first_name = first_name.into();
         self
     }
-    ///Optional. Contact's last name
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
     #[must_use]
     pub fn vcard<T: Into<String>>(mut self, vcard: T) -> Self {
         self.vcard = Some(vcard.into());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the contact
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9756,19 +9454,16 @@ impl InlineQueryResultContact {
         self.input_message_content = Some(input_message_content);
         self
     }
-    ///Optional. Url of the thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = Some(thumbnail_url);
         self
     }
-    ///Optional. Thumbnail width
     #[must_use]
     pub const fn thumbnail_width(mut self, thumbnail_width: u32) -> Self {
         self.thumbnail_width = Some(thumbnail_width);
         self
     }
-    ///Optional. Thumbnail height
     #[must_use]
     pub const fn thumbnail_height(mut self, thumbnail_height: u32) -> Self {
         self.thumbnail_height = Some(thumbnail_height);
@@ -9926,31 +9621,26 @@ impl InlineQueryResultDocument {
             thumbnail_height: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the document caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -9959,31 +9649,26 @@ impl InlineQueryResultDocument {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///A valid URL for the file
     #[must_use]
     pub fn document_url(mut self, document_url: url::Url) -> Self {
         self.document_url = document_url;
         self
     }
-    ///MIME type of the content of the file, either "application/pdf" or "application/zip"
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = mime_type;
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the file
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -9992,19 +9677,16 @@ impl InlineQueryResultDocument {
         self.input_message_content = Some(input_message_content);
         self
     }
-    ///Optional. URL of the thumbnail (JPEG only) for the file
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = Some(thumbnail_url);
         self
     }
-    ///Optional. Thumbnail width
     #[must_use]
     pub const fn thumbnail_width(mut self, thumbnail_width: u32) -> Self {
         self.thumbnail_width = Some(thumbnail_width);
         self
     }
-    ///Optional. Thumbnail height
     #[must_use]
     pub const fn thumbnail_height(mut self, thumbnail_height: u32) -> Self {
         self.thumbnail_height = Some(thumbnail_height);
@@ -10066,19 +9748,16 @@ impl InlineQueryResultGame {
             reply_markup: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Short name of the game
     #[must_use]
     pub fn game_short_name<T: Into<String>>(mut self, game_short_name: T) -> Self {
         self.game_short_name = game_short_name.into();
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
@@ -10244,43 +9923,36 @@ impl InlineQueryResultGif {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL for the GIF file
     #[must_use]
     pub fn gif_url(mut self, gif_url: url::Url) -> Self {
         self.gif_url = gif_url;
         self
     }
-    ///Optional. Width of the GIF
     #[must_use]
     pub const fn gif_width(mut self, gif_width: u32) -> Self {
         self.gif_width = Some(gif_width);
         self
     }
-    ///Optional. Height of the GIF
     #[must_use]
     pub const fn gif_height(mut self, gif_height: u32) -> Self {
         self.gif_height = Some(gif_height);
         self
     }
-    ///Optional. Duration of the GIF in seconds
     #[must_use]
     pub const fn gif_duration(mut self, gif_duration: types::Seconds) -> Self {
         self.gif_duration = Some(gif_duration);
         self
     }
-    ///URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = thumbnail_url;
         self
     }
-    ///Optional. MIME type of the thumbnail, must be one of "image/jpeg", "image/gif", or "video/mp4". Defaults to "image/jpeg".
     #[must_use]
     pub fn thumbnail_mime_type<T: Into<String>>(
         mut self,
@@ -10289,25 +9961,21 @@ impl InlineQueryResultGif {
         self.thumbnail_mime_type = Some(thumbnail_mime_type.into());
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Caption of the GIF file to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -10316,7 +9984,6 @@ impl InlineQueryResultGif {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -10325,13 +9992,11 @@ impl InlineQueryResultGif {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the GIF animation
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -10490,61 +10155,51 @@ impl InlineQueryResultLocation {
             thumbnail_height: None,
         }
     }
-    ///Unique identifier for this result, 1-64 Bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Location title
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Location latitude in degrees
     #[must_use]
     pub const fn latitude(mut self, latitude: f64) -> Self {
         self.latitude = latitude;
         self
     }
-    ///Location longitude in degrees
     #[must_use]
     pub const fn longitude(mut self, longitude: f64) -> Self {
         self.longitude = longitude;
         self
     }
-    ///Optional. The radius of uncertainty for the location, measured in meters; 0-1500
     #[must_use]
     pub const fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Optional. Period in seconds during which the location can be updated, must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely
     #[must_use]
     pub const fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.live_period = Some(live_period);
         self
     }
-    ///Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
     #[must_use]
     pub const fn heading(mut self, heading: u16) -> Self {
         self.heading = Some(heading);
         self
     }
-    ///Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
     #[must_use]
     pub const fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.proximity_alert_radius = Some(proximity_alert_radius);
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the location
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -10553,19 +10208,16 @@ impl InlineQueryResultLocation {
         self.input_message_content = Some(input_message_content);
         self
     }
-    ///Optional. Url of the thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = Some(thumbnail_url);
         self
     }
-    ///Optional. Thumbnail width
     #[must_use]
     pub const fn thumbnail_width(mut self, thumbnail_width: u32) -> Self {
         self.thumbnail_width = Some(thumbnail_width);
         self
     }
-    ///Optional. Thumbnail height
     #[must_use]
     pub const fn thumbnail_height(mut self, thumbnail_height: u32) -> Self {
         self.thumbnail_height = Some(thumbnail_height);
@@ -10731,43 +10383,36 @@ impl InlineQueryResultMpeg4Gif {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL for the MPEG4 file
     #[must_use]
     pub fn mpeg4_url(mut self, mpeg4_url: url::Url) -> Self {
         self.mpeg4_url = mpeg4_url;
         self
     }
-    ///Optional. Video width
     #[must_use]
     pub const fn mpeg4_width(mut self, mpeg4_width: u32) -> Self {
         self.mpeg4_width = Some(mpeg4_width);
         self
     }
-    ///Optional. Video height
     #[must_use]
     pub const fn mpeg4_height(mut self, mpeg4_height: u32) -> Self {
         self.mpeg4_height = Some(mpeg4_height);
         self
     }
-    ///Optional. Video duration in seconds
     #[must_use]
     pub const fn mpeg4_duration(mut self, mpeg4_duration: types::Seconds) -> Self {
         self.mpeg4_duration = Some(mpeg4_duration);
         self
     }
-    ///URL of the static (JPEG or GIF) or animated (MPEG4) thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = thumbnail_url;
         self
     }
-    ///Optional. MIME type of the thumbnail, must be one of "image/jpeg", "image/gif", or "video/mp4". Defaults to "image/jpeg".
     #[must_use]
     pub fn thumbnail_mime_type<T: Into<String>>(
         mut self,
@@ -10776,25 +10421,21 @@ impl InlineQueryResultMpeg4Gif {
         self.thumbnail_mime_type = Some(thumbnail_mime_type.into());
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Caption of the MPEG-4 file to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -10803,7 +10444,6 @@ impl InlineQueryResultMpeg4Gif {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -10812,13 +10452,11 @@ impl InlineQueryResultMpeg4Gif {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the video animation
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -10978,61 +10616,51 @@ impl InlineQueryResultPhoto {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL of the photo. Photo must be in JPEG format. Photo size must not exceed 5MB.
     #[must_use]
     pub fn photo_url(mut self, photo_url: url::Url) -> Self {
         self.photo_url = photo_url;
         self
     }
-    ///URL of the thumbnail for the photo
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = thumbnail_url;
         self
     }
-    ///Optional. Width of the photo
     #[must_use]
     pub const fn photo_width(mut self, photo_width: u32) -> Self {
         self.photo_width = Some(photo_width);
         self
     }
-    ///Optional. Height of the photo
     #[must_use]
     pub const fn photo_height(mut self, photo_height: u32) -> Self {
         self.photo_height = Some(photo_height);
         self
     }
-    ///Optional. Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11041,7 +10669,6 @@ impl InlineQueryResultPhoto {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -11050,13 +10677,11 @@ impl InlineQueryResultPhoto {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the photo
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -11223,67 +10848,56 @@ impl InlineQueryResultVenue {
             thumbnail_height: None,
         }
     }
-    ///Unique identifier for this result, 1-64 Bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Latitude of the venue location in degrees
     #[must_use]
     pub const fn latitude(mut self, latitude: f64) -> Self {
         self.latitude = latitude;
         self
     }
-    ///Longitude of the venue location in degrees
     #[must_use]
     pub const fn longitude(mut self, longitude: f64) -> Self {
         self.longitude = longitude;
         self
     }
-    ///Title of the venue
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Address of the venue
     #[must_use]
     pub fn address<T: Into<String>>(mut self, address: T) -> Self {
         self.address = address.into();
         self
     }
-    ///Optional. Foursquare identifier of the venue if known
     #[must_use]
     pub fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Optional. Foursquare type of the venue, if known. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
     #[must_use]
     pub fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Optional. Google Places identifier of the venue
     #[must_use]
     pub fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.google_place_id = Some(google_place_id.into());
         self
     }
-    ///Optional. Google Places type of the venue. (See supported types.)
     #[must_use]
     pub fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.google_place_type = Some(google_place_type.into());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the venue
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -11292,19 +10906,16 @@ impl InlineQueryResultVenue {
         self.input_message_content = Some(input_message_content);
         self
     }
-    ///Optional. Url of the thumbnail for the result
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = Some(thumbnail_url);
         self
     }
-    ///Optional. Thumbnail width
     #[must_use]
     pub const fn thumbnail_width(mut self, thumbnail_width: u32) -> Self {
         self.thumbnail_width = Some(thumbnail_width);
         self
     }
-    ///Optional. Thumbnail height
     #[must_use]
     pub const fn thumbnail_height(mut self, thumbnail_height: u32) -> Self {
         self.thumbnail_height = Some(thumbnail_height);
@@ -11479,49 +11090,41 @@ impl InlineQueryResultVideo {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL for the embedded video player or video file
     #[must_use]
     pub fn video_url(mut self, video_url: url::Url) -> Self {
         self.video_url = video_url;
         self
     }
-    ///MIME type of the content of the video URL, "text/html" or "video/mp4"
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = mime_type;
         self
     }
-    ///URL of the thumbnail (JPEG only) for the video
     #[must_use]
     pub fn thumbnail_url(mut self, thumbnail_url: url::Url) -> Self {
         self.thumbnail_url = thumbnail_url;
         self
     }
-    ///Title for the result
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the video caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11530,7 +11133,6 @@ impl InlineQueryResultVideo {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -11539,37 +11141,31 @@ impl InlineQueryResultVideo {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Video width
     #[must_use]
     pub const fn video_width(mut self, video_width: u32) -> Self {
         self.video_width = Some(video_width);
         self
     }
-    ///Optional. Video height
     #[must_use]
     pub const fn video_height(mut self, video_height: u32) -> Self {
         self.video_height = Some(video_height);
         self
     }
-    ///Optional. Video duration in seconds
     #[must_use]
     pub const fn video_duration(mut self, video_duration: types::Seconds) -> Self {
         self.video_duration = Some(video_duration);
         self
     }
-    ///Optional. Short description of the result
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the video. This field is required if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -11693,37 +11289,31 @@ impl InlineQueryResultVoice {
             input_message_content: None,
         }
     }
-    ///Unique identifier for this result, 1-64 bytes
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///A valid URL for the voice recording
     #[must_use]
     pub fn voice_url(mut self, voice_url: url::Url) -> Self {
         self.voice_url = voice_url;
         self
     }
-    ///Recording title
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Optional. Caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11732,19 +11322,16 @@ impl InlineQueryResultVoice {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Recording duration in seconds
     #[must_use]
     pub const fn voice_duration(mut self, voice_duration: types::Seconds) -> Self {
         self.voice_duration = Some(voice_duration);
         self
     }
-    ///Optional. Inline keyboard attached to the message
     #[must_use]
     pub fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.reply_markup = Some(reply_markup);
         self
     }
-    ///Optional. Content of the message to be sent instead of the voice recording
     #[must_use]
     pub fn input_message_content(
         mut self,
@@ -11854,13 +11441,11 @@ impl InputChecklist {
             others_can_mark_tasks_as_done: false,
         }
     }
-    ///Optional. Mode for parsing entities in the title. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the title, which can be specified instead of parse_mode. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are allowed.
     #[must_use]
     pub fn title_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11869,13 +11454,11 @@ impl InputChecklist {
         self.title_entities = Some(title_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if other users can add tasks to the checklist
     #[must_use]
     pub const fn others_can_add_tasks(mut self, others_can_add_tasks: bool) -> Self {
         self.others_can_add_tasks = others_can_add_tasks;
         self
     }
-    ///Optional. Pass True if other users can mark tasks as done or not done in the checklist
     #[must_use]
     pub const fn others_can_mark_tasks_as_done(
         mut self,
@@ -11912,13 +11495,11 @@ impl InputChecklistTask {
             text_entities: None,
         }
     }
-    ///Optional. Mode for parsing entities in the text. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the text, which can be specified instead of parse_mode. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are allowed.
     #[must_use]
     pub fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11958,25 +11539,21 @@ impl InputContactMessageContent {
             vcard: None,
         }
     }
-    ///Contact's phone number
     #[must_use]
     pub fn phone_number<T: Into<String>>(mut self, phone_number: T) -> Self {
         self.phone_number = phone_number.into();
         self
     }
-    ///Contact's first name
     #[must_use]
     pub fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.first_name = first_name.into();
         self
     }
-    ///Optional. Contact's last name
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. Additional data about the contact in the form of a vCard, 0-2048 bytes
     #[must_use]
     pub fn vcard<T: Into<String>>(mut self, vcard: T) -> Self {
         self.vcard = Some(vcard.into());
@@ -12077,37 +11654,31 @@ impl InputInvoiceMessageContent {
             is_flexible: None,
         }
     }
-    ///Product name, 1-32 characters
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Product description, 1-255 characters
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = description.into();
         self
     }
-    ///Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
     #[must_use]
     pub fn payload<T: Into<String>>(mut self, payload: T) -> Self {
         self.payload = payload.into();
         self
     }
-    ///Optional. Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
     #[must_use]
     pub fn provider_token<T: Into<String>>(mut self, provider_token: T) -> Self {
         self.provider_token = Some(provider_token.into());
         self
     }
-    ///Three-letter ISO 4217 currency code, see more on currencies. Pass "XTR" for payments in Telegram Stars.
     #[must_use]
     pub fn currency<T: Into<String>>(mut self, currency: T) -> Self {
         self.currency = currency.into();
         self
     }
-    ///Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
     #[must_use]
     pub fn prices<T: IntoIterator<Item = types::LabeledPrice>>(
         mut self,
@@ -12116,13 +11687,11 @@ impl InputInvoiceMessageContent {
         self.prices = prices.into_iter().collect();
         self
     }
-    ///Optional. The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
     #[must_use]
     pub const fn max_tip_amount(mut self, max_tip_amount: u32) -> Self {
         self.max_tip_amount = Some(max_tip_amount);
         self
     }
-    ///Optional. A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
     #[must_use]
     pub fn suggested_tip_amounts<T: IntoIterator<Item = u32>>(
         mut self,
@@ -12131,61 +11700,51 @@ impl InputInvoiceMessageContent {
         self.suggested_tip_amounts = Some(suggested_tip_amounts.into_iter().collect());
         self
     }
-    ///Optional. A JSON-serialized object for data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
     #[must_use]
     pub fn provider_data<T: Into<String>>(mut self, provider_data: T) -> Self {
         self.provider_data = Some(provider_data.into());
         self
     }
-    ///Optional. URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
     #[must_use]
     pub fn photo_url(mut self, photo_url: url::Url) -> Self {
         self.photo_url = Some(photo_url);
         self
     }
-    ///Optional. Photo size in bytes
     #[must_use]
     pub const fn photo_size(mut self, photo_size: u32) -> Self {
         self.photo_size = Some(photo_size);
         self
     }
-    ///Optional. Photo width
     #[must_use]
     pub const fn photo_width(mut self, photo_width: u32) -> Self {
         self.photo_width = Some(photo_width);
         self
     }
-    ///Optional. Photo height
     #[must_use]
     pub const fn photo_height(mut self, photo_height: u32) -> Self {
         self.photo_height = Some(photo_height);
         self
     }
-    ///Optional. Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn need_name(mut self, need_name: bool) -> Self {
         self.need_name = Some(need_name);
         self
     }
-    ///Optional. Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn need_phone_number(mut self, need_phone_number: bool) -> Self {
         self.need_phone_number = Some(need_phone_number);
         self
     }
-    ///Optional. Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn need_email(mut self, need_email: bool) -> Self {
         self.need_email = Some(need_email);
         self
     }
-    ///Optional. Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn need_shipping_address(mut self, need_shipping_address: bool) -> Self {
         self.need_shipping_address = Some(need_shipping_address);
         self
     }
-    ///Optional. Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn send_phone_number_to_provider(
         mut self,
@@ -12194,13 +11753,11 @@ impl InputInvoiceMessageContent {
         self.send_phone_number_to_provider = Some(send_phone_number_to_provider);
         self
     }
-    ///Optional. Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn send_email_to_provider(mut self, send_email_to_provider: bool) -> Self {
         self.send_email_to_provider = Some(send_email_to_provider);
         self
     }
-    ///Optional. Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
     #[must_use]
     pub const fn is_flexible(mut self, is_flexible: bool) -> Self {
         self.is_flexible = Some(is_flexible);
@@ -12242,37 +11799,31 @@ impl InputLocationMessageContent {
             proximity_alert_radius: None,
         }
     }
-    ///Latitude of the location in degrees
     #[must_use]
     pub const fn latitude(mut self, latitude: f64) -> Self {
         self.latitude = latitude;
         self
     }
-    ///Longitude of the location in degrees
     #[must_use]
     pub const fn longitude(mut self, longitude: f64) -> Self {
         self.longitude = longitude;
         self
     }
-    ///Optional. The radius of uncertainty for the location, measured in meters; 0-1500
     #[must_use]
     pub const fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Optional. Period in seconds during which the location can be updated, must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely
     #[must_use]
     pub const fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.live_period = Some(live_period);
         self
     }
-    ///Optional. For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
     #[must_use]
     pub const fn heading(mut self, heading: u16) -> Self {
         self.heading = Some(heading);
         self
     }
-    ///Optional. For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
     #[must_use]
     pub const fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.proximity_alert_radius = Some(proximity_alert_radius);
@@ -12518,31 +12069,26 @@ impl InputMediaAnimation {
             has_spoiler: false,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Caption of the animation to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the animation caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12551,7 +12097,6 @@ impl InputMediaAnimation {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -12560,25 +12105,22 @@ impl InputMediaAnimation {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Animation width
     #[must_use]
     pub const fn width(mut self, width: u16) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Animation height
     #[must_use]
     pub const fn height(mut self, height: u16) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Animation duration in seconds
     #[must_use]
     pub const fn duration(mut self, duration: u16) -> Self {
         self.duration = Some(duration);
         self
     }
-    ///Optional. Pass True if the animation needs to be covered with a spoiler animation
+    /// Sets `has_spoiler` to `true`.
     #[must_use]
     pub const fn spoiler(mut self) -> Self {
         self.has_spoiler = true;
@@ -12700,31 +12242,26 @@ impl InputMediaAudio {
             title: None,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Caption of the audio to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the audio caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12733,19 +12270,16 @@ impl InputMediaAudio {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Duration of the audio in seconds
     #[must_use]
     pub const fn duration(mut self, duration: u16) -> Self {
         self.duration = Some(duration);
         self
     }
-    ///Optional. Performer of the audio
     #[must_use]
     pub fn performer<T: Into<String>>(mut self, performer: T) -> Self {
         self.performer = Some(performer.into());
         self
     }
-    ///Optional. Title of the audio
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = Some(title.into());
@@ -12849,31 +12383,26 @@ impl InputMediaDocument {
             disable_content_type_detection: None,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Caption of the document to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the document caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12882,7 +12411,6 @@ impl InputMediaDocument {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Disables automatic server-side content type detection for files uploaded using multipart/form-data. Always True, if the document is sent as part of an album.
     #[must_use]
     pub const fn disable_content_type_detection(
         mut self,
@@ -13030,25 +12558,21 @@ impl InputMediaLivePhoto {
             has_spoiler: false,
         }
     }
-    ///Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Caption of the live photo to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the live photo caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -13057,7 +12581,6 @@ impl InputMediaLivePhoto {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -13066,7 +12589,7 @@ impl InputMediaLivePhoto {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Pass True if the live photo needs to be covered with a spoiler animation
+    /// Sets `has_spoiler` to `true`.
     #[must_use]
     pub const fn spoiler(mut self) -> Self {
         self.has_spoiler = true;
@@ -13128,7 +12651,6 @@ impl InputMediaLocation {
             horizontal_accuracy: None,
         }
     }
-    ///Optional. The radius of uncertainty for the location, measured in meters; 0-1500
     #[must_use]
     pub const fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.horizontal_accuracy = Some(horizontal_accuracy);
@@ -13226,25 +12748,21 @@ impl InputMediaPhoto {
             has_spoiler: false,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Caption of the photo to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the photo caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -13253,7 +12771,6 @@ impl InputMediaPhoto {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -13262,7 +12779,7 @@ impl InputMediaPhoto {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Pass True if the photo needs to be covered with a spoiler animation
+    /// Sets `has_spoiler` to `true`.
     #[must_use]
     pub const fn spoiler(mut self) -> Self {
         self.has_spoiler = true;
@@ -13314,13 +12831,11 @@ impl InputMediaSticker {
     pub const fn new(media: types::InputFile) -> Self {
         Self { media, emoji: None }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a .WEBP sticker from the Internet, or pass "`attach://<file_attach_name>`" to upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Emoji associated with the sticker; only for just uploaded stickers
     #[must_use]
     pub fn emoji<T: Into<String>>(mut self, emoji: T) -> Self {
         self.emoji = Some(emoji.into());
@@ -13431,25 +12946,21 @@ impl InputMediaVenue {
             google_place_type: None,
         }
     }
-    ///Optional. Foursquare identifier of the venue
     #[must_use]
     pub fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Optional. Foursquare type of the venue, if known. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
     #[must_use]
     pub fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Optional. Google Places identifier of the venue
     #[must_use]
     pub fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.google_place_id = Some(google_place_id.into());
         self
     }
-    ///Optional. Google Places type of the venue. (See supported types.)
     #[must_use]
     pub fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.google_place_type = Some(google_place_type.into());
@@ -13622,43 +13133,36 @@ impl InputMediaVideo {
             has_spoiler: false,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn cover(mut self, cover: types::InputFile) -> Self {
         self.cover = Some(cover);
         self
     }
-    ///Optional. Start timestamp for the video in the message
     #[must_use]
     pub const fn start_timestamp(mut self, start_timestamp: types::Seconds) -> Self {
         self.start_timestamp = Some(start_timestamp);
         self
     }
-    ///Optional. Caption of the video to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the video caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -13667,7 +13171,6 @@ impl InputMediaVideo {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the message media
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -13676,31 +13179,27 @@ impl InputMediaVideo {
         self.show_caption_above_media = show_caption_above_media;
         self
     }
-    ///Optional. Video width
     #[must_use]
     pub const fn width(mut self, width: u16) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Video height
     #[must_use]
     pub const fn height(mut self, height: u16) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Video duration in seconds
     #[must_use]
     pub const fn duration(mut self, duration: u16) -> Self {
         self.duration = Some(duration);
         self
     }
-    ///Optional. Pass True if the uploaded video is suitable for streaming
     #[must_use]
     pub const fn supports_streaming(mut self, supports_streaming: bool) -> Self {
         self.supports_streaming = Some(supports_streaming);
         self
     }
-    ///Optional. Pass True if the video needs to be covered with a spoiler animation
+    /// Sets `has_spoiler` to `true`.
     #[must_use]
     pub const fn spoiler(mut self) -> Self {
         self.has_spoiler = true;
@@ -13784,25 +13283,21 @@ impl InputMediaVoiceNote {
             duration: None,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Caption of the voice message to be sent, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the voice message caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -13811,7 +13306,6 @@ impl InputMediaVoiceNote {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Duration of the voice message in seconds
     #[must_use]
     pub const fn duration(mut self, duration: u32) -> Self {
         self.duration = Some(duration);
@@ -13998,7 +13492,6 @@ impl InputPaidMediaLivePhoto {
     pub const fn new(media: types::InputFile, photo: types::InputFile) -> Self {
         Self { media, photo }
     }
-    ///Video of the live photo to send. Pass a file_id to send a file that exists on the Telegram servers (recommended) or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
@@ -14044,7 +13537,6 @@ impl InputPaidMediaPhoto {
     pub const fn new(media: types::InputFile) -> Self {
         Self { media }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
@@ -14172,49 +13664,41 @@ impl InputPaidMediaVideo {
             supports_streaming: None,
         }
     }
-    ///File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn media(mut self, media: types::InputFile) -> Self {
         self.media = media;
         self
     }
-    ///Optional. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
     #[must_use]
     pub fn cover(mut self, cover: types::InputFile) -> Self {
         self.cover = Some(cover);
         self
     }
-    ///Optional. Start timestamp for the video in the message
     #[must_use]
     pub const fn start_timestamp(mut self, start_timestamp: types::Seconds) -> Self {
         self.start_timestamp = Some(start_timestamp);
         self
     }
-    ///Optional. Video width
     #[must_use]
     pub const fn width(mut self, width: u16) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Video height
     #[must_use]
     pub const fn height(mut self, height: u16) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Video duration in seconds
     #[must_use]
     pub const fn duration(mut self, duration: types::Seconds) -> Self {
         self.duration = Some(duration);
         self
     }
-    ///Optional. Pass True if the uploaded video is suitable for streaming
     #[must_use]
     pub const fn supports_streaming(mut self, supports_streaming: bool) -> Self {
         self.supports_streaming = Some(supports_streaming);
@@ -14365,13 +13849,11 @@ impl InputPollOption {
             media: None,
         }
     }
-    ///Content of the message or poll.
     #[must_use]
     pub fn formatting(mut self, formatting: types::InputPollOptionFormatting) -> Self {
         self.formatting = Some(formatting);
         self
     }
-    ///Optional. Media added to the poll option
     #[must_use]
     pub fn media(mut self, media: types::InputPollOptionMedia) -> Self {
         self.media = Some(media);
@@ -14599,7 +14081,6 @@ impl InputProfilePhotoAnimated {
             main_frame_timestamp: None,
         }
     }
-    ///Optional. Timestamp in seconds of the frame that will be used as the static profile photo. Defaults to 0.0.
     #[must_use]
     pub const fn main_frame_timestamp(mut self, main_frame_timestamp: f64) -> Self {
         self.main_frame_timestamp = Some(main_frame_timestamp);
@@ -15054,7 +14535,6 @@ impl InputRichBlockAnimation {
     pub const fn new(animation: types::InputMediaAnimation) -> Self {
         Self { animation, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15102,7 +14582,6 @@ impl InputRichBlockAudio {
     pub const fn new(audio: types::InputMediaAudio) -> Self {
         Self { audio, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15153,7 +14632,6 @@ impl InputRichBlockBlockQuotation {
             credit: None,
         }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -15204,7 +14682,6 @@ impl InputRichBlockButtons {
             align: None,
         }
     }
-    ///Optional. Horizontal alignment of the buttons. Currently, must be one of "left", "center", or "right".
     #[must_use]
     pub fn align<T: Into<String>>(mut self, align: T) -> Self {
         self.align = Some(align.into());
@@ -15255,7 +14732,6 @@ impl InputRichBlockCollage {
             caption: None,
         }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15314,7 +14790,6 @@ impl InputRichBlockDetails {
             is_open: None,
         }
     }
-    ///Optional. Pass True if the content of the block is visible by default
     #[must_use]
     pub const fn is_open(mut self, is_open: bool) -> Self {
         self.is_open = Some(is_open);
@@ -15393,7 +14868,6 @@ impl InputRichBlockDocument {
     pub const fn new(document: types::InputMediaDocument) -> Self {
         Self { document, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15444,7 +14918,6 @@ impl InputRichBlockExpandableBlockQuotation {
             credit: None,
         }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -15560,25 +15033,21 @@ impl InputRichBlockListItem {
             type_: None,
         }
     }
-    ///Optional. Pass True if the item has a checkbox
     #[must_use]
     pub const fn has_checkbox(mut self, has_checkbox: bool) -> Self {
         self.has_checkbox = Some(has_checkbox);
         self
     }
-    ///Optional. Pass True if the item has a checked checkbox
     #[must_use]
     pub const fn is_checked(mut self, is_checked: bool) -> Self {
         self.is_checked = Some(is_checked);
         self
     }
-    ///Optional. For ordered lists, the numeric value of the item label
     #[must_use]
     pub const fn value(mut self, value: i64) -> Self {
         self.value = Some(value);
         self
     }
-    ///Optional. For ordered lists, the type of the item label; must be one of "a" for lowercase letters, "A" for uppercase letters, "i" for lowercase Roman numerals, "I" for uppercase Roman numerals, or "1" for decimal numbers
     #[must_use]
     pub fn type_<T: Into<String>>(mut self, type_: T) -> Self {
         self.type_ = Some(type_.into());
@@ -15658,25 +15127,21 @@ impl InputRichBlockMap {
             caption: None,
         }
     }
-    ///Optional. Map zoom level; 0-24
     #[must_use]
     pub const fn zoom(mut self, zoom: i64) -> Self {
         self.zoom = Some(zoom);
         self
     }
-    ///Optional. Map width; 0-10000
     #[must_use]
     pub const fn width(mut self, width: u32) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Map height; 0-10000
     #[must_use]
     pub const fn height(mut self, height: u32) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15798,7 +15263,6 @@ impl InputRichBlockPhoto {
     pub const fn new(photo: types::InputMediaPhoto) -> Self {
         Self { photo, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -15846,7 +15310,6 @@ impl InputRichBlockPreformatted {
     pub const fn new(text: types::RichText) -> Self {
         Self { text, language: None }
     }
-    ///Optional. The programming language of the text
     #[must_use]
     pub fn language<T: Into<String>>(mut self, language: T) -> Self {
         self.language = Some(language.into());
@@ -15894,7 +15357,6 @@ impl InputRichBlockPullQuotation {
     pub const fn new(text: types::RichText) -> Self {
         Self { text, credit: None }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -15985,7 +15447,6 @@ impl InputRichBlockSlideshow {
             caption: None,
         }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -16067,25 +15528,21 @@ impl InputRichBlockTable {
             caption: None,
         }
     }
-    ///Optional. Pass True if the table has borders
     #[must_use]
     pub const fn is_bordered(mut self, is_bordered: bool) -> Self {
         self.is_bordered = Some(is_bordered);
         self
     }
-    ///Optional. Pass True if the table is striped
     #[must_use]
     pub const fn is_striped(mut self, is_striped: bool) -> Self {
         self.is_striped = Some(is_striped);
         self
     }
-    ///Optional. Pass True if table cells must have smaller indents
     #[must_use]
     pub const fn is_compact(mut self, is_compact: bool) -> Self {
         self.is_compact = Some(is_compact);
         self
     }
-    ///Optional. Caption of the table
     #[must_use]
     pub fn caption(mut self, caption: types::RichText) -> Self {
         self.caption = Some(caption);
@@ -16169,7 +15626,6 @@ impl InputRichBlockVideo {
     pub const fn new(video: types::InputMediaVideo) -> Self {
         Self { video, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -16217,7 +15673,6 @@ impl InputRichBlockVoiceNote {
     pub const fn new(voice_note: types::InputMediaVoiceNote) -> Self {
         Self { voice_note, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -16362,7 +15817,6 @@ impl InputRichMessage {
             skip_entity_detection: None,
         }
     }
-    ///Optional. List of media that are specified in the markdown or html fields using tg://photo?id=, tg://video?id=, tg://document?id=, and tg://audio?id= links
     #[must_use]
     pub fn media<T: IntoIterator<Item = types::InputRichMessageMedia>>(
         mut self,
@@ -16371,13 +15825,11 @@ impl InputRichMessage {
         self.media = Some(media.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the rich message must be shown right-to-left
     #[must_use]
     pub const fn is_rtl(mut self, is_rtl: bool) -> Self {
         self.is_rtl = Some(is_rtl);
         self
     }
-    ///Optional. Pass True to skip automatic detection of entities (e.g., URLs, email addresses, username mentions, hashtags, cashtags, bot commands, or phone numbers) in the text
     #[must_use]
     pub const fn skip_entity_detection(mut self, skip_entity_detection: bool) -> Self {
         self.skip_entity_detection = Some(skip_entity_detection);
@@ -16398,7 +15850,6 @@ impl InputRichMessageContent {
     pub const fn new(rich_message: types::InputRichMessage) -> Self {
         Self { rich_message }
     }
-    ///The message to be sent. Only previously uploaded files may be used in the message.
     #[must_use]
     pub fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.rich_message = rich_message;
@@ -16486,31 +15937,26 @@ impl InputSharedWidgetMessageContent {
             show_caption_above_media: None,
         }
     }
-    ///Unique identifier of the shared widget created by the bot
     #[must_use]
     pub fn widget_id<T: Into<String>>(mut self, widget_id: T) -> Self {
         self.widget_id = widget_id.into();
         self
     }
-    ///Optional. Data of the widget, which is specific to the message, 0-1024 bytes
     #[must_use]
     pub fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.chat_data = Some(chat_data.into());
         self
     }
-    ///Optional. Widget caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -16519,7 +15965,6 @@ impl InputSharedWidgetMessageContent {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the widget
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -16564,13 +16009,11 @@ impl InputSticker {
             keywords: Vec::new(),
         }
     }
-    ///Optional. Position where the mask should be placed on faces. For "mask" stickers only.
     #[must_use]
     pub fn mask_position(mut self, mask_position: types::MaskPosition) -> Self {
         self.mask_position = Some(mask_position);
         self
     }
-    ///Optional. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For "regular" and "custom_emoji" stickers only.
     #[must_use]
     pub fn keywords<T: IntoIterator<Item = String>>(mut self, keywords: T) -> Self {
         self.keywords = keywords.into_iter().collect();
@@ -16727,19 +16170,16 @@ impl InputStoryContentVideo {
             is_animation: None,
         }
     }
-    ///Optional. Precise duration of the video in seconds; 0-60
     #[must_use]
     pub const fn duration(mut self, duration: f64) -> Self {
         self.duration = Some(duration);
         self
     }
-    ///Optional. Timestamp in seconds of the frame that will be used as the static cover for the story. Defaults to 0.0.
     #[must_use]
     pub const fn cover_frame_timestamp(mut self, cover_frame_timestamp: f64) -> Self {
         self.cover_frame_timestamp = Some(cover_frame_timestamp);
         self
     }
-    ///Optional. Pass True if the video has no sound
     #[must_use]
     pub const fn is_animation(mut self, is_animation: bool) -> Self {
         self.is_animation = Some(is_animation);
@@ -16774,19 +16214,16 @@ impl InputTextMessageContent {
             link_preview_options: None,
         }
     }
-    ///Text of the message to be sent, 1-4096 characters
     #[must_use]
     pub fn message_text<T: Into<String>>(mut self, message_text: T) -> Self {
         self.message_text = message_text.into();
         self
     }
-    ///Optional. Mode for parsing entities in the message text. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in message text, which can be specified instead of parse_mode
     #[must_use]
     pub fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -16795,7 +16232,6 @@ impl InputTextMessageContent {
         self.entities = Some(entities.into_iter().collect());
         self
     }
-    ///Optional. Link preview generation options for the message
     #[must_use]
     pub fn link_preview_options(
         mut self,
@@ -16851,49 +16287,41 @@ impl InputVenueMessageContent {
             google_place_type: None,
         }
     }
-    ///Latitude of the venue in degrees
     #[must_use]
     pub const fn latitude(mut self, latitude: f64) -> Self {
         self.latitude = latitude;
         self
     }
-    ///Longitude of the venue in degrees
     #[must_use]
     pub const fn longitude(mut self, longitude: f64) -> Self {
         self.longitude = longitude;
         self
     }
-    ///Name of the venue
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///Address of the venue
     #[must_use]
     pub fn address<T: Into<String>>(mut self, address: T) -> Self {
         self.address = address.into();
         self
     }
-    ///Optional. Foursquare identifier of the venue, if known
     #[must_use]
     pub fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Optional. Foursquare type of the venue, if known. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
     #[must_use]
     pub fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Optional. Google Places identifier of the venue
     #[must_use]
     pub fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.google_place_id = Some(google_place_id.into());
         self
     }
-    ///Optional. Google Places type of the venue. (See supported types.)
     #[must_use]
     pub fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.google_place_type = Some(google_place_type.into());
@@ -16956,49 +16384,41 @@ impl InputWidgetMessageContent {
             is_shared: None,
         }
     }
-    ///HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
     #[must_use]
     pub fn html<T: Into<String>>(mut self, html: T) -> Self {
         self.html = html.into();
         self
     }
-    ///Optional. Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
     #[must_use]
     pub const fn width(mut self, width: u32) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
     #[must_use]
     pub const fn height(mut self, height: u32) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
     #[must_use]
     pub fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.public_data = Some(public_data.into());
         self
     }
-    ///Optional. Data of the widget, which is specific to the message, 0-1024 bytes
     #[must_use]
     pub fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.chat_data = Some(chat_data.into());
         self
     }
-    ///Optional. Widget caption, 0-1024 characters after entities parsing
     #[must_use]
     pub fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.caption = Some(caption.into());
         self
     }
-    ///Optional. Mode for parsing entities in the widget caption. See formatting options for more details.
     #[must_use]
     pub const fn parse_mode(mut self, parse_mode: types::ParseMode) -> Self {
         self.parse_mode = Some(parse_mode);
         self
     }
-    ///Optional. List of special entities that appear in the caption, which can be specified instead of parse_mode
     #[must_use]
     pub fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -17007,7 +16427,6 @@ impl InputWidgetMessageContent {
         self.caption_entities = Some(caption_entities.into_iter().collect());
         self
     }
-    ///Optional. Pass True if the caption must be shown above the widget
     #[must_use]
     pub const fn show_caption_above_media(
         mut self,
@@ -17016,13 +16435,11 @@ impl InputWidgetMessageContent {
         self.show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Optional. Pass True to allow the widget to send queries to the bot
     #[must_use]
     pub const fn allow_queries(mut self, allow_queries: bool) -> Self {
         self.allow_queries = Some(allow_queries);
         self
     }
-    ///Optional. Pass True to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field widget_id of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead.
     #[must_use]
     pub const fn is_shared(mut self, is_shared: bool) -> Self {
         self.is_shared = Some(is_shared);
@@ -17227,25 +16644,21 @@ impl KeyboardButtonRequestChat {
             request_photo: false,
         }
     }
-    ///Optional. Pass True to request a forum supergroup, pass False to request a non-forum chat. If not specified, no additional restrictions are applied.
     #[must_use]
     pub const fn chat_is_forum(mut self, chat_is_forum: bool) -> Self {
         self.chat_is_forum = Some(chat_is_forum);
         self
     }
-    ///Optional. Pass True to request a supergroup or a channel with a username, pass False to request a chat without a username. If not specified, no additional restrictions are applied.
     #[must_use]
     pub const fn chat_has_username(mut self, chat_has_username: bool) -> Self {
         self.chat_has_username = Some(chat_has_username);
         self
     }
-    ///Optional. Pass True to request a chat owned by the user. Otherwise, no additional restrictions are applied.
     #[must_use]
     pub const fn chat_is_created(mut self, chat_is_created: bool) -> Self {
         self.chat_is_created = Some(chat_is_created);
         self
     }
-    ///Optional. A JSON-serialized object listing the required administrator rights of the user in the chat. The rights must be a superset of bot_administrator_rights. If not specified, no additional restrictions are applied.
     #[must_use]
     pub fn user_administrator_rights(
         mut self,
@@ -17254,7 +16667,6 @@ impl KeyboardButtonRequestChat {
         self.user_administrator_rights = Some(user_administrator_rights);
         self
     }
-    ///Optional. A JSON-serialized object listing the required administrator rights of the bot in the chat. The rights must be a subset of user_administrator_rights. If not specified, no additional restrictions are applied.
     #[must_use]
     pub fn bot_administrator_rights(
         mut self,
@@ -17263,25 +16675,24 @@ impl KeyboardButtonRequestChat {
         self.bot_administrator_rights = Some(bot_administrator_rights);
         self
     }
-    ///Optional. Pass True to request a chat with the bot as a member. Otherwise, no additional restrictions are applied.
     #[must_use]
     pub const fn bot_is_member(mut self, bot_is_member: bool) -> Self {
         self.bot_is_member = bot_is_member;
         self
     }
-    ///Optional. Pass True to request the chat's title
+    /// Sets `request_title` to `true`.
     #[must_use]
     pub const fn request_title(mut self) -> Self {
         self.request_title = true;
         self
     }
-    ///Optional. Pass True to request the chat's username
+    /// Sets `request_username` to `true`.
     #[must_use]
     pub const fn request_username(mut self) -> Self {
         self.request_username = true;
         self
     }
-    ///Optional. Pass True to request the chat's photo
+    /// Sets `request_photo` to `true`.
     #[must_use]
     pub const fn request_photo(mut self) -> Self {
         self.request_photo = true;
@@ -17312,13 +16723,11 @@ impl KeyboardButtonRequestManagedBot {
             suggested_username: None,
         }
     }
-    ///Optional. Suggested name for the bot
     #[must_use]
     pub fn suggested_name<T: Into<String>>(mut self, suggested_name: T) -> Self {
         self.suggested_name = Some(suggested_name.into());
         self
     }
-    ///Optional. Suggested username for the bot. The username must end with "bot". If the user creating the bot has a Telegram Premium subscription, then the username can also end with "agent", "ai", "app", "game", or "gay"; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with "bot" will be assigned to the bot automatically.
     #[must_use]
     pub fn suggested_username<T: Into<String>>(mut self, suggested_username: T) -> Self {
         self.suggested_username = Some(suggested_username.into());
@@ -17365,38 +16774,35 @@ impl KeyboardButtonRequestUsers {
             request_photo: false,
         }
     }
-    ///Optional. Pass True to request bots, pass False to request regular users. If not specified, no additional restrictions are applied.
     #[must_use]
     pub const fn user_is_bot(mut self, user_is_bot: bool) -> Self {
         self.user_is_bot = Some(user_is_bot);
         self
     }
-    ///Optional. Pass True to request premium users, pass False to request non-premium users. If not specified, no additional restrictions are applied.
     #[must_use]
     pub const fn user_is_premium(mut self, user_is_premium: bool) -> Self {
         self.user_is_premium = Some(user_is_premium);
         self
     }
-    ///Optional. The maximum number of users to be selected; 1-10. Defaults to 1.
     #[must_use]
     pub const fn max_quantity(mut self, max_quantity: u8) -> Self {
         assert!(max_quantity >= 1 && max_quantity <= 10);
         self.max_quantity = max_quantity;
         self
     }
-    ///Optional. Pass True to request the users' first and last names
+    /// Sets `request_name` to `true`.
     #[must_use]
     pub const fn request_name(mut self) -> Self {
         self.request_name = true;
         self
     }
-    ///Optional. Pass True to request the users' usernames
+    /// Sets `request_username` to `true`.
     #[must_use]
     pub const fn request_username(mut self) -> Self {
         self.request_username = true;
         self
     }
-    ///Optional. Pass True to request the users' photos
+    /// Sets `request_photo` to `true`.
     #[must_use]
     pub const fn request_photo(mut self) -> Self {
         self.request_photo = true;
@@ -17422,13 +16828,11 @@ impl LabeledPrice {
             amount,
         }
     }
-    ///Portion label
     #[must_use]
     pub fn label<T: Into<String>>(mut self, label: T) -> Self {
         self.label = label.into();
         self
     }
-    ///Price of the product in the smallest units of the currency (integer, not float/double). For example, for a price of US$ 1.45 pass amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
     #[must_use]
     pub const fn amount(mut self, amount: u32) -> Self {
         self.amount = amount;
@@ -17492,31 +16896,26 @@ impl LinkPreviewOptions {
             show_above_text: false,
         }
     }
-    ///Optional. True, if the link preview is disabled
     #[must_use]
     pub const fn is_disabled(mut self, is_disabled: bool) -> Self {
         self.is_disabled = is_disabled;
         self
     }
-    ///Optional. URL to use for the link preview. If empty, then the first URL found in the message text will be used.
     #[must_use]
     pub fn url<T: Into<String>>(mut self, url: T) -> Self {
         self.url = Some(url.into());
         self
     }
-    ///Optional. True, if the media in the link preview is supposed to be shrunk; ignored if the URL isn't explicitly specified or media size change isn't supported for the preview
     #[must_use]
     pub const fn prefer_small_media(mut self, prefer_small_media: bool) -> Self {
         self.prefer_small_media = prefer_small_media;
         self
     }
-    ///Optional. True, if the media in the link preview is supposed to be enlarged; ignored if the URL isn't explicitly specified or media size change isn't supported for the preview
     #[must_use]
     pub const fn prefer_large_media(mut self, prefer_large_media: bool) -> Self {
         self.prefer_large_media = prefer_large_media;
         self
     }
-    ///Optional. True, if the link preview must be shown above the message text; otherwise, the link preview will be shown below the message text
     #[must_use]
     pub const fn show_above_text(mut self, show_above_text: bool) -> Self {
         self.show_above_text = show_above_text;
@@ -17544,13 +16943,11 @@ pub struct LivePhoto {
     pub mime_type: Option<String>,
 }
 impl LivePhoto {
-    ///Optional. Available sizes of the corresponding static photo
     #[must_use]
     pub fn photo<T: IntoIterator<Item = types::PhotoSize>>(mut self, photo: T) -> Self {
         self.photo = Some(photo.into_iter().collect());
         self
     }
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type<T: Into<String>>(mut self, mime_type: T) -> Self {
         self.mime_type = Some(mime_type.into());
@@ -17592,25 +16989,21 @@ impl Location {
             proximity_alert_radius: None,
         }
     }
-    ///Optional. The radius of uncertainty for the location, measured in meters; 0-1500
     #[must_use]
     pub const fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Optional. Time relative to the message sending date, during which the location can be updated; in seconds. For active live locations only.
     #[must_use]
     pub const fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.live_period = Some(live_period);
         self
     }
-    ///Optional. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
     #[must_use]
     pub const fn heading(mut self, heading: u16) -> Self {
         self.heading = Some(heading);
         self
     }
-    ///Optional. The maximum distance for proximity alerts about approaching another chat member, in meters. For sent live locations only.
     #[must_use]
     pub const fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.proximity_alert_radius = Some(proximity_alert_radius);
@@ -17645,19 +17038,16 @@ impl LocationAddress {
             street: None,
         }
     }
-    ///Optional. State of the location
     #[must_use]
     pub fn state<T: Into<String>>(mut self, state: T) -> Self {
         self.state = Some(state.into());
         self
     }
-    ///Optional. City of the location
     #[must_use]
     pub fn city<T: Into<String>>(mut self, city: T) -> Self {
         self.city = Some(city.into());
         self
     }
-    ///Optional. Street address of the location
     #[must_use]
     pub fn street<T: Into<String>>(mut self, street: T) -> Self {
         self.street = Some(street.into());
@@ -17692,25 +17082,21 @@ impl LoginUrl {
             request_write_access: None,
         }
     }
-    ///An HTTPS URL to be opened with user authorization data added to the query string when the button is pressed. If the user refuses to provide authorization data, the original URL without information about the user will be opened. The data added is the same as described in Receiving authorization data. NOTE: You must always check the hash of the received data to verify the authentication and the integrity of the data as described in Checking authorization.
     #[must_use]
     pub fn url(mut self, url: url::Url) -> Self {
         self.url = url;
         self
     }
-    ///Optional. New text of the button in forwarded messages
     #[must_use]
     pub fn forward_text<T: Into<String>>(mut self, forward_text: T) -> Self {
         self.forward_text = Some(forward_text.into());
         self
     }
-    ///Optional. Username of a bot, which will be used for user authorization; not supported in RichMessageButton. See Setting up a bot for more details. If not specified, the current bot's username will be assumed. The url's domain must be the same as the domain linked with the bot. See Linking your domain to the bot for more details.
     #[must_use]
     pub fn bot_username<T: Into<String>>(mut self, bot_username: T) -> Self {
         self.bot_username = Some(bot_username.into());
         self
     }
-    ///Optional. Pass True to request the permission for your bot to send messages to the user
     #[must_use]
     pub const fn request_write_access(mut self, request_write_access: bool) -> Self {
         self.request_write_access = Some(request_write_access);
@@ -17779,25 +17165,21 @@ impl MaskPosition {
             scale,
         }
     }
-    ///The part of the face relative to which the mask should be placed. One of "forehead", "eyes", "mouth", or "chin".
     #[must_use]
     pub const fn point(mut self, point: types::MaskPoint) -> Self {
         self.point = point;
         self
     }
-    ///Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
     #[must_use]
     pub const fn x_shift(mut self, x_shift: f64) -> Self {
         self.x_shift = x_shift;
         self
     }
-    ///Shift by Y-axis measured in heights of the mask scaled to the face size, from top to bottom. For example, 1.0 will place the mask just below the default mask position.
     #[must_use]
     pub const fn y_shift(mut self, y_shift: f64) -> Self {
         self.y_shift = y_shift;
         self
     }
-    ///Mask scaling coefficient. For example, 2.0 means double size.
     #[must_use]
     pub const fn scale(mut self, scale: f64) -> Self {
         self.scale = scale;
@@ -20303,7 +19685,6 @@ impl MessageGenerationStopped {
             draft_id,
         }
     }
-    ///Optional. Unique identifier of the message thread in which the message is generated
     #[must_use]
     pub fn thread_id(mut self, thread_id: types::ThreadId) -> Self {
         self.thread_id = Some(thread_id);
@@ -20469,7 +19850,6 @@ impl MessageOriginChannel {
             author_signature: None,
         }
     }
-    ///Optional. Signature of the original post author
     #[must_use]
     pub fn author_signature<T: Into<String>>(mut self, author_signature: T) -> Self {
         self.author_signature = Some(author_signature.into());
@@ -20536,7 +19916,6 @@ impl MessageOriginChat {
             author_signature: None,
         }
     }
-    ///Optional. For messages originally sent by an anonymous chat administrator, original message author signature
     #[must_use]
     pub fn author_signature<T: Into<String>>(mut self, author_signature: T) -> Self {
         self.author_signature = Some(author_signature.into());
@@ -20754,25 +20133,21 @@ impl OrderInfo {
             shipping_address: None,
         }
     }
-    ///Optional. User name
     #[must_use]
     pub fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.name = Some(name.into());
         self
     }
-    ///Optional. User's phone number
     #[must_use]
     pub fn phone_number<T: Into<String>>(mut self, phone_number: T) -> Self {
         self.phone_number = Some(phone_number.into());
         self
     }
-    ///Optional. User email
     #[must_use]
     pub fn email<T: Into<String>>(mut self, email: T) -> Self {
         self.email = Some(email.into());
         self
     }
-    ///Optional. User shipping address
     #[must_use]
     pub fn shipping_address(mut self, shipping_address: types::ShippingAddress) -> Self {
         self.shipping_address = Some(shipping_address);
@@ -20982,25 +20357,21 @@ impl OwnedGiftRegular {
             unique_gift_number: None,
         }
     }
-    ///Optional. Unique identifier of the gift for the bot; for gifts received on behalf of business accounts only
     #[must_use]
     pub fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.owned_gift_id = Some(owned_gift_id);
         self
     }
-    ///Optional. Sender of the gift if it is a known user
     #[must_use]
     pub fn sender_user(mut self, sender_user: types::User) -> Self {
         self.sender_user = Some(sender_user);
         self
     }
-    ///Optional. Text of the message that was added to the gift
     #[must_use]
     pub fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.text = Some(text.into());
         self
     }
-    ///Optional. Special entities that appear in the text
     #[must_use]
     pub fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -21009,37 +20380,31 @@ impl OwnedGiftRegular {
         self.entities = Some(entities.into_iter().collect());
         self
     }
-    ///Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
     #[must_use]
     pub const fn is_private(mut self, is_private: bool) -> Self {
         self.is_private = is_private;
         self
     }
-    ///Optional. True, if the gift is displayed on the account's profile page; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn is_saved(mut self, is_saved: bool) -> Self {
         self.is_saved = is_saved;
         self
     }
-    ///Optional. True, if the gift can be upgraded to a unique gift; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn can_be_upgraded(mut self, can_be_upgraded: bool) -> Self {
         self.can_be_upgraded = can_be_upgraded;
         self
     }
-    ///Optional. True, if the gift was refunded and isn't available anymore
     #[must_use]
     pub const fn was_refunded(mut self, was_refunded: bool) -> Self {
         self.was_refunded = was_refunded;
         self
     }
-    ///Optional. Number of Telegram Stars that can be claimed by the receiver instead of the gift; omitted if the gift cannot be converted to Telegram Stars; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn convert_star_count(mut self, convert_star_count: u32) -> Self {
         self.convert_star_count = Some(convert_star_count);
         self
     }
-    ///Optional. Number of Telegram Stars that were paid for the ability to upgrade the gift
     #[must_use]
     pub const fn prepaid_upgrade_star_count(
         mut self,
@@ -21048,13 +20413,11 @@ impl OwnedGiftRegular {
         self.prepaid_upgrade_star_count = Some(prepaid_upgrade_star_count);
         self
     }
-    ///Optional. True, if the gift's upgrade was purchased after the gift was sent; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn is_upgrade_separate(mut self, is_upgrade_separate: bool) -> Self {
         self.is_upgrade_separate = is_upgrade_separate;
         self
     }
-    ///Optional. Unique number reserved for this gift when upgraded. See the number field in UniqueGift.
     #[must_use]
     pub const fn unique_gift_number(mut self, unique_gift_number: i64) -> Self {
         self.unique_gift_number = Some(unique_gift_number);
@@ -21171,37 +20534,31 @@ impl OwnedGiftUnique {
             next_transfer_date: None,
         }
     }
-    ///Optional. Unique identifier of the received gift for the bot; for gifts received on behalf of business accounts only
     #[must_use]
     pub fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.owned_gift_id = Some(owned_gift_id);
         self
     }
-    ///Optional. Sender of the gift if it is a known user
     #[must_use]
     pub fn sender_user(mut self, sender_user: types::User) -> Self {
         self.sender_user = Some(sender_user);
         self
     }
-    ///Optional. True, if the gift is displayed on the account's profile page; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn is_saved(mut self, is_saved: bool) -> Self {
         self.is_saved = is_saved;
         self
     }
-    ///Optional. True, if the gift can be transferred to another owner; for gifts received on behalf of business accounts only
     #[must_use]
     pub const fn can_be_transferred(mut self, can_be_transferred: bool) -> Self {
         self.can_be_transferred = can_be_transferred;
         self
     }
-    ///Optional. Number of Telegram Stars that must be paid to transfer the gift; omitted if the bot cannot transfer the gift
     #[must_use]
     pub const fn transfer_star_count(mut self, transfer_star_count: u32) -> Self {
         self.transfer_star_count = Some(transfer_star_count);
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift can be transferred now.
     #[must_use]
     pub fn next_transfer_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -21237,7 +20594,6 @@ impl OwnedGifts {
             next_offset: None,
         }
     }
-    ///Optional. Offset for the next request. If empty, then there are no more results.
     #[must_use]
     pub fn next_offset<T: Into<String>>(mut self, next_offset: T) -> Self {
         self.next_offset = Some(next_offset.into());
@@ -21461,19 +20817,16 @@ impl PaidMediaPreview {
             duration: None,
         }
     }
-    ///Optional. Media width as defined by the sender
     #[must_use]
     pub const fn width(mut self, width: u32) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Media height as defined by the sender
     #[must_use]
     pub const fn height(mut self, height: u32) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Duration of the media in seconds as defined by the sender
     #[must_use]
     pub const fn duration(mut self, duration: types::Seconds) -> Self {
         self.duration = Some(duration);
@@ -21679,19 +21032,16 @@ impl PassportElementErrorDataField {
             data_hash: data_hash.into(),
         }
     }
-    ///The section of the user's Telegram Passport which has the error, one of "personal_details", "passport", "driver_license", "identity_card", "internal_passport", "address"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorDataFieldType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Name of the data field which has the error
     #[must_use]
     pub fn field_name<T: Into<String>>(mut self, field_name: T) -> Self {
         self.field_name = field_name.into();
         self
     }
-    ///Base64-encoded data hash
     #[must_use]
     pub fn data_hash<T: Into<String>>(mut self, data_hash: T) -> Self {
         self.data_hash = data_hash.into();
@@ -21729,13 +21079,11 @@ impl PassportElementErrorFrontSide {
             file_hash: file_hash.into(),
         }
     }
-    ///The section of the user's Telegram Passport which has the issue, one of "passport", "driver_license", "identity_card", "internal_passport"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorFrontSideType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded hash of the file with the front side of the document
     #[must_use]
     pub fn file_hash<T: Into<String>>(mut self, file_hash: T) -> Self {
         self.file_hash = file_hash.into();
@@ -21771,13 +21119,11 @@ impl PassportElementErrorReverseSide {
             file_hash: file_hash.into(),
         }
     }
-    ///The section of the user's Telegram Passport which has the issue, one of "driver_license", "identity_card"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorReverseSideType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded hash of the file with the reverse side of the document
     #[must_use]
     pub fn file_hash<T: Into<String>>(mut self, file_hash: T) -> Self {
         self.file_hash = file_hash.into();
@@ -21815,13 +21161,11 @@ impl PassportElementErrorSelfie {
             file_hash: file_hash.into(),
         }
     }
-    ///The section of the user's Telegram Passport which has the issue, one of "passport", "driver_license", "identity_card", "internal_passport"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorSelfieType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded hash of the file with the selfie
     #[must_use]
     pub fn file_hash<T: Into<String>>(mut self, file_hash: T) -> Self {
         self.file_hash = file_hash.into();
@@ -21860,13 +21204,11 @@ impl PassportElementErrorFile {
             file_hash: file_hash.into(),
         }
     }
-    ///The section of the user's Telegram Passport which has the issue, one of "utility_bill", "bank_statement", "rental_agreement", "passport_registration", "temporary_registration"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorFileType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded file hash
     #[must_use]
     pub fn file_hash<T: Into<String>>(mut self, file_hash: T) -> Self {
         self.file_hash = file_hash.into();
@@ -21905,13 +21247,11 @@ impl PassportElementErrorFiles {
             file_hashes: file_hashes.into_iter().collect(),
         }
     }
-    ///The section of the user's Telegram Passport which has the issue, one of "utility_bill", "bank_statement", "rental_agreement", "passport_registration", "temporary_registration"
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorFilesType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///List of base64-encoded file hashes
     #[must_use]
     pub fn file_hashes<T: IntoIterator<Item = String>>(
         mut self,
@@ -21957,7 +21297,6 @@ impl PassportElementErrorTranslationFile {
             file_hash: file_hash.into(),
         }
     }
-    ///Type of element of the user's Telegram Passport which has the issue, one of "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration", "temporary_registration"
     #[must_use]
     pub fn r#type(
         mut self,
@@ -21966,7 +21305,6 @@ impl PassportElementErrorTranslationFile {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded file hash
     #[must_use]
     pub fn file_hash<T: Into<String>>(mut self, file_hash: T) -> Self {
         self.file_hash = file_hash.into();
@@ -22009,7 +21347,6 @@ impl PassportElementErrorTranslationFiles {
             file_hashes: file_hashes.into_iter().collect(),
         }
     }
-    ///Type of element of the user's Telegram Passport which has the issue, one of "passport", "driver_license", "identity_card", "internal_passport", "utility_bill", "bank_statement", "rental_agreement", "passport_registration", "temporary_registration"
     #[must_use]
     pub fn r#type(
         mut self,
@@ -22018,7 +21355,6 @@ impl PassportElementErrorTranslationFiles {
         self.r#type = r#type;
         self
     }
-    ///List of base64-encoded file hashes
     #[must_use]
     pub fn file_hashes<T: IntoIterator<Item = String>>(
         mut self,
@@ -22064,13 +21400,11 @@ impl PassportElementErrorUnspecified {
             element_hash: element_hash.into(),
         }
     }
-    ///Type of element of the user's Telegram Passport which has the issue
     #[must_use]
     pub fn r#type(mut self, r#type: types::PassportElementErrorUnspecifiedType) -> Self {
         self.r#type = r#type;
         self
     }
-    ///Base64-encoded element hash
     #[must_use]
     pub fn element_hash<T: Into<String>>(mut self, element_hash: T) -> Self {
         self.element_hash = element_hash.into();
@@ -22329,7 +21663,6 @@ impl Poll {
             correct_option_id: None,
         }
     }
-    ///Optional. Special entities that appear in the question. Currently, only custom emoji entities are allowed in poll questions
     #[must_use]
     pub fn question_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22338,7 +21671,6 @@ impl Poll {
         self.question_entities = Some(question_entities.into_iter().collect());
         self
     }
-    ///Optional. A list of two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll. The country code "FT" is used for users with anonymous numbers. If omitted, then users from any country can participate in the poll.
     #[must_use]
     pub fn country_codes<T: IntoIterator<Item = String>>(
         mut self,
@@ -22347,7 +21679,6 @@ impl Poll {
         self.country_codes = Some(country_codes.into_iter().collect());
         self
     }
-    ///Optional. Array of 0-based identifiers of the correct answer options. Available only for polls in quiz mode which are closed or were sent (not forwarded) by the bot or to the private chat with the bot.
     #[must_use]
     pub fn correct_option_ids<T: IntoIterator<Item = u8>>(
         mut self,
@@ -22359,13 +21690,11 @@ impl Poll {
         );
         self
     }
-    ///Optional. Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters
     #[must_use]
     pub fn explanation<T: Into<String>>(mut self, explanation: T) -> Self {
         self.explanation = Some(explanation.into());
         self
     }
-    ///Optional. Special entities like usernames, URLs, bot commands, etc. that appear in the explanation
     #[must_use]
     pub fn explanation_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22374,7 +21703,6 @@ impl Poll {
         self.explanation_entities = Some(explanation_entities.into_iter().collect());
         self
     }
-    ///Optional. Media added to the quiz explanation
     #[must_use]
     pub fn explanation_media(
         mut self,
@@ -22383,13 +21711,11 @@ impl Poll {
         self.explanation_media = Some(explanation_media);
         self
     }
-    ///Optional. Amount of time in seconds the poll will be active after creation
     #[must_use]
     pub const fn open_period(mut self, open_period: types::Seconds) -> Self {
         self.open_period = Some(open_period);
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the poll will be automatically closed
     #[must_use]
     pub fn close_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -22398,13 +21724,11 @@ impl Poll {
         self.close_date = Some(close_date.into());
         self
     }
-    ///Optional. Description of the poll; for polls inside the Message object only
     #[must_use]
     pub fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.description = Some(description.into());
         self
     }
-    ///Optional. Special entities like usernames, URLs, bot commands, etc. that appear in the description
     #[must_use]
     pub fn description_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22413,7 +21737,6 @@ impl Poll {
         self.description_entities = Some(description_entities.into_iter().collect());
         self
     }
-    ///Optional. Media added to the poll description; for polls inside the Message object only
     #[must_use]
     pub fn media(mut self, media: Box<types::PollMedia>) -> Self {
         self.media = Some(media);
@@ -22470,7 +21793,6 @@ impl PollMedia {
     pub const fn new() -> Self {
         Self { kind: None }
     }
-    ///Content of the message or poll.
     #[must_use]
     pub fn kind(mut self, kind: types::PollMediaKind) -> Self {
         self.kind = Some(kind);
@@ -22549,7 +21871,6 @@ impl PollOption {
             addition_date: None,
         }
     }
-    ///Optional. Special entities that appear in the option text. Currently, only custom emoji entities are allowed in poll option texts
     #[must_use]
     pub fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22558,25 +21879,21 @@ impl PollOption {
         self.text_entities = Some(text_entities.into_iter().collect());
         self
     }
-    ///Optional. Media added to the poll option
     #[must_use]
     pub fn media(mut self, media: Box<types::PollMedia>) -> Self {
         self.media = Some(media);
         self
     }
-    ///Optional. User who added the option; omitted if the option wasn't added by a user after poll creation
     #[must_use]
     pub fn added_by_user(mut self, added_by_user: types::User) -> Self {
         self.added_by_user = Some(added_by_user);
         self
     }
-    ///Optional. Chat that added the option; omitted if the option wasn't added by a chat after poll creation
     #[must_use]
     pub fn added_by_chat(mut self, added_by_chat: types::Chat) -> Self {
         self.added_by_chat = Some(added_by_chat);
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the option was added; omitted if the option existed in the original poll
     #[must_use]
     pub fn addition_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -22616,7 +21933,6 @@ impl PollOptionAdded {
             option_text_entities: None,
         }
     }
-    ///Optional. Message containing the poll to which the option was added, if known. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn poll_message(
         mut self,
@@ -22625,7 +21941,6 @@ impl PollOptionAdded {
         self.poll_message = Some(poll_message);
         self
     }
-    ///Optional. Special entities that appear in the option_text
     #[must_use]
     pub fn option_text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22665,7 +21980,6 @@ impl PollOptionDeleted {
             option_text_entities: None,
         }
     }
-    ///Optional. Message containing the poll from which the option was deleted, if known. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn poll_message(
         mut self,
@@ -22674,7 +21988,6 @@ impl PollOptionDeleted {
         self.poll_message = Some(poll_message);
         self
     }
-    ///Optional. Special entities that appear in the option_text
     #[must_use]
     pub fn option_text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -22726,13 +22039,11 @@ impl PreCheckoutQuery {
             order_info: types::OrderInfo::default(),
         }
     }
-    ///Optional. Identifier of the shipping option chosen by the user
     #[must_use]
     pub fn shipping_option_id<T: Into<String>>(mut self, shipping_option_id: T) -> Self {
         self.shipping_option_id = Some(shipping_option_id.into());
         self
     }
-    ///Optional. Order information provided by the user
     #[must_use]
     pub fn order_info(mut self, order_info: types::OrderInfo) -> Self {
         self.order_info = order_info;
@@ -23003,7 +22314,6 @@ impl RefundedPayment {
             provider_payment_charge_id: None,
         }
     }
-    ///Optional. Provider payment identifier
     #[must_use]
     pub fn provider_payment_charge_id<T: Into<String>>(
         mut self,
@@ -23049,25 +22359,24 @@ pub struct ReplyKeyboardMarkup {
     pub force_reply: bool,
 }
 impl ReplyKeyboardMarkup {
-    ///Optional. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to False, in which case the custom keyboard can be hidden and opened with a keyboard icon.
+    /// Sets `is_persistent` to `true`.
     #[must_use]
     pub const fn persistent(mut self) -> Self {
         self.is_persistent = true;
         self
     }
-    ///Optional. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if there are just two rows of buttons). Defaults to False, in which case the custom keyboard is always of the same height as the app's standard keyboard.
+    /// Sets `resize_keyboard` to `true`.
     #[must_use]
     pub const fn resize_keyboard(mut self) -> Self {
         self.resize_keyboard = true;
         self
     }
-    ///Optional. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again. Defaults to False.
+    /// Sets `one_time_keyboard` to `true`.
     #[must_use]
     pub const fn one_time_keyboard(mut self) -> Self {
         self.one_time_keyboard = true;
         self
     }
-    ///Optional. The placeholder to be shown in the input field when the keyboard is active; 1-64 characters
     #[must_use]
     pub fn input_field_placeholder<T: Into<String>>(
         mut self,
@@ -23076,13 +22385,12 @@ impl ReplyKeyboardMarkup {
         self.input_field_placeholder = input_field_placeholder.into();
         self
     }
-    ///Optional. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message. Example: A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+    /// Sets `selective` to `true`.
     #[must_use]
     pub const fn selective(mut self) -> Self {
         self.selective = true;
         self
     }
-    ///Optional. Pass True if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'
     #[must_use]
     pub const fn force_reply(mut self, force_reply: bool) -> Self {
         self.force_reply = force_reply;
@@ -23119,7 +22427,7 @@ impl ReplyKeyboardRemove {
             selective: false,
         }
     }
-    ///Optional. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the text of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message. Example: A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
+    /// Sets `selective` to `true`.
     #[must_use]
     pub const fn selective(mut self) -> Self {
         self.selective = true;
@@ -23205,43 +22513,37 @@ pub struct ReplyParameters {
     pub poll_option_id: Option<String>,
 }
 impl ReplyParameters {
-    ///Optional. Identifier of the message that will be replied to in the current chat, or in the chat chat_id if it is specified. Required if ephemeral_message_id isn't specified.
     #[must_use]
     pub fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.message_id = message_id;
         self
     }
-    ///Optional. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format @username. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
     #[must_use]
     pub fn chat_id(mut self, chat_id: types::Recipient) -> Self {
         self.chat_id = Some(chat_id);
         self
     }
-    ///Optional. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if message_id isn't specified.
     #[must_use]
     pub const fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.ephemeral_message_id = Some(ephemeral_message_id);
         self
     }
-    ///Optional. Pass True if the message should be sent even if the specified message to be replied to is not found. Always False for replies in another chat or forum topic, and sent ephemeral messages. Always True for messages sent on behalf of a business account.
+    /// Sets `allow_sending_without_reply` to `true`.
     #[must_use]
     pub const fn allow_sending_without_reply(mut self) -> Self {
         self.allow_sending_without_reply = Some(true);
         self
     }
-    ///Optional. Quoted part of the message to be replied to; 0-1024 characters after entities parsing. The quote must be an exact substring of the message to be replied to, including bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities. The message will fail to send if the quote isn't found in the original message. Ignored for ephemeral messages.
     #[must_use]
     pub fn quote(mut self, quote: String) -> Self {
         self.quote = Some(quote);
         self
     }
-    ///Optional. Mode for parsing entities in the quote. See formatting options for more details.
     #[must_use]
     pub fn quote_parse_mode<T: Into<String>>(mut self, quote_parse_mode: T) -> Self {
         self.quote_parse_mode = Some(quote_parse_mode.into());
         self
     }
-    ///Optional. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of quote_parse_mode.
     #[must_use]
     pub fn quote_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -23250,7 +22552,6 @@ impl ReplyParameters {
         self.quote_entities = Some(quote_entities.into_iter().collect());
         self
     }
-    ///Optional. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then quote, quote_parse_mode and quote_entities are ignored.
     #[must_use]
     pub fn quote_rich_texts<T: IntoIterator<Item = types::RichText>>(
         mut self,
@@ -23259,13 +22560,11 @@ impl ReplyParameters {
         self.quote_rich_texts = Some(quote_rich_texts.into_iter().collect());
         self
     }
-    ///Optional. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
     #[must_use]
     pub const fn quote_position(mut self, quote_position: u32) -> Self {
         self.quote_position = Some(quote_position);
         self
     }
-    ///Optional. Identifier of the specific checklist task to be replied to
     #[must_use]
     pub fn checklist_task_id(
         mut self,
@@ -23274,7 +22573,6 @@ impl ReplyParameters {
         self.checklist_task_id = Some(checklist_task_id);
         self
     }
-    ///Optional. Persistent identifier of the specific poll option to be replied to
     #[must_use]
     pub fn poll_option_id<T: Into<String>>(mut self, poll_option_id: T) -> Self {
         self.poll_option_id = Some(poll_option_id.into());
@@ -23875,13 +23173,11 @@ impl RichBlockAnimation {
             caption: None,
         }
     }
-    ///Optional. True, if the media preview is covered by a spoiler animation
     #[must_use]
     pub const fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.has_spoiler = Some(has_spoiler);
         self
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -23929,7 +23225,6 @@ impl RichBlockAudio {
     pub const fn new(audio: types::Audio) -> Self {
         Self { audio, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -23980,7 +23275,6 @@ impl RichBlockBlockQuotation {
             credit: None,
         }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -24031,7 +23325,6 @@ impl RichBlockButtons {
             align: None,
         }
     }
-    ///Optional. Horizontal alignment of the buttons. Currently, must be one of "left", "center", or "right".
     #[must_use]
     pub fn align<T: Into<String>>(mut self, align: T) -> Self {
         self.align = Some(align.into());
@@ -24055,7 +23348,6 @@ impl RichBlockCaption {
     pub const fn new(text: types::RichText) -> Self {
         Self { text, credit: None }
     }
-    ///Optional. Block credit which corresponds to the HTML tag `<cite>`
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -24106,7 +23398,6 @@ impl RichBlockCollage {
             caption: None,
         }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -24165,7 +23456,6 @@ impl RichBlockDetails {
             is_open: None,
         }
     }
-    ///Optional. True, if the content of the block is visible by default
     #[must_use]
     pub const fn is_open(mut self, is_open: bool) -> Self {
         self.is_open = Some(is_open);
@@ -24244,7 +23534,6 @@ impl RichBlockDocument {
     pub const fn new(document: types::Document) -> Self {
         Self { document, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -24295,7 +23584,6 @@ impl RichBlockExpandableBlockQuotation {
             credit: None,
         }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -24415,25 +23703,21 @@ impl RichBlockListItem {
             type_: None,
         }
     }
-    ///Optional. True, if the item has a checkbox
     #[must_use]
     pub const fn has_checkbox(mut self, has_checkbox: bool) -> Self {
         self.has_checkbox = Some(has_checkbox);
         self
     }
-    ///Optional. True, if the item has a checked checkbox
     #[must_use]
     pub const fn is_checked(mut self, is_checked: bool) -> Self {
         self.is_checked = Some(is_checked);
         self
     }
-    ///Optional. For ordered lists, the numeric value of the item label
     #[must_use]
     pub const fn value(mut self, value: i64) -> Self {
         self.value = Some(value);
         self
     }
-    ///Optional. For ordered lists, the type of the item label; must be one of "a" for lowercase letters, "A" for uppercase letters, "i" for lowercase Roman numerals, "I" for uppercase Roman numerals, or "1" for decimal numbers
     #[must_use]
     pub fn type_<T: Into<String>>(mut self, type_: T) -> Self {
         self.type_ = Some(type_.into());
@@ -24512,7 +23796,6 @@ impl RichBlockMap {
             caption: None,
         }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -24648,13 +23931,11 @@ impl RichBlockPhoto {
             caption: None,
         }
     }
-    ///Optional. True, if the media preview is covered by a spoiler animation
     #[must_use]
     pub const fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.has_spoiler = Some(has_spoiler);
         self
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -24702,7 +23983,6 @@ impl RichBlockPreformatted {
     pub const fn new(text: types::RichText) -> Self {
         Self { text, language: None }
     }
-    ///Optional. The programming language of the text
     #[must_use]
     pub fn language<T: Into<String>>(mut self, language: T) -> Self {
         self.language = Some(language.into());
@@ -24750,7 +24030,6 @@ impl RichBlockPullQuotation {
     pub const fn new(text: types::RichText) -> Self {
         Self { text, credit: None }
     }
-    ///Optional. Credit of the block
     #[must_use]
     pub fn credit(mut self, credit: types::RichText) -> Self {
         self.credit = Some(credit);
@@ -24841,7 +24120,6 @@ impl RichBlockSlideshow {
             caption: None,
         }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -24923,25 +24201,21 @@ impl RichBlockTable {
             caption: None,
         }
     }
-    ///Optional. True, if the table has borders
     #[must_use]
     pub const fn is_bordered(mut self, is_bordered: bool) -> Self {
         self.is_bordered = Some(is_bordered);
         self
     }
-    ///Optional. True, if the table is striped
     #[must_use]
     pub const fn is_striped(mut self, is_striped: bool) -> Self {
         self.is_striped = Some(is_striped);
         self
     }
-    ///Optional. True, if table cells have smaller indents
     #[must_use]
     pub const fn is_compact(mut self, is_compact: bool) -> Self {
         self.is_compact = Some(is_compact);
         self
     }
-    ///Optional. Caption of the table
     #[must_use]
     pub fn caption(mut self, caption: types::RichText) -> Self {
         self.caption = Some(caption);
@@ -24983,25 +24257,21 @@ impl RichBlockTableCell {
             valign: valign.into(),
         }
     }
-    ///Optional. Text in the cell. If omitted, then the cell is invisible.
     #[must_use]
     pub fn text(mut self, text: types::RichText) -> Self {
         self.text = Some(text);
         self
     }
-    ///Optional. True, if the cell is a header cell
     #[must_use]
     pub const fn is_header(mut self, is_header: bool) -> Self {
         self.is_header = Some(is_header);
         self
     }
-    ///Optional. The number of columns the cell spans if it is bigger than 1
     #[must_use]
     pub const fn colspan(mut self, colspan: i64) -> Self {
         self.colspan = Some(colspan);
         self
     }
-    ///Optional. The number of rows the cell spans if it is bigger than 1
     #[must_use]
     pub const fn rowspan(mut self, rowspan: i64) -> Self {
         self.rowspan = Some(rowspan);
@@ -25099,13 +24369,11 @@ impl RichBlockVideo {
             caption: None,
         }
     }
-    ///Optional. True, if the media preview is covered by a spoiler animation
     #[must_use]
     pub const fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.has_spoiler = Some(has_spoiler);
         self
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -25153,7 +24421,6 @@ impl RichBlockVoiceNote {
     pub const fn new(voice_note: types::Voice) -> Self {
         Self { voice_note, caption: None }
     }
-    ///Optional. Caption of the block
     #[must_use]
     pub fn caption(mut self, caption: types::RichBlockCaption) -> Self {
         self.caption = Some(caption);
@@ -25180,7 +24447,6 @@ impl RichMessage {
             is_rtl: None,
         }
     }
-    ///Optional. True, if the rich message must be shown right-to-left
     #[must_use]
     pub const fn is_rtl(mut self, is_rtl: bool) -> Self {
         self.is_rtl = Some(is_rtl);
@@ -26847,7 +26113,6 @@ impl SentWebAppMessage {
     pub const fn new() -> Self {
         Self { inline_message_id: None }
     }
-    ///Optional. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message.
     #[must_use]
     pub fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.inline_message_id = Some(inline_message_id.into());
@@ -26886,25 +26151,21 @@ impl SharedUser {
             photo: None,
         }
     }
-    ///Optional. First name of the user, if the name was requested by the bot
     #[must_use]
     pub fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.first_name = Some(first_name.into());
         self
     }
-    ///Optional. Last name of the user, if the name was requested by the bot
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. Username of the user, if the username was requested by the bot
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. Available sizes of the chat photo, if the photo was requested by the bot
     #[must_use]
     pub fn photo<T: IntoIterator<Item = types::PhotoSize>>(mut self, photo: T) -> Self {
         self.photo = Some(photo.into_iter().collect());
@@ -27018,19 +26279,16 @@ impl ShippingOption {
             prices: prices.into_iter().collect(),
         }
     }
-    ///Shipping option identifier
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = id.into();
         self
     }
-    ///Option title
     #[must_use]
     pub fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.title = title.into();
         self
     }
-    ///List of price portions
     #[must_use]
     pub fn prices<T: IntoIterator<Item = types::LabeledPrice>>(
         mut self,
@@ -27091,7 +26349,6 @@ impl StarAmount {
             nanostar_amount: None,
         }
     }
-    ///Optional. The number of 1/1000000000 shares of Telegram Stars; from -999999999 to 999999999; can be negative if and only if amount is non-positive
     #[must_use]
     pub const fn nanostar_amount(mut self, nanostar_amount: i32) -> Self {
         self.nanostar_amount = Some(nanostar_amount);
@@ -27137,19 +26394,16 @@ impl StarTransaction {
             receiver: None,
         }
     }
-    ///Optional. The number of 1/1000000000 shares of Telegram Stars transferred by the transaction; from 0 to 999999999
     #[must_use]
     pub const fn nanostar_amount(mut self, nanostar_amount: u32) -> Self {
         self.nanostar_amount = Some(nanostar_amount);
         self
     }
-    ///Optional. Source of an incoming transaction (e.g., a user purchasing goods or services, Fragment refunding a failed withdrawal). Only for incoming transactions.
     #[must_use]
     pub fn source(mut self, source: types::TransactionPartner) -> Self {
         self.source = Some(source);
         self
     }
-    ///Optional. Receiver of an outgoing transaction (e.g., a user for a purchase refund, Fragment for a withdrawal). Only for outgoing transactions.
     #[must_use]
     pub fn receiver(mut self, receiver: types::TransactionPartner) -> Self {
         self.receiver = Some(receiver);
@@ -27206,25 +26460,21 @@ pub struct Sticker {
     pub kind: types::StickerKind,
 }
 impl Sticker {
-    ///Optional. Sticker thumbnail in the .WEBP or .JPG format
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Emoji associated with the sticker
     #[must_use]
     pub fn emoji<T: Into<String>>(mut self, emoji: T) -> Self {
         self.emoji = Some(emoji.into());
         self
     }
-    ///Optional. Name of the sticker set to which the sticker belongs
     #[must_use]
     pub fn set_name<T: Into<String>>(mut self, set_name: T) -> Self {
         self.set_name = Some(set_name.into());
         self
     }
-    ///Optional. True, if the sticker must be repainted to a text color in messages, the color of the Telegram Premium badge in emoji status, white color on chat photos, or another appropriate color in other places
     #[must_use]
     pub const fn needs_repainting(mut self, needs_repainting: bool) -> Self {
         self.needs_repainting = needs_repainting;
@@ -27266,7 +26516,6 @@ impl StickerSet {
             thumbnail: None,
         }
     }
-    ///Optional. Sticker set thumbnail in the .WEBP, .TGS, or .WEBM format
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
@@ -27482,7 +26731,6 @@ impl StoryAreaTypeLocation {
             address: None,
         }
     }
-    ///Optional. Address of the location
     #[must_use]
     pub fn address(mut self, address: types::LocationAddress) -> Self {
         self.address = Some(address);
@@ -27546,13 +26794,11 @@ impl StoryAreaTypeSuggestedReaction {
             is_flipped: None,
         }
     }
-    ///Optional. Pass True if the reaction area has a dark background
     #[must_use]
     pub const fn is_dark(mut self, is_dark: bool) -> Self {
         self.is_dark = Some(is_dark);
         self
     }
-    ///Optional. Pass True if the reaction area corner is flipped
     #[must_use]
     pub const fn is_flipped(mut self, is_flipped: bool) -> Self {
         self.is_flipped = Some(is_flipped);
@@ -27708,7 +26954,6 @@ impl SuccessfulPayment {
             provider_payment_charge_id: provider_payment_charge_id.into(),
         }
     }
-    ///Optional. Expiration date of the subscription, in Unix time; for recurring payments only
     #[must_use]
     pub fn subscription_expiration_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -27717,25 +26962,21 @@ impl SuccessfulPayment {
         self.subscription_expiration_date = Some(subscription_expiration_date.into());
         self
     }
-    ///Optional. True, if the payment is a recurring payment for a subscription
     #[must_use]
     pub const fn is_recurring(mut self, is_recurring: bool) -> Self {
         self.is_recurring = is_recurring;
         self
     }
-    ///Optional. True, if the payment is the first payment for a subscription
     #[must_use]
     pub const fn is_first_recurring(mut self, is_first_recurring: bool) -> Self {
         self.is_first_recurring = is_first_recurring;
         self
     }
-    ///Optional. Identifier of the shipping option chosen by the user
     #[must_use]
     pub fn shipping_option_id<T: Into<String>>(mut self, shipping_option_id: T) -> Self {
         self.shipping_option_id = Some(shipping_option_id.into());
         self
     }
-    ///Optional. Order information provided by the user
     #[must_use]
     pub fn order_info(mut self, order_info: types::OrderInfo) -> Self {
         self.order_info = order_info;
@@ -27762,7 +27003,6 @@ impl SuggestedPostApprovalFailed {
             price,
         }
     }
-    ///Optional. Message containing the suggested post whose approval has failed. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn suggested_post_message(
         mut self,
@@ -27797,7 +27037,6 @@ impl SuggestedPostApproved {
             send_date: send_date.into(),
         }
     }
-    ///Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn suggested_post_message(
         mut self,
@@ -27806,7 +27045,6 @@ impl SuggestedPostApproved {
         self.suggested_post_message = Some(suggested_post_message);
         self
     }
-    ///Optional. Amount paid for the post
     #[must_use]
     pub fn price(mut self, price: types::SuggestedPostPrice) -> Self {
         self.price = Some(price);
@@ -27834,7 +27072,6 @@ impl SuggestedPostDeclined {
             comment: None,
         }
     }
-    ///Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn suggested_post_message(
         mut self,
@@ -27843,7 +27080,6 @@ impl SuggestedPostDeclined {
         self.suggested_post_message = Some(suggested_post_message);
         self
     }
-    ///Optional. Comment with which the post was declined
     #[must_use]
     pub fn comment<T: Into<String>>(mut self, comment: T) -> Self {
         self.comment = Some(comment.into());
@@ -27875,13 +27111,11 @@ impl SuggestedPostInfo {
             send_date: None,
         }
     }
-    ///Optional. Proposed price of the post. If the field is omitted, then the post is unpaid.
     #[must_use]
     pub fn price(mut self, price: types::SuggestedPostPrice) -> Self {
         self.price = Some(price);
         self
     }
-    ///Optional. Proposed send date of the post. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user or administrator who approves it.
     #[must_use]
     pub fn send_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -27919,7 +27153,6 @@ impl SuggestedPostPaid {
             star_amount: None,
         }
     }
-    ///Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn suggested_post_message(
         mut self,
@@ -27928,13 +27161,11 @@ impl SuggestedPostPaid {
         self.suggested_post_message = Some(suggested_post_message);
         self
     }
-    ///Optional. The amount of the currency that was received by the channel in nanograms; for payments in TON grams only
     #[must_use]
     pub const fn amount(mut self, amount: u32) -> Self {
         self.amount = Some(amount);
         self
     }
-    ///Optional. The amount of Telegram Stars that was received by the channel; for payments in Telegram Stars only
     #[must_use]
     pub fn star_amount(mut self, star_amount: types::StarAmount) -> Self {
         self.star_amount = Some(star_amount);
@@ -27972,13 +27203,11 @@ impl SuggestedPostParameters {
             send_date: None,
         }
     }
-    ///Optional. Proposed price for the post. If the field is omitted, then the post is unpaid.
     #[must_use]
     pub fn price(mut self, price: types::SuggestedPostPrice) -> Self {
         self.price = Some(price);
         self
     }
-    ///Optional. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
     #[must_use]
     pub fn send_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -28028,7 +27257,6 @@ impl SuggestedPostRefunded {
             reason,
         }
     }
-    ///Optional. Message containing the suggested post. Note that the Message object in this field will not contain the reply_to_message field even if it itself is a reply.
     #[must_use]
     pub fn suggested_post_message(
         mut self,
@@ -28080,31 +27308,26 @@ impl SwitchInlineQueryChosenChat {
             allow_channel_chats: false,
         }
     }
-    ///Optional. The default inline query to be inserted in the input field. If left empty, only the bot's username will be inserted.
     #[must_use]
     pub fn query<T: Into<String>>(mut self, query: T) -> Self {
         self.query = Some(query.into());
         self
     }
-    ///Optional. True, if private chats with users can be chosen
     #[must_use]
     pub const fn allow_user_chats(mut self, allow_user_chats: bool) -> Self {
         self.allow_user_chats = allow_user_chats;
         self
     }
-    ///Optional. True, if private chats with bots can be chosen
     #[must_use]
     pub const fn allow_bot_chats(mut self, allow_bot_chats: bool) -> Self {
         self.allow_bot_chats = allow_bot_chats;
         self
     }
-    ///Optional. True, if group and supergroup chats can be chosen
     #[must_use]
     pub const fn allow_group_chats(mut self, allow_group_chats: bool) -> Self {
         self.allow_group_chats = allow_group_chats;
         self
     }
-    ///Optional. True, if channel chats can be chosen
     #[must_use]
     pub const fn allow_channel_chats(mut self, allow_channel_chats: bool) -> Self {
         self.allow_channel_chats = allow_channel_chats;
@@ -28142,7 +27365,6 @@ impl TextQuote {
             is_manual: false,
         }
     }
-    ///Optional. Special entities that appear in the quote. Currently, only bold, italic, underline, strikethrough, spoiler, custom_emoji, and date_time entities are kept in quotes.
     #[must_use]
     pub fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -28151,7 +27373,6 @@ impl TextQuote {
         self.entities = entities.into_iter().collect();
         self
     }
-    ///Optional. Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them.
     #[must_use]
     pub fn rich_texts<T: IntoIterator<Item = types::RichText>>(
         mut self,
@@ -28160,7 +27381,6 @@ impl TextQuote {
         self.rich_texts = Some(rich_texts.into_iter().collect());
         self
     }
-    ///Optional. True, if the quote was chosen manually by the message sender. Otherwise, the quote was added automatically by the server.
     #[must_use]
     pub const fn is_manual(mut self, is_manual: bool) -> Self {
         self.is_manual = is_manual;
@@ -28209,13 +27429,11 @@ impl TonNft {
             gift: None,
         }
     }
-    ///Optional. Address of the collection to which the NFT belongs; omitted if unknown
     #[must_use]
     pub fn collection_address<T: Into<String>>(mut self, collection_address: T) -> Self {
         self.collection_address = Some(collection_address.into());
         self
     }
-    ///Optional. Attributes of the NFT
     #[must_use]
     pub fn attributes<T: IntoIterator<Item = types::TonNftAttribute>>(
         mut self,
@@ -28224,7 +27442,6 @@ impl TonNft {
         self.attributes = Some(attributes.into_iter().collect());
         self
     }
-    ///Optional. The unique gift corresponding to the NFT
     #[must_use]
     pub fn gift(mut self, gift: Box<types::UniqueGift>) -> Self {
         self.gift = Some(gift);
@@ -28281,7 +27498,6 @@ impl TonWalletCard {
             background_nft_address: None,
         }
     }
-    ///Optional. Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used
     #[must_use]
     pub fn background_nft_address<T: Into<String>>(
         mut self,
@@ -28338,7 +27554,6 @@ impl TonWalletTransfer {
             comment: None,
         }
     }
-    ///Optional. Comment added to the transfer; omitted if the comment is encrypted
     #[must_use]
     pub fn comment<T: Into<String>>(mut self, comment: T) -> Self {
         self.comment = Some(comment.into());
@@ -28507,7 +27722,6 @@ impl TransactionPartnerAffiliateProgram {
             commission_per_mille,
         }
     }
-    ///Optional. Information about the bot that sponsored the affiliate program
     #[must_use]
     pub fn sponsor_user(mut self, sponsor_user: types::User) -> Self {
         self.sponsor_user = Some(sponsor_user);
@@ -28555,7 +27769,6 @@ impl TransactionPartnerChat {
     pub const fn new(chat: types::Chat) -> Self {
         Self { chat, gift: None }
     }
-    ///Optional. The gift sent to the chat by the bot
     #[must_use]
     pub fn gift(mut self, gift: types::Gift) -> Self {
         self.gift = Some(gift);
@@ -28599,7 +27812,6 @@ impl TransactionPartnerFragment {
     pub const fn new() -> Self {
         Self { withdrawal_state: None }
     }
-    ///Optional. State of the transaction if the transaction is outgoing
     #[must_use]
     pub fn withdrawal_state(
         mut self,
@@ -28815,31 +28027,26 @@ impl UniqueGift {
             publisher_chat: None,
         }
     }
-    ///Optional. True, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
     #[must_use]
     pub const fn is_premium(mut self, is_premium: bool) -> Self {
         self.is_premium = Some(is_premium);
         self
     }
-    ///Optional. True, if the gift was used to craft another gift and isn't available anymore
     #[must_use]
     pub const fn is_burned(mut self, is_burned: bool) -> Self {
         self.is_burned = Some(is_burned);
         self
     }
-    ///Optional. True, if the gift is assigned from the TON blockchain and can't be resold or transferred in Telegram
     #[must_use]
     pub const fn is_from_blockchain(mut self, is_from_blockchain: bool) -> Self {
         self.is_from_blockchain = Some(is_from_blockchain);
         self
     }
-    ///Optional. The color scheme that can be used by the gift's owner for the chat's name, replies to messages and link previews; for business account gifts and gifts that are currently on sale only
     #[must_use]
     pub fn colors(mut self, colors: types::UniqueGiftColors) -> Self {
         self.colors = Some(colors);
         self
     }
-    ///Optional. Information about the chat that published the gift
     #[must_use]
     pub fn publisher_chat(mut self, publisher_chat: types::Chat) -> Self {
         self.publisher_chat = Some(publisher_chat);
@@ -29076,13 +28283,11 @@ impl UniqueGiftInfo {
             last_resale_star_count: None,
         }
     }
-    ///Optional. Text of the message that was added to the gift
     #[must_use]
     pub fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.text = Some(text.into());
         self
     }
-    ///Optional. Special entities that appear in the text
     #[must_use]
     pub fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -29091,13 +28296,11 @@ impl UniqueGiftInfo {
         self.entities = Some(entities.into_iter().collect());
         self
     }
-    ///Optional. True, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
     #[must_use]
     pub fn is_private(mut self, is_private: bool) -> Self {
         self.is_private = Some(is_private);
         self
     }
-    ///Optional. For gifts bought from other users, the currency in which the payment for the gift was done. Currently, one of "XTR" for Telegram Stars or "TON" for TON grams.
     #[must_use]
     pub fn last_resale_currency<T: Into<String>>(
         mut self,
@@ -29110,7 +28313,6 @@ impl UniqueGiftInfo {
         );
         self
     }
-    ///Optional. For gifts bought from other users, the price paid for the gift in either Telegram Stars or nanograms
     #[must_use]
     pub fn last_resale_amount(mut self, last_resale_amount: i64) -> Self {
         self.last_resale_amount = Some(last_resale_amount);
@@ -29120,19 +28322,16 @@ impl UniqueGiftInfo {
         );
         self
     }
-    ///Optional. Unique identifier of the received gift for the bot; only present for gifts received on behalf of business accounts
     #[must_use]
     pub fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.owned_gift_id = Some(owned_gift_id);
         self
     }
-    ///Optional. Number of Telegram Stars that must be paid to transfer the gift; omitted if the bot cannot transfer the gift
     #[must_use]
     pub fn transfer_star_count(mut self, transfer_star_count: u32) -> Self {
         self.transfer_star_count = Some(transfer_star_count);
         self
     }
-    ///Optional. Point in time (Unix timestamp) when the gift can be transferred. If it is in the past, then the gift can be transferred now.
     #[must_use]
     pub fn next_transfer_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -29172,7 +28371,6 @@ impl UniqueGiftModel {
             rarity: None,
         }
     }
-    ///Optional. Rarity of the model if it is a crafted model. Currently, can be "uncommon", "rare", "epic", or "legendary".
     #[must_use]
     pub fn rarity<T: Into<String>>(mut self, rarity: T) -> Self {
         self.rarity = Some(rarity.into());
@@ -29496,31 +28694,26 @@ impl User {
             added_to_attachment_menu: false,
         }
     }
-    ///Optional. User's or bot's last name
     #[must_use]
     pub fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.last_name = Some(last_name.into());
         self
     }
-    ///Optional. User's or bot's username
     #[must_use]
     pub fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.username = Some(username.into());
         self
     }
-    ///Optional. IETF language tag of the user's language
     #[must_use]
     pub fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.language_code = Some(language_code.into());
         self
     }
-    ///Optional. True, if this user is a Telegram Premium user
     #[must_use]
     pub const fn is_premium(mut self, is_premium: bool) -> Self {
         self.is_premium = is_premium;
         self
     }
-    ///Optional. True, if this user added the bot to the attachment menu
     #[must_use]
     pub const fn added_to_attachment_menu(
         mut self,
@@ -29619,7 +28812,6 @@ impl UserRating {
             next_level_rating: None,
         }
     }
-    ///Optional. The rating value required to get to the next level; omitted if the maximum level was reached
     #[must_use]
     pub const fn next_level_rating(mut self, next_level_rating: i64) -> Self {
         self.next_level_rating = Some(next_level_rating);
@@ -29691,25 +28883,21 @@ impl Venue {
             google_place_type: None,
         }
     }
-    ///Optional. Foursquare identifier of the venue
     #[must_use]
     pub fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Optional. Foursquare type of the venue. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
     #[must_use]
     pub fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Optional. Google Places identifier of the venue
     #[must_use]
     pub fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.google_place_id = Some(google_place_id.into());
         self
     }
-    ///Optional. Google Places type of the venue. (See supported types.)
     #[must_use]
     pub fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.google_place_type = Some(google_place_type.into());
@@ -29750,25 +28938,21 @@ pub struct Video {
     pub mime_type: Option<mime::Mime>,
 }
 impl Video {
-    ///Optional. Video thumbnail
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
         self
     }
-    ///Optional. Available sizes of the cover of the video in the message
     #[must_use]
     pub fn cover<T: IntoIterator<Item = types::PhotoSize>>(mut self, cover: T) -> Self {
         self.cover = Some(cover.into_iter().collect());
         self
     }
-    ///Optional. Timestamp in seconds from which the video will play in the message
     #[must_use]
     pub const fn start_timestamp(mut self, start_timestamp: types::Seconds) -> Self {
         self.start_timestamp = Some(start_timestamp);
         self
     }
-    ///Optional. List of available qualities of the video
     #[must_use]
     pub fn qualities<T: IntoIterator<Item = types::VideoQuality>>(
         mut self,
@@ -29777,13 +28961,11 @@ impl Video {
         self.qualities = Some(qualities.into_iter().collect());
         self
     }
-    ///Optional. Original filename as defined by the sender
     #[must_use]
     pub fn file_name<T: Into<String>>(mut self, file_name: T) -> Self {
         self.file_name = Some(file_name.into());
         self
     }
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = Some(mime_type);
@@ -29877,7 +29059,6 @@ pub struct VideoNote {
     pub thumbnail: Option<types::PhotoSize>,
 }
 impl VideoNote {
-    ///Optional. Video thumbnail
     #[must_use]
     pub fn thumbnail(mut self, thumbnail: types::PhotoSize) -> Self {
         self.thumbnail = Some(thumbnail);
@@ -29914,7 +29095,6 @@ pub struct Voice {
     pub mime_type: Option<mime::Mime>,
 }
 impl Voice {
-    ///Optional. MIME type of the file as defined by the sender
     #[must_use]
     pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
         self.mime_type = Some(mime_type);
@@ -30009,13 +29189,11 @@ impl WebhookInfo {
             allowed_updates: None,
         }
     }
-    ///Optional. Currently used webhook IP address
     #[must_use]
     pub fn ip_address(mut self, ip_address: std::net::IpAddr) -> Self {
         self.ip_address = Some(ip_address);
         self
     }
-    ///Optional. Unix time for the most recent error that happened when trying to deliver an update via webhook
     #[must_use]
     pub fn last_error_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -30024,13 +29202,11 @@ impl WebhookInfo {
         self.last_error_date = Some(last_error_date.into());
         self
     }
-    ///Optional. Error message in human-readable format for the most recent error that happened when trying to deliver an update via webhook
     #[must_use]
     pub fn last_error_message<T: Into<String>>(mut self, last_error_message: T) -> Self {
         self.last_error_message = Some(last_error_message.into());
         self
     }
-    ///Optional. Unix time of the most recent error that happened when trying to synchronize available updates with Telegram datacenters
     #[must_use]
     pub fn last_synchronization_error_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -30041,13 +29217,11 @@ impl WebhookInfo {
         );
         self
     }
-    ///Optional. The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery
     #[must_use]
     pub const fn max_connections(mut self, max_connections: u32) -> Self {
         self.max_connections = Some(max_connections);
         self
     }
-    ///Optional. A list of update types the bot is subscribed to. Defaults to all update types except chat_member, message_reaction, and message_reaction_count.
     #[must_use]
     pub fn allowed_updates<T: IntoIterator<Item = types::AllowedUpdate>>(
         mut self,
@@ -30093,31 +29267,26 @@ impl Widget {
             chat_data: None,
         }
     }
-    ///Optional. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared
     #[must_use]
     pub fn id<T: Into<String>>(mut self, id: T) -> Self {
         self.id = Some(id.into());
         self
     }
-    ///Optional. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble
     #[must_use]
     pub const fn width(mut self, width: u32) -> Self {
         self.width = Some(width);
         self
     }
-    ///Optional. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed
     #[must_use]
     pub const fn height(mut self, height: u32) -> Self {
         self.height = Some(height);
         self
     }
-    ///Optional. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.
     #[must_use]
     pub fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.public_data = Some(public_data.into());
         self
     }
-    ///Optional. Data of the widget, which is specific to the message
     #[must_use]
     pub fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.chat_data = Some(chat_data.into());
@@ -30180,31 +29349,26 @@ impl WidgetQuery {
             widget_id: None,
         }
     }
-    ///Optional. Chat with the message containing the widget; omitted if the widget is in an inline message
     #[must_use]
     pub fn chat(mut self, chat: types::Chat) -> Self {
         self.chat = Some(chat);
         self
     }
-    ///Optional. Identifier of the message containing the widget; omitted if the widget is in an inline message
     #[must_use]
     pub fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.message_id = Some(message_id);
         self
     }
-    ///Optional. Identifier of the inline message containing the widget
     #[must_use]
     pub fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.inline_message_id = Some(inline_message_id.into());
         self
     }
-    ///Optional. For widgets in inline messages, type of the chat to which the message was sent. Can be either "sender" for a private chat with the inline query sender, "private", "group", "supergroup", or "channel".
     #[must_use]
     pub fn chat_type<T: Into<String>>(mut self, chat_type: T) -> Self {
         self.chat_type = Some(chat_type.into());
         self
     }
-    ///Optional. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared
     #[must_use]
     pub fn widget_id<T: Into<String>>(mut self, widget_id: T) -> Self {
         self.widget_id = Some(widget_id.into());
@@ -30304,7 +29468,6 @@ impl WidgetQueryTypeData {
     pub const fn new() -> Self {
         Self { wallet_card: None }
     }
-    ///Optional. TON wallet card of the user who sent the query, if it was sent to the bot along with the query
     #[must_use]
     pub fn wallet_card(mut self, wallet_card: types::TonWalletCard) -> Self {
         self.wallet_card = Some(wallet_card);
@@ -30430,13 +29593,11 @@ impl WidgetQueryWallet {
             state_init: None,
         }
     }
-    ///Optional. Hex-encoded public key of the wallet; omitted if unknown
     #[must_use]
     pub fn public_key<T: Into<String>>(mut self, public_key: T) -> Self {
         self.public_key = Some(public_key.into());
         self
     }
-    ///Optional. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if public_key is omitted
     #[must_use]
     pub fn state_init<T: Into<String>>(mut self, state_init: T) -> Self {
         self.state_init = Some(state_init.into());
@@ -30481,25 +29642,21 @@ impl WriteAccessAllowed {
             inviter: None,
         }
     }
-    ///Optional. True, if the access was granted after the user accepted an explicit request from a Web App sent by the method requestWriteAccess
     #[must_use]
     pub const fn from_request(mut self, from_request: bool) -> Self {
         self.from_request = Some(from_request);
         self
     }
-    ///Optional. Name of the Web App, if the access was granted when the Web App was launched from a link
     #[must_use]
     pub fn web_app_name<T: Into<String>>(mut self, web_app_name: T) -> Self {
         self.web_app_name = Some(web_app_name.into());
         self
     }
-    ///Optional. True, if the access was granted when the bot was added to the attachment or side menu
     #[must_use]
     pub const fn from_attachment_menu(mut self, from_attachment_menu: bool) -> Self {
         self.from_attachment_menu = Some(from_attachment_menu);
         self
     }
-    ///Optional. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>`.
     #[must_use]
     pub fn inviter(mut self, inviter: types::User) -> Self {
         self.inviter = Some(inviter);

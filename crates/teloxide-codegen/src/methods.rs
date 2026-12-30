@@ -1,6 +1,4 @@
-//! Render the normalized signatures as teloxide payloads and a Requester.
-//! The schema parser has already resolved argument types, targets and file
-//! sources.
+//! Generate request payloads, setters and the Requester trait.
 use std::collections::BTreeSet;
 
 use heck::{ToSnakeCase, ToUpperCamelCase};
@@ -29,11 +27,12 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         let setter = format_ident!("{payload}Setters");
         let wire_name = &method.wire_name;
         let output = &method.output;
-        let docs = format!(
+        let payload_docs = format!(
             "{}\n\n[Telegram documentation]({}).",
             generator::markdown(&method.description.join("\n\n")),
             method.href
         );
+        let method_docs = format!(" For Telegram documentation see [`{payload}`].");
         let multipart = method.fields.iter().any(|field| field.upload);
         let Parameters {
             declarations,
@@ -45,7 +44,12 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             addon_inputs,
             addon_args,
             init,
-        } = Parameters::from_fields(wire_name, &method.fields, multipart.then_some(schema))?;
+        } = Parameters::from_fields(
+            wire_name,
+            &payload,
+            &method.fields,
+            multipart.then_some(schema),
+        )?;
         let request = if multipart { quote!(MultipartRequest) } else { quote!(JsonRequest) };
         if multipart {
             payloads.extend(uploads::payload(&payload, &method.fields));
@@ -61,7 +65,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             }
         });
         payloads.extend(quote! {
-            #[doc = #docs]
+            #[doc = #payload_docs]
             #[derive(Clone, Debug, #comparisons #default serde::Serialize)]
             #[must_use = "Requests do nothing unless sent"]
             pub struct #payload { #declarations }
@@ -101,7 +105,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         );
         signatures.extend(quote! {
             type #payload: Request<Payload = #payload, Err = Self::Err>;
-            #[doc = #docs]
+            #[doc = #method_docs]
             #signature;
         });
         implementations.extend(quote! {
@@ -109,7 +113,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             #signature { #execute }
         });
         addon.extend(quote! {
-            #[doc = #docs]
+            #[doc = #method_docs]
             pub fn #function #generics (self, #(#addon_inputs),*) -> #request<#payload> {
                 Requester::#function(self.0, #(#addon_args),*)
             }
@@ -234,6 +238,7 @@ struct Parameters {
 impl Parameters {
     fn from_fields(
         method: &str,
+        payload: &Ident,
         fields: &[Field],
         multipart: Option<&NormalizedSchema>,
     ) -> Result<Self, String> {
@@ -338,8 +343,9 @@ impl Parameters {
                     #[track_caller]
                 }
             });
+            let setter_doc = format!(" Setter for [`{name}`]({payload}::{name}) field.");
             result.setters.extend(quote! {
-                #[doc = #doc]
+                #[doc = #setter_doc]
                 #warning
                 #[must_use = "Payloads and requests do nothing unless sent"]
                 fn #name #setter_generic (mut self, #name: #setter_ty) -> Self {

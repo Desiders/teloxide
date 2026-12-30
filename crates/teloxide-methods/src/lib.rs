@@ -1,8 +1,4 @@
-//! Bot API requests using the same module layout as teloxide-core.
-//!
-//! With the usual teloxide prelude, import [`addon`] and [`setters`] to opt
-//! into individual requests. For generated requests only, [`prelude`] also
-//! brings [`requests::Requester`] into scope for direct calls on [`Bot`].
+//! Telegram Bot API requests for [`Bot`].
 #![forbid(unsafe_code)]
 
 pub mod adaptors;
@@ -11,19 +7,6 @@ pub use teloxide_core::{errors, net, ApiError, Bot, DownloadError, RequestError}
 pub use teloxide_types as types;
 
 /// Access generated methods without importing a second `Requester` trait.
-/// The returned requests own a clone of the original bot and share its client.
-///
-/// ```
-/// use teloxide_core::prelude::*;
-/// use teloxide_methods::{addon, setters::*, types::InputRichMessage};
-///
-/// let bot = Bot::new("token");
-/// let chat = ChatId(42);
-/// let original = bot.send_message(chat, "Hello");
-/// let rich = addon(&bot)
-///     .send_rich_message(chat, InputRichMessage::html("<b>Hello</b>"))
-///     .disable_notification(true);
-/// ```
 pub const fn addon(bot: &Bot) -> Addon<'_> {
     Addon(bot)
 }

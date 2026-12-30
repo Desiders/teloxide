@@ -1,5 +1,4 @@
-//! Telegram objects generated from the same Bot API schema as teloxide-methods.
-//! The data model is local. File transport and utility functions use core.
+//! Telegram Bot API types.
 #![forbid(unsafe_code)]
 
 use crate as types;

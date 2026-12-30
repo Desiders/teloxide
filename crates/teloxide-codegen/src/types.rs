@@ -185,7 +185,6 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
             initializers.push(quote!(#id: #default));
         }
 
-        let doc = field.docs();
         let switch = match (owner, key) {
             (
                 "KeyboardButtonRequestUsers",
@@ -242,8 +241,12 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
             }
             _ => quote!(),
         };
+        let doc = switch.map(|_| {
+            let text = format!(" Sets `{id}` to `true`.");
+            quote!(#[doc = #text])
+        });
         setters.extend(quote! {
-            #[doc = #doc]
+            #doc
             #[must_use]
             pub #const_setter fn #method #params -> Self {
                 #validate

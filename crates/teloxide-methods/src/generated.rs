@@ -1575,19 +1575,19 @@ impl Payload for AddStickerToSet {
 #[doc = concat!("Setters for [`", stringify!(AddStickerToSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AddStickerToSetSetters: HasPayload<Payload = AddStickerToSet> + Sized {
-    ///User identifier of sticker set owner
+    /// Setter for [`user_id`](AddStickerToSet::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Sticker set name
+    /// Setter for [`name`](AddStickerToSet::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///A JSON-serialized object with information about the added sticker. If exactly the same sticker had already been added to the set, then the set isn't changed.
+    /// Setter for [`sticker`](AddStickerToSet::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker(mut self, sticker: types::InputSticker) -> Self {
         self.payload_mut().sticker = sticker;
@@ -1635,31 +1635,31 @@ impl Payload for AnswerCallbackQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerCallbackQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerCallbackQuerySetters: HasPayload<Payload = AnswerCallbackQuery> + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`callback_query_id`](AnswerCallbackQuery::callback_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn callback_query_id(mut self, callback_query_id: types::CallbackQueryId) -> Self {
         self.payload_mut().callback_query_id = callback_query_id;
         self
     }
-    ///Text of the notification. If not specified, nothing will be shown to the user, 0-200 characters.
+    /// Setter for [`text`](AnswerCallbackQuery::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = Some(text.into());
         self
     }
-    ///If True, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to False.
+    /// Setter for [`show_alert`](AnswerCallbackQuery::show_alert) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_alert(mut self, show_alert: bool) -> Self {
         self.payload_mut().show_alert = Some(show_alert);
         self
     }
-    ///URL that will be opened by the user's client. If you have created a Game and accepted the conditions via @BotFather, specify the URL that opens your game - note that this will only work if the query comes from a callback_game button. Otherwise, you may use links like t.me/your_bot?start=XXXX that open your bot with a parameter.
+    /// Setter for [`url`](AnswerCallbackQuery::url) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn url(mut self, url: url::Url) -> Self {
         self.payload_mut().url = Some(url);
         self
     }
-    ///The maximum amount of time in seconds that the result of the callback query may be cached client-side. Defaults to 0.
+    /// Setter for [`cache_time`](AnswerCallbackQuery::cache_time) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn cache_time(mut self, cache_time: u32) -> Self {
         self.payload_mut().cache_time = Some(cache_time);
@@ -1699,7 +1699,7 @@ impl Payload for AnswerChatJoinRequestQuery {
 pub trait AnswerChatJoinRequestQuerySetters: HasPayload<
         Payload = AnswerChatJoinRequestQuery,
     > + Sized {
-    ///Unique identifier of the join request query
+    /// Setter for [`chat_join_request_query_id`](AnswerChatJoinRequestQuery::chat_join_request_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_join_request_query_id<T: Into<String>>(
         mut self,
@@ -1709,7 +1709,7 @@ pub trait AnswerChatJoinRequestQuerySetters: HasPayload<
             .into();
         self
     }
-    ///Result of the query. Must be either "approve" to allow the user to join the chat, "decline" to disallow the user to join the chat, or "queue" to leave the decision to other administrators.
+    /// Setter for [`result`](AnswerChatJoinRequestQuery::result) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn result<T: Into<String>>(mut self, result: T) -> Self {
         self.payload_mut().result = result.into();
@@ -1757,13 +1757,13 @@ impl Payload for AnswerGuestQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerGuestQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerGuestQuerySetters: HasPayload<Payload = AnswerGuestQuery> + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`guest_query_id`](AnswerGuestQuery::guest_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn guest_query_id<T: Into<String>>(mut self, guest_query_id: T) -> Self {
         self.payload_mut().guest_query_id = guest_query_id.into();
         self
     }
-    ///A JSON-serialized object describing the message to be sent
+    /// Setter for [`result`](AnswerGuestQuery::result) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn result(mut self, result: types::InlineQueryResult) -> Self {
         self.payload_mut().result = result;
@@ -1831,13 +1831,13 @@ impl Payload for AnswerInlineQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerInlineQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerInlineQuerySetters: HasPayload<Payload = AnswerInlineQuery> + Sized {
-    ///Unique identifier for the answered query
+    /// Setter for [`inline_query_id`](AnswerInlineQuery::inline_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_query_id(mut self, inline_query_id: types::InlineQueryId) -> Self {
         self.payload_mut().inline_query_id = inline_query_id;
         self
     }
-    ///A JSON-serialized Array of results for the inline query
+    /// Setter for [`results`](AnswerInlineQuery::results) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn results<T: IntoIterator<Item = types::InlineQueryResult>>(
         mut self,
@@ -1846,25 +1846,25 @@ pub trait AnswerInlineQuerySetters: HasPayload<Payload = AnswerInlineQuery> + Si
         self.payload_mut().results = results.into_iter().collect();
         self
     }
-    ///The maximum amount of time in seconds that the result of the inline query may be cached on the server. Defaults to 300.
+    /// Setter for [`cache_time`](AnswerInlineQuery::cache_time) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn cache_time(mut self, cache_time: u32) -> Self {
         self.payload_mut().cache_time = Some(cache_time);
         self
     }
-    ///Pass True if results may be cached on the server side only for the user that sent the query. By default, results may be returned to any user who sends the same query.
+    /// Setter for [`is_personal`](AnswerInlineQuery::is_personal) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_personal(mut self, is_personal: bool) -> Self {
         self.payload_mut().is_personal = Some(is_personal);
         self
     }
-    ///Pass the offset that a client should send in the next query with the same text to receive more results. Pass an empty string if there are no more results or if you don't support pagination. Offset length can't exceed 64 bytes.
+    /// Setter for [`next_offset`](AnswerInlineQuery::next_offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn next_offset<T: Into<String>>(mut self, next_offset: T) -> Self {
         self.payload_mut().next_offset = Some(next_offset.into());
         self
     }
-    ///A JSON-serialized object describing a button to be shown above inline query results
+    /// Setter for [`button`](AnswerInlineQuery::button) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn button(mut self, button: types::InlineQueryResultsButton) -> Self {
         self.payload_mut().button = Some(button);
@@ -1905,7 +1905,7 @@ impl Payload for AnswerPreCheckoutQuery {
 pub trait AnswerPreCheckoutQuerySetters: HasPayload<
         Payload = AnswerPreCheckoutQuery,
     > + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`pre_checkout_query_id`](AnswerPreCheckoutQuery::pre_checkout_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn pre_checkout_query_id(
         mut self,
@@ -1914,13 +1914,13 @@ pub trait AnswerPreCheckoutQuerySetters: HasPayload<
         self.payload_mut().pre_checkout_query_id = pre_checkout_query_id;
         self
     }
-    ///Specify True if everything is alright (goods are available, etc.) and the bot is ready to proceed with the order. Use False if there are any problems.
+    /// Setter for [`ok`](AnswerPreCheckoutQuery::ok) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ok(mut self, ok: bool) -> Self {
         self.payload_mut().ok = ok;
         self
     }
-    ///Required if ok is False. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+    /// Setter for [`error_message`](AnswerPreCheckoutQuery::error_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn error_message<T: Into<String>>(mut self, error_message: T) -> Self {
         self.payload_mut().error_message = Some(error_message.into());
@@ -1964,19 +1964,19 @@ impl Payload for AnswerShippingQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerShippingQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerShippingQuerySetters: HasPayload<Payload = AnswerShippingQuery> + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`shipping_query_id`](AnswerShippingQuery::shipping_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn shipping_query_id(mut self, shipping_query_id: types::ShippingQueryId) -> Self {
         self.payload_mut().shipping_query_id = shipping_query_id;
         self
     }
-    ///Pass True if delivery to the specified address is possible and False if there are any problems (for example, if delivery to the specified address is not possible)
+    /// Setter for [`ok`](AnswerShippingQuery::ok) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ok(mut self, ok: bool) -> Self {
         self.payload_mut().ok = ok;
         self
     }
-    ///Required if ok is True. A JSON-serialized Array of available shipping options.
+    /// Setter for [`shipping_options`](AnswerShippingQuery::shipping_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn shipping_options<T: IntoIterator<Item = types::ShippingOption>>(
         mut self,
@@ -1987,7 +1987,7 @@ pub trait AnswerShippingQuerySetters: HasPayload<Payload = AnswerShippingQuery> 
         );
         self
     }
-    ///Required if ok is False. Error message in human-readable form that explains why it is impossible to complete the order (e.g. "Sorry, delivery to your desired address is unavailable"). Telegram will display this message to the user.
+    /// Setter for [`error_message`](AnswerShippingQuery::error_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn error_message<T: Into<String>>(mut self, error_message: T) -> Self {
         self.payload_mut().error_message = Some(error_message.into());
@@ -2033,13 +2033,13 @@ impl Payload for AnswerWebAppQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerWebAppQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerWebAppQuerySetters: HasPayload<Payload = AnswerWebAppQuery> + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`web_app_query_id`](AnswerWebAppQuery::web_app_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn web_app_query_id<T: Into<String>>(mut self, web_app_query_id: T) -> Self {
         self.payload_mut().web_app_query_id = web_app_query_id.into();
         self
     }
-    ///A JSON-serialized object describing the message to be sent
+    /// Setter for [`result`](AnswerWebAppQuery::result) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn result(mut self, result: types::InlineQueryResult) -> Self {
         self.payload_mut().result = result;
@@ -2075,13 +2075,13 @@ impl Payload for AnswerWidgetQuery {
 #[doc = concat!("Setters for [`", stringify!(AnswerWidgetQuery), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait AnswerWidgetQuerySetters: HasPayload<Payload = AnswerWidgetQuery> + Sized {
-    ///Unique identifier for the query to be answered
+    /// Setter for [`widget_query_id`](AnswerWidgetQuery::widget_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn widget_query_id<T: Into<String>>(mut self, widget_query_id: T) -> Self {
         self.payload_mut().widget_query_id = widget_query_id.into();
         self
     }
-    ///Data to be returned to the widget, 0-1024 bytes
+    /// Setter for [`data`](AnswerWidgetQuery::data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn data<T: Into<String>>(mut self, data: T) -> Self {
         self.payload_mut().data = Some(data.into());
@@ -2118,13 +2118,13 @@ impl Payload for ApproveChatJoinRequest {
 pub trait ApproveChatJoinRequestSetters: HasPayload<
         Payload = ApproveChatJoinRequest,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](ApproveChatJoinRequest::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](ApproveChatJoinRequest::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -2168,19 +2168,19 @@ impl Payload for ApproveSuggestedPost {
 pub trait ApproveSuggestedPostSetters: HasPayload<
         Payload = ApproveSuggestedPost,
     > + Sized {
-    ///Unique identifier for the target direct messages chat
+    /// Setter for [`chat_id`](ApproveSuggestedPost::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of a suggested post message to approve
+    /// Setter for [`message_id`](ApproveSuggestedPost::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
+    /// Setter for [`send_date`](ApproveSuggestedPost::send_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn send_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -2227,19 +2227,19 @@ impl Payload for BanChatMember {
 #[doc = concat!("Setters for [`", stringify!(BanChatMember), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait BanChatMemberSetters: HasPayload<Payload = BanChatMember> + Sized {
-    ///Unique identifier for the target group or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](BanChatMember::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](BanChatMember::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
+    /// Setter for [`until_date`](BanChatMember::until_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn until_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -2248,7 +2248,7 @@ pub trait BanChatMemberSetters: HasPayload<Payload = BanChatMember> + Sized {
         self.payload_mut().until_date = Some(until_date.into());
         self
     }
-    ///Pass True to delete all messages from the chat for the user that is being removed. If False, the user will be able to see messages in the group that were sent before the user was removed. Always True for supergroups and channels.
+    /// Setter for [`revoke_messages`](BanChatMember::revoke_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn revoke_messages(mut self, revoke_messages: bool) -> Self {
         self.payload_mut().revoke_messages = Some(revoke_messages);
@@ -2286,13 +2286,13 @@ impl Payload for BanChatSenderChat {
 #[doc = concat!("Setters for [`", stringify!(BanChatSenderChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait BanChatSenderChatSetters: HasPayload<Payload = BanChatSenderChat> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](BanChatSenderChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target sender chat
+    /// Setter for [`sender_chat_id`](BanChatSenderChat::sender_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sender_chat_id<T: Into<types::ChatId>>(mut self, sender_chat_id: T) -> Self {
         self.payload_mut().sender_chat_id = sender_chat_id.into();
@@ -2350,13 +2350,13 @@ impl Payload for CloseForumTopic {
 #[doc = concat!("Setters for [`", stringify!(CloseForumTopic), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CloseForumTopicSetters: HasPayload<Payload = CloseForumTopic> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](CloseForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread of the forum topic
+    /// Setter for [`message_thread_id`](CloseForumTopic::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = message_thread_id;
@@ -2388,7 +2388,7 @@ impl Payload for CloseGeneralForumTopic {
 pub trait CloseGeneralForumTopicSetters: HasPayload<
         Payload = CloseGeneralForumTopic,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](CloseGeneralForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -2427,7 +2427,7 @@ impl Payload for ConvertGiftToStars {
 #[doc = concat!("Setters for [`", stringify!(ConvertGiftToStars), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ConvertGiftToStarsSetters: HasPayload<Payload = ConvertGiftToStars> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](ConvertGiftToStars::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -2436,7 +2436,7 @@ pub trait ConvertGiftToStarsSetters: HasPayload<Payload = ConvertGiftToStars> + 
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the regular gift that should be converted to Telegram Stars
+    /// Setter for [`owned_gift_id`](ConvertGiftToStars::owned_gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.payload_mut().owned_gift_id = owned_gift_id;
@@ -2535,19 +2535,19 @@ impl Payload for CopyMessage {
 #[doc = concat!("Setters for [`", stringify!(CopyMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CopyMessageSetters: HasPayload<Payload = CopyMessage> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](CopyMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](CopyMessage::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](CopyMessage::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -2558,19 +2558,19 @@ pub trait CopyMessageSetters: HasPayload<Payload = CopyMessage> + Sized {
         );
         self
     }
-    ///Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
+    /// Setter for [`from_chat_id`](CopyMessage::from_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_chat_id<T: Into<types::Recipient>>(mut self, from_chat_id: T) -> Self {
         self.payload_mut().from_chat_id = from_chat_id.into();
         self
     }
-    ///Message identifier in the chat specified in from_chat_id
+    /// Setter for [`message_id`](CopyMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///New start timestamp for the copied video in the message
+    /// Setter for [`video_start_timestamp`](CopyMessage::video_start_timestamp) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video_start_timestamp<T: Into<types::Seconds>>(
         mut self,
@@ -2579,19 +2579,19 @@ pub trait CopyMessageSetters: HasPayload<Payload = CopyMessage> + Sized {
         self.payload_mut().video_start_timestamp = Some(video_start_timestamp.into());
         self
     }
-    ///New caption for media, 0-1024 characters after entities parsing. If not specified, the original caption is kept.
+    /// Setter for [`caption`](CopyMessage::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the new caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](CopyMessage::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the new caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](CopyMessage::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -2602,37 +2602,37 @@ pub trait CopyMessageSetters: HasPayload<Payload = CopyMessage> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media. Ignored if a new caption isn't specified.
+    /// Setter for [`show_caption_above_media`](CopyMessage::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](CopyMessage::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](CopyMessage::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](CopyMessage::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; only available when copying to private chats
+    /// Setter for [`message_effect_id`](CopyMessage::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](CopyMessage::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -2641,13 +2641,13 @@ pub trait CopyMessageSetters: HasPayload<Payload = CopyMessage> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](CopyMessage::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](CopyMessage::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -2710,19 +2710,19 @@ impl Payload for CopyMessages {
 #[doc = concat!("Setters for [`", stringify!(CopyMessages), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CopyMessagesSetters: HasPayload<Payload = CopyMessages> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](CopyMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](CopyMessages::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](CopyMessages::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -2733,13 +2733,13 @@ pub trait CopyMessagesSetters: HasPayload<Payload = CopyMessages> + Sized {
         );
         self
     }
-    ///Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
+    /// Setter for [`from_chat_id`](CopyMessages::from_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_chat_id<T: Into<types::Recipient>>(mut self, from_chat_id: T) -> Self {
         self.payload_mut().from_chat_id = from_chat_id.into();
         self
     }
-    ///A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to copy. The identifiers must be specified in a strictly increasing order.
+    /// Setter for [`message_ids`](CopyMessages::message_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_ids<T: IntoIterator<Item = types::MessageId>>(
         mut self,
@@ -2748,19 +2748,19 @@ pub trait CopyMessagesSetters: HasPayload<Payload = CopyMessages> + Sized {
         self.payload_mut().message_ids = message_ids.into_iter().collect();
         self
     }
-    ///Sends the messages silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](CopyMessages::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent messages from forwarding and saving
+    /// Setter for [`protect_content`](CopyMessages::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to copy the messages without their captions
+    /// Setter for [`remove_caption`](CopyMessages::remove_caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn remove_caption(mut self, remove_caption: bool) -> Self {
         self.payload_mut().remove_caption = Some(remove_caption);
@@ -2811,19 +2811,19 @@ impl Payload for CreateChatInviteLink {
 pub trait CreateChatInviteLinkSetters: HasPayload<
         Payload = CreateChatInviteLink,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](CreateChatInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Invite link name; 0-32 characters
+    /// Setter for [`name`](CreateChatInviteLink::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
         self
     }
-    ///Point in time (Unix timestamp) when the link will expire
+    /// Setter for [`expire_date`](CreateChatInviteLink::expire_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn expire_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -2832,13 +2832,13 @@ pub trait CreateChatInviteLinkSetters: HasPayload<
         self.payload_mut().expire_date = Some(expire_date.into());
         self
     }
-    ///The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
+    /// Setter for [`member_limit`](CreateChatInviteLink::member_limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn member_limit(mut self, member_limit: u32) -> Self {
         self.payload_mut().member_limit = Some(member_limit);
         self
     }
-    ///True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified.
+    /// Setter for [`creates_join_request`](CreateChatInviteLink::creates_join_request) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn creates_join_request(mut self, creates_join_request: bool) -> Self {
         self.payload_mut().creates_join_request = Some(creates_join_request);
@@ -2886,19 +2886,19 @@ impl Payload for CreateChatSubscriptionInviteLink {
 pub trait CreateChatSubscriptionInviteLinkSetters: HasPayload<
         Payload = CreateChatSubscriptionInviteLink,
     > + Sized {
-    ///Unique identifier for the target channel chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](CreateChatSubscriptionInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Invite link name; 0-32 characters
+    /// Setter for [`name`](CreateChatSubscriptionInviteLink::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
         self
     }
-    ///The number of seconds the subscription will be active for before the next payment. Currently, it must always be 2592000 (30 days).
+    /// Setter for [`subscription_period`](CreateChatSubscriptionInviteLink::subscription_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn subscription_period<T: Into<types::Seconds>>(
         mut self,
@@ -2907,7 +2907,7 @@ pub trait CreateChatSubscriptionInviteLinkSetters: HasPayload<
         self.payload_mut().subscription_period = subscription_period.into();
         self
     }
-    ///The amount of Telegram Stars a user must pay initially and after each subsequent subscription period to be a member of the chat; 1-10000
+    /// Setter for [`subscription_price`](CreateChatSubscriptionInviteLink::subscription_price) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn subscription_price(mut self, subscription_price: u32) -> Self {
         self.payload_mut().subscription_price = subscription_price;
@@ -2952,25 +2952,25 @@ impl Payload for CreateForumTopic {
 #[doc = concat!("Setters for [`", stringify!(CreateForumTopic), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CreateForumTopicSetters: HasPayload<Payload = CreateForumTopic> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](CreateForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Topic name, 1-128 characters
+    /// Setter for [`name`](CreateForumTopic::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///Color of the topic icon in RGB format. Currently, must be one of 7322096 (0x6FB9F0), 16766590 (0xFFD67E), 13338331 (0xCB86DB), 9367192 (0x8EEE98), 16749490 (0xFF93B2), or 16478047 (0xFB6F5F).
+    /// Setter for [`icon_color`](CreateForumTopic::icon_color) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn icon_color(mut self, icon_color: types::Rgb) -> Self {
         self.payload_mut().icon_color = Some(icon_color);
         self
     }
-    ///Unique identifier of the custom emoji shown as the topic icon. Use getForumTopicIconStickers to get all allowed custom emoji identifiers.
+    /// Setter for [`icon_custom_emoji_id`](CreateForumTopic::icon_custom_emoji_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn icon_custom_emoji_id(
         mut self,
@@ -3091,7 +3091,7 @@ impl Payload for CreateInvoiceLink {
 #[doc = concat!("Setters for [`", stringify!(CreateInvoiceLink), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CreateInvoiceLinkSetters: HasPayload<Payload = CreateInvoiceLink> + Sized {
-    ///Unique identifier of the business connection on behalf of which the link will be created. For payments in Telegram Stars only.
+    /// Setter for [`business_connection_id`](CreateInvoiceLink::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -3100,43 +3100,43 @@ pub trait CreateInvoiceLinkSetters: HasPayload<Payload = CreateInvoiceLink> + Si
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Product name, 1-32 characters
+    /// Setter for [`title`](CreateInvoiceLink::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
         self
     }
-    ///Product description, 1-255 characters
+    /// Setter for [`description`](CreateInvoiceLink::description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.payload_mut().description = description.into();
         self
     }
-    ///Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
+    /// Setter for [`payload`](CreateInvoiceLink::payload) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn payload<T: Into<String>>(mut self, payload: T) -> Self {
         self.payload_mut().payload = payload.into();
         self
     }
-    ///Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
+    /// Setter for [`provider_token`](CreateInvoiceLink::provider_token) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn provider_token<T: Into<String>>(mut self, provider_token: T) -> Self {
         self.payload_mut().provider_token = Some(provider_token.into());
         self
     }
-    ///Three-letter ISO 4217 currency code, see more on currencies. Pass "XTR" for payments in Telegram Stars.
+    /// Setter for [`currency`](CreateInvoiceLink::currency) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn currency<T: Into<String>>(mut self, currency: T) -> Self {
         self.payload_mut().currency = currency.into();
         self
     }
-    ///Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
+    /// Setter for [`prices`](CreateInvoiceLink::prices) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn prices<T: IntoIterator<Item = types::LabeledPrice>>(mut self, prices: T) -> Self {
         self.payload_mut().prices = prices.into_iter().collect();
         self
     }
-    ///The number of seconds the subscription will be active for before the next payment. The currency must be set to "XTR" (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
+    /// Setter for [`subscription_period`](CreateInvoiceLink::subscription_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn subscription_period<T: Into<types::Seconds>>(
         mut self,
@@ -3145,13 +3145,13 @@ pub trait CreateInvoiceLinkSetters: HasPayload<Payload = CreateInvoiceLink> + Si
         self.payload_mut().subscription_period = Some(subscription_period.into());
         self
     }
-    ///The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+    /// Setter for [`max_tip_amount`](CreateInvoiceLink::max_tip_amount) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn max_tip_amount(mut self, max_tip_amount: u32) -> Self {
         self.payload_mut().max_tip_amount = Some(max_tip_amount);
         self
     }
-    ///A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
+    /// Setter for [`suggested_tip_amounts`](CreateInvoiceLink::suggested_tip_amounts) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_tip_amounts<T: IntoIterator<Item = u32>>(
         mut self,
@@ -3162,61 +3162,61 @@ pub trait CreateInvoiceLinkSetters: HasPayload<Payload = CreateInvoiceLink> + Si
         );
         self
     }
-    ///JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
+    /// Setter for [`provider_data`](CreateInvoiceLink::provider_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn provider_data<T: Into<String>>(mut self, provider_data: T) -> Self {
         self.payload_mut().provider_data = Some(provider_data.into());
         self
     }
-    ///URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service.
+    /// Setter for [`photo_url`](CreateInvoiceLink::photo_url) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_url<T: Into<String>>(mut self, photo_url: T) -> Self {
         self.payload_mut().photo_url = Some(photo_url.into());
         self
     }
-    ///Photo size in bytes
+    /// Setter for [`photo_size`](CreateInvoiceLink::photo_size) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_size(mut self, photo_size: u32) -> Self {
         self.payload_mut().photo_size = Some(photo_size);
         self
     }
-    ///Photo width
+    /// Setter for [`photo_width`](CreateInvoiceLink::photo_width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_width(mut self, photo_width: u32) -> Self {
         self.payload_mut().photo_width = Some(photo_width);
         self
     }
-    ///Photo height
+    /// Setter for [`photo_height`](CreateInvoiceLink::photo_height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_height(mut self, photo_height: u32) -> Self {
         self.payload_mut().photo_height = Some(photo_height);
         self
     }
-    ///Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_name`](CreateInvoiceLink::need_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_name(mut self, need_name: bool) -> Self {
         self.payload_mut().need_name = Some(need_name);
         self
     }
-    ///Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_phone_number`](CreateInvoiceLink::need_phone_number) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_phone_number(mut self, need_phone_number: bool) -> Self {
         self.payload_mut().need_phone_number = Some(need_phone_number);
         self
     }
-    ///Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_email`](CreateInvoiceLink::need_email) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_email(mut self, need_email: bool) -> Self {
         self.payload_mut().need_email = Some(need_email);
         self
     }
-    ///Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_shipping_address`](CreateInvoiceLink::need_shipping_address) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_shipping_address(mut self, need_shipping_address: bool) -> Self {
         self.payload_mut().need_shipping_address = Some(need_shipping_address);
         self
     }
-    ///Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
+    /// Setter for [`send_phone_number_to_provider`](CreateInvoiceLink::send_phone_number_to_provider) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn send_phone_number_to_provider(
         mut self,
@@ -3227,13 +3227,13 @@ pub trait CreateInvoiceLinkSetters: HasPayload<Payload = CreateInvoiceLink> + Si
         );
         self
     }
-    ///Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
+    /// Setter for [`send_email_to_provider`](CreateInvoiceLink::send_email_to_provider) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn send_email_to_provider(mut self, send_email_to_provider: bool) -> Self {
         self.payload_mut().send_email_to_provider = Some(send_email_to_provider);
         self
     }
-    ///Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
+    /// Setter for [`is_flexible`](CreateInvoiceLink::is_flexible) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_flexible(mut self, is_flexible: bool) -> Self {
         self.payload_mut().is_flexible = Some(is_flexible);
@@ -3300,25 +3300,25 @@ impl Payload for CreateNewStickerSet {
 #[doc = concat!("Setters for [`", stringify!(CreateNewStickerSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait CreateNewStickerSetSetters: HasPayload<Payload = CreateNewStickerSet> + Sized {
-    ///User identifier of created sticker set owner
+    /// Setter for [`user_id`](CreateNewStickerSet::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Short name of sticker set, to be used in t.me/addstickers/ URLs (e.g., animals). Can contain only English letters, digits and underscores. Must begin with a letter, can't contain consecutive underscores and must end in "`_by_<bot_username>`". `<bot_username>` is case insensitive. 1-64 characters.
+    /// Setter for [`name`](CreateNewStickerSet::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///Sticker set title, 1-64 characters
+    /// Setter for [`title`](CreateNewStickerSet::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
         self
     }
-    ///A JSON-serialized list of 1-50 initial stickers to be added to the sticker set
+    /// Setter for [`stickers`](CreateNewStickerSet::stickers) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn stickers<T: IntoIterator<Item = types::InputSticker>>(
         mut self,
@@ -3327,13 +3327,13 @@ pub trait CreateNewStickerSetSetters: HasPayload<Payload = CreateNewStickerSet> 
         self.payload_mut().stickers = stickers.into_iter().collect();
         self
     }
-    ///Type of stickers in the set, pass "regular", "mask", or "custom_emoji". By default, a regular sticker set is created.
+    /// Setter for [`sticker_type`](CreateNewStickerSet::sticker_type) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker_type(mut self, sticker_type: types::StickerType) -> Self {
         self.payload_mut().sticker_type = Some(sticker_type);
         self
     }
-    ///Pass True if stickers in the sticker set must be repainted to the color of text when used in messages, the accent color if used as emoji status, white on chat photos, or another appropriate color based on context; for custom emoji sticker sets only
+    /// Setter for [`needs_repainting`](CreateNewStickerSet::needs_repainting) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn needs_repainting(mut self, needs_repainting: bool) -> Self {
         self.payload_mut().needs_repainting = Some(needs_repainting);
@@ -3370,13 +3370,13 @@ impl Payload for DeclineChatJoinRequest {
 pub trait DeclineChatJoinRequestSetters: HasPayload<
         Payload = DeclineChatJoinRequest,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](DeclineChatJoinRequest::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](DeclineChatJoinRequest::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -3419,19 +3419,19 @@ impl Payload for DeclineSuggestedPost {
 pub trait DeclineSuggestedPostSetters: HasPayload<
         Payload = DeclineSuggestedPost,
     > + Sized {
-    ///Unique identifier for the target direct messages chat
+    /// Setter for [`chat_id`](DeclineSuggestedPost::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of a suggested post message to decline
+    /// Setter for [`message_id`](DeclineSuggestedPost::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Comment for the creator of the suggested post; 0-128 characters
+    /// Setter for [`comment`](DeclineSuggestedPost::comment) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn comment<T: Into<String>>(mut self, comment: T) -> Self {
         self.payload_mut().comment = Some(comment.into());
@@ -3468,13 +3468,13 @@ impl Payload for DeleteAllMessageReactions {
 pub trait DeleteAllMessageReactionsSetters: HasPayload<
         Payload = DeleteAllMessageReactions,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteAllMessageReactions::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user whose reactions will be removed, if the reactions were added by a user
+    /// Setter for [`user_id`](DeleteAllMessageReactions::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -3515,13 +3515,13 @@ impl Payload for DeleteAllMessageReactionsChat {
 pub trait DeleteAllMessageReactionsChatSetters: HasPayload<
         Payload = DeleteAllMessageReactionsChat,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteAllMessageReactionsChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the chat whose reactions will be removed, if the reactions were added by a chat
+    /// Setter for [`actor_chat_id`](DeleteAllMessageReactionsChat::actor_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn actor_chat_id<T: Into<types::ChatId>>(mut self, actor_chat_id: T) -> Self {
         self.payload_mut().actor_chat_id = actor_chat_id.into();
@@ -3563,7 +3563,7 @@ impl Payload for DeleteBusinessAccountGift {
 pub trait DeleteBusinessAccountGiftSetters: HasPayload<
         Payload = DeleteBusinessAccountGift,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](DeleteBusinessAccountGift::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -3572,7 +3572,7 @@ pub trait DeleteBusinessAccountGiftSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the regular gift that should be deleted
+    /// Setter for [`owned_gift_id`](DeleteBusinessAccountGift::owned_gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.payload_mut().owned_gift_id = owned_gift_id;
@@ -3614,7 +3614,7 @@ impl Payload for DeleteBusinessMessages {
 pub trait DeleteBusinessMessagesSetters: HasPayload<
         Payload = DeleteBusinessMessages,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which to delete the messages
+    /// Setter for [`business_connection_id`](DeleteBusinessMessages::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -3623,7 +3623,7 @@ pub trait DeleteBusinessMessagesSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///A JSON-serialized list of 1-100 identifiers of messages to delete. All messages must be from the same chat. See deleteMessage for limitations on which messages can be deleted.
+    /// Setter for [`message_ids`](DeleteBusinessMessages::message_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_ids<T: IntoIterator<Item = types::MessageId>>(
         mut self,
@@ -3657,7 +3657,7 @@ impl Payload for DeleteChatPhoto {
 #[doc = concat!("Setters for [`", stringify!(DeleteChatPhoto), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteChatPhotoSetters: HasPayload<Payload = DeleteChatPhoto> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](DeleteChatPhoto::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -3689,7 +3689,7 @@ impl Payload for DeleteChatStickerSet {
 pub trait DeleteChatStickerSetSetters: HasPayload<
         Payload = DeleteChatStickerSet,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteChatStickerSet::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -3733,19 +3733,19 @@ impl Payload for DeleteEphemeralMessage {
 pub trait DeleteEphemeralMessageSetters: HasPayload<
         Payload = DeleteEphemeralMessage,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteEphemeralMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](DeleteEphemeralMessage::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to delete
+    /// Setter for [`ephemeral_message_id`](DeleteEphemeralMessage::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
@@ -3784,13 +3784,13 @@ impl Payload for DeleteForumTopic {
 #[doc = concat!("Setters for [`", stringify!(DeleteForumTopic), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteForumTopicSetters: HasPayload<Payload = DeleteForumTopic> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread of the forum topic
+    /// Setter for [`message_thread_id`](DeleteForumTopic::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = message_thread_id;
@@ -3849,13 +3849,13 @@ impl Payload for DeleteMessage {
 #[doc = concat!("Setters for [`", stringify!(DeleteMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteMessageSetters: HasPayload<Payload = DeleteMessage> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](DeleteMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the message to delete
+    /// Setter for [`message_id`](DeleteMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
@@ -3900,19 +3900,19 @@ impl Payload for DeleteMessageReaction {
 pub trait DeleteMessageReactionSetters: HasPayload<
         Payload = DeleteMessageReaction,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteMessageReaction::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the target message
+    /// Setter for [`message_id`](DeleteMessageReaction::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Identifier of the user whose reaction will be removed, if the reaction was added by a user
+    /// Setter for [`user_id`](DeleteMessageReaction::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -3957,19 +3957,19 @@ impl Payload for DeleteMessageReactionChat {
 pub trait DeleteMessageReactionChatSetters: HasPayload<
         Payload = DeleteMessageReactionChat,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](DeleteMessageReactionChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the target message
+    /// Setter for [`message_id`](DeleteMessageReactionChat::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Identifier of the chat whose reaction will be removed, if the reaction was added by a chat
+    /// Setter for [`actor_chat_id`](DeleteMessageReactionChat::actor_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn actor_chat_id<T: Into<types::ChatId>>(mut self, actor_chat_id: T) -> Self {
         self.payload_mut().actor_chat_id = actor_chat_id.into();
@@ -4009,13 +4009,13 @@ impl Payload for DeleteMessages {
 #[doc = concat!("Setters for [`", stringify!(DeleteMessages), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteMessagesSetters: HasPayload<Payload = DeleteMessages> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](DeleteMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on which messages can be deleted.
+    /// Setter for [`message_ids`](DeleteMessages::message_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_ids<T: IntoIterator<Item = types::MessageId>>(
         mut self,
@@ -4055,13 +4055,13 @@ impl Payload for DeleteMyCommands {
 #[doc = concat!("Setters for [`", stringify!(DeleteMyCommands), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteMyCommandsSetters: HasPayload<Payload = DeleteMyCommands> + Sized {
-    ///A JSON-serialized object, describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefault.
+    /// Setter for [`scope`](DeleteMyCommands::scope) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn scope(mut self, scope: types::BotCommandScope) -> Self {
         self.payload_mut().scope = Some(scope);
         self
     }
-    ///A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands.
+    /// Setter for [`language_code`](DeleteMyCommands::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -4093,7 +4093,7 @@ impl Payload for DeleteStickerFromSet {
 pub trait DeleteStickerFromSetSetters: HasPayload<
         Payload = DeleteStickerFromSet,
     > + Sized {
-    ///File identifier of the sticker
+    /// Setter for [`sticker`](DeleteStickerFromSet::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker<T: Into<String>>(mut self, sticker: T) -> Self {
         self.payload_mut().sticker = sticker.into();
@@ -4123,7 +4123,7 @@ impl Payload for DeleteStickerSet {
 #[doc = concat!("Setters for [`", stringify!(DeleteStickerSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteStickerSetSetters: HasPayload<Payload = DeleteStickerSet> + Sized {
-    ///Sticker set name
+    /// Setter for [`name`](DeleteStickerSet::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
@@ -4161,7 +4161,7 @@ impl Payload for DeleteStory {
 #[doc = concat!("Setters for [`", stringify!(DeleteStory), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteStorySetters: HasPayload<Payload = DeleteStory> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](DeleteStory::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -4170,7 +4170,7 @@ pub trait DeleteStorySetters: HasPayload<Payload = DeleteStory> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the story to delete
+    /// Setter for [`story_id`](DeleteStory::story_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn story_id(mut self, story_id: types::StoryId) -> Self {
         self.payload_mut().story_id = story_id;
@@ -4201,7 +4201,7 @@ impl Payload for DeleteWebhook {
 #[doc = concat!("Setters for [`", stringify!(DeleteWebhook), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait DeleteWebhookSetters: HasPayload<Payload = DeleteWebhook> + Sized {
-    ///Pass True to drop all pending updates
+    /// Setter for [`drop_pending_updates`](DeleteWebhook::drop_pending_updates) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn drop_pending_updates(mut self, drop_pending_updates: bool) -> Self {
         self.payload_mut().drop_pending_updates = Some(drop_pending_updates);
@@ -4256,25 +4256,25 @@ impl Payload for EditChatInviteLink {
 #[doc = concat!("Setters for [`", stringify!(EditChatInviteLink), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditChatInviteLinkSetters: HasPayload<Payload = EditChatInviteLink> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](EditChatInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///The invite link to edit
+    /// Setter for [`invite_link`](EditChatInviteLink::invite_link) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn invite_link<T: Into<String>>(mut self, invite_link: T) -> Self {
         self.payload_mut().invite_link = invite_link.into();
         self
     }
-    ///Invite link name; 0-32 characters
+    /// Setter for [`name`](EditChatInviteLink::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
         self
     }
-    ///Point in time (Unix timestamp) when the link will expire
+    /// Setter for [`expire_date`](EditChatInviteLink::expire_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn expire_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -4283,13 +4283,13 @@ pub trait EditChatInviteLinkSetters: HasPayload<Payload = EditChatInviteLink> + 
         self.payload_mut().expire_date = Some(expire_date.into());
         self
     }
-    ///The maximum number of users that can be members of the chat simultaneously after joining the chat via this invite link; 1-99999
+    /// Setter for [`member_limit`](EditChatInviteLink::member_limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn member_limit(mut self, member_limit: u32) -> Self {
         self.payload_mut().member_limit = Some(member_limit);
         self
     }
-    ///True, if users joining the chat via the link need to be approved by chat administrators. If True, member_limit can't be specified.
+    /// Setter for [`creates_join_request`](EditChatInviteLink::creates_join_request) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn creates_join_request(mut self, creates_join_request: bool) -> Self {
         self.payload_mut().creates_join_request = Some(creates_join_request);
@@ -4333,19 +4333,19 @@ impl Payload for EditChatSubscriptionInviteLink {
 pub trait EditChatSubscriptionInviteLinkSetters: HasPayload<
         Payload = EditChatSubscriptionInviteLink,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](EditChatSubscriptionInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///The invite link to edit
+    /// Setter for [`invite_link`](EditChatSubscriptionInviteLink::invite_link) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn invite_link<T: Into<String>>(mut self, invite_link: T) -> Self {
         self.payload_mut().invite_link = invite_link.into();
         self
     }
-    ///Invite link name; 0-32 characters
+    /// Setter for [`name`](EditChatSubscriptionInviteLink::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
@@ -4411,37 +4411,37 @@ impl Payload for EditEphemeralMessageCaption {
 pub trait EditEphemeralMessageCaptionSetters: HasPayload<
         Payload = EditEphemeralMessageCaption,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditEphemeralMessageCaption::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](EditEphemeralMessageCaption::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to edit
+    /// Setter for [`ephemeral_message_id`](EditEphemeralMessageCaption::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
         self
     }
-    ///New caption of the message, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](EditEphemeralMessageCaption::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the message caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditEphemeralMessageCaption::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](EditEphemeralMessageCaption::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -4452,13 +4452,13 @@ pub trait EditEphemeralMessageCaptionSetters: HasPayload<
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
+    /// Setter for [`show_caption_above_media`](EditEphemeralMessageCaption::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditEphemeralMessageCaption::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -4520,31 +4520,31 @@ impl Payload for EditEphemeralMessageMedia {
 pub trait EditEphemeralMessageMediaSetters: HasPayload<
         Payload = EditEphemeralMessageMedia,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditEphemeralMessageMedia::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](EditEphemeralMessageMedia::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to edit
+    /// Setter for [`ephemeral_message_id`](EditEphemeralMessageMedia::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
         self
     }
-    ///A JSON-serialized object for the new media content of the message
+    /// Setter for [`media`](EditEphemeralMessageMedia::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media(mut self, media: types::InputMedia) -> Self {
         self.payload_mut().media = media;
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditEphemeralMessageMedia::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -4593,25 +4593,25 @@ impl Payload for EditEphemeralMessageReplyMarkup {
 pub trait EditEphemeralMessageReplyMarkupSetters: HasPayload<
         Payload = EditEphemeralMessageReplyMarkup,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditEphemeralMessageReplyMarkup::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](EditEphemeralMessageReplyMarkup::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to edit
+    /// Setter for [`ephemeral_message_id`](EditEphemeralMessageReplyMarkup::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditEphemeralMessageReplyMarkup::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -4677,37 +4677,37 @@ impl Payload for EditEphemeralMessageText {
 pub trait EditEphemeralMessageTextSetters: HasPayload<
         Payload = EditEphemeralMessageText,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditEphemeralMessageText::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](EditEphemeralMessageText::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to edit
+    /// Setter for [`ephemeral_message_id`](EditEphemeralMessageText::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
         self
     }
-    ///New text of the message, 1-4096 characters after entity parsing; required if rich_message isn't specified
+    /// Setter for [`text`](EditEphemeralMessageText::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = text.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditEphemeralMessageText::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditEphemeralMessageText::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -4716,7 +4716,7 @@ pub trait EditEphemeralMessageTextSetters: HasPayload<
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditEphemeralMessageText::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -4725,7 +4725,7 @@ pub trait EditEphemeralMessageTextSetters: HasPayload<
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditEphemeralMessageText::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -4799,31 +4799,31 @@ impl Payload for EditEphemeralMessageTextRich {
 pub trait EditEphemeralMessageTextRichSetters: HasPayload<
         Payload = EditEphemeralMessageTextRich,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditEphemeralMessageTextRich::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the user who received the message
+    /// Setter for [`receiver_user_id`](EditEphemeralMessageTextRich::receiver_user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn receiver_user_id(mut self, receiver_user_id: types::UserId) -> Self {
         self.payload_mut().receiver_user_id = receiver_user_id;
         self
     }
-    ///Identifier of the ephemeral message to edit
+    /// Setter for [`ephemeral_message_id`](EditEphemeralMessageTextRich::ephemeral_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_id(mut self, ephemeral_message_id: i64) -> Self {
         self.payload_mut().ephemeral_message_id = ephemeral_message_id;
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditEphemeralMessageTextRich::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditEphemeralMessageTextRich::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -4832,13 +4832,13 @@ pub trait EditEphemeralMessageTextRichSetters: HasPayload<
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///New rich content of the message; required if text isn't specified
+    /// Setter for [`rich_message`](EditEphemeralMessageTextRich::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditEphemeralMessageTextRich::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -4847,7 +4847,7 @@ pub trait EditEphemeralMessageTextRichSetters: HasPayload<
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditEphemeralMessageTextRich::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -4895,25 +4895,25 @@ impl Payload for EditForumTopic {
 #[doc = concat!("Setters for [`", stringify!(EditForumTopic), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditForumTopicSetters: HasPayload<Payload = EditForumTopic> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread of the forum topic
+    /// Setter for [`message_thread_id`](EditForumTopic::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = message_thread_id;
         self
     }
-    ///New topic name, 0-128 characters. If not specified or empty, the current name of the topic will be kept.
+    /// Setter for [`name`](EditForumTopic::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
         self
     }
-    ///New unique identifier of the custom emoji shown as the topic icon. Use getForumTopicIconStickers to get all allowed custom emoji identifiers. Pass an empty string to remove the icon. If not specified, the current icon will be kept.
+    /// Setter for [`icon_custom_emoji_id`](EditForumTopic::icon_custom_emoji_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn icon_custom_emoji_id(
         mut self,
@@ -4953,13 +4953,13 @@ impl Payload for EditGeneralForumTopic {
 pub trait EditGeneralForumTopicSetters: HasPayload<
         Payload = EditGeneralForumTopic,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](EditGeneralForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///New topic name, 1-128 characters
+    /// Setter for [`name`](EditGeneralForumTopic::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
@@ -5022,7 +5022,7 @@ impl Payload for EditMessageCaption {
 #[doc = concat!("Setters for [`", stringify!(EditMessageCaption), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditMessageCaptionSetters: HasPayload<Payload = EditMessageCaption> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageCaption::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5031,31 +5031,31 @@ pub trait EditMessageCaptionSetters: HasPayload<Payload = EditMessageCaption> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageCaption::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageCaption::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///New caption of the message, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](EditMessageCaption::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the message caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageCaption::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](EditMessageCaption::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -5066,13 +5066,13 @@ pub trait EditMessageCaptionSetters: HasPayload<Payload = EditMessageCaption> + 
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
+    /// Setter for [`show_caption_above_media`](EditMessageCaption::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageCaption::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5130,7 +5130,7 @@ impl Payload for EditMessageCaptionInline {
 pub trait EditMessageCaptionInlineSetters: HasPayload<
         Payload = EditMessageCaptionInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageCaptionInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5139,25 +5139,25 @@ pub trait EditMessageCaptionInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageCaptionInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///New caption of the message, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](EditMessageCaptionInline::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the message caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageCaptionInline::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](EditMessageCaptionInline::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -5168,13 +5168,13 @@ pub trait EditMessageCaptionInlineSetters: HasPayload<
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
+    /// Setter for [`show_caption_above_media`](EditMessageCaptionInline::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageCaptionInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5228,7 +5228,7 @@ impl Payload for EditMessageChecklist {
 pub trait EditMessageChecklistSetters: HasPayload<
         Payload = EditMessageChecklist,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageChecklist::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5237,25 +5237,25 @@ pub trait EditMessageChecklistSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier for the target chat or username of the target bot in the format @username
+    /// Setter for [`chat_id`](EditMessageChecklist::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message
+    /// Setter for [`message_id`](EditMessageChecklist::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized object for the new checklist
+    /// Setter for [`checklist`](EditMessageChecklist::checklist) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn checklist(mut self, checklist: types::InputChecklist) -> Self {
         self.payload_mut().checklist = checklist;
         self
     }
-    ///A JSON-serialized object for the new inline keyboard for the message
+    /// Setter for [`reply_markup`](EditMessageChecklist::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -5328,7 +5328,7 @@ impl Payload for EditMessageLiveLocation {
 pub trait EditMessageLiveLocationSetters: HasPayload<
         Payload = EditMessageLiveLocation,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageLiveLocation::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5337,55 +5337,55 @@ pub trait EditMessageLiveLocationSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageLiveLocation::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageLiveLocation::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Latitude of new location
+    /// Setter for [`latitude`](EditMessageLiveLocation::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of new location
+    /// Setter for [`longitude`](EditMessageLiveLocation::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///New period in seconds during which the location can be updated, starting from the message send date. If 0x7FFFFFFF is specified, then the location can be updated forever. Otherwise, the new value must not exceed the current live_period by more than a day, and the live location expiration date must remain within the next 90 days. If not specified, then live_period remains unchanged.
+    /// Setter for [`live_period`](EditMessageLiveLocation::live_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.payload_mut().live_period = Some(live_period);
         self
     }
-    ///The radius of uncertainty for the location, measured in meters; 0-1500
+    /// Setter for [`horizontal_accuracy`](EditMessageLiveLocation::horizontal_accuracy) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.payload_mut().horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
+    /// Setter for [`heading`](EditMessageLiveLocation::heading) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn heading(mut self, heading: u16) -> Self {
         self.payload_mut().heading = Some(heading);
         self
     }
-    ///The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
+    /// Setter for [`proximity_alert_radius`](EditMessageLiveLocation::proximity_alert_radius) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.payload_mut().proximity_alert_radius = Some(proximity_alert_radius);
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](EditMessageLiveLocation::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -5454,7 +5454,7 @@ impl Payload for EditMessageLiveLocationInline {
 pub trait EditMessageLiveLocationInlineSetters: HasPayload<
         Payload = EditMessageLiveLocationInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageLiveLocationInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5463,49 +5463,49 @@ pub trait EditMessageLiveLocationInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageLiveLocationInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///Latitude of new location
+    /// Setter for [`latitude`](EditMessageLiveLocationInline::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of new location
+    /// Setter for [`longitude`](EditMessageLiveLocationInline::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///New period in seconds during which the location can be updated, starting from the message send date. If 0x7FFFFFFF is specified, then the location can be updated forever. Otherwise, the new value must not exceed the current live_period by more than a day, and the live location expiration date must remain within the next 90 days. If not specified, then live_period remains unchanged.
+    /// Setter for [`live_period`](EditMessageLiveLocationInline::live_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.payload_mut().live_period = Some(live_period);
         self
     }
-    ///The radius of uncertainty for the location, measured in meters; 0-1500
+    /// Setter for [`horizontal_accuracy`](EditMessageLiveLocationInline::horizontal_accuracy) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.payload_mut().horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
+    /// Setter for [`heading`](EditMessageLiveLocationInline::heading) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn heading(mut self, heading: u16) -> Self {
         self.payload_mut().heading = Some(heading);
         self
     }
-    ///The maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
+    /// Setter for [`proximity_alert_radius`](EditMessageLiveLocationInline::proximity_alert_radius) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.payload_mut().proximity_alert_radius = Some(proximity_alert_radius);
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](EditMessageLiveLocationInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -5566,7 +5566,7 @@ impl Payload for EditMessageMedia {
 #[doc = concat!("Setters for [`", stringify!(EditMessageMedia), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditMessageMediaSetters: HasPayload<Payload = EditMessageMedia> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageMedia::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5575,25 +5575,25 @@ pub trait EditMessageMediaSetters: HasPayload<Payload = EditMessageMedia> + Size
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageMedia::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageMedia::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized object for the new media content of the message
+    /// Setter for [`media`](EditMessageMedia::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media(mut self, media: types::InputMedia) -> Self {
         self.payload_mut().media = media;
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](EditMessageMedia::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5646,7 +5646,7 @@ impl Payload for EditMessageMediaInline {
 pub trait EditMessageMediaInlineSetters: HasPayload<
         Payload = EditMessageMediaInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageMediaInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5655,19 +5655,19 @@ pub trait EditMessageMediaInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageMediaInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///A JSON-serialized object for the new media content of the message
+    /// Setter for [`media`](EditMessageMediaInline::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media(mut self, media: types::InputMedia) -> Self {
         self.payload_mut().media = media;
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](EditMessageMediaInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5717,7 +5717,7 @@ impl Payload for EditMessageReplyMarkup {
 pub trait EditMessageReplyMarkupSetters: HasPayload<
         Payload = EditMessageReplyMarkup,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageReplyMarkup::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5726,19 +5726,19 @@ pub trait EditMessageReplyMarkupSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageReplyMarkup::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageReplyMarkup::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageReplyMarkup::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5781,7 +5781,7 @@ impl Payload for EditMessageReplyMarkupInline {
 pub trait EditMessageReplyMarkupInlineSetters: HasPayload<
         Payload = EditMessageReplyMarkupInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageReplyMarkupInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5790,13 +5790,13 @@ pub trait EditMessageReplyMarkupInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageReplyMarkupInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageReplyMarkupInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5861,7 +5861,7 @@ impl Payload for EditMessageText {
 #[doc = concat!("Setters for [`", stringify!(EditMessageText), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditMessageTextSetters: HasPayload<Payload = EditMessageText> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageText::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5870,31 +5870,31 @@ pub trait EditMessageTextSetters: HasPayload<Payload = EditMessageText> + Sized 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageText::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageText::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///New text of the message, 1-4096 characters after entity parsing; required if rich_message isn't specified
+    /// Setter for [`text`](EditMessageText::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = text.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageText::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditMessageText::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -5903,7 +5903,7 @@ pub trait EditMessageTextSetters: HasPayload<Payload = EditMessageText> + Sized 
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditMessageText::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -5912,7 +5912,7 @@ pub trait EditMessageTextSetters: HasPayload<Payload = EditMessageText> + Sized 
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageText::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -5984,7 +5984,7 @@ impl Payload for EditMessageTextRich {
 #[doc = concat!("Setters for [`", stringify!(EditMessageTextRich), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditMessageTextRichSetters: HasPayload<Payload = EditMessageTextRich> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageTextRich::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -5993,25 +5993,25 @@ pub trait EditMessageTextRichSetters: HasPayload<Payload = EditMessageTextRich> 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](EditMessageTextRich::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message to edit.
+    /// Setter for [`message_id`](EditMessageTextRich::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageTextRich::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditMessageTextRich::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -6020,7 +6020,7 @@ pub trait EditMessageTextRichSetters: HasPayload<Payload = EditMessageTextRich> 
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditMessageTextRich::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -6029,13 +6029,13 @@ pub trait EditMessageTextRichSetters: HasPayload<Payload = EditMessageTextRich> 
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
+    /// Setter for [`rich_message`](EditMessageTextRich::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageTextRich::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -6092,7 +6092,7 @@ impl Payload for EditMessageTextInline {
 pub trait EditMessageTextInlineSetters: HasPayload<
         Payload = EditMessageTextInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageTextInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -6101,25 +6101,25 @@ pub trait EditMessageTextInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageTextInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///New text of the message, 1-4096 characters after entity parsing; required if rich_message isn't specified
+    /// Setter for [`text`](EditMessageTextInline::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = text.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageTextInline::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditMessageTextInline::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -6128,7 +6128,7 @@ pub trait EditMessageTextInlineSetters: HasPayload<
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditMessageTextInline::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -6137,7 +6137,7 @@ pub trait EditMessageTextInlineSetters: HasPayload<
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageTextInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -6211,7 +6211,7 @@ impl Payload for EditMessageTextInlineRich {
 pub trait EditMessageTextInlineRichSetters: HasPayload<
         Payload = EditMessageTextInlineRich,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](EditMessageTextInlineRich::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -6220,19 +6220,19 @@ pub trait EditMessageTextInlineRichSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageTextInlineRich::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditMessageTextInlineRich::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](EditMessageTextInlineRich::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -6241,7 +6241,7 @@ pub trait EditMessageTextInlineRichSetters: HasPayload<
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](EditMessageTextInlineRich::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -6250,13 +6250,13 @@ pub trait EditMessageTextInlineRichSetters: HasPayload<
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///New rich content of the message; required if text isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
+    /// Setter for [`rich_message`](EditMessageTextInlineRich::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](EditMessageTextInlineRich::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -6306,25 +6306,25 @@ impl Payload for EditMessageWidgetData {
 pub trait EditMessageWidgetDataSetters: HasPayload<
         Payload = EditMessageWidgetData,
     > + Sized {
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target supergroup in the format @username.
+    /// Setter for [`chat_id`](EditMessageWidgetData::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message with the widget.
+    /// Setter for [`message_id`](EditMessageWidgetData::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
+    /// Setter for [`public_data`](EditMessageWidgetData::public_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.payload_mut().public_data = Some(public_data.into());
         self
     }
-    ///New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
+    /// Setter for [`chat_data`](EditMessageWidgetData::chat_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.payload_mut().chat_data = Some(chat_data.into());
@@ -6366,19 +6366,19 @@ impl Payload for EditMessageWidgetDataInline {
 pub trait EditMessageWidgetDataInlineSetters: HasPayload<
         Payload = EditMessageWidgetDataInline,
     > + Sized {
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](EditMessageWidgetDataInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
+    /// Setter for [`public_data`](EditMessageWidgetDataInline::public_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.payload_mut().public_data = Some(public_data.into());
         self
     }
-    ///New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
+    /// Setter for [`chat_data`](EditMessageWidgetDataInline::chat_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.payload_mut().chat_data = Some(chat_data.into());
@@ -6421,19 +6421,19 @@ impl Payload for EditSharedWidgetData {
 pub trait EditSharedWidgetDataSetters: HasPayload<
         Payload = EditSharedWidgetData,
     > + Sized {
-    ///Unique identifier of the shared widget
+    /// Setter for [`widget_id`](EditSharedWidgetData::widget_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn widget_id<T: Into<String>>(mut self, widget_id: T) -> Self {
         self.payload_mut().widget_id = widget_id.into();
         self
     }
-    ///New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data
+    /// Setter for [`public_data`](EditSharedWidgetData::public_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.payload_mut().public_data = public_data.into();
         self
     }
-    ///The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.
+    /// Setter for [`cache_time`](EditSharedWidgetData::cache_time) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn cache_time(mut self, cache_time: u32) -> Self {
         self.payload_mut().cache_time = Some(cache_time);
@@ -6499,7 +6499,7 @@ impl Payload for EditStory {
 #[doc = concat!("Setters for [`", stringify!(EditStory), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait EditStorySetters: HasPayload<Payload = EditStory> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](EditStory::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -6508,31 +6508,31 @@ pub trait EditStorySetters: HasPayload<Payload = EditStory> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the story to edit
+    /// Setter for [`story_id`](EditStory::story_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn story_id(mut self, story_id: types::StoryId) -> Self {
         self.payload_mut().story_id = story_id;
         self
     }
-    ///Content of the story
+    /// Setter for [`content`](EditStory::content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn content(mut self, content: types::InputStoryContent) -> Self {
         self.payload_mut().content = content;
         self
     }
-    ///Caption of the story, 0-2048 characters after entities parsing
+    /// Setter for [`caption`](EditStory::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the story caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](EditStory::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](EditStory::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -6543,7 +6543,7 @@ pub trait EditStorySetters: HasPayload<Payload = EditStory> + Sized {
         );
         self
     }
-    ///A JSON-serialized list of clickable areas to be shown on the story
+    /// Setter for [`areas`](EditStory::areas) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn areas<T: IntoIterator<Item = types::StoryArea>>(mut self, areas: T) -> Self {
         self.payload_mut().areas = Some(areas.into_iter().collect());
@@ -6587,13 +6587,13 @@ impl Payload for EditUserStarSubscription {
 pub trait EditUserStarSubscriptionSetters: HasPayload<
         Payload = EditUserStarSubscription,
     > + Sized {
-    ///Identifier of the user whose subscription will be edited
+    /// Setter for [`user_id`](EditUserStarSubscription::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Telegram payment identifier for the subscription
+    /// Setter for [`telegram_payment_charge_id`](EditUserStarSubscription::telegram_payment_charge_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn telegram_payment_charge_id(
         mut self,
@@ -6602,7 +6602,7 @@ pub trait EditUserStarSubscriptionSetters: HasPayload<
         self.payload_mut().telegram_payment_charge_id = telegram_payment_charge_id;
         self
     }
-    ///Pass True to cancel extension of the user subscription; the subscription must be active up to the end of the current subscription period. Pass False to allow the user to re-enable a subscription that was previously canceled by the bot.
+    /// Setter for [`is_canceled`](EditUserStarSubscription::is_canceled) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_canceled(mut self, is_canceled: bool) -> Self {
         self.payload_mut().is_canceled = is_canceled;
@@ -6635,7 +6635,7 @@ impl Payload for ExportChatInviteLink {
 pub trait ExportChatInviteLinkSetters: HasPayload<
         Payload = ExportChatInviteLink,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](ExportChatInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -6706,19 +6706,19 @@ impl Payload for ForwardMessage {
 #[doc = concat!("Setters for [`", stringify!(ForwardMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ForwardMessageSetters: HasPayload<Payload = ForwardMessage> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](ForwardMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](ForwardMessage::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be forwarded; required if the message is forwarded to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](ForwardMessage::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -6729,13 +6729,13 @@ pub trait ForwardMessageSetters: HasPayload<Payload = ForwardMessage> + Sized {
         );
         self
     }
-    ///Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format @username)
+    /// Setter for [`from_chat_id`](ForwardMessage::from_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_chat_id<T: Into<types::Recipient>>(mut self, from_chat_id: T) -> Self {
         self.payload_mut().from_chat_id = from_chat_id.into();
         self
     }
-    ///New start timestamp for the forwarded video in the message
+    /// Setter for [`video_start_timestamp`](ForwardMessage::video_start_timestamp) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video_start_timestamp<T: Into<types::Seconds>>(
         mut self,
@@ -6744,25 +6744,25 @@ pub trait ForwardMessageSetters: HasPayload<Payload = ForwardMessage> + Sized {
         self.payload_mut().video_start_timestamp = Some(video_start_timestamp.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](ForwardMessage::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the forwarded message from forwarding and saving
+    /// Setter for [`protect_content`](ForwardMessage::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; only available when forwarding to private chats
+    /// Setter for [`message_effect_id`](ForwardMessage::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only
+    /// Setter for [`suggested_post_parameters`](ForwardMessage::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -6771,7 +6771,7 @@ pub trait ForwardMessageSetters: HasPayload<Payload = ForwardMessage> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Message identifier in the chat specified in from_chat_id
+    /// Setter for [`message_id`](ForwardMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
@@ -6830,19 +6830,19 @@ impl Payload for ForwardMessages {
 #[doc = concat!("Setters for [`", stringify!(ForwardMessages), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ForwardMessagesSetters: HasPayload<Payload = ForwardMessages> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](ForwardMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](ForwardMessages::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the messages will be forwarded; required if the messages are forwarded to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](ForwardMessages::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -6853,13 +6853,13 @@ pub trait ForwardMessagesSetters: HasPayload<Payload = ForwardMessages> + Sized 
         );
         self
     }
-    ///Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format @username)
+    /// Setter for [`from_chat_id`](ForwardMessages::from_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_chat_id<T: Into<types::Recipient>>(mut self, from_chat_id: T) -> Self {
         self.payload_mut().from_chat_id = from_chat_id.into();
         self
     }
-    ///A JSON-serialized list of 1-100 identifiers of messages in the chat from_chat_id to forward. The identifiers must be specified in a strictly increasing order.
+    /// Setter for [`message_ids`](ForwardMessages::message_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_ids<T: IntoIterator<Item = types::MessageId>>(
         mut self,
@@ -6868,13 +6868,13 @@ pub trait ForwardMessagesSetters: HasPayload<Payload = ForwardMessages> + Sized 
         self.payload_mut().message_ids = message_ids.into_iter().collect();
         self
     }
-    ///Sends the messages silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](ForwardMessages::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the forwarded messages from forwarding and saving
+    /// Setter for [`protect_content`](ForwardMessages::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
@@ -6968,7 +6968,7 @@ impl Payload for GetBusinessAccountGifts {
 pub trait GetBusinessAccountGiftsSetters: HasPayload<
         Payload = GetBusinessAccountGifts,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](GetBusinessAccountGifts::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -6977,31 +6977,31 @@ pub trait GetBusinessAccountGiftsSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Pass True to exclude gifts that aren't saved to the account's profile page
+    /// Setter for [`exclude_unsaved`](GetBusinessAccountGifts::exclude_unsaved) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unsaved(mut self, exclude_unsaved: bool) -> Self {
         self.payload_mut().exclude_unsaved = Some(exclude_unsaved);
         self
     }
-    ///Pass True to exclude gifts that are saved to the account's profile page
+    /// Setter for [`exclude_saved`](GetBusinessAccountGifts::exclude_saved) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_saved(mut self, exclude_saved: bool) -> Self {
         self.payload_mut().exclude_saved = Some(exclude_saved);
         self
     }
-    ///Pass True to exclude gifts that can be purchased an unlimited number of times
+    /// Setter for [`exclude_unlimited`](GetBusinessAccountGifts::exclude_unlimited) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unlimited(mut self, exclude_unlimited: bool) -> Self {
         self.payload_mut().exclude_unlimited = Some(exclude_unlimited);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
+    /// Setter for [`exclude_limited_upgradable`](GetBusinessAccountGifts::exclude_limited_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_upgradable(mut self, exclude_limited_upgradable: bool) -> Self {
         self.payload_mut().exclude_limited_upgradable = Some(exclude_limited_upgradable);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
+    /// Setter for [`exclude_limited_non_upgradable`](GetBusinessAccountGifts::exclude_limited_non_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_non_upgradable(
         mut self,
@@ -7012,31 +7012,31 @@ pub trait GetBusinessAccountGiftsSetters: HasPayload<
         );
         self
     }
-    ///Pass True to exclude unique gifts
+    /// Setter for [`exclude_unique`](GetBusinessAccountGifts::exclude_unique) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unique(mut self, exclude_unique: bool) -> Self {
         self.payload_mut().exclude_unique = Some(exclude_unique);
         self
     }
-    ///Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
+    /// Setter for [`exclude_from_blockchain`](GetBusinessAccountGifts::exclude_from_blockchain) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_from_blockchain(mut self, exclude_from_blockchain: bool) -> Self {
         self.payload_mut().exclude_from_blockchain = Some(exclude_from_blockchain);
         self
     }
-    ///Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
+    /// Setter for [`sort_by_price`](GetBusinessAccountGifts::sort_by_price) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sort_by_price(mut self, sort_by_price: bool) -> Self {
         self.payload_mut().sort_by_price = Some(sort_by_price);
         self
     }
-    ///Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
+    /// Setter for [`offset`](GetBusinessAccountGifts::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset<T: Into<String>>(mut self, offset: T) -> Self {
         self.payload_mut().offset = Some(offset.into());
         self
     }
-    ///The maximum number of gifts to be returned; 1-100. Defaults to 100.
+    /// Setter for [`limit`](GetBusinessAccountGifts::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -7073,7 +7073,7 @@ impl Payload for GetBusinessAccountStarBalance {
 pub trait GetBusinessAccountStarBalanceSetters: HasPayload<
         Payload = GetBusinessAccountStarBalance,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](GetBusinessAccountStarBalance::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -7110,7 +7110,7 @@ impl Payload for GetBusinessConnection {
 pub trait GetBusinessConnectionSetters: HasPayload<
         Payload = GetBusinessConnection,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](GetBusinessConnection::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -7143,7 +7143,7 @@ impl Payload for GetChat {
 #[doc = concat!("Setters for [`", stringify!(GetChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetChatSetters: HasPayload<Payload = GetChat> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](GetChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -7181,13 +7181,13 @@ impl Payload for GetChatAdministrators {
 pub trait GetChatAdministratorsSetters: HasPayload<
         Payload = GetChatAdministrators,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](GetChatAdministrators::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Pass True to additionally receive all bots that are administrators of the chat. By default, bots other than the current bot are omitted.
+    /// Setter for [`return_bots`](GetChatAdministrators::return_bots) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn return_bots(mut self, return_bots: bool) -> Self {
         self.payload_mut().return_bots = Some(return_bots);
@@ -7259,37 +7259,37 @@ impl Payload for GetChatGifts {
 #[doc = concat!("Setters for [`", stringify!(GetChatGifts), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetChatGiftsSetters: HasPayload<Payload = GetChatGifts> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](GetChatGifts::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Pass True to exclude gifts that aren't saved to the chat's profile page. Always True, unless the bot has the can_post_messages administrator right in the channel.
+    /// Setter for [`exclude_unsaved`](GetChatGifts::exclude_unsaved) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unsaved(mut self, exclude_unsaved: bool) -> Self {
         self.payload_mut().exclude_unsaved = Some(exclude_unsaved);
         self
     }
-    ///Pass True to exclude gifts that are saved to the chat's profile page. Always False, unless the bot has the can_post_messages administrator right in the channel.
+    /// Setter for [`exclude_saved`](GetChatGifts::exclude_saved) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_saved(mut self, exclude_saved: bool) -> Self {
         self.payload_mut().exclude_saved = Some(exclude_saved);
         self
     }
-    ///Pass True to exclude gifts that can be purchased an unlimited number of times
+    /// Setter for [`exclude_unlimited`](GetChatGifts::exclude_unlimited) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unlimited(mut self, exclude_unlimited: bool) -> Self {
         self.payload_mut().exclude_unlimited = Some(exclude_unlimited);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
+    /// Setter for [`exclude_limited_upgradable`](GetChatGifts::exclude_limited_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_upgradable(mut self, exclude_limited_upgradable: bool) -> Self {
         self.payload_mut().exclude_limited_upgradable = Some(exclude_limited_upgradable);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
+    /// Setter for [`exclude_limited_non_upgradable`](GetChatGifts::exclude_limited_non_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_non_upgradable(
         mut self,
@@ -7300,31 +7300,31 @@ pub trait GetChatGiftsSetters: HasPayload<Payload = GetChatGifts> + Sized {
         );
         self
     }
-    ///Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
+    /// Setter for [`exclude_from_blockchain`](GetChatGifts::exclude_from_blockchain) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_from_blockchain(mut self, exclude_from_blockchain: bool) -> Self {
         self.payload_mut().exclude_from_blockchain = Some(exclude_from_blockchain);
         self
     }
-    ///Pass True to exclude unique gifts
+    /// Setter for [`exclude_unique`](GetChatGifts::exclude_unique) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unique(mut self, exclude_unique: bool) -> Self {
         self.payload_mut().exclude_unique = Some(exclude_unique);
         self
     }
-    ///Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
+    /// Setter for [`sort_by_price`](GetChatGifts::sort_by_price) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sort_by_price(mut self, sort_by_price: bool) -> Self {
         self.payload_mut().sort_by_price = Some(sort_by_price);
         self
     }
-    ///Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
+    /// Setter for [`offset`](GetChatGifts::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset<T: Into<String>>(mut self, offset: T) -> Self {
         self.payload_mut().offset = Some(offset.into());
         self
     }
-    ///The maximum number of gifts to be returned; 1-100. Defaults to 100.
+    /// Setter for [`limit`](GetChatGifts::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -7359,13 +7359,13 @@ impl Payload for GetChatMember {
 #[doc = concat!("Setters for [`", stringify!(GetChatMember), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetChatMemberSetters: HasPayload<Payload = GetChatMember> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](GetChatMember::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](GetChatMember::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -7395,7 +7395,7 @@ impl Payload for GetChatMemberCount {
 #[doc = concat!("Setters for [`", stringify!(GetChatMemberCount), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetChatMemberCountSetters: HasPayload<Payload = GetChatMemberCount> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](GetChatMemberCount::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -7426,7 +7426,7 @@ impl Payload for GetChatMenuButton {
 #[doc = concat!("Setters for [`", stringify!(GetChatMenuButton), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetChatMenuButtonSetters: HasPayload<Payload = GetChatMenuButton> + Sized {
-    ///Unique identifier for the target private chat. If not specified, the bot's default menu button will be returned.
+    /// Setter for [`chat_id`](GetChatMenuButton::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = Some(chat_id.into());
@@ -7486,7 +7486,7 @@ impl Payload for GetCustomEmojiStickers {
 pub trait GetCustomEmojiStickersSetters: HasPayload<
         Payload = GetCustomEmojiStickers,
     > + Sized {
-    ///A JSON-serialized list of custom emoji identifiers. At most 200 custom emoji identifiers can be specified.
+    /// Setter for [`custom_emoji_ids`](GetCustomEmojiStickers::custom_emoji_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_emoji_ids<T: IntoIterator<Item = types::CustomEmojiId>>(
         mut self,
@@ -7522,7 +7522,7 @@ impl Payload for GetFile {
 #[doc = concat!("Setters for [`", stringify!(GetFile), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetFileSetters: HasPayload<Payload = GetFile> + Sized {
-    ///File identifier to get information about
+    /// Setter for [`file_id`](GetFile::file_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn file_id(mut self, file_id: types::FileId) -> Self {
         self.payload_mut().file_id = file_id;
@@ -7581,13 +7581,13 @@ impl Payload for GetGameHighScores {
 #[doc = concat!("Setters for [`", stringify!(GetGameHighScores), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetGameHighScoresSetters: HasPayload<Payload = GetGameHighScores> + Sized {
-    ///Target user id
+    /// Setter for [`user_id`](GetGameHighScores::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Target message in a chat or inline.
+    /// Setter for [`target`](GetGameHighScores::target) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn target<T: Into<types::TargetMessage>>(mut self, target: T) -> Self {
         self.payload_mut().target = target.into();
@@ -7619,7 +7619,7 @@ impl Payload for GetManagedBotAccessSettings {
 pub trait GetManagedBotAccessSettingsSetters: HasPayload<
         Payload = GetManagedBotAccessSettings,
     > + Sized {
-    ///User identifier of the managed bot whose access settings will be returned
+    /// Setter for [`user_id`](GetManagedBotAccessSettings::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -7651,7 +7651,7 @@ impl Payload for GetManagedBotToken {
 #[doc = concat!("Setters for [`", stringify!(GetManagedBotToken), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetManagedBotTokenSetters: HasPayload<Payload = GetManagedBotToken> + Sized {
-    ///User identifier of the managed bot whose token will be returned
+    /// Setter for [`user_id`](GetManagedBotToken::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -7708,13 +7708,13 @@ impl Payload for GetMyCommands {
 #[doc = concat!("Setters for [`", stringify!(GetMyCommands), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetMyCommandsSetters: HasPayload<Payload = GetMyCommands> + Sized {
-    ///A JSON-serialized object, describing scope of users. Defaults to BotCommandScopeDefault.
+    /// Setter for [`scope`](GetMyCommands::scope) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn scope(mut self, scope: types::BotCommandScope) -> Self {
         self.payload_mut().scope = Some(scope);
         self
     }
-    ///A two-letter ISO 639-1 language code or an empty string
+    /// Setter for [`language_code`](GetMyCommands::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -7747,7 +7747,7 @@ impl Payload for GetMyDefaultAdministratorRights {
 pub trait GetMyDefaultAdministratorRightsSetters: HasPayload<
         Payload = GetMyDefaultAdministratorRights,
     > + Sized {
-    ///Pass True to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
+    /// Setter for [`for_channels`](GetMyDefaultAdministratorRights::for_channels) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn for_channels(mut self, for_channels: bool) -> Self {
         self.payload_mut().for_channels = Some(for_channels);
@@ -7780,7 +7780,7 @@ impl Payload for GetMyDescription {
 #[doc = concat!("Setters for [`", stringify!(GetMyDescription), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetMyDescriptionSetters: HasPayload<Payload = GetMyDescription> + Sized {
-    ///A two-letter ISO 639-1 language code or an empty string
+    /// Setter for [`language_code`](GetMyDescription::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -7811,7 +7811,7 @@ impl Payload for GetMyName {
 #[doc = concat!("Setters for [`", stringify!(GetMyName), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetMyNameSetters: HasPayload<Payload = GetMyName> + Sized {
-    ///A two-letter ISO 639-1 language code or an empty string
+    /// Setter for [`language_code`](GetMyName::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -7844,7 +7844,7 @@ impl Payload for GetMyShortDescription {
 pub trait GetMyShortDescriptionSetters: HasPayload<
         Payload = GetMyShortDescription,
     > + Sized {
-    ///A two-letter ISO 639-1 language code or an empty string
+    /// Setter for [`language_code`](GetMyShortDescription::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -7898,13 +7898,13 @@ impl Payload for GetStarTransactions {
 #[doc = concat!("Setters for [`", stringify!(GetStarTransactions), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetStarTransactionsSetters: HasPayload<Payload = GetStarTransactions> + Sized {
-    ///Number of transactions to skip in the response
+    /// Setter for [`offset`](GetStarTransactions::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset(mut self, offset: u32) -> Self {
         self.payload_mut().offset = Some(offset);
         self
     }
-    ///The maximum number of transactions to be retrieved. Values between 1-100 are accepted. Defaults to 100.
+    /// Setter for [`limit`](GetStarTransactions::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -7934,7 +7934,7 @@ impl Payload for GetStickerSet {
 #[doc = concat!("Setters for [`", stringify!(GetStickerSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetStickerSetSetters: HasPayload<Payload = GetStickerSet> + Sized {
-    ///Name of the sticker set
+    /// Setter for [`name`](GetStickerSet::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
@@ -7964,7 +7964,7 @@ impl Payload for GetUniqueGift {
 #[doc = concat!("Setters for [`", stringify!(GetUniqueGift), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetUniqueGiftSetters: HasPayload<Payload = GetUniqueGift> + Sized {
-    ///Unique name of the gift
+    /// Setter for [`name`](GetUniqueGift::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
@@ -8012,25 +8012,25 @@ impl Payload for GetUpdates {
 #[doc = concat!("Setters for [`", stringify!(GetUpdates), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetUpdatesSetters: HasPayload<Payload = GetUpdates> + Sized {
-    ///Identifier of the first update to be returned. Must be greater by one than the highest among the identifiers of previously received updates. By default, updates starting with the earliest unconfirmed update are returned. An update is considered confirmed as soon as getUpdates is called with an offset higher than its update_id. The negative offset can be specified to retrieve updates starting from -offset update from the end of the updates queue. All previous updates will be forgotten.
+    /// Setter for [`offset`](GetUpdates::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset(mut self, offset: i32) -> Self {
         self.payload_mut().offset = Some(offset);
         self
     }
-    ///Limits the number of updates to be retrieved. Values between 1-100 are accepted. Defaults to 100.
+    /// Setter for [`limit`](GetUpdates::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
         self
     }
-    ///Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
+    /// Setter for [`timeout`](GetUpdates::timeout) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn timeout(mut self, timeout: u32) -> Self {
         self.payload_mut().timeout = Some(timeout);
         self
     }
-    ///A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used. Please note that this parameter doesn't affect updates created before the call to getUpdates, so unwanted updates may be received for a short period of time.
+    /// Setter for [`allowed_updates`](GetUpdates::allowed_updates) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allowed_updates<T: IntoIterator<Item = types::AllowedUpdate>>(
         mut self,
@@ -8068,13 +8068,13 @@ impl Payload for GetUserChatBoosts {
 #[doc = concat!("Setters for [`", stringify!(GetUserChatBoosts), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetUserChatBoostsSetters: HasPayload<Payload = GetUserChatBoosts> + Sized {
-    ///Unique identifier for the chat or username of the channel in the format @username
+    /// Setter for [`chat_id`](GetUserChatBoosts::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](GetUserChatBoosts::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -8138,25 +8138,25 @@ impl Payload for GetUserGifts {
 #[doc = concat!("Setters for [`", stringify!(GetUserGifts), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait GetUserGiftsSetters: HasPayload<Payload = GetUserGifts> + Sized {
-    ///Unique identifier of the user
+    /// Setter for [`user_id`](GetUserGifts::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Pass True to exclude gifts that can be purchased an unlimited number of times
+    /// Setter for [`exclude_unlimited`](GetUserGifts::exclude_unlimited) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unlimited(mut self, exclude_unlimited: bool) -> Self {
         self.payload_mut().exclude_unlimited = Some(exclude_unlimited);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can be upgraded to unique
+    /// Setter for [`exclude_limited_upgradable`](GetUserGifts::exclude_limited_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_upgradable(mut self, exclude_limited_upgradable: bool) -> Self {
         self.payload_mut().exclude_limited_upgradable = Some(exclude_limited_upgradable);
         self
     }
-    ///Pass True to exclude gifts that can be purchased a limited number of times and can't be upgraded to unique
+    /// Setter for [`exclude_limited_non_upgradable`](GetUserGifts::exclude_limited_non_upgradable) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_limited_non_upgradable(
         mut self,
@@ -8167,31 +8167,31 @@ pub trait GetUserGiftsSetters: HasPayload<Payload = GetUserGifts> + Sized {
         );
         self
     }
-    ///Pass True to exclude gifts that were assigned from the TON blockchain and can't be resold or transferred in Telegram
+    /// Setter for [`exclude_from_blockchain`](GetUserGifts::exclude_from_blockchain) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_from_blockchain(mut self, exclude_from_blockchain: bool) -> Self {
         self.payload_mut().exclude_from_blockchain = Some(exclude_from_blockchain);
         self
     }
-    ///Pass True to exclude unique gifts
+    /// Setter for [`exclude_unique`](GetUserGifts::exclude_unique) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn exclude_unique(mut self, exclude_unique: bool) -> Self {
         self.payload_mut().exclude_unique = Some(exclude_unique);
         self
     }
-    ///Pass True to sort results by gift price instead of send date. Sorting is applied before pagination.
+    /// Setter for [`sort_by_price`](GetUserGifts::sort_by_price) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sort_by_price(mut self, sort_by_price: bool) -> Self {
         self.payload_mut().sort_by_price = Some(sort_by_price);
         self
     }
-    ///Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
+    /// Setter for [`offset`](GetUserGifts::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset<T: Into<String>>(mut self, offset: T) -> Self {
         self.payload_mut().offset = Some(offset.into());
         self
     }
-    ///The maximum number of gifts to be returned; 1-100. Defaults to 100.
+    /// Setter for [`limit`](GetUserGifts::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -8225,13 +8225,13 @@ impl Payload for GetUserPersonalChatMessages {
 pub trait GetUserPersonalChatMessagesSetters: HasPayload<
         Payload = GetUserPersonalChatMessages,
     > + Sized {
-    ///Unique identifier for the target user
+    /// Setter for [`user_id`](GetUserPersonalChatMessages::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///The maximum number of messages to return; 1-20
+    /// Setter for [`limit`](GetUserPersonalChatMessages::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = limit;
@@ -8275,19 +8275,19 @@ impl Payload for GetUserProfileAudios {
 pub trait GetUserProfileAudiosSetters: HasPayload<
         Payload = GetUserProfileAudios,
     > + Sized {
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](GetUserProfileAudios::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Sequential number of the first audio to be returned. By default, all audios are returned.
+    /// Setter for [`offset`](GetUserProfileAudios::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset(mut self, offset: u32) -> Self {
         self.payload_mut().offset = Some(offset);
         self
     }
-    ///Limits the number of audios to be retrieved. Values between 1-100 are accepted. Defaults to 100.
+    /// Setter for [`limit`](GetUserProfileAudios::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -8329,19 +8329,19 @@ impl Payload for GetUserProfilePhotos {
 pub trait GetUserProfilePhotosSetters: HasPayload<
         Payload = GetUserProfilePhotos,
     > + Sized {
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](GetUserProfilePhotos::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Sequential number of the first photo to be returned. By default, all photos are returned.
+    /// Setter for [`offset`](GetUserProfilePhotos::offset) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn offset(mut self, offset: u32) -> Self {
         self.payload_mut().offset = Some(offset);
         self
     }
-    ///Limits the number of photos to be retrieved. Values between 1-100 are accepted. Defaults to 100.
+    /// Setter for [`limit`](GetUserProfilePhotos::limit) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn limit(mut self, limit: u8) -> Self {
         self.payload_mut().limit = Some(limit);
@@ -8413,37 +8413,37 @@ impl Payload for GiftPremiumSubscription {
 pub trait GiftPremiumSubscriptionSetters: HasPayload<
         Payload = GiftPremiumSubscription,
     > + Sized {
-    ///Unique identifier of the target user who will receive a Telegram Premium subscription
+    /// Setter for [`user_id`](GiftPremiumSubscription::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Number of months the Telegram Premium subscription will be active for the user; must be one of 3, 6, or 12
+    /// Setter for [`month_count`](GiftPremiumSubscription::month_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn month_count(mut self, month_count: u8) -> Self {
         self.payload_mut().month_count = month_count;
         self
     }
-    ///Number of Telegram Stars to pay for the Telegram Premium subscription; must be 1000 for 3 months, 1500 for 6 months, and 2500 for 12 months
+    /// Setter for [`star_count`](GiftPremiumSubscription::star_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn star_count(mut self, star_count: u32) -> Self {
         self.payload_mut().star_count = star_count;
         self
     }
-    ///Text that will be shown along with the service message about the subscription; 0-128 characters
+    /// Setter for [`text`](GiftPremiumSubscription::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = Some(text.into());
         self
     }
-    ///Mode for parsing entities in the text. See formatting options for more details. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_parse_mode`](GiftPremiumSubscription::text_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_parse_mode<T: Into<types::ParseMode>>(mut self, text_parse_mode: T) -> Self {
         self.payload_mut().text_parse_mode = Some(text_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_entities`](GiftPremiumSubscription::text_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8479,7 +8479,7 @@ impl Payload for HideGeneralForumTopic {
 pub trait HideGeneralForumTopicSetters: HasPayload<
         Payload = HideGeneralForumTopic,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](HideGeneralForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -8509,7 +8509,7 @@ impl Payload for LeaveChat {
 #[doc = concat!("Setters for [`", stringify!(LeaveChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait LeaveChatSetters: HasPayload<Payload = LeaveChat> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup or channel in the format @username. Channel direct messages chats aren't supported; leave the corresponding channel instead.
+    /// Setter for [`chat_id`](LeaveChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -8576,7 +8576,7 @@ impl Payload for PinChatMessage {
 #[doc = concat!("Setters for [`", stringify!(PinChatMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait PinChatMessageSetters: HasPayload<Payload = PinChatMessage> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be pinned
+    /// Setter for [`business_connection_id`](PinChatMessage::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -8585,19 +8585,19 @@ pub trait PinChatMessageSetters: HasPayload<Payload = PinChatMessage> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](PinChatMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of a message to pin
+    /// Setter for [`message_id`](PinChatMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///Pass True if it is not necessary to send a notification to all chat members about the new pinned message. Notifications are always disabled in channels and private chats.
+    /// Setter for [`disable_notification`](PinChatMessage::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
@@ -8671,7 +8671,7 @@ impl Payload for PostStory {
 #[doc = concat!("Setters for [`", stringify!(PostStory), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait PostStorySetters: HasPayload<Payload = PostStory> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](PostStory::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -8680,31 +8680,31 @@ pub trait PostStorySetters: HasPayload<Payload = PostStory> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Content of the story
+    /// Setter for [`content`](PostStory::content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn content(mut self, content: types::InputStoryContent) -> Self {
         self.payload_mut().content = content;
         self
     }
-    ///Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400
+    /// Setter for [`active_period`](PostStory::active_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn active_period<T: Into<types::Seconds>>(mut self, active_period: T) -> Self {
         self.payload_mut().active_period = active_period.into();
         self
     }
-    ///Caption of the story, 0-2048 characters after entities parsing
+    /// Setter for [`caption`](PostStory::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the story caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](PostStory::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](PostStory::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -8715,19 +8715,19 @@ pub trait PostStorySetters: HasPayload<Payload = PostStory> + Sized {
         );
         self
     }
-    ///A JSON-serialized list of clickable areas to be shown on the story
+    /// Setter for [`areas`](PostStory::areas) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn areas<T: IntoIterator<Item = types::StoryArea>>(mut self, areas: T) -> Self {
         self.payload_mut().areas = Some(areas.into_iter().collect());
         self
     }
-    ///Pass True to keep the story accessible after it expires
+    /// Setter for [`post_to_chat_page`](PostStory::post_to_chat_page) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn post_to_chat_page(mut self, post_to_chat_page: bool) -> Self {
         self.payload_mut().post_to_chat_page = Some(post_to_chat_page);
         self
     }
-    ///Pass True if the content of the story must be protected from forwarding and screenshotting
+    /// Setter for [`protect_content`](PostStory::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
@@ -8834,121 +8834,121 @@ impl Payload for PromoteChatMember {
 #[doc = concat!("Setters for [`", stringify!(PromoteChatMember), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait PromoteChatMemberSetters: HasPayload<Payload = PromoteChatMember> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](PromoteChatMember::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](PromoteChatMember::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Pass True if the administrator's presence in the chat is hidden
+    /// Setter for [`is_anonymous`](PromoteChatMember::is_anonymous) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_anonymous(mut self, is_anonymous: bool) -> Self {
         self.payload_mut().is_anonymous = Some(is_anonymous);
         self
     }
-    ///Pass True if the administrator can access the chat event log, get boost list, see hidden supergroup and channel members, report spam messages, ignore slow mode, and send messages to the chat without paying Telegram Stars. Implied by any other administrator privilege.
+    /// Setter for [`can_manage_chat`](PromoteChatMember::can_manage_chat) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_chat(mut self, can_manage_chat: bool) -> Self {
         self.payload_mut().can_manage_chat = Some(can_manage_chat);
         self
     }
-    ///Pass True if the administrator can delete messages of other users
+    /// Setter for [`can_delete_messages`](PromoteChatMember::can_delete_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_delete_messages(mut self, can_delete_messages: bool) -> Self {
         self.payload_mut().can_delete_messages = Some(can_delete_messages);
         self
     }
-    ///Pass True if the administrator can manage video chats
+    /// Setter for [`can_manage_video_chats`](PromoteChatMember::can_manage_video_chats) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_video_chats(mut self, can_manage_video_chats: bool) -> Self {
         self.payload_mut().can_manage_video_chats = Some(can_manage_video_chats);
         self
     }
-    ///Pass True if the administrator can restrict, ban or unban chat members, or access supergroup statistics. For backward compatibility, defaults to True for promotions of channel administrators.
+    /// Setter for [`can_restrict_members`](PromoteChatMember::can_restrict_members) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_restrict_members(mut self, can_restrict_members: bool) -> Self {
         self.payload_mut().can_restrict_members = Some(can_restrict_members);
         self
     }
-    ///Pass True if the administrator can add new administrators with a subset of their own privileges or demote administrators that they have promoted, directly or indirectly (promoted by administrators that were appointed by him)
+    /// Setter for [`can_promote_members`](PromoteChatMember::can_promote_members) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_promote_members(mut self, can_promote_members: bool) -> Self {
         self.payload_mut().can_promote_members = Some(can_promote_members);
         self
     }
-    ///Pass True if the administrator can change the chat title, photo and other settings
+    /// Setter for [`can_change_info`](PromoteChatMember::can_change_info) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_change_info(mut self, can_change_info: bool) -> Self {
         self.payload_mut().can_change_info = Some(can_change_info);
         self
     }
-    ///Pass True if the administrator can invite new users to the chat
+    /// Setter for [`can_invite_users`](PromoteChatMember::can_invite_users) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_invite_users(mut self, can_invite_users: bool) -> Self {
         self.payload_mut().can_invite_users = Some(can_invite_users);
         self
     }
-    ///Pass True if the administrator can post stories to the chat
+    /// Setter for [`can_post_stories`](PromoteChatMember::can_post_stories) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_post_stories(mut self, can_post_stories: bool) -> Self {
         self.payload_mut().can_post_stories = Some(can_post_stories);
         self
     }
-    ///Pass True if the administrator can edit stories posted by other users, post stories to the chat page, pin chat stories, and access the chat's story archive
+    /// Setter for [`can_edit_stories`](PromoteChatMember::can_edit_stories) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_edit_stories(mut self, can_edit_stories: bool) -> Self {
         self.payload_mut().can_edit_stories = Some(can_edit_stories);
         self
     }
-    ///Pass True if the administrator can delete stories posted by other users
+    /// Setter for [`can_delete_stories`](PromoteChatMember::can_delete_stories) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_delete_stories(mut self, can_delete_stories: bool) -> Self {
         self.payload_mut().can_delete_stories = Some(can_delete_stories);
         self
     }
-    ///Pass True if the administrator can post messages in the channel, approve suggested posts, or access channel statistics; for channels only
+    /// Setter for [`can_post_messages`](PromoteChatMember::can_post_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_post_messages(mut self, can_post_messages: bool) -> Self {
         self.payload_mut().can_post_messages = Some(can_post_messages);
         self
     }
-    ///Pass True if the administrator can edit messages of other users and can pin messages; for channels only
+    /// Setter for [`can_edit_messages`](PromoteChatMember::can_edit_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_edit_messages(mut self, can_edit_messages: bool) -> Self {
         self.payload_mut().can_edit_messages = Some(can_edit_messages);
         self
     }
-    ///Pass True if the administrator can pin messages; for supergroups only
+    /// Setter for [`can_pin_messages`](PromoteChatMember::can_pin_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_pin_messages(mut self, can_pin_messages: bool) -> Self {
         self.payload_mut().can_pin_messages = Some(can_pin_messages);
         self
     }
-    ///Pass True if the user is allowed to create, rename, close, and reopen forum topics; for supergroups only
+    /// Setter for [`can_manage_topics`](PromoteChatMember::can_manage_topics) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_topics(mut self, can_manage_topics: bool) -> Self {
         self.payload_mut().can_manage_topics = Some(can_manage_topics);
         self
     }
-    ///Pass True if the administrator can manage direct messages within the channel and decline suggested posts; for channels only
+    /// Setter for [`can_manage_direct_messages`](PromoteChatMember::can_manage_direct_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_direct_messages(mut self, can_manage_direct_messages: bool) -> Self {
         self.payload_mut().can_manage_direct_messages = Some(can_manage_direct_messages);
         self
     }
-    ///Pass True if the administrator can edit the tags of regular members; for groups and supergroups only
+    /// Setter for [`can_manage_tags`](PromoteChatMember::can_manage_tags) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_tags(mut self, can_manage_tags: bool) -> Self {
         self.payload_mut().can_manage_tags = Some(can_manage_tags);
         self
     }
-    ///Pass True if the administrator can manage chat welcome messages or directly send them in the case of bots
+    /// Setter for [`can_send_welcome_messages`](PromoteChatMember::can_send_welcome_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_send_welcome_messages(mut self, can_send_welcome_messages: bool) -> Self {
         self.payload_mut().can_send_welcome_messages = Some(can_send_welcome_messages);
@@ -8991,7 +8991,7 @@ impl Payload for ReadBusinessMessage {
 #[doc = concat!("Setters for [`", stringify!(ReadBusinessMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ReadBusinessMessageSetters: HasPayload<Payload = ReadBusinessMessage> + Sized {
-    ///Unique identifier of the business connection on behalf of which to read the message
+    /// Setter for [`business_connection_id`](ReadBusinessMessage::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -9000,13 +9000,13 @@ pub trait ReadBusinessMessageSetters: HasPayload<Payload = ReadBusinessMessage> 
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the chat in which the message was received. The chat must have been active in the last 24 hours.
+    /// Setter for [`chat_id`](ReadBusinessMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the message to mark as read
+    /// Setter for [`message_id`](ReadBusinessMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
@@ -9044,13 +9044,13 @@ impl Payload for RefundStarPayment {
 #[doc = concat!("Setters for [`", stringify!(RefundStarPayment), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait RefundStarPaymentSetters: HasPayload<Payload = RefundStarPayment> + Sized {
-    ///Identifier of the user whose payment will be refunded
+    /// Setter for [`user_id`](RefundStarPayment::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Telegram payment identifier
+    /// Setter for [`telegram_payment_charge_id`](RefundStarPayment::telegram_payment_charge_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn telegram_payment_charge_id(
         mut self,
@@ -9091,7 +9091,7 @@ impl Payload for RemoveBusinessAccountProfilePhoto {
 pub trait RemoveBusinessAccountProfilePhotoSetters: HasPayload<
         Payload = RemoveBusinessAccountProfilePhoto,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](RemoveBusinessAccountProfilePhoto::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -9100,7 +9100,7 @@ pub trait RemoveBusinessAccountProfilePhotoSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Pass True to remove the public photo, which is visible even if the main photo is hidden by the business account's privacy settings. After the main photo is removed, the previous profile photo (if present) becomes the main photo.
+    /// Setter for [`is_public`](RemoveBusinessAccountProfilePhoto::is_public) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_public(mut self, is_public: bool) -> Self {
         self.payload_mut().is_public = Some(is_public);
@@ -9134,7 +9134,7 @@ impl Payload for RemoveChatVerification {
 pub trait RemoveChatVerificationSetters: HasPayload<
         Payload = RemoveChatVerification,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](RemoveChatVerification::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -9189,7 +9189,7 @@ impl Payload for RemoveUserVerification {
 pub trait RemoveUserVerificationSetters: HasPayload<
         Payload = RemoveUserVerification,
     > + Sized {
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](RemoveUserVerification::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -9228,13 +9228,13 @@ impl Payload for ReopenForumTopic {
 #[doc = concat!("Setters for [`", stringify!(ReopenForumTopic), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ReopenForumTopicSetters: HasPayload<Payload = ReopenForumTopic> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](ReopenForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread of the forum topic
+    /// Setter for [`message_thread_id`](ReopenForumTopic::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = message_thread_id;
@@ -9266,7 +9266,7 @@ impl Payload for ReopenGeneralForumTopic {
 pub trait ReopenGeneralForumTopicSetters: HasPayload<
         Payload = ReopenGeneralForumTopic,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](ReopenGeneralForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -9299,7 +9299,7 @@ impl Payload for ReplaceManagedBotToken {
 pub trait ReplaceManagedBotTokenSetters: HasPayload<
         Payload = ReplaceManagedBotToken,
     > + Sized {
-    ///User identifier of the managed bot whose token will be replaced
+    /// Setter for [`user_id`](ReplaceManagedBotToken::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
@@ -9354,25 +9354,25 @@ impl Payload for ReplaceStickerInSet {
 #[doc = concat!("Setters for [`", stringify!(ReplaceStickerInSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait ReplaceStickerInSetSetters: HasPayload<Payload = ReplaceStickerInSet> + Sized {
-    ///User identifier of the sticker set owner
+    /// Setter for [`user_id`](ReplaceStickerInSet::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Sticker set name
+    /// Setter for [`name`](ReplaceStickerInSet::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///File identifier of the replaced sticker
+    /// Setter for [`old_sticker`](ReplaceStickerInSet::old_sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn old_sticker<T: Into<String>>(mut self, old_sticker: T) -> Self {
         self.payload_mut().old_sticker = old_sticker.into();
         self
     }
-    ///A JSON-serialized object with information about the added sticker. If exactly the same sticker had already been added to the set, then the set remains unchanged.
+    /// Setter for [`sticker`](ReplaceStickerInSet::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker(mut self, sticker: types::InputSticker) -> Self {
         self.payload_mut().sticker = sticker;
@@ -9426,7 +9426,7 @@ impl Payload for RepostStory {
 #[doc = concat!("Setters for [`", stringify!(RepostStory), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait RepostStorySetters: HasPayload<Payload = RepostStory> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](RepostStory::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -9435,31 +9435,31 @@ pub trait RepostStorySetters: HasPayload<Payload = RepostStory> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the chat which posted the story that should be reposted
+    /// Setter for [`from_chat_id`](RepostStory::from_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_chat_id<T: Into<types::ChatId>>(mut self, from_chat_id: T) -> Self {
         self.payload_mut().from_chat_id = from_chat_id.into();
         self
     }
-    ///Unique identifier of the story that should be reposted
+    /// Setter for [`from_story_id`](RepostStory::from_story_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn from_story_id(mut self, from_story_id: types::StoryId) -> Self {
         self.payload_mut().from_story_id = from_story_id;
         self
     }
-    ///Period after which the story is moved to the archive, in seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400
+    /// Setter for [`active_period`](RepostStory::active_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn active_period<T: Into<types::Seconds>>(mut self, active_period: T) -> Self {
         self.payload_mut().active_period = active_period.into();
         self
     }
-    ///Pass True to keep the story accessible after it expires
+    /// Setter for [`post_to_chat_page`](RepostStory::post_to_chat_page) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn post_to_chat_page(mut self, post_to_chat_page: bool) -> Self {
         self.payload_mut().post_to_chat_page = Some(post_to_chat_page);
         self
     }
-    ///Pass True if the content of the story must be protected from forwarding and screenshotting
+    /// Setter for [`protect_content`](RepostStory::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
@@ -9510,25 +9510,25 @@ impl Payload for RestrictChatMember {
 #[doc = concat!("Setters for [`", stringify!(RestrictChatMember), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait RestrictChatMemberSetters: HasPayload<Payload = RestrictChatMember> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](RestrictChatMember::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](RestrictChatMember::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A JSON-serialized object for new user permissions
+    /// Setter for [`permissions`](RestrictChatMember::permissions) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn permissions(mut self, permissions: types::ChatPermissions) -> Self {
         self.payload_mut().permissions = permissions;
         self
     }
-    ///Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
+    /// Setter for [`use_independent_chat_permissions`](RestrictChatMember::use_independent_chat_permissions) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn use_independent_chat_permissions(
         mut self,
@@ -9539,7 +9539,7 @@ pub trait RestrictChatMemberSetters: HasPayload<Payload = RestrictChatMember> + 
         );
         self
     }
-    ///Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+    /// Setter for [`until_date`](RestrictChatMember::until_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn until_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -9582,13 +9582,13 @@ impl Payload for RevokeChatInviteLink {
 pub trait RevokeChatInviteLinkSetters: HasPayload<
         Payload = RevokeChatInviteLink,
     > + Sized {
-    ///Unique identifier of the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](RevokeChatInviteLink::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///The invite link to revoke
+    /// Setter for [`invite_link`](RevokeChatInviteLink::invite_link) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn invite_link<T: Into<String>>(mut self, invite_link: T) -> Self {
         self.payload_mut().invite_link = invite_link.into();
@@ -9649,37 +9649,37 @@ impl Payload for SavePreparedInlineMessage {
 pub trait SavePreparedInlineMessageSetters: HasPayload<
         Payload = SavePreparedInlineMessage,
     > + Sized {
-    ///Unique identifier of the target user that can use the prepared message
+    /// Setter for [`user_id`](SavePreparedInlineMessage::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A JSON-serialized object describing the message to be sent
+    /// Setter for [`result`](SavePreparedInlineMessage::result) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn result(mut self, result: types::InlineQueryResult) -> Self {
         self.payload_mut().result = result;
         self
     }
-    ///Pass True if the message can be sent to private chats with users
+    /// Setter for [`allow_user_chats`](SavePreparedInlineMessage::allow_user_chats) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_user_chats(mut self, allow_user_chats: bool) -> Self {
         self.payload_mut().allow_user_chats = Some(allow_user_chats);
         self
     }
-    ///Pass True if the message can be sent to private chats with bots
+    /// Setter for [`allow_bot_chats`](SavePreparedInlineMessage::allow_bot_chats) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_bot_chats(mut self, allow_bot_chats: bool) -> Self {
         self.payload_mut().allow_bot_chats = Some(allow_bot_chats);
         self
     }
-    ///Pass True if the message can be sent to group and supergroup chats
+    /// Setter for [`allow_group_chats`](SavePreparedInlineMessage::allow_group_chats) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_group_chats(mut self, allow_group_chats: bool) -> Self {
         self.payload_mut().allow_group_chats = Some(allow_group_chats);
         self
     }
-    ///Pass True if the message can be sent to channel chats
+    /// Setter for [`allow_channel_chats`](SavePreparedInlineMessage::allow_channel_chats) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_channel_chats(mut self, allow_channel_chats: bool) -> Self {
         self.payload_mut().allow_channel_chats = Some(allow_channel_chats);
@@ -9714,13 +9714,13 @@ impl Payload for SavePreparedKeyboardButton {
 pub trait SavePreparedKeyboardButtonSetters: HasPayload<
         Payload = SavePreparedKeyboardButton,
     > + Sized {
-    ///Unique identifier of the target user that can use the button
+    /// Setter for [`user_id`](SavePreparedKeyboardButton::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A JSON-serialized object describing the button to be saved. The button must be of the type request_users, request_chat, or request_managed_bot.
+    /// Setter for [`button`](SavePreparedKeyboardButton::button) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn button(mut self, button: types::KeyboardButton) -> Self {
         self.payload_mut().button = button;
@@ -9869,7 +9869,7 @@ impl Payload for SendAnimation {
 #[doc = concat!("Setters for [`", stringify!(SendAnimation), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendAnimation::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -9878,19 +9878,19 @@ pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendAnimation::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendAnimation::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendAnimation::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -9901,7 +9901,7 @@ pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendAnimation::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -9912,49 +9912,49 @@ pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
         );
         self
     }
-    ///Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`animation`](SendAnimation::animation) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn animation(mut self, animation: types::InputFile) -> Self {
         self.payload_mut().animation = animation;
         self
     }
-    ///Duration of sent animation in seconds
+    /// Setter for [`duration`](SendAnimation::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Animation width
+    /// Setter for [`width`](SendAnimation::width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn width(mut self, width: u32) -> Self {
         self.payload_mut().width = Some(width);
         self
     }
-    ///Animation height
+    /// Setter for [`height`](SendAnimation::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn height(mut self, height: u32) -> Self {
         self.payload_mut().height = Some(height);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendAnimation::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendAnimation::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the animation caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendAnimation::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendAnimation::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -9965,43 +9965,43 @@ pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendAnimation::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the animation needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendAnimation::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendAnimation::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendAnimation::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendAnimation::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendAnimation::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendAnimation::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -10010,13 +10010,13 @@ pub trait SendAnimationSetters: HasPayload<Payload = SendAnimation> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendAnimation::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendAnimation::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -10161,7 +10161,7 @@ impl Payload for SendAnimationEphemeral {
 pub trait SendAnimationEphemeralSetters: HasPayload<
         Payload = SendAnimationEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendAnimationEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -10170,13 +10170,13 @@ pub trait SendAnimationEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendAnimationEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendAnimationEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -10187,7 +10187,7 @@ pub trait SendAnimationEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendAnimationEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -10196,49 +10196,49 @@ pub trait SendAnimationEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Animation to send. Pass a file_id as String to send an animation that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an animation from the Internet, or upload a new animation using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`animation`](SendAnimationEphemeral::animation) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn animation(mut self, animation: types::InputFile) -> Self {
         self.payload_mut().animation = animation;
         self
     }
-    ///Duration of sent animation in seconds
+    /// Setter for [`duration`](SendAnimationEphemeral::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Animation width
+    /// Setter for [`width`](SendAnimationEphemeral::width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn width(mut self, width: u32) -> Self {
         self.payload_mut().width = Some(width);
         self
     }
-    ///Animation height
+    /// Setter for [`height`](SendAnimationEphemeral::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn height(mut self, height: u32) -> Self {
         self.payload_mut().height = Some(height);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendAnimationEphemeral::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Animation caption (may also be used when resending animations by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendAnimationEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the animation caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendAnimationEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendAnimationEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -10249,43 +10249,43 @@ pub trait SendAnimationEphemeralSetters: HasPayload<
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendAnimationEphemeral::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the animation needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendAnimationEphemeral::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendAnimationEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendAnimationEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendAnimationEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendAnimationEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendAnimationEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -10294,13 +10294,13 @@ pub trait SendAnimationEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendAnimationEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendAnimationEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -10439,7 +10439,7 @@ impl Payload for SendAudio {
 #[doc = concat!("Setters for [`", stringify!(SendAudio), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendAudio::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -10448,19 +10448,19 @@ pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendAudio::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendAudio::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendAudio::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -10471,7 +10471,7 @@ pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendAudio::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -10482,25 +10482,25 @@ pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
         );
         self
     }
-    ///Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`audio`](SendAudio::audio) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn audio(mut self, audio: types::InputFile) -> Self {
         self.payload_mut().audio = audio;
         self
     }
-    ///Audio caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendAudio::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the audio caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendAudio::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendAudio::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -10511,55 +10511,55 @@ pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
         );
         self
     }
-    ///Duration of the audio in seconds
+    /// Setter for [`duration`](SendAudio::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Performer
+    /// Setter for [`performer`](SendAudio::performer) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn performer<T: Into<String>>(mut self, performer: T) -> Self {
         self.payload_mut().performer = Some(performer.into());
         self
     }
-    ///Track name
+    /// Setter for [`title`](SendAudio::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = Some(title.into());
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendAudio::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendAudio::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendAudio::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendAudio::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendAudio::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendAudio::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -10568,13 +10568,13 @@ pub trait SendAudioSetters: HasPayload<Payload = SendAudio> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendAudio::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendAudio::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -10711,7 +10711,7 @@ impl Payload for SendAudioEphemeral {
 #[doc = concat!("Setters for [`", stringify!(SendAudioEphemeral), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendAudioEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -10720,13 +10720,13 @@ pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendAudioEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendAudioEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -10737,7 +10737,7 @@ pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendAudioEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -10746,25 +10746,25 @@ pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + 
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Audio file to send. Pass a file_id as String to send an audio file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get an audio file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`audio`](SendAudioEphemeral::audio) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn audio(mut self, audio: types::InputFile) -> Self {
         self.payload_mut().audio = audio;
         self
     }
-    ///Audio caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendAudioEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the audio caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendAudioEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendAudioEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -10775,55 +10775,55 @@ pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + 
         );
         self
     }
-    ///Duration of the audio in seconds
+    /// Setter for [`duration`](SendAudioEphemeral::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Performer
+    /// Setter for [`performer`](SendAudioEphemeral::performer) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn performer<T: Into<String>>(mut self, performer: T) -> Self {
         self.payload_mut().performer = Some(performer.into());
         self
     }
-    ///Track name
+    /// Setter for [`title`](SendAudioEphemeral::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = Some(title.into());
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendAudioEphemeral::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendAudioEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendAudioEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendAudioEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendAudioEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendAudioEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -10832,13 +10832,13 @@ pub trait SendAudioEphemeralSetters: HasPayload<Payload = SendAudioEphemeral> + 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendAudioEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendAudioEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -10886,7 +10886,7 @@ impl Payload for SendChatAction {
 #[doc = concat!("Setters for [`", stringify!(SendChatAction), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendChatActionSetters: HasPayload<Payload = SendChatAction> + Sized {
-    ///Unique identifier of the business connection on behalf of which the action will be sent
+    /// Setter for [`business_connection_id`](SendChatAction::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -10895,19 +10895,19 @@ pub trait SendChatActionSetters: HasPayload<Payload = SendChatAction> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot or supergroup in the format @username. Channel chats and channel direct messages chats aren't supported.
+    /// Setter for [`chat_id`](SendChatAction::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread or topic of a forum; for supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendChatAction::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Type of action to broadcast. Choose one, depending on what the user is about to receive: typing for text messages, upload_photo for photos, record_video or upload_video for videos, record_voice or upload_voice for voice notes, upload_document for general files, choose_sticker for stickers, find_location for location data, record_video_note or upload_video_note for video notes.
+    /// Setter for [`action`](SendChatAction::action) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn action<T: Into<types::ChatAction>>(mut self, action: T) -> Self {
         self.payload_mut().action = action.into();
@@ -10947,7 +10947,7 @@ impl Payload for SendChatJoinRequestWebApp {
 pub trait SendChatJoinRequestWebAppSetters: HasPayload<
         Payload = SendChatJoinRequestWebApp,
     > + Sized {
-    ///Unique identifier of the join request query
+    /// Setter for [`chat_join_request_query_id`](SendChatJoinRequestWebApp::chat_join_request_query_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_join_request_query_id<T: Into<String>>(
         mut self,
@@ -10957,7 +10957,7 @@ pub trait SendChatJoinRequestWebAppSetters: HasPayload<
             .into();
         self
     }
-    ///An HTTPS URL of a Web App to be opened with additional data as specified in Initializing Web Apps
+    /// Setter for [`web_app_url`](SendChatJoinRequestWebApp::web_app_url) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn web_app_url<T: Into<String>>(mut self, web_app_url: T) -> Self {
         self.payload_mut().web_app_url = web_app_url.into();
@@ -11020,7 +11020,7 @@ impl Payload for SendChecklist {
 #[doc = concat!("Setters for [`", stringify!(SendChecklist), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendChecklistSetters: HasPayload<Payload = SendChecklist> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendChecklist::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -11029,43 +11029,43 @@ pub trait SendChecklistSetters: HasPayload<Payload = SendChecklist> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier for the target chat or username of the target bot in the format @username
+    /// Setter for [`chat_id`](SendChecklist::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///A JSON-serialized object for the checklist to send
+    /// Setter for [`checklist`](SendChecklist::checklist) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn checklist(mut self, checklist: types::InputChecklist) -> Self {
         self.payload_mut().checklist = checklist;
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendChecklist::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendChecklist::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Unique identifier of the message effect to be added to the message
+    /// Setter for [`message_effect_id`](SendChecklist::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object for description of the message to reply to
+    /// Setter for [`reply_parameters`](SendChecklist::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///A JSON-serialized object for an inline keyboard
+    /// Setter for [`reply_markup`](SendChecklist::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -11159,7 +11159,7 @@ impl Payload for SendContact {
 #[doc = concat!("Setters for [`", stringify!(SendContact), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendContactSetters: HasPayload<Payload = SendContact> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendContact::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -11168,19 +11168,19 @@ pub trait SendContactSetters: HasPayload<Payload = SendContact> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendContact::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendContact::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendContact::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -11191,7 +11191,7 @@ pub trait SendContactSetters: HasPayload<Payload = SendContact> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendContact::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -11202,55 +11202,55 @@ pub trait SendContactSetters: HasPayload<Payload = SendContact> + Sized {
         );
         self
     }
-    ///Contact's phone number
+    /// Setter for [`phone_number`](SendContact::phone_number) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn phone_number<T: Into<String>>(mut self, phone_number: T) -> Self {
         self.payload_mut().phone_number = phone_number.into();
         self
     }
-    ///Contact's first name
+    /// Setter for [`first_name`](SendContact::first_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.payload_mut().first_name = first_name.into();
         self
     }
-    ///Contact's last name
+    /// Setter for [`last_name`](SendContact::last_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.payload_mut().last_name = Some(last_name.into());
         self
     }
-    ///Additional data about the contact in the form of a vCard, 0-2048 bytes
+    /// Setter for [`vcard`](SendContact::vcard) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn vcard<T: Into<String>>(mut self, vcard: T) -> Self {
         self.payload_mut().vcard = Some(vcard.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendContact::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendContact::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendContact::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendContact::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendContact::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -11259,13 +11259,13 @@ pub trait SendContactSetters: HasPayload<Payload = SendContact> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendContact::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendContact::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -11357,7 +11357,7 @@ impl Payload for SendContactEphemeral {
 pub trait SendContactEphemeralSetters: HasPayload<
         Payload = SendContactEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendContactEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -11366,13 +11366,13 @@ pub trait SendContactEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendContactEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendContactEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -11383,7 +11383,7 @@ pub trait SendContactEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendContactEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -11392,55 +11392,55 @@ pub trait SendContactEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Contact's phone number
+    /// Setter for [`phone_number`](SendContactEphemeral::phone_number) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn phone_number<T: Into<String>>(mut self, phone_number: T) -> Self {
         self.payload_mut().phone_number = phone_number.into();
         self
     }
-    ///Contact's first name
+    /// Setter for [`first_name`](SendContactEphemeral::first_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.payload_mut().first_name = first_name.into();
         self
     }
-    ///Contact's last name
+    /// Setter for [`last_name`](SendContactEphemeral::last_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.payload_mut().last_name = Some(last_name.into());
         self
     }
-    ///Additional data about the contact in the form of a vCard, 0-2048 bytes
+    /// Setter for [`vcard`](SendContactEphemeral::vcard) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn vcard<T: Into<String>>(mut self, vcard: T) -> Self {
         self.payload_mut().vcard = Some(vcard.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendContactEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendContactEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendContactEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendContactEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendContactEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -11449,13 +11449,13 @@ pub trait SendContactEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendContactEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendContactEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -11531,7 +11531,7 @@ impl Payload for SendDice {
 #[doc = concat!("Setters for [`", stringify!(SendDice), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendDiceSetters: HasPayload<Payload = SendDice> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendDice::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -11540,19 +11540,19 @@ pub trait SendDiceSetters: HasPayload<Payload = SendDice> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](SendDice::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendDice::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendDice::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -11563,37 +11563,37 @@ pub trait SendDiceSetters: HasPayload<Payload = SendDice> + Sized {
         );
         self
     }
-    ///Emoji on which the dice throw animation is based. Currently, must be one of "🎲", "🎯", "🏀", "⚽", "🎳", or "🎰". Dice can have values 1-6 for "🎲", "🎯" and "🎳", values 1-5 for "🏀" and "⚽", and values 1-64 for "🎰". Defaults to "🎲".
+    /// Setter for [`emoji`](SendDice::emoji) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji(mut self, emoji: types::DiceEmoji) -> Self {
         self.payload_mut().emoji = Some(emoji);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendDice::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding
+    /// Setter for [`protect_content`](SendDice::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendDice::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendDice::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendDice::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -11602,13 +11602,13 @@ pub trait SendDiceSetters: HasPayload<Payload = SendDice> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendDice::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendDice::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -11739,7 +11739,7 @@ impl Payload for SendDocument {
 #[doc = concat!("Setters for [`", stringify!(SendDocument), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendDocument::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -11748,19 +11748,19 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendDocument::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendDocument::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendDocument::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -11771,7 +11771,7 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendDocument::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -11782,31 +11782,31 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         );
         self
     }
-    ///File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`document`](SendDocument::document) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn document(mut self, document: types::InputFile) -> Self {
         self.payload_mut().document = document;
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendDocument::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendDocument::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the document caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendDocument::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendDocument::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -11817,7 +11817,7 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         );
         self
     }
-    ///Disables automatic server-side content type detection for files uploaded using multipart/form-data
+    /// Setter for [`disable_content_type_detection`](SendDocument::disable_content_type_detection) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_content_type_detection(
         mut self,
@@ -11828,31 +11828,31 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         );
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendDocument::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendDocument::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendDocument::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendDocument::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendDocument::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -11861,13 +11861,13 @@ pub trait SendDocumentSetters: HasPayload<Payload = SendDocument> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendDocument::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendDocument::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -11996,7 +11996,7 @@ impl Payload for SendDocumentEphemeral {
 pub trait SendDocumentEphemeralSetters: HasPayload<
         Payload = SendDocumentEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendDocumentEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -12005,13 +12005,13 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendDocumentEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendDocumentEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -12022,7 +12022,7 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendDocumentEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -12031,31 +12031,31 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///File to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`document`](SendDocumentEphemeral::document) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn document(mut self, document: types::InputFile) -> Self {
         self.payload_mut().document = document;
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendDocumentEphemeral::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Document caption (may also be used when resending documents by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendDocumentEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the document caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendDocumentEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendDocumentEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12066,7 +12066,7 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         );
         self
     }
-    ///Disables automatic server-side content type detection for files uploaded using multipart/form-data
+    /// Setter for [`disable_content_type_detection`](SendDocumentEphemeral::disable_content_type_detection) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_content_type_detection(
         mut self,
@@ -12077,31 +12077,31 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         );
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendDocumentEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendDocumentEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendDocumentEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendDocumentEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendDocumentEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -12110,13 +12110,13 @@ pub trait SendDocumentEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendDocumentEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendDocumentEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -12186,7 +12186,7 @@ impl Payload for SendGame {
 #[doc = concat!("Setters for [`", stringify!(SendGame), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendGameSetters: HasPayload<Payload = SendGame> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendGame::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -12195,55 +12195,55 @@ pub trait SendGameSetters: HasPayload<Payload = SendGame> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot in the format @username. Games can't be sent to channel direct messages chats and channel chats.
+    /// Setter for [`chat_id`](SendGame::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendGame::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Short name of the game, serves as the unique identifier for the game. Set up your games via @BotFather.
+    /// Setter for [`game_short_name`](SendGame::game_short_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn game_short_name<T: Into<String>>(mut self, game_short_name: T) -> Self {
         self.payload_mut().game_short_name = game_short_name.into();
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendGame::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendGame::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendGame::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendGame::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendGame::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///A JSON-serialized object for an inline keyboard. If empty, one 'Play game_title' button will be shown. If not empty, the first button must launch the game.
+    /// Setter for [`reply_markup`](SendGame::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -12294,37 +12294,37 @@ impl Payload for SendGift {
 #[doc = concat!("Setters for [`", stringify!(SendGift), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendGiftSetters: HasPayload<Payload = SendGift> + Sized {
-    ///Required if chat_id is not specified. Unique identifier of the target user who will receive the gift.
+    /// Setter for [`user_id`](SendGift::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Identifier of the gift; limited gifts can't be sent to channel chats
+    /// Setter for [`gift_id`](SendGift::gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn gift_id(mut self, gift_id: types::GiftId) -> Self {
         self.payload_mut().gift_id = gift_id;
         self
     }
-    ///Pass True to pay for the gift upgrade from the bot's balance, thereby making the upgrade free for the receiver
+    /// Setter for [`pay_for_upgrade`](SendGift::pay_for_upgrade) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn pay_for_upgrade(mut self, pay_for_upgrade: bool) -> Self {
         self.payload_mut().pay_for_upgrade = Some(pay_for_upgrade);
         self
     }
-    ///Text that will be shown along with the gift; 0-128 characters
+    /// Setter for [`text`](SendGift::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = Some(text.into());
         self
     }
-    ///Mode for parsing entities in the text. See formatting options for more details. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_parse_mode`](SendGift::text_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_parse_mode<T: Into<types::ParseMode>>(mut self, text_parse_mode: T) -> Self {
         self.payload_mut().text_parse_mode = Some(text_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_entities`](SendGift::text_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12378,37 +12378,37 @@ impl Payload for SendGiftChat {
 #[doc = concat!("Setters for [`", stringify!(SendGiftChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendGiftChatSetters: HasPayload<Payload = SendGiftChat> + Sized {
-    ///Required if user_id is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format @username.
+    /// Setter for [`chat_id`](SendGiftChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the gift; limited gifts can't be sent to channel chats
+    /// Setter for [`gift_id`](SendGiftChat::gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn gift_id(mut self, gift_id: types::GiftId) -> Self {
         self.payload_mut().gift_id = gift_id;
         self
     }
-    ///Pass True to pay for the gift upgrade from the bot's balance, thereby making the upgrade free for the receiver
+    /// Setter for [`pay_for_upgrade`](SendGiftChat::pay_for_upgrade) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn pay_for_upgrade(mut self, pay_for_upgrade: bool) -> Self {
         self.payload_mut().pay_for_upgrade = Some(pay_for_upgrade);
         self
     }
-    ///Text that will be shown along with the gift; 0-128 characters
+    /// Setter for [`text`](SendGiftChat::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = Some(text.into());
         self
     }
-    ///Mode for parsing entities in the text. See formatting options for more details. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_parse_mode`](SendGiftChat::text_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_parse_mode<T: Into<types::ParseMode>>(mut self, text_parse_mode: T) -> Self {
         self.payload_mut().text_parse_mode = Some(text_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the gift text. It can be specified instead of text_parse_mode. Entities other than "bold", "italic", "underline", "strikethrough", "spoiler", "custom_emoji", and "date_time" are ignored.
+    /// Setter for [`text_entities`](SendGiftChat::text_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12565,19 +12565,19 @@ impl Payload for SendInvoice {
 #[doc = concat!("Setters for [`", stringify!(SendInvoice), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendInvoiceSetters: HasPayload<Payload = SendInvoice> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](SendInvoice::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendInvoice::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendInvoice::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -12588,49 +12588,49 @@ pub trait SendInvoiceSetters: HasPayload<Payload = SendInvoice> + Sized {
         );
         self
     }
-    ///Product name, 1-32 characters
+    /// Setter for [`title`](SendInvoice::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
         self
     }
-    ///Product description, 1-255 characters
+    /// Setter for [`description`](SendInvoice::description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.payload_mut().description = description.into();
         self
     }
-    ///Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
+    /// Setter for [`payload`](SendInvoice::payload) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn payload<T: Into<String>>(mut self, payload: T) -> Self {
         self.payload_mut().payload = payload.into();
         self
     }
-    ///Payment provider token, obtained via @BotFather. Pass an empty string for payments in Telegram Stars.
+    /// Setter for [`provider_token`](SendInvoice::provider_token) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn provider_token<T: Into<String>>(mut self, provider_token: T) -> Self {
         self.payload_mut().provider_token = Some(provider_token.into());
         self
     }
-    ///Three-letter ISO 4217 currency code, see more on currencies. Pass "XTR" for payments in Telegram Stars.
+    /// Setter for [`currency`](SendInvoice::currency) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn currency<T: Into<String>>(mut self, currency: T) -> Self {
         self.payload_mut().currency = currency.into();
         self
     }
-    ///Price breakdown, a JSON-serialized list of components (e.g. product price, tax, discount, delivery cost, delivery tax, bonus, etc.). Must contain exactly one item for payments in Telegram Stars.
+    /// Setter for [`prices`](SendInvoice::prices) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn prices<T: IntoIterator<Item = types::LabeledPrice>>(mut self, prices: T) -> Self {
         self.payload_mut().prices = prices.into_iter().collect();
         self
     }
-    ///The maximum accepted amount for tips in the smallest units of the currency (integer, not float/double). For example, for a maximum tip of US$ 1.45 pass max_tip_amount = 145. See the exp parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+    /// Setter for [`max_tip_amount`](SendInvoice::max_tip_amount) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn max_tip_amount(mut self, max_tip_amount: u32) -> Self {
         self.payload_mut().max_tip_amount = Some(max_tip_amount);
         self
     }
-    ///A JSON-serialized Array of suggested amounts of tips in the smallest units of the currency (integer, not float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed max_tip_amount.
+    /// Setter for [`suggested_tip_amounts`](SendInvoice::suggested_tip_amounts) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_tip_amounts<T: IntoIterator<Item = u32>>(
         mut self,
@@ -12641,67 +12641,67 @@ pub trait SendInvoiceSetters: HasPayload<Payload = SendInvoice> + Sized {
         );
         self
     }
-    ///Unique deep-linking parameter. If left empty, forwarded copies of the sent message will have a Pay button, allowing multiple users to pay directly from the forwarded message, using the same invoice. If non-empty, forwarded copies of the sent message will have a URL button with a deep link to the bot (instead of a Pay button), with the value used as the start parameter.
+    /// Setter for [`start_parameter`](SendInvoice::start_parameter) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn start_parameter<T: Into<String>>(mut self, start_parameter: T) -> Self {
         self.payload_mut().start_parameter = Some(start_parameter.into());
         self
     }
-    ///JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
+    /// Setter for [`provider_data`](SendInvoice::provider_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn provider_data<T: Into<String>>(mut self, provider_data: T) -> Self {
         self.payload_mut().provider_data = Some(provider_data.into());
         self
     }
-    ///URL of the product photo for the invoice. Can be a photo of the goods or a marketing image for a service. People like it better when they see what they are paying for.
+    /// Setter for [`photo_url`](SendInvoice::photo_url) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_url(mut self, photo_url: url::Url) -> Self {
         self.payload_mut().photo_url = Some(photo_url);
         self
     }
-    ///Photo size in bytes
+    /// Setter for [`photo_size`](SendInvoice::photo_size) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_size(mut self, photo_size: u32) -> Self {
         self.payload_mut().photo_size = Some(photo_size);
         self
     }
-    ///Photo width
+    /// Setter for [`photo_width`](SendInvoice::photo_width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_width(mut self, photo_width: u32) -> Self {
         self.payload_mut().photo_width = Some(photo_width);
         self
     }
-    ///Photo height
+    /// Setter for [`photo_height`](SendInvoice::photo_height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo_height(mut self, photo_height: u32) -> Self {
         self.payload_mut().photo_height = Some(photo_height);
         self
     }
-    ///Pass True if you require the user's full name to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_name`](SendInvoice::need_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_name(mut self, need_name: bool) -> Self {
         self.payload_mut().need_name = Some(need_name);
         self
     }
-    ///Pass True if you require the user's phone number to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_phone_number`](SendInvoice::need_phone_number) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_phone_number(mut self, need_phone_number: bool) -> Self {
         self.payload_mut().need_phone_number = Some(need_phone_number);
         self
     }
-    ///Pass True if you require the user's email address to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_email`](SendInvoice::need_email) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_email(mut self, need_email: bool) -> Self {
         self.payload_mut().need_email = Some(need_email);
         self
     }
-    ///Pass True if you require the user's shipping address to complete the order. Ignored for payments in Telegram Stars.
+    /// Setter for [`need_shipping_address`](SendInvoice::need_shipping_address) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn need_shipping_address(mut self, need_shipping_address: bool) -> Self {
         self.payload_mut().need_shipping_address = Some(need_shipping_address);
         self
     }
-    ///Pass True if the user's phone number should be sent to the provider. Ignored for payments in Telegram Stars.
+    /// Setter for [`send_phone_number_to_provider`](SendInvoice::send_phone_number_to_provider) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn send_phone_number_to_provider(
         mut self,
@@ -12712,43 +12712,43 @@ pub trait SendInvoiceSetters: HasPayload<Payload = SendInvoice> + Sized {
         );
         self
     }
-    ///Pass True if the user's email address should be sent to the provider. Ignored for payments in Telegram Stars.
+    /// Setter for [`send_email_to_provider`](SendInvoice::send_email_to_provider) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn send_email_to_provider(mut self, send_email_to_provider: bool) -> Self {
         self.payload_mut().send_email_to_provider = Some(send_email_to_provider);
         self
     }
-    ///Pass True if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
+    /// Setter for [`is_flexible`](SendInvoice::is_flexible) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_flexible(mut self, is_flexible: bool) -> Self {
         self.payload_mut().is_flexible = Some(is_flexible);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendInvoice::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendInvoice::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendInvoice::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendInvoice::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendInvoice::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -12757,13 +12757,13 @@ pub trait SendInvoiceSetters: HasPayload<Payload = SendInvoice> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendInvoice::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///A JSON-serialized object for an inline keyboard. If empty, one 'Pay total price' button will be shown. If not empty, the first button must be a Pay button.
+    /// Setter for [`reply_markup`](SendInvoice::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -12894,7 +12894,7 @@ impl Payload for SendLivePhoto {
 #[doc = concat!("Setters for [`", stringify!(SendLivePhoto), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendLivePhoto::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -12903,19 +12903,19 @@ pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendLivePhoto::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendLivePhoto::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendLivePhoto::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -12926,7 +12926,7 @@ pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendLivePhoto::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -12937,31 +12937,31 @@ pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
         );
         self
     }
-    ///Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
+    /// Setter for [`live_photo`](SendLivePhoto::live_photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_photo(mut self, live_photo: types::InputFile) -> Self {
         self.payload_mut().live_photo = live_photo;
         self
     }
-    ///The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
+    /// Setter for [`photo`](SendLivePhoto::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputFile) -> Self {
         self.payload_mut().photo = photo;
         self
     }
-    ///Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendLivePhoto::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the live photo caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendLivePhoto::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendLivePhoto::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -12972,43 +12972,43 @@ pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendLivePhoto::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the live photo needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendLivePhoto::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendLivePhoto::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendLivePhoto::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendLivePhoto::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendLivePhoto::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendLivePhoto::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -13017,13 +13017,13 @@ pub trait SendLivePhotoSetters: HasPayload<Payload = SendLivePhoto> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendLivePhoto::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendLivePhoto::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -13152,7 +13152,7 @@ impl Payload for SendLivePhotoEphemeral {
 pub trait SendLivePhotoEphemeralSetters: HasPayload<
         Payload = SendLivePhotoEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendLivePhotoEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -13161,13 +13161,13 @@ pub trait SendLivePhotoEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendLivePhotoEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendLivePhotoEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -13178,7 +13178,7 @@ pub trait SendLivePhotoEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendLivePhotoEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -13187,31 +13187,31 @@ pub trait SendLivePhotoEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Live photo video to send. The video must be no longer than 10 seconds and must not exceed 10 MB in size. Pass a file_id as String to send a video that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
+    /// Setter for [`live_photo`](SendLivePhotoEphemeral::live_photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_photo(mut self, live_photo: types::InputFile) -> Self {
         self.payload_mut().live_photo = live_photo;
         self
     }
-    ///The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending live photos by a URL is currently unsupported.
+    /// Setter for [`photo`](SendLivePhotoEphemeral::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputFile) -> Self {
         self.payload_mut().photo = photo;
         self
     }
-    ///Live photo caption (may also be used when resending live photos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendLivePhotoEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the live photo caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendLivePhotoEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendLivePhotoEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -13222,43 +13222,43 @@ pub trait SendLivePhotoEphemeralSetters: HasPayload<
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendLivePhotoEphemeral::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the live photo needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendLivePhotoEphemeral::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendLivePhotoEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendLivePhotoEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendLivePhotoEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendLivePhotoEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendLivePhotoEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -13267,13 +13267,13 @@ pub trait SendLivePhotoEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendLivePhotoEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendLivePhotoEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -13376,7 +13376,7 @@ impl Payload for SendLocation {
 #[doc = concat!("Setters for [`", stringify!(SendLocation), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendLocationSetters: HasPayload<Payload = SendLocation> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendLocation::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -13385,19 +13385,19 @@ pub trait SendLocationSetters: HasPayload<Payload = SendLocation> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendLocation::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendLocation::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendLocation::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -13408,7 +13408,7 @@ pub trait SendLocationSetters: HasPayload<Payload = SendLocation> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendLocation::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -13419,67 +13419,67 @@ pub trait SendLocationSetters: HasPayload<Payload = SendLocation> + Sized {
         );
         self
     }
-    ///Latitude of the location
+    /// Setter for [`latitude`](SendLocation::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of the location
+    /// Setter for [`longitude`](SendLocation::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///The radius of uncertainty for the location, measured in meters; 0-1500
+    /// Setter for [`horizontal_accuracy`](SendLocation::horizontal_accuracy) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.payload_mut().horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Period in seconds during which the location will be updated (see Live Locations), must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely. Must be 0 for ephemeral messages.
+    /// Setter for [`live_period`](SendLocation::live_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.payload_mut().live_period = Some(live_period);
         self
     }
-    ///For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
+    /// Setter for [`heading`](SendLocation::heading) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn heading(mut self, heading: u16) -> Self {
         self.payload_mut().heading = Some(heading);
         self
     }
-    ///For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
+    /// Setter for [`proximity_alert_radius`](SendLocation::proximity_alert_radius) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.payload_mut().proximity_alert_radius = Some(proximity_alert_radius);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendLocation::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendLocation::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendLocation::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendLocation::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendLocation::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -13488,13 +13488,13 @@ pub trait SendLocationSetters: HasPayload<Payload = SendLocation> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendLocation::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendLocation::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -13594,7 +13594,7 @@ impl Payload for SendLocationEphemeral {
 pub trait SendLocationEphemeralSetters: HasPayload<
         Payload = SendLocationEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendLocationEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -13603,13 +13603,13 @@ pub trait SendLocationEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendLocationEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendLocationEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -13620,7 +13620,7 @@ pub trait SendLocationEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendLocationEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -13629,67 +13629,67 @@ pub trait SendLocationEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Latitude of the location
+    /// Setter for [`latitude`](SendLocationEphemeral::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of the location
+    /// Setter for [`longitude`](SendLocationEphemeral::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///The radius of uncertainty for the location, measured in meters; 0-1500
+    /// Setter for [`horizontal_accuracy`](SendLocationEphemeral::horizontal_accuracy) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn horizontal_accuracy(mut self, horizontal_accuracy: f64) -> Self {
         self.payload_mut().horizontal_accuracy = Some(horizontal_accuracy);
         self
     }
-    ///Period in seconds during which the location will be updated (see Live Locations), must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely. Must be 0 for ephemeral messages.
+    /// Setter for [`live_period`](SendLocationEphemeral::live_period) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn live_period(mut self, live_period: types::LivePeriod) -> Self {
         self.payload_mut().live_period = Some(live_period);
         self
     }
-    ///For live locations, a direction in which the user is moving, in degrees. Must be between 1 and 360 if specified.
+    /// Setter for [`heading`](SendLocationEphemeral::heading) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn heading(mut self, heading: u16) -> Self {
         self.payload_mut().heading = Some(heading);
         self
     }
-    ///For live locations, a maximum distance for proximity alerts about approaching another chat member, in meters. Must be between 1 and 100000 if specified.
+    /// Setter for [`proximity_alert_radius`](SendLocationEphemeral::proximity_alert_radius) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn proximity_alert_radius(mut self, proximity_alert_radius: u32) -> Self {
         self.payload_mut().proximity_alert_radius = Some(proximity_alert_radius);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendLocationEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendLocationEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendLocationEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendLocationEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendLocationEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -13698,13 +13698,13 @@ pub trait SendLocationEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendLocationEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendLocationEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -13787,7 +13787,7 @@ impl Payload for SendMediaGroup {
 #[doc = concat!("Setters for [`", stringify!(SendMediaGroup), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendMediaGroupSetters: HasPayload<Payload = SendMediaGroup> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendMediaGroup::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -13796,19 +13796,19 @@ pub trait SendMediaGroupSetters: HasPayload<Payload = SendMediaGroup> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](SendMediaGroup::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendMediaGroup::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the messages will be sent; required if the messages are sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendMediaGroup::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -13819,37 +13819,37 @@ pub trait SendMediaGroupSetters: HasPayload<Payload = SendMediaGroup> + Sized {
         );
         self
     }
-    ///A JSON-serialized Array describing messages to be sent, must include 2-10 items
+    /// Setter for [`media`](SendMediaGroup::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media<T: IntoIterator<Item = types::InputMedia>>(mut self, media: T) -> Self {
         self.payload_mut().media = media.into_iter().collect();
         self
     }
-    ///Sends messages silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendMediaGroup::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent messages from forwarding and saving
+    /// Setter for [`protect_content`](SendMediaGroup::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendMediaGroup::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendMediaGroup::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendMediaGroup::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
@@ -13940,7 +13940,7 @@ impl Payload for SendMessage {
 #[doc = concat!("Setters for [`", stringify!(SendMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendMessage::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -13949,19 +13949,19 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendMessage::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendMessage::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -13972,7 +13972,7 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendMessage::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -13983,19 +13983,19 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         );
         self
     }
-    ///Text of the message to be sent, 1-4096 characters after entities parsing
+    /// Setter for [`text`](SendMessage::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = text.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendMessage::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](SendMessage::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14004,7 +14004,7 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](SendMessage::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -14013,31 +14013,31 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendMessage::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendMessage::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendMessage::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendMessage::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendMessage::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -14046,13 +14046,13 @@ pub trait SendMessageSetters: HasPayload<Payload = SendMessage> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendMessage::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendMessage::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -14144,7 +14144,7 @@ impl Payload for SendMessageEphemeral {
 pub trait SendMessageEphemeralSetters: HasPayload<
         Payload = SendMessageEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendMessageEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -14153,13 +14153,13 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendMessageEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendMessageEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -14170,7 +14170,7 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendMessageEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -14179,19 +14179,19 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Text of the message to be sent, 1-4096 characters after entities parsing
+    /// Setter for [`text`](SendMessageEphemeral::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = text.into();
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendMessageEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](SendMessageEphemeral::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14200,7 +14200,7 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Link preview generation options for the message
+    /// Setter for [`link_preview_options`](SendMessageEphemeral::link_preview_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn link_preview_options(
         mut self,
@@ -14209,31 +14209,31 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         self.payload_mut().link_preview_options = Some(link_preview_options);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendMessageEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendMessageEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendMessageEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendMessageEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendMessageEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -14242,13 +14242,13 @@ pub trait SendMessageEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendMessageEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendMessageEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -14307,37 +14307,37 @@ impl Payload for SendMessageDraft {
 #[doc = concat!("Setters for [`", stringify!(SendMessageDraft), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendMessageDraftSetters: HasPayload<Payload = SendMessageDraft> + Sized {
-    ///Unique identifier for the target private chat
+    /// Setter for [`chat_id`](SendMessageDraft::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread
+    /// Setter for [`message_thread_id`](SendMessageDraft::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
+    /// Setter for [`draft_id`](SendMessageDraft::draft_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn draft_id(mut self, draft_id: i64) -> Self {
         self.payload_mut().draft_id = draft_id;
         self
     }
-    ///Text of the message to be sent, 0-4096 characters after entities parsing. Pass an empty text to show a "Thinking..." placeholder.
+    /// Setter for [`text`](SendMessageDraft::text) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn text<T: Into<String>>(mut self, text: T) -> Self {
         self.payload_mut().text = Some(text.into());
         self
     }
-    ///Mode for parsing entities in the message text. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendMessageDraft::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in message text, which can be specified instead of parse_mode
+    /// Setter for [`entities`](SendMessageDraft::entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14346,13 +14346,13 @@ pub trait SendMessageDraftSetters: HasPayload<Payload = SendMessageDraft> + Size
         self.payload_mut().entities = Some(entities.into_iter().collect());
         self
     }
-    ///Pass True to show the user a button to stop further drafts. The bot will receive an Update "stopped_message_generation" if the user presses the button.
+    /// Setter for [`can_stop`](SendMessageDraft::can_stop) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_stop(mut self, can_stop: bool) -> Self {
         self.payload_mut().can_stop = Some(can_stop);
         self
     }
-    ///Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
+    /// Setter for [`keep_on_stop`](SendMessageDraft::keep_on_stop) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn keep_on_stop(mut self, keep_on_stop: bool) -> Self {
         self.payload_mut().keep_on_stop = Some(keep_on_stop);
@@ -14464,7 +14464,7 @@ impl Payload for SendPaidMedia {
 #[doc = concat!("Setters for [`", stringify!(SendPaidMedia), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendPaidMediaSetters: HasPayload<Payload = SendPaidMedia> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendPaidMedia::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -14473,19 +14473,19 @@ pub trait SendPaidMediaSetters: HasPayload<Payload = SendPaidMedia> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
+    /// Setter for [`chat_id`](SendPaidMedia::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendPaidMedia::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendPaidMedia::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -14496,37 +14496,37 @@ pub trait SendPaidMediaSetters: HasPayload<Payload = SendPaidMedia> + Sized {
         );
         self
     }
-    ///The number of Telegram Stars that must be paid to buy access to the media; 1-25000
+    /// Setter for [`star_count`](SendPaidMedia::star_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn star_count(mut self, star_count: u32) -> Self {
         self.payload_mut().star_count = star_count;
         self
     }
-    ///A JSON-serialized Array describing the media to be sent; up to 10 items
+    /// Setter for [`media`](SendPaidMedia::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media<T: IntoIterator<Item = types::InputPaidMedia>>(mut self, media: T) -> Self {
         self.payload_mut().media = media.into_iter().collect();
         self
     }
-    ///Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
+    /// Setter for [`payload`](SendPaidMedia::payload) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn payload<T: Into<String>>(mut self, payload: T) -> Self {
         self.payload_mut().payload = Some(payload.into());
         self
     }
-    ///Media caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendPaidMedia::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the media caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendPaidMedia::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendPaidMedia::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14537,31 +14537,31 @@ pub trait SendPaidMediaSetters: HasPayload<Payload = SendPaidMedia> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendPaidMedia::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendPaidMedia::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendPaidMedia::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendPaidMedia::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendPaidMedia::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -14570,13 +14570,13 @@ pub trait SendPaidMediaSetters: HasPayload<Payload = SendPaidMedia> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendPaidMedia::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendPaidMedia::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -14692,7 +14692,7 @@ impl Payload for SendPhoto {
 #[doc = concat!("Setters for [`", stringify!(SendPhoto), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendPhoto::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -14701,19 +14701,19 @@ pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendPhoto::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendPhoto::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendPhoto::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -14724,7 +14724,7 @@ pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendPhoto::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -14735,25 +14735,25 @@ pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
         );
         self
     }
-    ///Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`photo`](SendPhoto::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputFile) -> Self {
         self.payload_mut().photo = photo;
         self
     }
-    ///Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendPhoto::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the photo caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendPhoto::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendPhoto::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14764,43 +14764,43 @@ pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendPhoto::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the photo needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendPhoto::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendPhoto::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendPhoto::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendPhoto::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendPhoto::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendPhoto::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -14809,13 +14809,13 @@ pub trait SendPhotoSetters: HasPayload<Payload = SendPhoto> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendPhoto::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendPhoto::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -14930,7 +14930,7 @@ impl Payload for SendPhotoEphemeral {
 #[doc = concat!("Setters for [`", stringify!(SendPhotoEphemeral), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendPhotoEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -14939,13 +14939,13 @@ pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendPhotoEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendPhotoEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -14956,7 +14956,7 @@ pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendPhotoEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -14965,25 +14965,25 @@ pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + 
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a photo from the Internet, or upload a new photo using multipart/form-data. The photo must be at most 10 MB in size. The photo's width and height must not exceed 10000 in total. Width and height ratio must be at most 20. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`photo`](SendPhotoEphemeral::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputFile) -> Self {
         self.payload_mut().photo = photo;
         self
     }
-    ///Photo caption (may also be used when resending photos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendPhotoEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the photo caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendPhotoEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendPhotoEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -14994,43 +14994,43 @@ pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + 
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendPhotoEphemeral::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the photo needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendPhotoEphemeral::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendPhotoEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendPhotoEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendPhotoEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendPhotoEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendPhotoEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -15039,13 +15039,13 @@ pub trait SendPhotoEphemeralSetters: HasPayload<Payload = SendPhotoEphemeral> + 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendPhotoEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendPhotoEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -15238,7 +15238,7 @@ impl Payload for SendPoll {
 #[doc = concat!("Setters for [`", stringify!(SendPoll), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendPoll::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -15247,25 +15247,25 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Polls can't be sent to channel direct messages chats.
+    /// Setter for [`chat_id`](SendPoll::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendPoll::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Poll question, 1-300 characters
+    /// Setter for [`question`](SendPoll::question) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn question<T: Into<String>>(mut self, question: T) -> Self {
         self.payload_mut().question = question.into();
         self
     }
-    ///Mode for parsing entities in the question. See formatting options for more details. Currently, only custom emoji entities are allowed.
+    /// Setter for [`question_parse_mode`](SendPoll::question_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn question_parse_mode<T: Into<types::ParseMode>>(
         mut self,
@@ -15274,7 +15274,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().question_parse_mode = Some(question_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the poll question. It can be specified instead of question_parse_mode.
+    /// Setter for [`question_entities`](SendPoll::question_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn question_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -15285,7 +15285,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         );
         self
     }
-    ///A JSON-serialized list of 1-12 answer options
+    /// Setter for [`options`](SendPoll::options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn options<T: IntoIterator<Item = types::InputPollOption>>(
         mut self,
@@ -15294,55 +15294,55 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().options = options.into_iter().collect();
         self
     }
-    ///True, if the poll needs to be anonymous, defaults to True
+    /// Setter for [`is_anonymous`](SendPoll::is_anonymous) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_anonymous(mut self, is_anonymous: bool) -> Self {
         self.payload_mut().is_anonymous = Some(is_anonymous);
         self
     }
-    ///Poll type, "quiz" or "regular", defaults to "regular"
+    /// Setter for [`type_`](SendPoll::type_) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn type_(mut self, type_: types::PollType) -> Self {
         self.payload_mut().type_ = Some(type_);
         self
     }
-    ///Pass True if the poll allows multiple answers, defaults to False
+    /// Setter for [`allows_multiple_answers`](SendPoll::allows_multiple_answers) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allows_multiple_answers(mut self, allows_multiple_answers: bool) -> Self {
         self.payload_mut().allows_multiple_answers = Some(allows_multiple_answers);
         self
     }
-    ///Pass True if the poll allows changing the chosen answer options, defaults to False for quizzes and to True for regular polls
+    /// Setter for [`allows_revoting`](SendPoll::allows_revoting) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allows_revoting(mut self, allows_revoting: bool) -> Self {
         self.payload_mut().allows_revoting = Some(allows_revoting);
         self
     }
-    ///Pass True if the poll options must be shown in random order
+    /// Setter for [`shuffle_options`](SendPoll::shuffle_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn shuffle_options(mut self, shuffle_options: bool) -> Self {
         self.payload_mut().shuffle_options = Some(shuffle_options);
         self
     }
-    ///Pass True if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
+    /// Setter for [`allow_adding_options`](SendPoll::allow_adding_options) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_adding_options(mut self, allow_adding_options: bool) -> Self {
         self.payload_mut().allow_adding_options = Some(allow_adding_options);
         self
     }
-    ///Pass True if poll results must be shown only after the poll closes
+    /// Setter for [`hide_results_until_closes`](SendPoll::hide_results_until_closes) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn hide_results_until_closes(mut self, hide_results_until_closes: bool) -> Self {
         self.payload_mut().hide_results_until_closes = Some(hide_results_until_closes);
         self
     }
-    ///Pass True if voting is limited to users who have been members of the chat where the poll is being sent for more than 24 hours; for channel chats only
+    /// Setter for [`members_only`](SendPoll::members_only) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn members_only(mut self, members_only: bool) -> Self {
         self.payload_mut().members_only = Some(members_only);
         self
     }
-    ///A JSON-serialized list of 0-12 two-letter ISO 3166-1 alpha-2 country codes indicating the countries from which users can vote in the poll; for channel chats only. Use "FT" as a country code to allow users with anonymous numbers to vote. If omitted or empty, then users from any country can participate in the poll.
+    /// Setter for [`country_codes`](SendPoll::country_codes) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn country_codes<T: IntoIterator<Item = String>>(
         mut self,
@@ -15351,7 +15351,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().country_codes = Some(country_codes.into_iter().collect());
         self
     }
-    ///A JSON-serialized list of monotonically increasing 0-based identifiers of the correct answer options, required for polls in quiz mode
+    /// Setter for [`correct_option_ids`](SendPoll::correct_option_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn correct_option_ids<T: IntoIterator<Item = u8>>(
         mut self,
@@ -15362,13 +15362,13 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         );
         self
     }
-    ///Text that is shown when a user chooses an incorrect answer or taps on the lamp icon in a quiz-style poll, 0-200 characters with at most 2 line feeds after entities parsing
+    /// Setter for [`explanation`](SendPoll::explanation) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn explanation<T: Into<String>>(mut self, explanation: T) -> Self {
         self.payload_mut().explanation = Some(explanation.into());
         self
     }
-    ///Mode for parsing entities in the explanation. See formatting options for more details.
+    /// Setter for [`explanation_parse_mode`](SendPoll::explanation_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn explanation_parse_mode<T: Into<types::ParseMode>>(
         mut self,
@@ -15377,7 +15377,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().explanation_parse_mode = Some(explanation_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the poll explanation. It can be specified instead of explanation_parse_mode.
+    /// Setter for [`explanation_entities`](SendPoll::explanation_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn explanation_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -15388,13 +15388,13 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         );
         self
     }
-    ///Media added to the quiz explanation
+    /// Setter for [`explanation_media`](SendPoll::explanation_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn explanation_media(mut self, explanation_media: types::InputPollMedia) -> Self {
         self.payload_mut().explanation_media = Some(explanation_media);
         self
     }
-    ///Amount of time in seconds the poll will be active after creation, 5-2628000. Can't be used together with close_date.
+    /// Setter for [`open_period`](SendPoll::open_period) field.
     ///
     /// # Panics
     /// Panics if the value cannot be converted to `u32`.
@@ -15409,7 +15409,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         );
         self
     }
-    ///Point in time (Unix timestamp) when the poll will be automatically closed. Must be at least 5 and no more than 2628000 seconds in the future. Can't be used together with open_period.
+    /// Setter for [`close_date`](SendPoll::close_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn close_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -15418,19 +15418,19 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().close_date = Some(close_date.into());
         self
     }
-    ///Pass True if the poll needs to be immediately closed. This can be useful for poll preview.
+    /// Setter for [`is_closed`](SendPoll::is_closed) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_closed(mut self, is_closed: bool) -> Self {
         self.payload_mut().is_closed = Some(is_closed);
         self
     }
-    ///Description of the poll to be sent, 0-1024 characters after entities parsing
+    /// Setter for [`description`](SendPoll::description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.payload_mut().description = Some(description.into());
         self
     }
-    ///Mode for parsing entities in the poll description. See formatting options for more details.
+    /// Setter for [`description_parse_mode`](SendPoll::description_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description_parse_mode<T: Into<types::ParseMode>>(
         mut self,
@@ -15439,7 +15439,7 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         self.payload_mut().description_parse_mode = Some(description_parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the poll description, which can be specified instead of description_parse_mode
+    /// Setter for [`description_entities`](SendPoll::description_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -15450,43 +15450,43 @@ pub trait SendPollSetters: HasPayload<Payload = SendPoll> + Sized {
         );
         self
     }
-    ///Media added to the poll description
+    /// Setter for [`media`](SendPoll::media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn media(mut self, media: types::InputPollMedia) -> Self {
         self.payload_mut().media = Some(media);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendPoll::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendPoll::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendPoll::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendPoll::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendPoll::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendPoll::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -15583,7 +15583,7 @@ impl Payload for SendRichMessage {
 #[doc = concat!("Setters for [`", stringify!(SendRichMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendRichMessageSetters: HasPayload<Payload = SendRichMessage> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+    /// Setter for [`business_connection_id`](SendRichMessage::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -15592,19 +15592,19 @@ pub trait SendRichMessageSetters: HasPayload<Payload = SendRichMessage> + Sized 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendRichMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendRichMessage::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendRichMessage::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -15615,7 +15615,7 @@ pub trait SendRichMessageSetters: HasPayload<Payload = SendRichMessage> + Sized 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendRichMessage::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -15626,37 +15626,37 @@ pub trait SendRichMessageSetters: HasPayload<Payload = SendRichMessage> + Sized 
         );
         self
     }
-    ///The message to be sent
+    /// Setter for [`rich_message`](SendRichMessage::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendRichMessage::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendRichMessage::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendRichMessage::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendRichMessage::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendRichMessage::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -15665,13 +15665,13 @@ pub trait SendRichMessageSetters: HasPayload<Payload = SendRichMessage> + Sized 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendRichMessage::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendRichMessage::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -15762,7 +15762,7 @@ impl Payload for SendRichMessageEphemeral {
 pub trait SendRichMessageEphemeralSetters: HasPayload<
         Payload = SendRichMessageEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
+    /// Setter for [`business_connection_id`](SendRichMessageEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -15771,13 +15771,13 @@ pub trait SendRichMessageEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendRichMessageEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendRichMessageEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -15788,7 +15788,7 @@ pub trait SendRichMessageEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendRichMessageEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -15797,37 +15797,37 @@ pub trait SendRichMessageEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///The message to be sent
+    /// Setter for [`rich_message`](SendRichMessageEphemeral::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendRichMessageEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendRichMessageEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendRichMessageEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendRichMessageEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendRichMessageEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -15836,13 +15836,13 @@ pub trait SendRichMessageEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendRichMessageEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendRichMessageEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -15907,37 +15907,37 @@ impl Payload for SendRichMessageDraft {
 pub trait SendRichMessageDraftSetters: HasPayload<
         Payload = SendRichMessageDraft,
     > + Sized {
-    ///Unique identifier for the target private chat
+    /// Setter for [`chat_id`](SendRichMessageDraft::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread
+    /// Setter for [`message_thread_id`](SendRichMessageDraft::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
+    /// Setter for [`draft_id`](SendRichMessageDraft::draft_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn draft_id(mut self, draft_id: i64) -> Self {
         self.payload_mut().draft_id = draft_id;
         self
     }
-    ///The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
+    /// Setter for [`rich_message`](SendRichMessageDraft::rich_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rich_message(mut self, rich_message: types::InputRichMessage) -> Self {
         self.payload_mut().rich_message = rich_message;
         self
     }
-    ///Pass True to show the user a button to stop further drafts. The bot will receive an Update "stopped_message_generation" if the user presses the button.
+    /// Setter for [`can_stop`](SendRichMessageDraft::can_stop) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_stop(mut self, can_stop: bool) -> Self {
         self.payload_mut().can_stop = Some(can_stop);
         self
     }
-    ///Pass True to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
+    /// Setter for [`keep_on_stop`](SendRichMessageDraft::keep_on_stop) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn keep_on_stop(mut self, keep_on_stop: bool) -> Self {
         self.payload_mut().keep_on_stop = Some(keep_on_stop);
@@ -16023,43 +16023,43 @@ impl Payload for SendSharedWidget {
 #[doc = concat!("Setters for [`", stringify!(SendSharedWidget), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendSharedWidgetSetters: HasPayload<Payload = SendSharedWidget> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SendSharedWidget::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendSharedWidget::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Unique identifier of the shared widget
+    /// Setter for [`widget_id`](SendSharedWidget::widget_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn widget_id<T: Into<String>>(mut self, widget_id: T) -> Self {
         self.payload_mut().widget_id = widget_id.into();
         self
     }
-    ///Data of the widget, which is specific to the message, 0-1024 bytes
+    /// Setter for [`chat_data`](SendSharedWidget::chat_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.payload_mut().chat_data = Some(chat_data.into());
         self
     }
-    ///Widget caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendSharedWidget::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the widget caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendSharedWidget::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendSharedWidget::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -16070,43 +16070,43 @@ pub trait SendSharedWidgetSetters: HasPayload<Payload = SendSharedWidget> + Size
         );
         self
     }
-    ///Pass True if the caption must be shown above the widget
+    /// Setter for [`show_caption_above_media`](SendSharedWidget::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendSharedWidget::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendSharedWidget::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendSharedWidget::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendSharedWidget::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendSharedWidget::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendSharedWidget::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -16206,7 +16206,7 @@ impl Payload for SendSticker {
 #[doc = concat!("Setters for [`", stringify!(SendSticker), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendStickerSetters: HasPayload<Payload = SendSticker> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendSticker::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -16215,19 +16215,19 @@ pub trait SendStickerSetters: HasPayload<Payload = SendSticker> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendSticker::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendSticker::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendSticker::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -16238,7 +16238,7 @@ pub trait SendStickerSetters: HasPayload<Payload = SendSticker> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendSticker::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -16249,43 +16249,43 @@ pub trait SendStickerSetters: HasPayload<Payload = SendSticker> + Sized {
         );
         self
     }
-    ///Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .WEBP sticker from the Internet, or upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Video and animated stickers can't be sent via an HTTP URL.
+    /// Setter for [`sticker`](SendSticker::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker(mut self, sticker: types::InputFile) -> Self {
         self.payload_mut().sticker = sticker;
         self
     }
-    ///Emoji associated with the sticker; only for just uploaded stickers
+    /// Setter for [`emoji`](SendSticker::emoji) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji<T: Into<String>>(mut self, emoji: T) -> Self {
         self.payload_mut().emoji = Some(emoji.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendSticker::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendSticker::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendSticker::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendSticker::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendSticker::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -16294,13 +16294,13 @@ pub trait SendStickerSetters: HasPayload<Payload = SendSticker> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendSticker::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendSticker::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -16401,7 +16401,7 @@ impl Payload for SendStickerEphemeral {
 pub trait SendStickerEphemeralSetters: HasPayload<
         Payload = SendStickerEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendStickerEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -16410,13 +16410,13 @@ pub trait SendStickerEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendStickerEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendStickerEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -16427,7 +16427,7 @@ pub trait SendStickerEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendStickerEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -16436,43 +16436,43 @@ pub trait SendStickerEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Sticker to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a .WEBP sticker from the Internet, or upload a new .WEBP, .TGS, or .WEBM sticker using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Video and animated stickers can't be sent via an HTTP URL.
+    /// Setter for [`sticker`](SendStickerEphemeral::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker(mut self, sticker: types::InputFile) -> Self {
         self.payload_mut().sticker = sticker;
         self
     }
-    ///Emoji associated with the sticker; only for just uploaded stickers
+    /// Setter for [`emoji`](SendStickerEphemeral::emoji) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji<T: Into<String>>(mut self, emoji: T) -> Self {
         self.payload_mut().emoji = Some(emoji.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendStickerEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendStickerEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendStickerEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendStickerEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendStickerEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -16481,13 +16481,13 @@ pub trait SendStickerEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendStickerEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendStickerEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -16597,7 +16597,7 @@ impl Payload for SendVenue {
 #[doc = concat!("Setters for [`", stringify!(SendVenue), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVenueSetters: HasPayload<Payload = SendVenue> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVenue::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -16606,19 +16606,19 @@ pub trait SendVenueSetters: HasPayload<Payload = SendVenue> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendVenue::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVenue::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVenue::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -16629,7 +16629,7 @@ pub trait SendVenueSetters: HasPayload<Payload = SendVenue> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVenue::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -16640,79 +16640,79 @@ pub trait SendVenueSetters: HasPayload<Payload = SendVenue> + Sized {
         );
         self
     }
-    ///Latitude of the venue
+    /// Setter for [`latitude`](SendVenue::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of the venue
+    /// Setter for [`longitude`](SendVenue::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///Name of the venue
+    /// Setter for [`title`](SendVenue::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
         self
     }
-    ///Address of the venue
+    /// Setter for [`address`](SendVenue::address) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn address<T: Into<String>>(mut self, address: T) -> Self {
         self.payload_mut().address = address.into();
         self
     }
-    ///Foursquare identifier of the venue
+    /// Setter for [`foursquare_id`](SendVenue::foursquare_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.payload_mut().foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Foursquare type of the venue, if known. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
+    /// Setter for [`foursquare_type`](SendVenue::foursquare_type) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.payload_mut().foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Google Places identifier of the venue
+    /// Setter for [`google_place_id`](SendVenue::google_place_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.payload_mut().google_place_id = Some(google_place_id.into());
         self
     }
-    ///Google Places type of the venue. (See supported types.)
+    /// Setter for [`google_place_type`](SendVenue::google_place_type) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.payload_mut().google_place_type = Some(google_place_type.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVenue::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVenue::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVenue::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVenue::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVenue::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -16721,13 +16721,13 @@ pub trait SendVenueSetters: HasPayload<Payload = SendVenue> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVenue::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVenue::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -16833,7 +16833,7 @@ impl Payload for SendVenueEphemeral {
 #[doc = concat!("Setters for [`", stringify!(SendVenueEphemeral), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVenueEphemeralSetters: HasPayload<Payload = SendVenueEphemeral> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVenueEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -16842,13 +16842,13 @@ pub trait SendVenueEphemeralSetters: HasPayload<Payload = SendVenueEphemeral> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVenueEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVenueEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -16859,7 +16859,7 @@ pub trait SendVenueEphemeralSetters: HasPayload<Payload = SendVenueEphemeral> + 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVenueEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -16868,79 +16868,79 @@ pub trait SendVenueEphemeralSetters: HasPayload<Payload = SendVenueEphemeral> + 
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Latitude of the venue
+    /// Setter for [`latitude`](SendVenueEphemeral::latitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn latitude(mut self, latitude: f64) -> Self {
         self.payload_mut().latitude = latitude;
         self
     }
-    ///Longitude of the venue
+    /// Setter for [`longitude`](SendVenueEphemeral::longitude) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn longitude(mut self, longitude: f64) -> Self {
         self.payload_mut().longitude = longitude;
         self
     }
-    ///Name of the venue
+    /// Setter for [`title`](SendVenueEphemeral::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
         self
     }
-    ///Address of the venue
+    /// Setter for [`address`](SendVenueEphemeral::address) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn address<T: Into<String>>(mut self, address: T) -> Self {
         self.payload_mut().address = address.into();
         self
     }
-    ///Foursquare identifier of the venue
+    /// Setter for [`foursquare_id`](SendVenueEphemeral::foursquare_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn foursquare_id<T: Into<String>>(mut self, foursquare_id: T) -> Self {
         self.payload_mut().foursquare_id = Some(foursquare_id.into());
         self
     }
-    ///Foursquare type of the venue, if known. (For example, "arts_entertainment/default", "arts_entertainment/aquarium" or "food/icecream".)
+    /// Setter for [`foursquare_type`](SendVenueEphemeral::foursquare_type) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn foursquare_type<T: Into<String>>(mut self, foursquare_type: T) -> Self {
         self.payload_mut().foursquare_type = Some(foursquare_type.into());
         self
     }
-    ///Google Places identifier of the venue
+    /// Setter for [`google_place_id`](SendVenueEphemeral::google_place_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn google_place_id<T: Into<String>>(mut self, google_place_id: T) -> Self {
         self.payload_mut().google_place_id = Some(google_place_id.into());
         self
     }
-    ///Google Places type of the venue. (See supported types.)
+    /// Setter for [`google_place_type`](SendVenueEphemeral::google_place_type) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn google_place_type<T: Into<String>>(mut self, google_place_type: T) -> Self {
         self.payload_mut().google_place_type = Some(google_place_type.into());
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVenueEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVenueEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVenueEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVenueEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVenueEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -16949,13 +16949,13 @@ pub trait SendVenueEphemeralSetters: HasPayload<Payload = SendVenueEphemeral> + 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVenueEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVenueEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -17123,7 +17123,7 @@ impl Payload for SendVideo {
 #[doc = concat!("Setters for [`", stringify!(SendVideo), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVideo::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -17132,19 +17132,19 @@ pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendVideo::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVideo::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVideo::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -17155,7 +17155,7 @@ pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVideo::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -17166,61 +17166,61 @@ pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
         );
         self
     }
-    ///Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`video`](SendVideo::video) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video(mut self, video: types::InputFile) -> Self {
         self.payload_mut().video = video;
         self
     }
-    ///Duration of sent video in seconds
+    /// Setter for [`duration`](SendVideo::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Video width
+    /// Setter for [`width`](SendVideo::width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn width(mut self, width: u32) -> Self {
         self.payload_mut().width = Some(width);
         self
     }
-    ///Video height
+    /// Setter for [`height`](SendVideo::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn height(mut self, height: u32) -> Self {
         self.payload_mut().height = Some(height);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendVideo::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`cover`](SendVideo::cover) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn cover(mut self, cover: types::InputFile) -> Self {
         self.payload_mut().cover = Some(cover);
         self
     }
-    ///Start timestamp for the video in the message
+    /// Setter for [`start_timestamp`](SendVideo::start_timestamp) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn start_timestamp<T: Into<types::Seconds>>(mut self, start_timestamp: T) -> Self {
         self.payload_mut().start_timestamp = Some(start_timestamp.into());
         self
     }
-    ///Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendVideo::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the video caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendVideo::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendVideo::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -17231,49 +17231,49 @@ pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendVideo::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the video needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendVideo::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Pass True if the uploaded video is suitable for streaming
+    /// Setter for [`supports_streaming`](SendVideo::supports_streaming) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn supports_streaming(mut self, supports_streaming: bool) -> Self {
         self.payload_mut().supports_streaming = Some(supports_streaming);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVideo::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVideo::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVideo::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVideo::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVideo::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -17282,13 +17282,13 @@ pub trait SendVideoSetters: HasPayload<Payload = SendVideo> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVideo::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVideo::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -17455,7 +17455,7 @@ impl Payload for SendVideoEphemeral {
 #[doc = concat!("Setters for [`", stringify!(SendVideoEphemeral), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVideoEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -17464,13 +17464,13 @@ pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVideoEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVideoEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -17481,7 +17481,7 @@ pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVideoEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -17490,61 +17490,61 @@ pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + 
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Video to send. Pass a file_id as String to send a video that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a video from the Internet, or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`video`](SendVideoEphemeral::video) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video(mut self, video: types::InputFile) -> Self {
         self.payload_mut().video = video;
         self
     }
-    ///Duration of sent video in seconds
+    /// Setter for [`duration`](SendVideoEphemeral::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Video width
+    /// Setter for [`width`](SendVideoEphemeral::width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn width(mut self, width: u32) -> Self {
         self.payload_mut().width = Some(width);
         self
     }
-    ///Video height
+    /// Setter for [`height`](SendVideoEphemeral::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn height(mut self, height: u32) -> Self {
         self.payload_mut().height = Some(height);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendVideoEphemeral::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Cover for the video in the message. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass "`attach://<file_attach_name>`" to upload a new one using multipart/form-data under `<file_attach_name>` name. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`cover`](SendVideoEphemeral::cover) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn cover(mut self, cover: types::InputFile) -> Self {
         self.payload_mut().cover = Some(cover);
         self
     }
-    ///Start timestamp for the video in the message
+    /// Setter for [`start_timestamp`](SendVideoEphemeral::start_timestamp) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn start_timestamp<T: Into<types::Seconds>>(mut self, start_timestamp: T) -> Self {
         self.payload_mut().start_timestamp = Some(start_timestamp.into());
         self
     }
-    ///Video caption (may also be used when resending videos by file_id), 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendVideoEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the video caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendVideoEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendVideoEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -17555,49 +17555,49 @@ pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + 
         );
         self
     }
-    ///Pass True if the caption must be shown above the message media
+    /// Setter for [`show_caption_above_media`](SendVideoEphemeral::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True if the video needs to be covered with a spoiler animation
+    /// Setter for [`has_spoiler`](SendVideoEphemeral::has_spoiler) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_spoiler(mut self, has_spoiler: bool) -> Self {
         self.payload_mut().has_spoiler = Some(has_spoiler);
         self
     }
-    ///Pass True if the uploaded video is suitable for streaming
+    /// Setter for [`supports_streaming`](SendVideoEphemeral::supports_streaming) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn supports_streaming(mut self, supports_streaming: bool) -> Self {
         self.payload_mut().supports_streaming = Some(supports_streaming);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVideoEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVideoEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVideoEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVideoEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVideoEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -17606,13 +17606,13 @@ pub trait SendVideoEphemeralSetters: HasPayload<Payload = SendVideoEphemeral> + 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVideoEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVideoEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -17735,7 +17735,7 @@ impl Payload for SendVideoNote {
 #[doc = concat!("Setters for [`", stringify!(SendVideoNote), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVideoNoteSetters: HasPayload<Payload = SendVideoNote> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVideoNote::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -17744,19 +17744,19 @@ pub trait SendVideoNoteSetters: HasPayload<Payload = SendVideoNote> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendVideoNote::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVideoNote::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVideoNote::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -17767,7 +17767,7 @@ pub trait SendVideoNoteSetters: HasPayload<Payload = SendVideoNote> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVideoNote::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -17778,55 +17778,55 @@ pub trait SendVideoNoteSetters: HasPayload<Payload = SendVideoNote> + Sized {
         );
         self
     }
-    ///Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending video notes by a URL is currently unsupported.
+    /// Setter for [`video_note`](SendVideoNote::video_note) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video_note(mut self, video_note: types::InputFile) -> Self {
         self.payload_mut().video_note = video_note;
         self
     }
-    ///Duration of sent video in seconds
+    /// Setter for [`duration`](SendVideoNote::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Video width and height, i.e. diameter of the video message
+    /// Setter for [`length`](SendVideoNote::length) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn length(mut self, length: u32) -> Self {
         self.payload_mut().length = Some(length);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendVideoNote::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVideoNote::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVideoNote::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVideoNote::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVideoNote::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVideoNote::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -17835,13 +17835,13 @@ pub trait SendVideoNoteSetters: HasPayload<Payload = SendVideoNote> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVideoNote::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVideoNote::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -17962,7 +17962,7 @@ impl Payload for SendVideoNoteEphemeral {
 pub trait SendVideoNoteEphemeralSetters: HasPayload<
         Payload = SendVideoNoteEphemeral,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVideoNoteEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -17971,13 +17971,13 @@ pub trait SendVideoNoteEphemeralSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVideoNoteEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVideoNoteEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -17988,7 +17988,7 @@ pub trait SendVideoNoteEphemeralSetters: HasPayload<
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVideoNoteEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -17997,55 +17997,55 @@ pub trait SendVideoNoteEphemeralSetters: HasPayload<
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Video note to send. Pass a file_id as String to send a video note that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Sending video notes by a URL is currently unsupported.
+    /// Setter for [`video_note`](SendVideoNoteEphemeral::video_note) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn video_note(mut self, video_note: types::InputFile) -> Self {
         self.payload_mut().video_note = video_note;
         self
     }
-    ///Duration of sent video in seconds
+    /// Setter for [`duration`](SendVideoNoteEphemeral::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Video width and height, i.e. diameter of the video message
+    /// Setter for [`length`](SendVideoNoteEphemeral::length) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn length(mut self, length: u32) -> Self {
         self.payload_mut().length = Some(length);
         self
     }
-    ///Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass "`attach://<file_attach_name>`" if the thumbnail was uploaded using multipart/form-data under `<file_attach_name>`. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`thumbnail`](SendVideoNoteEphemeral::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVideoNoteEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVideoNoteEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVideoNoteEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVideoNoteEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVideoNoteEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -18054,13 +18054,13 @@ pub trait SendVideoNoteEphemeralSetters: HasPayload<
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVideoNoteEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVideoNoteEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -18173,7 +18173,7 @@ impl Payload for SendVoice {
 #[doc = concat!("Setters for [`", stringify!(SendVoice), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVoice::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18182,19 +18182,19 @@ pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username; required unless the message is sent as an ephemeral reply to a callback query
+    /// Setter for [`chat_id`](SendVoice::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVoice::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVoice::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -18205,7 +18205,7 @@ pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVoice::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -18216,25 +18216,25 @@ pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
         );
         self
     }
-    ///Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`voice`](SendVoice::voice) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn voice(mut self, voice: types::InputFile) -> Self {
         self.payload_mut().voice = voice;
         self
     }
-    ///Voice message caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendVoice::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the voice message caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendVoice::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendVoice::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -18245,37 +18245,37 @@ pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
         );
         self
     }
-    ///Duration of the voice message in seconds
+    /// Setter for [`duration`](SendVoice::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVoice::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVoice::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVoice::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVoice::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVoice::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -18284,13 +18284,13 @@ pub trait SendVoiceSetters: HasPayload<Payload = SendVoice> + Sized {
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVoice::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVoice::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -18401,7 +18401,7 @@ impl Payload for SendVoiceEphemeral {
 #[doc = concat!("Setters for [`", stringify!(SendVoiceEphemeral), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be sent
+    /// Setter for [`business_connection_id`](SendVoiceEphemeral::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18410,13 +18410,13 @@ pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + 
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendVoiceEphemeral::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+    /// Setter for [`direct_messages_topic_id`](SendVoiceEphemeral::direct_messages_topic_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn direct_messages_topic_id<T: Into<types::TopicId>>(
         mut self,
@@ -18427,7 +18427,7 @@ pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + 
         );
         self
     }
-    ///A JSON-serialized object containing the parameters of the ephemeral message to send
+    /// Setter for [`ephemeral_message_parameters`](SendVoiceEphemeral::ephemeral_message_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ephemeral_message_parameters(
         mut self,
@@ -18436,25 +18436,25 @@ pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + 
         self.payload_mut().ephemeral_message_parameters = ephemeral_message_parameters;
         self
     }
-    ///Audio file to send. Pass a file_id as String to send a file that exists on the Telegram servers (recommended), pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`voice`](SendVoiceEphemeral::voice) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn voice(mut self, voice: types::InputFile) -> Self {
         self.payload_mut().voice = voice;
         self
     }
-    ///Voice message caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendVoiceEphemeral::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the voice message caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendVoiceEphemeral::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendVoiceEphemeral::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -18465,37 +18465,37 @@ pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + 
         );
         self
     }
-    ///Duration of the voice message in seconds
+    /// Setter for [`duration`](SendVoiceEphemeral::duration) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn duration(mut self, duration: u32) -> Self {
         self.payload_mut().duration = Some(duration);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendVoiceEphemeral::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendVoiceEphemeral::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendVoiceEphemeral::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendVoiceEphemeral::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///A JSON-serialized object containing the parameters of the suggested post to send; for direct messages chats only. If the message is sent as a reply to another suggested post, then that suggested post is automatically declined.
+    /// Setter for [`suggested_post_parameters`](SendVoiceEphemeral::suggested_post_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn suggested_post_parameters(
         mut self,
@@ -18504,13 +18504,13 @@ pub trait SendVoiceEphemeralSetters: HasPayload<Payload = SendVoiceEphemeral> + 
         self.payload_mut().suggested_post_parameters = Some(suggested_post_parameters);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendVoiceEphemeral::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendVoiceEphemeral::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -18613,61 +18613,61 @@ impl Payload for SendWidget {
 #[doc = concat!("Setters for [`", stringify!(SendWidget), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SendWidgetSetters: HasPayload<Payload = SendWidget> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SendWidget::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+    /// Setter for [`message_thread_id`](SendWidget::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = Some(message_thread_id);
         self
     }
-    ///HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+    /// Setter for [`html`](SendWidget::html) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn html<T: Into<String>>(mut self, html: T) -> Self {
         self.payload_mut().html = html.into();
         self
     }
-    ///Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+    /// Setter for [`width`](SendWidget::width) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn width(mut self, width: u32) -> Self {
         self.payload_mut().width = Some(width);
         self
     }
-    ///Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+    /// Setter for [`height`](SendWidget::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn height(mut self, height: u32) -> Self {
         self.payload_mut().height = Some(height);
         self
     }
-    ///Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+    /// Setter for [`public_data`](SendWidget::public_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn public_data<T: Into<String>>(mut self, public_data: T) -> Self {
         self.payload_mut().public_data = Some(public_data.into());
         self
     }
-    ///Data of the widget, which is specific to the message, 0-1024 bytes
+    /// Setter for [`chat_data`](SendWidget::chat_data) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_data<T: Into<String>>(mut self, chat_data: T) -> Self {
         self.payload_mut().chat_data = Some(chat_data.into());
         self
     }
-    ///Widget caption, 0-1024 characters after entities parsing
+    /// Setter for [`caption`](SendWidget::caption) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption<T: Into<String>>(mut self, caption: T) -> Self {
         self.payload_mut().caption = Some(caption.into());
         self
     }
-    ///Mode for parsing entities in the widget caption. See formatting options for more details.
+    /// Setter for [`parse_mode`](SendWidget::parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn parse_mode<T: Into<types::ParseMode>>(mut self, parse_mode: T) -> Self {
         self.payload_mut().parse_mode = Some(parse_mode.into());
         self
     }
-    ///A JSON-serialized list of special entities that appear in the caption, which can be specified instead of parse_mode
+    /// Setter for [`caption_entities`](SendWidget::caption_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn caption_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -18678,55 +18678,55 @@ pub trait SendWidgetSetters: HasPayload<Payload = SendWidget> + Sized {
         );
         self
     }
-    ///Pass True if the caption must be shown above the widget
+    /// Setter for [`show_caption_above_media`](SendWidget::show_caption_above_media) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_caption_above_media(mut self, show_caption_above_media: bool) -> Self {
         self.payload_mut().show_caption_above_media = Some(show_caption_above_media);
         self
     }
-    ///Pass True to allow the widget to send queries to the bot
+    /// Setter for [`allow_queries`](SendWidget::allow_queries) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_queries(mut self, allow_queries: bool) -> Self {
         self.payload_mut().allow_queries = Some(allow_queries);
         self
     }
-    ///Pass True to create a shared widget, which can be sent again using the method sendSharedWidget
+    /// Setter for [`is_shared`](SendWidget::is_shared) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_shared(mut self, is_shared: bool) -> Self {
         self.payload_mut().is_shared = Some(is_shared);
         self
     }
-    ///Sends the message silently. Users will receive a notification with no sound.
+    /// Setter for [`disable_notification`](SendWidget::disable_notification) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_notification(mut self, disable_notification: bool) -> Self {
         self.payload_mut().disable_notification = Some(disable_notification);
         self
     }
-    ///Protects the contents of the sent message from forwarding and saving
+    /// Setter for [`protect_content`](SendWidget::protect_content) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn protect_content(mut self, protect_content: bool) -> Self {
         self.payload_mut().protect_content = Some(protect_content);
         self
     }
-    ///Pass True to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+    /// Setter for [`allow_paid_broadcast`](SendWidget::allow_paid_broadcast) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allow_paid_broadcast(mut self, allow_paid_broadcast: bool) -> Self {
         self.payload_mut().allow_paid_broadcast = Some(allow_paid_broadcast);
         self
     }
-    ///Unique identifier of the message effect to be added to the message; for private chats only
+    /// Setter for [`message_effect_id`](SendWidget::message_effect_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_effect_id(mut self, message_effect_id: types::EffectId) -> Self {
         self.payload_mut().message_effect_id = Some(message_effect_id);
         self
     }
-    ///Description of the message to reply to
+    /// Setter for [`reply_parameters`](SendWidget::reply_parameters) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_parameters(mut self, reply_parameters: types::ReplyParameters) -> Self {
         self.payload_mut().reply_parameters = Some(reply_parameters);
         self
     }
-    ///Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+    /// Setter for [`reply_markup`](SendWidget::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -18764,7 +18764,7 @@ impl Payload for SetBusinessAccountBio {
 pub trait SetBusinessAccountBioSetters: HasPayload<
         Payload = SetBusinessAccountBio,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](SetBusinessAccountBio::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18773,7 +18773,7 @@ pub trait SetBusinessAccountBioSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///The new value of the bio for the business account; 0-140 characters
+    /// Setter for [`bio`](SetBusinessAccountBio::bio) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn bio<T: Into<String>>(mut self, bio: T) -> Self {
         self.payload_mut().bio = Some(bio.into());
@@ -18817,7 +18817,7 @@ impl Payload for SetBusinessAccountGiftSettings {
 pub trait SetBusinessAccountGiftSettingsSetters: HasPayload<
         Payload = SetBusinessAccountGiftSettings,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](SetBusinessAccountGiftSettings::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18826,13 +18826,13 @@ pub trait SetBusinessAccountGiftSettingsSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Pass True if a button for sending a gift to the user or by the business account must always be shown in the input field
+    /// Setter for [`show_gift_button`](SetBusinessAccountGiftSettings::show_gift_button) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn show_gift_button(mut self, show_gift_button: bool) -> Self {
         self.payload_mut().show_gift_button = show_gift_button;
         self
     }
-    ///Types of gifts accepted by the business account
+    /// Setter for [`accepted_gift_types`](SetBusinessAccountGiftSettings::accepted_gift_types) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn accepted_gift_types(
         mut self,
@@ -18881,7 +18881,7 @@ impl Payload for SetBusinessAccountName {
 pub trait SetBusinessAccountNameSetters: HasPayload<
         Payload = SetBusinessAccountName,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](SetBusinessAccountName::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18890,13 +18890,13 @@ pub trait SetBusinessAccountNameSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///The new value of the first name for the business account; 1-64 characters
+    /// Setter for [`first_name`](SetBusinessAccountName::first_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn first_name<T: Into<String>>(mut self, first_name: T) -> Self {
         self.payload_mut().first_name = first_name.into();
         self
     }
-    ///The new value of the last name for the business account; 0-64 characters
+    /// Setter for [`last_name`](SetBusinessAccountName::last_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn last_name<T: Into<String>>(mut self, last_name: T) -> Self {
         self.payload_mut().last_name = Some(last_name.into());
@@ -18949,7 +18949,7 @@ impl Payload for SetBusinessAccountProfilePhoto {
 pub trait SetBusinessAccountProfilePhotoSetters: HasPayload<
         Payload = SetBusinessAccountProfilePhoto,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](SetBusinessAccountProfilePhoto::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -18958,13 +18958,13 @@ pub trait SetBusinessAccountProfilePhotoSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///The new profile photo to set
+    /// Setter for [`photo`](SetBusinessAccountProfilePhoto::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputProfilePhoto) -> Self {
         self.payload_mut().photo = photo;
         self
     }
-    ///Pass True to set the public photo, which will be visible even if the main photo is hidden by the business account's privacy settings. An account can have only one public photo.
+    /// Setter for [`is_public`](SetBusinessAccountProfilePhoto::is_public) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_public(mut self, is_public: bool) -> Self {
         self.payload_mut().is_public = Some(is_public);
@@ -19004,7 +19004,7 @@ impl Payload for SetBusinessAccountUsername {
 pub trait SetBusinessAccountUsernameSetters: HasPayload<
         Payload = SetBusinessAccountUsername,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](SetBusinessAccountUsername::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -19013,7 +19013,7 @@ pub trait SetBusinessAccountUsernameSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///The new value of the username for the business account; 0-32 characters
+    /// Setter for [`username`](SetBusinessAccountUsername::username) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn username<T: Into<String>>(mut self, username: T) -> Self {
         self.payload_mut().username = Some(username.into());
@@ -19059,19 +19059,19 @@ impl Payload for SetChatAdministratorCustomTitle {
 pub trait SetChatAdministratorCustomTitleSetters: HasPayload<
         Payload = SetChatAdministratorCustomTitle,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SetChatAdministratorCustomTitle::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](SetChatAdministratorCustomTitle::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///New custom title for the administrator; 0-16 characters, emoji are not allowed
+    /// Setter for [`custom_title`](SetChatAdministratorCustomTitle::custom_title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_title<T: Into<String>>(mut self, custom_title: T) -> Self {
         self.payload_mut().custom_title = custom_title.into();
@@ -19109,13 +19109,13 @@ impl Payload for SetChatDescription {
 #[doc = concat!("Setters for [`", stringify!(SetChatDescription), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatDescriptionSetters: HasPayload<Payload = SetChatDescription> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](SetChatDescription::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///New chat description, 0-255 characters
+    /// Setter for [`description`](SetChatDescription::description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.payload_mut().description = Some(description.into());
@@ -19154,19 +19154,19 @@ impl Payload for SetChatMemberTag {
 #[doc = concat!("Setters for [`", stringify!(SetChatMemberTag), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatMemberTagSetters: HasPayload<Payload = SetChatMemberTag> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SetChatMemberTag::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](SetChatMemberTag::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///New tag for the member; 0-16 characters, emoji are not allowed
+    /// Setter for [`tag`](SetChatMemberTag::tag) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn tag<T: Into<String>>(mut self, tag: T) -> Self {
         self.payload_mut().tag = Some(tag.into());
@@ -19203,13 +19203,13 @@ impl Payload for SetChatMenuButton {
 #[doc = concat!("Setters for [`", stringify!(SetChatMenuButton), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatMenuButtonSetters: HasPayload<Payload = SetChatMenuButton> + Sized {
-    ///Unique identifier for the target private chat. If not specified, the bot's default menu button will be changed.
+    /// Setter for [`chat_id`](SetChatMenuButton::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::ChatId>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = Some(chat_id.into());
         self
     }
-    ///A JSON-serialized object for the bot's new menu button. Defaults to MenuButtonDefault.
+    /// Setter for [`menu_button`](SetChatMenuButton::menu_button) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn menu_button(mut self, menu_button: types::MenuButton) -> Self {
         self.payload_mut().menu_button = Some(menu_button);
@@ -19251,19 +19251,19 @@ impl Payload for SetChatPermissions {
 #[doc = concat!("Setters for [`", stringify!(SetChatPermissions), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatPermissionsSetters: HasPayload<Payload = SetChatPermissions> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SetChatPermissions::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///A JSON-serialized object for new default chat permissions
+    /// Setter for [`permissions`](SetChatPermissions::permissions) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn permissions(mut self, permissions: types::ChatPermissions) -> Self {
         self.payload_mut().permissions = permissions;
         self
     }
-    ///Pass True if chat permissions are set independently. Otherwise, the can_send_other_messages and can_add_web_page_previews permissions will imply the can_send_messages, can_send_audios, can_send_documents, can_send_photos, can_send_videos, can_send_video_notes, and can_send_voice_notes permissions; the can_send_polls permission will imply the can_send_messages permission.
+    /// Setter for [`use_independent_chat_permissions`](SetChatPermissions::use_independent_chat_permissions) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn use_independent_chat_permissions(
         mut self,
@@ -19317,13 +19317,13 @@ impl Payload for SetChatPhoto {
 #[doc = concat!("Setters for [`", stringify!(SetChatPhoto), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatPhotoSetters: HasPayload<Payload = SetChatPhoto> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](SetChatPhoto::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///New chat photo, uploaded using multipart/form-data
+    /// Setter for [`photo`](SetChatPhoto::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputFile) -> Self {
         self.payload_mut().photo = photo;
@@ -19361,13 +19361,13 @@ impl Payload for SetChatStickerSet {
 #[doc = concat!("Setters for [`", stringify!(SetChatStickerSet), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatStickerSetSetters: HasPayload<Payload = SetChatStickerSet> + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](SetChatStickerSet::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Name of the sticker set to be set as the group sticker set
+    /// Setter for [`sticker_set_name`](SetChatStickerSet::sticker_set_name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker_set_name<T: Into<String>>(mut self, sticker_set_name: T) -> Self {
         self.payload_mut().sticker_set_name = sticker_set_name.into();
@@ -19402,13 +19402,13 @@ impl Payload for SetChatTitle {
 #[doc = concat!("Setters for [`", stringify!(SetChatTitle), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetChatTitleSetters: HasPayload<Payload = SetChatTitle> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](SetChatTitle::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///New chat title, 1-128 characters
+    /// Setter for [`title`](SetChatTitle::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
@@ -19446,13 +19446,13 @@ impl Payload for SetCustomEmojiStickerSetThumbnail {
 pub trait SetCustomEmojiStickerSetThumbnailSetters: HasPayload<
         Payload = SetCustomEmojiStickerSetThumbnail,
     > + Sized {
-    ///Sticker set name
+    /// Setter for [`name`](SetCustomEmojiStickerSetThumbnail::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///Custom emoji identifier of a sticker from the sticker set; pass an empty string to drop the thumbnail and use the first sticker as the thumbnail
+    /// Setter for [`custom_emoji_id`](SetCustomEmojiStickerSetThumbnail::custom_emoji_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_emoji_id(mut self, custom_emoji_id: types::CustomEmojiId) -> Self {
         self.payload_mut().custom_emoji_id = Some(custom_emoji_id);
@@ -19509,37 +19509,37 @@ impl Payload for SetGameScore {
 #[doc = concat!("Setters for [`", stringify!(SetGameScore), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetGameScoreSetters: HasPayload<Payload = SetGameScore> + Sized {
-    ///User identifier
+    /// Setter for [`user_id`](SetGameScore::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///New score, must be non-negative
+    /// Setter for [`score`](SetGameScore::score) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn score(mut self, score: u64) -> Self {
         self.payload_mut().score = score;
         self
     }
-    ///Pass True if the high score is allowed to decrease. This can be useful when fixing mistakes or banning cheaters.
+    /// Setter for [`force`](SetGameScore::force) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn force(mut self, force: bool) -> Self {
         self.payload_mut().force = Some(force);
         self
     }
-    ///Pass True if the game message should not be automatically edited to include the current scoreboard
+    /// Setter for [`disable_edit_message`](SetGameScore::disable_edit_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_edit_message(mut self, disable_edit_message: bool) -> Self {
         self.payload_mut().disable_edit_message = Some(disable_edit_message);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat.
+    /// Setter for [`chat_id`](SetGameScore::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<game_score::Target>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into().0;
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the sent message.
+    /// Setter for [`message_id`](SetGameScore::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
@@ -19589,31 +19589,31 @@ impl Payload for SetGameScoreInline {
 #[doc = concat!("Setters for [`", stringify!(SetGameScoreInline), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetGameScoreInlineSetters: HasPayload<Payload = SetGameScoreInline> + Sized {
-    ///User identifier
+    /// Setter for [`user_id`](SetGameScoreInline::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///New score, must be non-negative
+    /// Setter for [`score`](SetGameScoreInline::score) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn score(mut self, score: u64) -> Self {
         self.payload_mut().score = score;
         self
     }
-    ///Pass True if the high score is allowed to decrease. This can be useful when fixing mistakes or banning cheaters.
+    /// Setter for [`force`](SetGameScoreInline::force) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn force(mut self, force: bool) -> Self {
         self.payload_mut().force = Some(force);
         self
     }
-    ///Pass True if the game message should not be automatically edited to include the current scoreboard
+    /// Setter for [`disable_edit_message`](SetGameScoreInline::disable_edit_message) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn disable_edit_message(mut self, disable_edit_message: bool) -> Self {
         self.payload_mut().disable_edit_message = Some(disable_edit_message);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](SetGameScoreInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
@@ -19654,19 +19654,19 @@ impl Payload for SetManagedBotAccessSettings {
 pub trait SetManagedBotAccessSettingsSetters: HasPayload<
         Payload = SetManagedBotAccessSettings,
     > + Sized {
-    ///User identifier of the managed bot whose access settings will be changed
+    /// Setter for [`user_id`](SetManagedBotAccessSettings::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Pass True if only selected users can access the bot. The bot's owner can always access it.
+    /// Setter for [`is_access_restricted`](SetManagedBotAccessSettings::is_access_restricted) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_access_restricted(mut self, is_access_restricted: bool) -> Self {
         self.payload_mut().is_access_restricted = is_access_restricted;
         self
     }
-    ///A JSON-serialized list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if is_access_restricted is False.
+    /// Setter for [`added_user_ids`](SetManagedBotAccessSettings::added_user_ids) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn added_user_ids<T: IntoIterator<Item = types::UserId>>(
         mut self,
@@ -19718,19 +19718,19 @@ impl Payload for SetMessageReaction {
 #[doc = concat!("Setters for [`", stringify!(SetMessageReaction), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMessageReactionSetters: HasPayload<Payload = SetMessageReaction> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](SetMessageReaction::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the target message. If the message belongs to a media group, the reaction is set to the first non-deleted message in the group instead.
+    /// Setter for [`message_id`](SetMessageReaction::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized list of reaction types to set on the message. Currently, as non-premium users, bots can set up to one reaction per message. A custom emoji reaction can be used if it is either already present on the message or explicitly allowed by chat administrators. Paid reactions can't be used by bots.
+    /// Setter for [`reaction`](SetMessageReaction::reaction) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reaction<T: IntoIterator<Item = types::ReactionType>>(
         mut self,
@@ -19739,7 +19739,7 @@ pub trait SetMessageReactionSetters: HasPayload<Payload = SetMessageReaction> + 
         self.payload_mut().reaction = Some(reaction.into_iter().collect());
         self
     }
-    ///Pass True to set the reaction with a big animation
+    /// Setter for [`is_big`](SetMessageReaction::is_big) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn is_big(mut self, is_big: bool) -> Self {
         self.payload_mut().is_big = Some(is_big);
@@ -19779,7 +19779,7 @@ impl Payload for SetMyCommands {
 #[doc = concat!("Setters for [`", stringify!(SetMyCommands), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMyCommandsSetters: HasPayload<Payload = SetMyCommands> + Sized {
-    ///A JSON-serialized list of bot commands to be set as the list of the bot's commands. At most 100 commands can be specified.
+    /// Setter for [`commands`](SetMyCommands::commands) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn commands<T: IntoIterator<Item = types::BotCommand>>(
         mut self,
@@ -19788,13 +19788,13 @@ pub trait SetMyCommandsSetters: HasPayload<Payload = SetMyCommands> + Sized {
         self.payload_mut().commands = commands.into_iter().collect();
         self
     }
-    ///A JSON-serialized object, describing scope of users for which the commands are relevant. Defaults to BotCommandScopeDefault.
+    /// Setter for [`scope`](SetMyCommands::scope) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn scope(mut self, scope: types::BotCommandScope) -> Self {
         self.payload_mut().scope = Some(scope);
         self
     }
-    ///A two-letter ISO 639-1 language code. If empty, commands will be applied to all users from the given scope, for whose language there are no dedicated commands.
+    /// Setter for [`language_code`](SetMyCommands::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -19833,13 +19833,13 @@ impl Payload for SetMyDefaultAdministratorRights {
 pub trait SetMyDefaultAdministratorRightsSetters: HasPayload<
         Payload = SetMyDefaultAdministratorRights,
     > + Sized {
-    ///A JSON-serialized object describing new default administrator rights. If not specified, the default administrator rights will be cleared.
+    /// Setter for [`rights`](SetMyDefaultAdministratorRights::rights) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn rights(mut self, rights: types::ChatAdministratorRights) -> Self {
         self.payload_mut().rights = Some(rights);
         self
     }
-    ///Pass True to change the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be changed.
+    /// Setter for [`for_channels`](SetMyDefaultAdministratorRights::for_channels) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn for_channels(mut self, for_channels: bool) -> Self {
         self.payload_mut().for_channels = Some(for_channels);
@@ -19878,13 +19878,13 @@ impl Payload for SetMyDescription {
 #[doc = concat!("Setters for [`", stringify!(SetMyDescription), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMyDescriptionSetters: HasPayload<Payload = SetMyDescription> + Sized {
-    ///New bot description; 0-512 characters. Pass an empty string to remove the dedicated description for the given language.
+    /// Setter for [`description`](SetMyDescription::description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn description<T: Into<String>>(mut self, description: T) -> Self {
         self.payload_mut().description = Some(description.into());
         self
     }
-    ///A two-letter ISO 639-1 language code. If empty, the description will be applied to all users for whose language there is no dedicated description.
+    /// Setter for [`language_code`](SetMyDescription::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -19921,13 +19921,13 @@ impl Payload for SetMyName {
 #[doc = concat!("Setters for [`", stringify!(SetMyName), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMyNameSetters: HasPayload<Payload = SetMyName> + Sized {
-    ///New bot name; 0-64 characters. Pass an empty string to remove the dedicated name for the given language.
+    /// Setter for [`name`](SetMyName::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = Some(name.into());
         self
     }
-    ///A two-letter ISO 639-1 language code. If empty, the name will be shown to all users for whose language there is no dedicated name.
+    /// Setter for [`language_code`](SetMyName::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -19965,7 +19965,7 @@ impl Payload for SetMyProfilePhoto {
 #[doc = concat!("Setters for [`", stringify!(SetMyProfilePhoto), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMyProfilePhotoSetters: HasPayload<Payload = SetMyProfilePhoto> + Sized {
-    ///The new profile photo to set
+    /// Setter for [`photo`](SetMyProfilePhoto::photo) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn photo(mut self, photo: types::InputProfilePhoto) -> Self {
         self.payload_mut().photo = photo;
@@ -20054,13 +20054,13 @@ impl Payload for SetMySettings {
 #[doc = concat!("Setters for [`", stringify!(SetMySettings), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
-    ///Pass True to enable inline mode for the bot or False to disable it
+    /// Setter for [`supports_inline_queries`](SetMySettings::supports_inline_queries) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn supports_inline_queries(mut self, supports_inline_queries: bool) -> Self {
         self.payload_mut().supports_inline_queries = Some(supports_inline_queries);
         self
     }
-    ///New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
+    /// Setter for [`inline_query_placeholder`](SetMySettings::inline_query_placeholder) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_query_placeholder<T: Into<String>>(
         mut self,
@@ -20071,7 +20071,7 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Pass True to request the location of the user with every inline query to the bot or False to stop requesting it
+    /// Setter for [`needs_inline_query_location`](SetMySettings::needs_inline_query_location) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn needs_inline_query_location(mut self, needs_inline_query_location: bool) -> Self {
         self.payload_mut().needs_inline_query_location = Some(
@@ -20079,7 +20079,7 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of inline_feedback_share_denominator chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+    /// Setter for [`inline_feedback_share_denominator`](SetMySettings::inline_feedback_share_denominator) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_feedback_share_denominator(
         mut self,
@@ -20090,13 +20090,13 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Pass True to allow adding the bot to groups or False to disallow it
+    /// Setter for [`can_join_groups`](SetMySettings::can_join_groups) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_join_groups(mut self, can_join_groups: bool) -> Self {
         self.payload_mut().can_join_groups = Some(can_join_groups);
         self
     }
-    ///Pass True to disable privacy mode for the bot or False to enable it
+    /// Setter for [`can_read_all_group_messages`](SetMySettings::can_read_all_group_messages) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_read_all_group_messages(mut self, can_read_all_group_messages: bool) -> Self {
         self.payload_mut().can_read_all_group_messages = Some(
@@ -20104,25 +20104,25 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Pass True to allow connecting the bot to user accounts to manage them or False to disallow it
+    /// Setter for [`can_connect_to_business`](SetMySettings::can_connect_to_business) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_connect_to_business(mut self, can_connect_to_business: bool) -> Self {
         self.payload_mut().can_connect_to_business = Some(can_connect_to_business);
         self
     }
-    ///Pass True to allow creating other bots that will be controlled by the bot or False to disallow it
+    /// Setter for [`can_manage_bots`](SetMySettings::can_manage_bots) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_manage_bots(mut self, can_manage_bots: bool) -> Self {
         self.payload_mut().can_manage_bots = Some(can_manage_bots);
         self
     }
-    ///Pass True to allow guest queries to the bot from chats it isn't a member of or False to disallow them
+    /// Setter for [`supports_guest_queries`](SetMySettings::supports_guest_queries) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn supports_guest_queries(mut self, supports_guest_queries: bool) -> Self {
         self.payload_mut().supports_guest_queries = Some(supports_guest_queries);
         self
     }
-    ///Pass True to allow assigning the bot to process join request queries or False to disallow it
+    /// Setter for [`supports_join_request_queries`](SetMySettings::supports_join_request_queries) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn supports_join_request_queries(
         mut self,
@@ -20133,13 +20133,13 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Pass True to enable forum topic mode in private chats with the bot or False to disable it
+    /// Setter for [`has_topics_enabled`](SetMySettings::has_topics_enabled) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_topics_enabled(mut self, has_topics_enabled: bool) -> Self {
         self.payload_mut().has_topics_enabled = Some(has_topics_enabled);
         self
     }
-    ///Pass True to allow users to create and delete topics in private chats with the bot or False to disallow it
+    /// Setter for [`allows_users_to_create_topics`](SetMySettings::allows_users_to_create_topics) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allows_users_to_create_topics(
         mut self,
@@ -20150,19 +20150,19 @@ pub trait SetMySettingsSetters: HasPayload<Payload = SetMySettings> + Sized {
         );
         self
     }
-    ///Pass True to show topics in private chats with the bot in a sidebar or False to stop showing them in a sidebar
+    /// Setter for [`has_topic_sidebar`](SetMySettings::has_topic_sidebar) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn has_topic_sidebar(mut self, has_topic_sidebar: bool) -> Self {
         self.payload_mut().has_topic_sidebar = Some(has_topic_sidebar);
         self
     }
-    ///Pass True to allow the bot to communicate with other bots in groups, private chats, and through business accounts or False to disallow it
+    /// Setter for [`can_communicate_with_bots`](SetMySettings::can_communicate_with_bots) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn can_communicate_with_bots(mut self, can_communicate_with_bots: bool) -> Self {
         self.payload_mut().can_communicate_with_bots = Some(can_communicate_with_bots);
         self
     }
-    ///Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of "default" (the field message is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), "auto" (the field inline_message_id is used instead of the field message if the message is inaccessible to the bot; the field message can still contain an inaccessible message if the message has just been deleted), or "inline" (the field inline_message_id is always used instead of the field message).
+    /// Setter for [`callback_query_mode`](SetMySettings::callback_query_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn callback_query_mode<T: Into<String>>(mut self, callback_query_mode: T) -> Self {
         self.payload_mut().callback_query_mode = Some(callback_query_mode.into());
@@ -20201,13 +20201,13 @@ impl Payload for SetMyShortDescription {
 pub trait SetMyShortDescriptionSetters: HasPayload<
         Payload = SetMyShortDescription,
     > + Sized {
-    ///New short description for the bot; 0-120 characters. Pass an empty string to remove the dedicated short description for the given language.
+    /// Setter for [`short_description`](SetMyShortDescription::short_description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn short_description<T: Into<String>>(mut self, short_description: T) -> Self {
         self.payload_mut().short_description = Some(short_description.into());
         self
     }
-    ///A two-letter ISO 639-1 language code. If empty, the short description will be applied to all users for whose language there is no dedicated short description.
+    /// Setter for [`language_code`](SetMyShortDescription::language_code) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn language_code<T: Into<String>>(mut self, language_code: T) -> Self {
         self.payload_mut().language_code = Some(language_code.into());
@@ -20249,13 +20249,13 @@ impl Payload for SetPassportDataErrors {
 pub trait SetPassportDataErrorsSetters: HasPayload<
         Payload = SetPassportDataErrors,
     > + Sized {
-    ///User identifier
+    /// Setter for [`user_id`](SetPassportDataErrors::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A JSON-serialized Array describing the errors
+    /// Setter for [`errors`](SetPassportDataErrors::errors) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn errors<T: IntoIterator<Item = types::PassportElementError>>(
         mut self,
@@ -20296,13 +20296,13 @@ impl Payload for SetStickerEmojiList {
 #[doc = concat!("Setters for [`", stringify!(SetStickerEmojiList), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetStickerEmojiListSetters: HasPayload<Payload = SetStickerEmojiList> + Sized {
-    ///File identifier of the sticker
+    /// Setter for [`sticker`](SetStickerEmojiList::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker<T: Into<String>>(mut self, sticker: T) -> Self {
         self.payload_mut().sticker = sticker.into();
         self
     }
-    ///A JSON-serialized list of 1-20 emoji associated with the sticker
+    /// Setter for [`emoji_list`](SetStickerEmojiList::emoji_list) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji_list<T: IntoIterator<Item = String>>(mut self, emoji_list: T) -> Self {
         self.payload_mut().emoji_list = emoji_list.into_iter().collect();
@@ -20338,13 +20338,13 @@ impl Payload for SetStickerKeywords {
 #[doc = concat!("Setters for [`", stringify!(SetStickerKeywords), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetStickerKeywordsSetters: HasPayload<Payload = SetStickerKeywords> + Sized {
-    ///File identifier of the sticker
+    /// Setter for [`sticker`](SetStickerKeywords::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker<T: Into<String>>(mut self, sticker: T) -> Self {
         self.payload_mut().sticker = sticker.into();
         self
     }
-    ///A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
+    /// Setter for [`keywords`](SetStickerKeywords::keywords) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn keywords<T: IntoIterator<Item = String>>(mut self, keywords: T) -> Self {
         self.payload_mut().keywords = Some(keywords.into_iter().collect());
@@ -20382,13 +20382,13 @@ impl Payload for SetStickerMaskPosition {
 pub trait SetStickerMaskPositionSetters: HasPayload<
         Payload = SetStickerMaskPosition,
     > + Sized {
-    ///File identifier of the sticker
+    /// Setter for [`sticker`](SetStickerMaskPosition::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker<T: Into<String>>(mut self, sticker: T) -> Self {
         self.payload_mut().sticker = sticker.into();
         self
     }
-    ///A JSON-serialized object with the position where the mask should be placed on faces. Omit the parameter to remove the mask position.
+    /// Setter for [`mask_position`](SetStickerMaskPosition::mask_position) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn mask_position(mut self, mask_position: types::MaskPosition) -> Self {
         self.payload_mut().mask_position = Some(mask_position);
@@ -20426,13 +20426,13 @@ impl Payload for SetStickerPositionInSet {
 pub trait SetStickerPositionInSetSetters: HasPayload<
         Payload = SetStickerPositionInSet,
     > + Sized {
-    ///File identifier of the sticker
+    /// Setter for [`sticker`](SetStickerPositionInSet::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker<T: Into<String>>(mut self, sticker: T) -> Self {
         self.payload_mut().sticker = sticker.into();
         self
     }
-    ///New sticker position in the set, zero-based
+    /// Setter for [`position`](SetStickerPositionInSet::position) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn position(mut self, position: u32) -> Self {
         self.payload_mut().position = position;
@@ -20499,25 +20499,25 @@ impl Payload for SetStickerSetThumbnail {
 pub trait SetStickerSetThumbnailSetters: HasPayload<
         Payload = SetStickerSetThumbnail,
     > + Sized {
-    ///Sticker set name
+    /// Setter for [`name`](SetStickerSetThumbnail::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///User identifier of the sticker set owner
+    /// Setter for [`user_id`](SetStickerSetThumbnail::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A .WEBP or .PNG image with the thumbnail, must be up to 128 kilobytes in size and have a width and height of exactly 100px, or a .TGS animation with a thumbnail up to 32 kilobytes in size (see <https://core.telegram.org/stickers#animation-requirements> for animated sticker technical requirements), or a .WEBM video with the thumbnail up to 32 kilobytes in size; see <https://core.telegram.org/stickers#video-requirements> for video sticker technical requirements. Pass a file_id as a String to send a file that already exists on the Telegram servers, pass an HTTP URL as a String for Telegram to get a file from the Internet, or upload a new one using multipart/form-data. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>. Animated and video sticker set thumbnails can't be uploaded via HTTP URL. If omitted, then the thumbnail is dropped and the first sticker is used as the thumbnail.
+    /// Setter for [`thumbnail`](SetStickerSetThumbnail::thumbnail) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn thumbnail(mut self, thumbnail: types::InputFile) -> Self {
         self.payload_mut().thumbnail = Some(thumbnail);
         self
     }
-    ///Format of the thumbnail, must be one of "static" for a .WEBP or .PNG image, "animated" for a .TGS animation, or "video" for a .WEBM video
+    /// Setter for [`format`](SetStickerSetThumbnail::format) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn format(mut self, format: types::StickerFormat) -> Self {
         self.payload_mut().format = format;
@@ -20553,13 +20553,13 @@ impl Payload for SetStickerSetTitle {
 #[doc = concat!("Setters for [`", stringify!(SetStickerSetTitle), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetStickerSetTitleSetters: HasPayload<Payload = SetStickerSetTitle> + Sized {
-    ///Sticker set name
+    /// Setter for [`name`](SetStickerSetTitle::name) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn name<T: Into<String>>(mut self, name: T) -> Self {
         self.payload_mut().name = name.into();
         self
     }
-    ///Sticker set title, 1-64 characters
+    /// Setter for [`title`](SetStickerSetTitle::title) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn title<T: Into<String>>(mut self, title: T) -> Self {
         self.payload_mut().title = title.into();
@@ -20600,13 +20600,13 @@ impl Payload for SetUserEmojiStatus {
 #[doc = concat!("Setters for [`", stringify!(SetUserEmojiStatus), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetUserEmojiStatusSetters: HasPayload<Payload = SetUserEmojiStatus> + Sized {
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](SetUserEmojiStatus::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Custom emoji identifier of the emoji status to set. Pass an empty string to remove the status.
+    /// Setter for [`emoji_status_custom_emoji_id`](SetUserEmojiStatus::emoji_status_custom_emoji_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji_status_custom_emoji_id(
         mut self,
@@ -20617,7 +20617,7 @@ pub trait SetUserEmojiStatusSetters: HasPayload<Payload = SetUserEmojiStatus> + 
         );
         self
     }
-    ///Expiration date of the emoji status, if any
+    /// Setter for [`emoji_status_expiration_date`](SetUserEmojiStatus::emoji_status_expiration_date) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn emoji_status_expiration_date<T: Into<chrono::DateTime<chrono::Utc>>>(
         mut self,
@@ -20698,31 +20698,31 @@ impl Payload for SetWebhook {
 #[doc = concat!("Setters for [`", stringify!(SetWebhook), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait SetWebhookSetters: HasPayload<Payload = SetWebhook> + Sized {
-    ///HTTPS URL to send updates to. Use an empty string to remove webhook integration.
+    /// Setter for [`url`](SetWebhook::url) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn url(mut self, url: url::Url) -> Self {
         self.payload_mut().url = url;
         self
     }
-    ///Upload your public key certificate so that the root certificate in use can be checked. See our self-signed guide for details.
+    /// Setter for [`certificate`](SetWebhook::certificate) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn certificate(mut self, certificate: types::InputFile) -> Self {
         self.payload_mut().certificate = Some(certificate);
         self
     }
-    ///The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS
+    /// Setter for [`ip_address`](SetWebhook::ip_address) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn ip_address<T: Into<String>>(mut self, ip_address: T) -> Self {
         self.payload_mut().ip_address = Some(ip_address.into());
         self
     }
-    ///The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput.
+    /// Setter for [`max_connections`](SetWebhook::max_connections) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn max_connections(mut self, max_connections: u8) -> Self {
         self.payload_mut().max_connections = Some(max_connections);
         self
     }
-    ///A JSON-serialized list of the update types you want your bot to receive. For example, specify ["message", "edited_channel_post", "callback_query"] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member, message_reaction, and message_reaction_count (default). If not specified, the previous setting will be used. Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
+    /// Setter for [`allowed_updates`](SetWebhook::allowed_updates) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn allowed_updates<T: IntoIterator<Item = types::AllowedUpdate>>(
         mut self,
@@ -20731,13 +20731,13 @@ pub trait SetWebhookSetters: HasPayload<Payload = SetWebhook> + Sized {
         self.payload_mut().allowed_updates = Some(allowed_updates.into_iter().collect());
         self
     }
-    ///Pass True to drop all pending updates
+    /// Setter for [`drop_pending_updates`](SetWebhook::drop_pending_updates) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn drop_pending_updates(mut self, drop_pending_updates: bool) -> Self {
         self.payload_mut().drop_pending_updates = Some(drop_pending_updates);
         self
     }
-    ///A secret token to be sent in a header "X-Telegram-Bot-Api-Secret-Token" in every webhook request, 1-256 characters. Only characters A-Z, a-z, 0-9, _ and - are allowed. The header is useful to ensure that the request comes from a webhook set by you.
+    /// Setter for [`secret_token`](SetWebhook::secret_token) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn secret_token<T: Into<String>>(mut self, secret_token: T) -> Self {
         self.payload_mut().secret_token = Some(secret_token.into());
@@ -20786,7 +20786,7 @@ impl Payload for StopMessageLiveLocation {
 pub trait StopMessageLiveLocationSetters: HasPayload<
         Payload = StopMessageLiveLocation,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](StopMessageLiveLocation::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -20795,19 +20795,19 @@ pub trait StopMessageLiveLocationSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if inline_message_id is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username.
+    /// Setter for [`chat_id`](StopMessageLiveLocation::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Required if inline_message_id is not specified. Identifier of the message with live location to stop.
+    /// Setter for [`message_id`](StopMessageLiveLocation::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](StopMessageLiveLocation::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -20850,7 +20850,7 @@ impl Payload for StopMessageLiveLocationInline {
 pub trait StopMessageLiveLocationInlineSetters: HasPayload<
         Payload = StopMessageLiveLocationInline,
     > + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](StopMessageLiveLocationInline::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -20859,13 +20859,13 @@ pub trait StopMessageLiveLocationInlineSetters: HasPayload<
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Required if chat_id and message_id are not specified. Identifier of the inline message.
+    /// Setter for [`inline_message_id`](StopMessageLiveLocationInline::inline_message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn inline_message_id<T: Into<String>>(mut self, inline_message_id: T) -> Self {
         self.payload_mut().inline_message_id = inline_message_id.into();
         self
     }
-    ///A JSON-serialized object for a new inline keyboard
+    /// Setter for [`reply_markup`](StopMessageLiveLocationInline::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup<T: Into<types::ReplyMarkup>>(mut self, reply_markup: T) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup.into());
@@ -20914,7 +20914,7 @@ impl Payload for StopPoll {
 #[doc = concat!("Setters for [`", stringify!(StopPoll), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait StopPollSetters: HasPayload<Payload = StopPoll> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message to be edited was sent
+    /// Setter for [`business_connection_id`](StopPoll::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -20923,19 +20923,19 @@ pub trait StopPollSetters: HasPayload<Payload = StopPoll> + Sized {
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username
+    /// Setter for [`chat_id`](StopPoll::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the original message with the poll
+    /// Setter for [`message_id`](StopPoll::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = message_id;
         self
     }
-    ///A JSON-serialized object for a new message inline keyboard
+    /// Setter for [`reply_markup`](StopPoll::reply_markup) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn reply_markup(mut self, reply_markup: types::InlineKeyboardMarkup) -> Self {
         self.payload_mut().reply_markup = Some(reply_markup);
@@ -20975,7 +20975,7 @@ impl Payload for TransferBusinessAccountStars {
 pub trait TransferBusinessAccountStarsSetters: HasPayload<
         Payload = TransferBusinessAccountStars,
     > + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](TransferBusinessAccountStars::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -20984,7 +20984,7 @@ pub trait TransferBusinessAccountStarsSetters: HasPayload<
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Number of Telegram Stars to transfer; 1-10000
+    /// Setter for [`star_count`](TransferBusinessAccountStars::star_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn star_count(mut self, star_count: u32) -> Self {
         self.payload_mut().star_count = star_count;
@@ -21032,7 +21032,7 @@ impl Payload for TransferGift {
 #[doc = concat!("Setters for [`", stringify!(TransferGift), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait TransferGiftSetters: HasPayload<Payload = TransferGift> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](TransferGift::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -21041,13 +21041,13 @@ pub trait TransferGiftSetters: HasPayload<Payload = TransferGift> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the unique gift that should be transferred
+    /// Setter for [`owned_gift_id`](TransferGift::owned_gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.payload_mut().owned_gift_id = owned_gift_id;
         self
     }
-    ///Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
+    /// Setter for [`new_owner_chat_id`](TransferGift::new_owner_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn new_owner_chat_id<T: Into<types::ChatId>>(
         mut self,
@@ -21056,7 +21056,7 @@ pub trait TransferGiftSetters: HasPayload<Payload = TransferGift> + Sized {
         self.payload_mut().new_owner_chat_id = new_owner_chat_id.into();
         self
     }
-    ///The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the can_transfer_stars business bot right is required.
+    /// Setter for [`star_count`](TransferGift::star_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn star_count(mut self, star_count: u32) -> Self {
         self.payload_mut().star_count = Some(star_count);
@@ -21095,19 +21095,19 @@ impl Payload for UnbanChatMember {
 #[doc = concat!("Setters for [`", stringify!(UnbanChatMember), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait UnbanChatMemberSetters: HasPayload<Payload = UnbanChatMember> + Sized {
-    ///Unique identifier for the target group or username of the target supergroup or channel in the format @username
+    /// Setter for [`chat_id`](UnbanChatMember::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](UnbanChatMember::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Do nothing if the user is not banned
+    /// Setter for [`only_if_banned`](UnbanChatMember::only_if_banned) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn only_if_banned(mut self, only_if_banned: bool) -> Self {
         self.payload_mut().only_if_banned = Some(only_if_banned);
@@ -21145,13 +21145,13 @@ impl Payload for UnbanChatSenderChat {
 #[doc = concat!("Setters for [`", stringify!(UnbanChatSenderChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait UnbanChatSenderChatSetters: HasPayload<Payload = UnbanChatSenderChat> + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](UnbanChatSenderChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier of the target sender chat
+    /// Setter for [`sender_chat_id`](UnbanChatSenderChat::sender_chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sender_chat_id<T: Into<types::ChatId>>(mut self, sender_chat_id: T) -> Self {
         self.payload_mut().sender_chat_id = sender_chat_id.into();
@@ -21183,7 +21183,7 @@ impl Payload for UnhideGeneralForumTopic {
 pub trait UnhideGeneralForumTopicSetters: HasPayload<
         Payload = UnhideGeneralForumTopic,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](UnhideGeneralForumTopic::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -21216,7 +21216,7 @@ impl Payload for UnpinAllChatMessages {
 pub trait UnpinAllChatMessagesSetters: HasPayload<
         Payload = UnpinAllChatMessages,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](UnpinAllChatMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -21256,13 +21256,13 @@ impl Payload for UnpinAllForumTopicMessages {
 pub trait UnpinAllForumTopicMessagesSetters: HasPayload<
         Payload = UnpinAllForumTopicMessages,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](UnpinAllForumTopicMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Unique identifier for the target message thread of the forum topic
+    /// Setter for [`message_thread_id`](UnpinAllForumTopicMessages::message_thread_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_thread_id(mut self, message_thread_id: types::ThreadId) -> Self {
         self.payload_mut().message_thread_id = message_thread_id;
@@ -21296,7 +21296,7 @@ impl Payload for UnpinAllGeneralForumTopicMessages {
 pub trait UnpinAllGeneralForumTopicMessagesSetters: HasPayload<
         Payload = UnpinAllGeneralForumTopicMessages,
     > + Sized {
-    ///Unique identifier for the target chat or username of the target supergroup in the format @username
+    /// Setter for [`chat_id`](UnpinAllGeneralForumTopicMessages::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
@@ -21339,7 +21339,7 @@ impl Payload for UnpinChatMessage {
 #[doc = concat!("Setters for [`", stringify!(UnpinChatMessage), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait UnpinChatMessageSetters: HasPayload<Payload = UnpinChatMessage> + Sized {
-    ///Unique identifier of the business connection on behalf of which the message will be unpinned
+    /// Setter for [`business_connection_id`](UnpinChatMessage::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -21348,13 +21348,13 @@ pub trait UnpinChatMessageSetters: HasPayload<Payload = UnpinChatMessage> + Size
         self.payload_mut().business_connection_id = Some(business_connection_id);
         self
     }
-    ///Unique identifier for the target chat or username of the target channel in the format @username
+    /// Setter for [`chat_id`](UnpinChatMessage::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Identifier of the message to unpin. Required if business_connection_id is specified. If not specified, the most recent pinned message (by sending date) will be unpinned.
+    /// Setter for [`message_id`](UnpinChatMessage::message_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn message_id(mut self, message_id: types::MessageId) -> Self {
         self.payload_mut().message_id = Some(message_id);
@@ -21400,7 +21400,7 @@ impl Payload for UpgradeGift {
 #[doc = concat!("Setters for [`", stringify!(UpgradeGift), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait UpgradeGiftSetters: HasPayload<Payload = UpgradeGift> + Sized {
-    ///Unique identifier of the business connection
+    /// Setter for [`business_connection_id`](UpgradeGift::business_connection_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn business_connection_id(
         mut self,
@@ -21409,19 +21409,19 @@ pub trait UpgradeGiftSetters: HasPayload<Payload = UpgradeGift> + Sized {
         self.payload_mut().business_connection_id = business_connection_id;
         self
     }
-    ///Unique identifier of the regular gift that should be upgraded to a unique one
+    /// Setter for [`owned_gift_id`](UpgradeGift::owned_gift_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn owned_gift_id(mut self, owned_gift_id: types::OwnedGiftId) -> Self {
         self.payload_mut().owned_gift_id = owned_gift_id;
         self
     }
-    ///Pass True to keep the original gift text, sender and receiver in the upgraded gift
+    /// Setter for [`keep_original_details`](UpgradeGift::keep_original_details) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn keep_original_details(mut self, keep_original_details: bool) -> Self {
         self.payload_mut().keep_original_details = Some(keep_original_details);
         self
     }
-    ///The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If gift.prepaid_upgrade_star_count > 0, then pass 0; otherwise, the can_transfer_stars business bot right is required and gift.upgrade_star_count must be passed.
+    /// Setter for [`star_count`](UpgradeGift::star_count) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn star_count(mut self, star_count: u32) -> Self {
         self.payload_mut().star_count = Some(star_count);
@@ -21477,19 +21477,19 @@ impl Payload for UploadStickerFile {
 #[doc = concat!("Setters for [`", stringify!(UploadStickerFile), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait UploadStickerFileSetters: HasPayload<Payload = UploadStickerFile> + Sized {
-    ///User identifier of sticker file owner
+    /// Setter for [`user_id`](UploadStickerFile::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///A file with the sticker in .WEBP, .PNG, .TGS, or .WEBM format. See <https://core.telegram.org/stickers> for technical requirements. More information on Sending Files: <https://core.telegram.org/bots/api#sending-files>
+    /// Setter for [`sticker`](UploadStickerFile::sticker) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker(mut self, sticker: types::InputFile) -> Self {
         self.payload_mut().sticker = sticker;
         self
     }
-    ///Format of the sticker, must be one of "static", "animated", "video"
+    /// Setter for [`sticker_format`](UploadStickerFile::sticker_format) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn sticker_format(mut self, sticker_format: types::StickerFormat) -> Self {
         self.payload_mut().sticker_format = sticker_format;
@@ -21533,19 +21533,19 @@ impl Payload for VerifyChat {
 #[doc = concat!("Setters for [`", stringify!(VerifyChat), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait VerifyChatSetters: HasPayload<Payload = VerifyChat> + Sized {
-    ///Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format @username. Channel direct messages chats can't be verified.
+    /// Setter for [`chat_id`](VerifyChat::chat_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn chat_id<T: Into<types::Recipient>>(mut self, chat_id: T) -> Self {
         self.payload_mut().chat_id = chat_id.into();
         self
     }
-    ///Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
+    /// Setter for [`custom_description`](VerifyChat::custom_description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description<T: Into<String>>(mut self, custom_description: T) -> Self {
         self.payload_mut().custom_description = Some(custom_description.into());
         self
     }
-    ///Mode for parsing entities in the custom description. See formatting options for more details. Only "text_link" entities are supported.
+    /// Setter for [`custom_description_parse_mode`](VerifyChat::custom_description_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description_parse_mode<T: Into<types::ParseMode>>(
         mut self,
@@ -21556,7 +21556,7 @@ pub trait VerifyChatSetters: HasPayload<Payload = VerifyChat> + Sized {
         );
         self
     }
-    ///A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only "text_link" entities are supported.
+    /// Setter for [`custom_description_entities`](VerifyChat::custom_description_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -21605,19 +21605,19 @@ impl Payload for VerifyUser {
 #[doc = concat!("Setters for [`", stringify!(VerifyUser), "`].")]
 #[allow(clippy::wrong_self_convention)]
 pub trait VerifyUserSetters: HasPayload<Payload = VerifyUser> + Sized {
-    ///Unique identifier of the target user
+    /// Setter for [`user_id`](VerifyUser::user_id) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn user_id(mut self, user_id: types::UserId) -> Self {
         self.payload_mut().user_id = user_id;
         self
     }
-    ///Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
+    /// Setter for [`custom_description`](VerifyUser::custom_description) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description<T: Into<String>>(mut self, custom_description: T) -> Self {
         self.payload_mut().custom_description = Some(custom_description.into());
         self
     }
-    ///Mode for parsing entities in the custom description. See formatting options for more details. Only "text_link" entities are supported.
+    /// Setter for [`custom_description_parse_mode`](VerifyUser::custom_description_parse_mode) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description_parse_mode<T: Into<types::ParseMode>>(
         mut self,
@@ -21628,7 +21628,7 @@ pub trait VerifyUserSetters: HasPayload<Payload = VerifyUser> + Sized {
         );
         self
     }
-    ///A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of custom_description_parse_mode. Only "text_link" entities are supported.
+    /// Setter for [`custom_description_entities`](VerifyUser::custom_description_entities) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
     fn custom_description_entities<T: IntoIterator<Item = types::MessageEntity>>(
         mut self,
@@ -37372,9 +37372,7 @@ pub trait Requester {
     /// Error type returned by every request.
     type Err: std::error::Error + Send + teloxide_core::errors::AsResponseParameters;
     type AddStickerToSet: Request<Payload = AddStickerToSet, Err = Self::Err>;
-    /**Use this method to add a new sticker to a set created by the bot. Emoji sticker sets can have up to 200 stickers. Other sticker sets can have up to 120 stickers. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#addstickertoset).*/
+    /// For Telegram documentation see [`AddStickerToSet`].
     fn add_sticker_to_set<T0: Into<String>>(
         &self,
         user_id: types::UserId,
@@ -37382,9 +37380,7 @@ pub trait Requester {
         sticker: types::InputSticker,
     ) -> Self::AddStickerToSet;
     type AnswerCallbackQuery: Request<Payload = AnswerCallbackQuery, Err = Self::Err>;
-    /**Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answercallbackquery).*/
+    /// For Telegram documentation see [`AnswerCallbackQuery`].
     fn answer_callback_query(
         &self,
         callback_query_id: types::CallbackQueryId,
@@ -37393,29 +37389,21 @@ pub trait Requester {
             Payload = AnswerChatJoinRequestQuery,
             Err = Self::Err,
         >;
-    /**Use this method to process a received chat join request query. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerchatjoinrequestquery).*/
+    /// For Telegram documentation see [`AnswerChatJoinRequestQuery`].
     fn answer_chat_join_request_query<T0: Into<String>, T1: Into<String>>(
         &self,
         chat_join_request_query_id: T0,
         result: T1,
     ) -> Self::AnswerChatJoinRequestQuery;
     type AnswerGuestQuery: Request<Payload = AnswerGuestQuery, Err = Self::Err>;
-    /**Use this method to reply to a received guest message. On success, a SentGuestMessage object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerguestquery).*/
+    /// For Telegram documentation see [`AnswerGuestQuery`].
     fn answer_guest_query<T0: Into<String>>(
         &self,
         guest_query_id: T0,
         result: types::InlineQueryResult,
     ) -> Self::AnswerGuestQuery;
     type AnswerInlineQuery: Request<Payload = AnswerInlineQuery, Err = Self::Err>;
-    /**Use this method to send answers to an inline query. On success, True is returned.
-
-No more than 50 results per query are allowed.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerinlinequery).*/
+    /// For Telegram documentation see [`AnswerInlineQuery`].
     fn answer_inline_query<T0: IntoIterator<Item = types::InlineQueryResult>>(
         &self,
         inline_query_id: types::InlineQueryId,
@@ -37425,36 +37413,28 @@ No more than 50 results per query are allowed.
             Payload = AnswerPreCheckoutQuery,
             Err = Self::Err,
         >;
-    /**Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the form of an Update with the field pre_checkout_query. Use this method to respond to such pre-checkout queries. On success, True is returned. Note: The Bot API must receive an answer within 10 seconds after the pre-checkout query was sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerprecheckoutquery).*/
+    /// For Telegram documentation see [`AnswerPreCheckoutQuery`].
     fn answer_pre_checkout_query(
         &self,
         pre_checkout_query_id: types::PreCheckoutQueryId,
         ok: bool,
     ) -> Self::AnswerPreCheckoutQuery;
     type AnswerShippingQuery: Request<Payload = AnswerShippingQuery, Err = Self::Err>;
-    /**If you sent an invoice requesting a shipping address and the parameter is_flexible was specified, the Bot API will send an Update with a shipping_query field to the bot. Use this method to reply to shipping queries. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answershippingquery).*/
+    /// For Telegram documentation see [`AnswerShippingQuery`].
     fn answer_shipping_query(
         &self,
         shipping_query_id: types::ShippingQueryId,
         ok: bool,
     ) -> Self::AnswerShippingQuery;
     type AnswerWebAppQuery: Request<Payload = AnswerWebAppQuery, Err = Self::Err>;
-    /**Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of the user to the chat from which the query originated. On success, a SentWebAppMessage object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerwebappquery).*/
+    /// For Telegram documentation see [`AnswerWebAppQuery`].
     fn answer_web_app_query<T0: Into<String>>(
         &self,
         web_app_query_id: T0,
         result: types::InlineQueryResult,
     ) -> Self::AnswerWebAppQuery;
     type AnswerWidgetQuery: Request<Payload = AnswerWidgetQuery, Err = Self::Err>;
-    /**Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerwidgetquery).*/
+    /// For Telegram documentation see [`AnswerWidgetQuery`].
     fn answer_widget_query<T0: Into<String>>(
         &self,
         widget_query_id: T0,
@@ -37463,27 +37443,21 @@ No more than 50 results per query are allowed.
             Payload = ApproveChatJoinRequest,
             Err = Self::Err,
         >;
-    /**Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#approvechatjoinrequest).*/
+    /// For Telegram documentation see [`ApproveChatJoinRequest`].
     fn approve_chat_join_request<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::ApproveChatJoinRequest;
     type ApproveSuggestedPost: Request<Payload = ApproveSuggestedPost, Err = Self::Err>;
-    /**Use this method to approve a suggested post in a direct messages chat. The bot must have the 'can_post_messages' administrator right in the corresponding channel chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#approvesuggestedpost).*/
+    /// For Telegram documentation see [`ApproveSuggestedPost`].
     fn approve_suggested_post<T0: Into<types::ChatId>>(
         &self,
         chat_id: T0,
         message_id: types::MessageId,
     ) -> Self::ApproveSuggestedPost;
     type BanChatMember: Request<Payload = BanChatMember, Err = Self::Err>;
-    /**Use this method to ban a user in a group, a supergroup or a channel. In the case of supergroups and channels, the user will not be able to return to the chat on their own using invite links, etc., unless unbanned first. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#banchatmember).*/
+    /// For Telegram documentation see [`BanChatMember`].
     fn ban_chat_member<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37497,23 +37471,17 @@ No more than 50 results per query are allowed.
         user_id: types::UserId,
     ) -> Self::KickChatMember;
     type BanChatSenderChat: Request<Payload = BanChatSenderChat, Err = Self::Err>;
-    /**Use this method to ban a channel chat in a supergroup or a channel. Until the chat is unbanned, the owner of the banned chat won't be able to send messages on behalf of any of their channels. The bot must be an administrator in the supergroup or channel for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#banchatsenderchat).*/
+    /// For Telegram documentation see [`BanChatSenderChat`].
     fn ban_chat_sender_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
         &self,
         chat_id: T0,
         sender_chat_id: T1,
     ) -> Self::BanChatSenderChat;
     type Close: Request<Payload = Close, Err = Self::Err>;
-    /**Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't launched again after server restart. The method will return error 429 in the first 10 minutes after the bot is launched. Returns True on success. Requires no parameters.
-
-[Telegram documentation](https://core.telegram.org/bots/api#close).*/
+    /// For Telegram documentation see [`Close`].
     fn close(&self) -> Self::Close;
     type CloseForumTopic: Request<Payload = CloseForumTopic, Err = Self::Err>;
-    /**Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#closeforumtopic).*/
+    /// For Telegram documentation see [`CloseForumTopic`].
     fn close_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37523,26 +37491,20 @@ No more than 50 results per query are allowed.
             Payload = CloseGeneralForumTopic,
             Err = Self::Err,
         >;
-    /**Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#closegeneralforumtopic).*/
+    /// For Telegram documentation see [`CloseGeneralForumTopic`].
     fn close_general_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::CloseGeneralForumTopic;
     type ConvertGiftToStars: Request<Payload = ConvertGiftToStars, Err = Self::Err>;
-    /**Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#convertgifttostars).*/
+    /// For Telegram documentation see [`ConvertGiftToStars`].
     fn convert_gift_to_stars(
         &self,
         business_connection_id: types::BusinessConnectionId,
         owned_gift_id: types::OwnedGiftId,
     ) -> Self::ConvertGiftToStars;
     type CopyMessage: Request<Payload = CopyMessage, Err = Self::Err>;
-    /**Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#copymessage).*/
+    /// For Telegram documentation see [`CopyMessage`].
     fn copy_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37550,18 +37512,14 @@ No more than 50 results per query are allowed.
         message_id: types::MessageId,
     ) -> Self::CopyMessage;
     type CopyMessages: Request<Payload = CopyMessages, Err = Self::Err>;
-    /**Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#copymessages).*/
+    /// For Telegram documentation see [`CopyMessages`].
     fn copy_messages<
         T0: Into<types::Recipient>,
         T1: Into<types::Recipient>,
         T2: IntoIterator<Item = types::MessageId>,
     >(&self, chat_id: T0, from_chat_id: T1, message_ids: T2) -> Self::CopyMessages;
     type CreateChatInviteLink: Request<Payload = CreateChatInviteLink, Err = Self::Err>;
-    /**Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createchatinvitelink).*/
+    /// For Telegram documentation see [`CreateChatInviteLink`].
     fn create_chat_invite_link<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37570,9 +37528,7 @@ No more than 50 results per query are allowed.
             Payload = CreateChatSubscriptionInviteLink,
             Err = Self::Err,
         >;
-    /**Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createchatsubscriptioninvitelink).*/
+    /// For Telegram documentation see [`CreateChatSubscriptionInviteLink`].
     fn create_chat_subscription_invite_link<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37580,18 +37536,14 @@ No more than 50 results per query are allowed.
         subscription_price: u32,
     ) -> Self::CreateChatSubscriptionInviteLink;
     type CreateForumTopic: Request<Payload = CreateForumTopic, Err = Self::Err>;
-    /**Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createforumtopic).*/
+    /// For Telegram documentation see [`CreateForumTopic`].
     fn create_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         name: T1,
     ) -> Self::CreateForumTopic;
     type CreateInvoiceLink: Request<Payload = CreateInvoiceLink, Err = Self::Err>;
-    /**Use this method to create a link for an invoice. Returns the created invoice link as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createinvoicelink).*/
+    /// For Telegram documentation see [`CreateInvoiceLink`].
     fn create_invoice_link<
         T0: Into<String>,
         T1: Into<String>,
@@ -37607,9 +37559,7 @@ No more than 50 results per query are allowed.
         prices: T4,
     ) -> Self::CreateInvoiceLink;
     type CreateNewStickerSet: Request<Payload = CreateNewStickerSet, Err = Self::Err>;
-    /**Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createnewstickerset).*/
+    /// For Telegram documentation see [`CreateNewStickerSet`].
     fn create_new_sticker_set<
         T0: Into<String>,
         T1: Into<String>,
@@ -37625,18 +37575,14 @@ No more than 50 results per query are allowed.
             Payload = DeclineChatJoinRequest,
             Err = Self::Err,
         >;
-    /**Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#declinechatjoinrequest).*/
+    /// For Telegram documentation see [`DeclineChatJoinRequest`].
     fn decline_chat_join_request<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::DeclineChatJoinRequest;
     type DeclineSuggestedPost: Request<Payload = DeclineSuggestedPost, Err = Self::Err>;
-    /**Use this method to decline a suggested post in a direct messages chat. The bot must have the 'can_manage_direct_messages' administrator right in the corresponding channel chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#declinesuggestedpost).*/
+    /// For Telegram documentation see [`DeclineSuggestedPost`].
     fn decline_suggested_post<T0: Into<types::ChatId>>(
         &self,
         chat_id: T0,
@@ -37646,9 +37592,7 @@ No more than 50 results per query are allowed.
             Payload = DeleteAllMessageReactions,
             Err = Self::Err,
         >;
-    /**Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteallmessagereactions).*/
+    /// For Telegram documentation see [`DeleteAllMessageReactions`].
     fn delete_all_message_reactions<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37658,9 +37602,7 @@ No more than 50 results per query are allowed.
             Payload = DeleteAllMessageReactionsChat,
             Err = Self::Err,
         >;
-    /**Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteallmessagereactions).*/
+    /// For Telegram documentation see [`DeleteAllMessageReactionsChat`].
     fn delete_all_message_reactions_chat<
         T0: Into<types::Recipient>,
         T1: Into<types::ChatId>,
@@ -37669,9 +37611,7 @@ No more than 50 results per query are allowed.
             Payload = DeleteBusinessAccountGift,
             Err = Self::Err,
         >;
-    /**Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletebusinessaccountgift).*/
+    /// For Telegram documentation see [`DeleteBusinessAccountGift`].
     fn delete_business_account_gift(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -37681,26 +37621,20 @@ No more than 50 results per query are allowed.
             Payload = DeleteBusinessMessages,
             Err = Self::Err,
         >;
-    /**Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletebusinessmessages).*/
+    /// For Telegram documentation see [`DeleteBusinessMessages`].
     fn delete_business_messages<T0: IntoIterator<Item = types::MessageId>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
         message_ids: T0,
     ) -> Self::DeleteBusinessMessages;
     type DeleteChatPhoto: Request<Payload = DeleteChatPhoto, Err = Self::Err>;
-    /**Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletechatphoto).*/
+    /// For Telegram documentation see [`DeleteChatPhoto`].
     fn delete_chat_photo<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::DeleteChatPhoto;
     type DeleteChatStickerSet: Request<Payload = DeleteChatStickerSet, Err = Self::Err>;
-    /**Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletechatstickerset).*/
+    /// For Telegram documentation see [`DeleteChatStickerSet`].
     fn delete_chat_sticker_set<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37709,9 +37643,7 @@ No more than 50 results per query are allowed.
             Payload = DeleteEphemeralMessage,
             Err = Self::Err,
         >;
-    /**Use this method to delete an ephemeral message. Note that it is not guaranteed that the user will receive the message deletion event, especially if they are offline. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteephemeralmessage).*/
+    /// For Telegram documentation see [`DeleteEphemeralMessage`].
     fn delete_ephemeral_message<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37719,38 +37651,14 @@ No more than 50 results per query are allowed.
         ephemeral_message_id: i64,
     ) -> Self::DeleteEphemeralMessage;
     type DeleteForumTopic: Request<Payload = DeleteForumTopic, Err = Self::Err>;
-    /**Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteforumtopic).*/
+    /// For Telegram documentation see [`DeleteForumTopic`].
     fn delete_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         message_thread_id: types::ThreadId,
     ) -> Self::DeleteForumTopic;
     type DeleteMessage: Request<Payload = DeleteMessage, Err = Self::Err>;
-    /**Use this method to delete a message, including service messages, with the following limitations:
-
-- A message can only be deleted if it was sent less than 48 hours ago.
-
-- Service messages about a supergroup, channel, or forum topic creation can't be deleted.
-
-- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.
-
-- Bots can delete outgoing messages in private chats, groups, and supergroups.
-
-- Bots can delete incoming messages in private chats.
-
-- Bots granted can_post_messages permissions can delete outgoing messages in channels.
-
-- If the bot is an administrator of a group, it can delete any message there.
-
-- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.
-
-- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.
-
-Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessage).*/
+    /// For Telegram documentation see [`DeleteMessage`].
     fn delete_message<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37760,9 +37668,7 @@ Returns True on success.
             Payload = DeleteMessageReaction,
             Err = Self::Err,
         >;
-    /**Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessagereaction).*/
+    /// For Telegram documentation see [`DeleteMessageReaction`].
     fn delete_message_reaction<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37773,9 +37679,7 @@ Returns True on success.
             Payload = DeleteMessageReactionChat,
             Err = Self::Err,
         >;
-    /**Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessagereaction).*/
+    /// For Telegram documentation see [`DeleteMessageReactionChat`].
     fn delete_message_reaction_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
         &self,
         chat_id: T0,
@@ -37783,49 +37687,35 @@ Returns True on success.
         actor_chat_id: T1,
     ) -> Self::DeleteMessageReactionChat;
     type DeleteMessages: Request<Payload = DeleteMessages, Err = Self::Err>;
-    /**Use this method to delete multiple messages simultaneously. If some of the specified messages can't be found, they are skipped. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessages).*/
+    /// For Telegram documentation see [`DeleteMessages`].
     fn delete_messages<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::MessageId>,
     >(&self, chat_id: T0, message_ids: T1) -> Self::DeleteMessages;
     type DeleteMyCommands: Request<Payload = DeleteMyCommands, Err = Self::Err>;
-    /**Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemycommands).*/
+    /// For Telegram documentation see [`DeleteMyCommands`].
     fn delete_my_commands(&self) -> Self::DeleteMyCommands;
     type DeleteStickerFromSet: Request<Payload = DeleteStickerFromSet, Err = Self::Err>;
-    /**Use this method to delete a sticker from a set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestickerfromset).*/
+    /// For Telegram documentation see [`DeleteStickerFromSet`].
     fn delete_sticker_from_set<T0: Into<String>>(
         &self,
         sticker: T0,
     ) -> Self::DeleteStickerFromSet;
     type DeleteStickerSet: Request<Payload = DeleteStickerSet, Err = Self::Err>;
-    /**Use this method to delete a sticker set that was created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestickerset).*/
+    /// For Telegram documentation see [`DeleteStickerSet`].
     fn delete_sticker_set<T0: Into<String>>(&self, name: T0) -> Self::DeleteStickerSet;
     type DeleteStory: Request<Payload = DeleteStory, Err = Self::Err>;
-    /**Deletes a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestory).*/
+    /// For Telegram documentation see [`DeleteStory`].
     fn delete_story(
         &self,
         business_connection_id: types::BusinessConnectionId,
         story_id: types::StoryId,
     ) -> Self::DeleteStory;
     type DeleteWebhook: Request<Payload = DeleteWebhook, Err = Self::Err>;
-    /**Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletewebhook).*/
+    /// For Telegram documentation see [`DeleteWebhook`].
     fn delete_webhook(&self) -> Self::DeleteWebhook;
     type EditChatInviteLink: Request<Payload = EditChatInviteLink, Err = Self::Err>;
-    /**Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the edited invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editchatinvitelink).*/
+    /// For Telegram documentation see [`EditChatInviteLink`].
     fn edit_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -37835,9 +37725,7 @@ Returns True on success.
             Payload = EditChatSubscriptionInviteLink,
             Err = Self::Err,
         >;
-    /**Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink).*/
+    /// For Telegram documentation see [`EditChatSubscriptionInviteLink`].
     fn edit_chat_subscription_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -37847,9 +37735,7 @@ Returns True on success.
             Payload = EditEphemeralMessageCaption,
             Err = Self::Err,
         >;
-    /**Use this method to edit the caption of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagecaption).*/
+    /// For Telegram documentation see [`EditEphemeralMessageCaption`].
     fn edit_ephemeral_message_caption<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37860,9 +37746,7 @@ Returns True on success.
             Payload = EditEphemeralMessageMedia,
             Err = Self::Err,
         >;
-    /**Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagemedia).*/
+    /// For Telegram documentation see [`EditEphemeralMessageMedia`].
     fn edit_ephemeral_message_media<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37874,9 +37758,7 @@ Returns True on success.
             Payload = EditEphemeralMessageReplyMarkup,
             Err = Self::Err,
         >;
-    /**Use this method to edit only the reply markup of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditEphemeralMessageReplyMarkup`].
     fn edit_ephemeral_message_reply_markup<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37887,9 +37769,7 @@ Returns True on success.
             Payload = EditEphemeralMessageText,
             Err = Self::Err,
         >;
-    /**Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagetext).*/
+    /// For Telegram documentation see [`EditEphemeralMessageText`].
     fn edit_ephemeral_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -37901,9 +37781,7 @@ Returns True on success.
             Payload = EditEphemeralMessageTextRich,
             Err = Self::Err,
         >;
-    /**Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagetext).*/
+    /// For Telegram documentation see [`EditEphemeralMessageTextRich`].
     fn edit_ephemeral_message_text_rich<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37912,9 +37790,7 @@ Returns True on success.
         rich_message: types::InputRichMessage,
     ) -> Self::EditEphemeralMessageTextRich;
     type EditForumTopic: Request<Payload = EditForumTopic, Err = Self::Err>;
-    /**Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editforumtopic).*/
+    /// For Telegram documentation see [`EditForumTopic`].
     fn edit_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37924,18 +37800,14 @@ Returns True on success.
             Payload = EditGeneralForumTopic,
             Err = Self::Err,
         >;
-    /**Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editgeneralforumtopic).*/
+    /// For Telegram documentation see [`EditGeneralForumTopic`].
     fn edit_general_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         name: T1,
     ) -> Self::EditGeneralForumTopic;
     type EditMessageCaption: Request<Payload = EditMessageCaption, Err = Self::Err>;
-    /**Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagecaption).*/
+    /// For Telegram documentation see [`EditMessageCaption`].
     fn edit_message_caption<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37945,17 +37817,13 @@ Returns True on success.
             Payload = EditMessageCaptionInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagecaption).*/
+    /// For Telegram documentation see [`EditMessageCaptionInline`].
     fn edit_message_caption_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
     ) -> Self::EditMessageCaptionInline;
     type EditMessageChecklist: Request<Payload = EditMessageChecklist, Err = Self::Err>;
-    /**Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagechecklist).*/
+    /// For Telegram documentation see [`EditMessageChecklist`].
     fn edit_message_checklist<T0: Into<types::Recipient>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -37967,9 +37835,7 @@ Returns True on success.
             Payload = EditMessageLiveLocation,
             Err = Self::Err,
         >;
-    /**Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagelivelocation).*/
+    /// For Telegram documentation see [`EditMessageLiveLocation`].
     fn edit_message_live_location<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -37981,9 +37847,7 @@ Returns True on success.
             Payload = EditMessageLiveLocationInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagelivelocation).*/
+    /// For Telegram documentation see [`EditMessageLiveLocationInline`].
     fn edit_message_live_location_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
@@ -37991,9 +37855,7 @@ Returns True on success.
         longitude: f64,
     ) -> Self::EditMessageLiveLocationInline;
     type EditMessageMedia: Request<Payload = EditMessageMedia, Err = Self::Err>;
-    /**Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagemedia).*/
+    /// For Telegram documentation see [`EditMessageMedia`].
     fn edit_message_media<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38004,9 +37866,7 @@ Returns True on success.
             Payload = EditMessageMediaInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagemedia).*/
+    /// For Telegram documentation see [`EditMessageMediaInline`].
     fn edit_message_media_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
@@ -38016,9 +37876,7 @@ Returns True on success.
             Payload = EditMessageReplyMarkup,
             Err = Self::Err,
         >;
-    /**Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditMessageReplyMarkup`].
     fn edit_message_reply_markup<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38028,17 +37886,13 @@ Returns True on success.
             Payload = EditMessageReplyMarkupInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditMessageReplyMarkupInline`].
     fn edit_message_reply_markup_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
     ) -> Self::EditMessageReplyMarkupInline;
     type EditMessageText: Request<Payload = EditMessageText, Err = Self::Err>;
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageText`].
     fn edit_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -38046,9 +37900,7 @@ Returns True on success.
         text: T1,
     ) -> Self::EditMessageText;
     type EditMessageTextRich: Request<Payload = EditMessageTextRich, Err = Self::Err>;
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextRich`].
     fn edit_message_text_rich<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38059,9 +37911,7 @@ Returns True on success.
             Payload = EditMessageTextInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextInline`].
     fn edit_message_text_inline<T0: Into<String>, T1: Into<String>>(
         &self,
         inline_message_id: T0,
@@ -38071,9 +37921,7 @@ Returns True on success.
             Payload = EditMessageTextInlineRich,
             Err = Self::Err,
         >;
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextInlineRich`].
     fn edit_message_text_inline_rich<T0: Into<String>>(
         &self,
         inline_message_id: T0,
@@ -38083,9 +37931,7 @@ Returns True on success.
             Payload = EditMessageWidgetData,
             Err = Self::Err,
         >;
-    /**Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagewidgetdata).*/
+    /// For Telegram documentation see [`EditMessageWidgetData`].
     fn edit_message_widget_data<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38095,26 +37941,20 @@ Returns True on success.
             Payload = EditMessageWidgetDataInline,
             Err = Self::Err,
         >;
-    /**Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagewidgetdata).*/
+    /// For Telegram documentation see [`EditMessageWidgetDataInline`].
     fn edit_message_widget_data_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
     ) -> Self::EditMessageWidgetDataInline;
     type EditSharedWidgetData: Request<Payload = EditSharedWidgetData, Err = Self::Err>;
-    /**Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editsharedwidgetdata).*/
+    /// For Telegram documentation see [`EditSharedWidgetData`].
     fn edit_shared_widget_data<T0: Into<String>, T1: Into<String>>(
         &self,
         widget_id: T0,
         public_data: T1,
     ) -> Self::EditSharedWidgetData;
     type EditStory: Request<Payload = EditStory, Err = Self::Err>;
-    /**Edits a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editstory).*/
+    /// For Telegram documentation see [`EditStory`].
     fn edit_story(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38125,9 +37965,7 @@ Returns True on success.
             Payload = EditUserStarSubscription,
             Err = Self::Err,
         >;
-    /**Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#edituserstarsubscription).*/
+    /// For Telegram documentation see [`EditUserStarSubscription`].
     fn edit_user_star_subscription(
         &self,
         user_id: types::UserId,
@@ -38135,17 +37973,13 @@ Returns True on success.
         is_canceled: bool,
     ) -> Self::EditUserStarSubscription;
     type ExportChatInviteLink: Request<Payload = ExportChatInviteLink, Err = Self::Err>;
-    /**Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the new invite link as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#exportchatinvitelink).*/
+    /// For Telegram documentation see [`ExportChatInviteLink`].
     fn export_chat_invite_link<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::ExportChatInviteLink;
     type ForwardMessage: Request<Payload = ForwardMessage, Err = Self::Err>;
-    /**Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#forwardmessage).*/
+    /// For Telegram documentation see [`ForwardMessage`].
     fn forward_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38153,26 +37987,20 @@ Returns True on success.
         message_id: types::MessageId,
     ) -> Self::ForwardMessage;
     type ForwardMessages: Request<Payload = ForwardMessages, Err = Self::Err>;
-    /**Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of MessageId of the sent messages is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#forwardmessages).*/
+    /// For Telegram documentation see [`ForwardMessages`].
     fn forward_messages<
         T0: Into<types::Recipient>,
         T1: Into<types::Recipient>,
         T2: IntoIterator<Item = types::MessageId>,
     >(&self, chat_id: T0, from_chat_id: T1, message_ids: T2) -> Self::ForwardMessages;
     type GetAvailableGifts: Request<Payload = GetAvailableGifts, Err = Self::Err>;
-    /**Returns the list of gifts that can be sent by the bot to users and channel chats. Requires no parameters. Returns a Gifts object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getavailablegifts).*/
+    /// For Telegram documentation see [`GetAvailableGifts`].
     fn get_available_gifts(&self) -> Self::GetAvailableGifts;
     type GetBusinessAccountGifts: Request<
             Payload = GetBusinessAccountGifts,
             Err = Self::Err,
         >;
-    /**Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessaccountgifts).*/
+    /// For Telegram documentation see [`GetBusinessAccountGifts`].
     fn get_business_account_gifts(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38181,9 +38009,7 @@ Returns True on success.
             Payload = GetBusinessAccountStarBalance,
             Err = Self::Err,
         >;
-    /**Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns StarAmount on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessaccountstarbalance).*/
+    /// For Telegram documentation see [`GetBusinessAccountStarBalance`].
     fn get_business_account_star_balance(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38192,50 +38018,38 @@ Returns True on success.
             Payload = GetBusinessConnection,
             Err = Self::Err,
         >;
-    /**Use this method to get information about the connection of the bot with a business account. Returns a BusinessConnection object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessconnection).*/
+    /// For Telegram documentation see [`GetBusinessConnection`].
     fn get_business_connection(
         &self,
         business_connection_id: types::BusinessConnectionId,
     ) -> Self::GetBusinessConnection;
     type GetChat: Request<Payload = GetChat, Err = Self::Err>;
-    /**Use this method to get up-to-date information about the chat. Returns a ChatFullInfo object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchat).*/
+    /// For Telegram documentation see [`GetChat`].
     fn get_chat<T0: Into<types::Recipient>>(&self, chat_id: T0) -> Self::GetChat;
     type GetChatAdministrators: Request<
             Payload = GetChatAdministrators,
             Err = Self::Err,
         >;
-    /**Use this method to get a list of administrators in a chat. Returns an Array of ChatMember objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatadministrators).*/
+    /// For Telegram documentation see [`GetChatAdministrators`].
     fn get_chat_administrators<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::GetChatAdministrators;
     type GetChatGifts: Request<Payload = GetChatGifts, Err = Self::Err>;
-    /**Returns the gifts owned by a chat. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatgifts).*/
+    /// For Telegram documentation see [`GetChatGifts`].
     fn get_chat_gifts<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::GetChatGifts;
     type GetChatMember: Request<Payload = GetChatMember, Err = Self::Err>;
-    /**Use this method to get information about a member of a chat. The method is only guaranteed to work for other users if the bot is an administrator in the chat. Returns a ChatMember object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmember).*/
+    /// For Telegram documentation see [`GetChatMember`].
     fn get_chat_member<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::GetChatMember;
     type GetChatMemberCount: Request<Payload = GetChatMemberCount, Err = Self::Err>;
-    /**Use this method to get the number of members in a chat. Returns Integer on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmembercount).*/
+    /// For Telegram documentation see [`GetChatMemberCount`].
     fn get_chat_member_count<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38247,48 +38061,34 @@ Returns True on success.
         chat_id: T0,
     ) -> Self::GetChatMembersCount;
     type GetChatMenuButton: Request<Payload = GetChatMenuButton, Err = Self::Err>;
-    /**Use this method to get the current value of the bot's menu button in a private chat, or the default menu button. Returns MenuButton on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmenubutton).*/
+    /// For Telegram documentation see [`GetChatMenuButton`].
     fn get_chat_menu_button(&self) -> Self::GetChatMenuButton;
     type GetChatShareThemeBackdrops: Request<
             Payload = GetChatShareThemeBackdrops,
             Err = Self::Err,
         >;
-    /**Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatsharethemebackdrops).*/
+    /// For Telegram documentation see [`GetChatShareThemeBackdrops`].
     fn get_chat_share_theme_backdrops(&self) -> Self::GetChatShareThemeBackdrops;
     type GetCustomEmojiStickers: Request<
             Payload = GetCustomEmojiStickers,
             Err = Self::Err,
         >;
-    /**Use this method to get information about custom emoji stickers by their identifiers. Returns an Array of Sticker objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getcustomemojistickers).*/
+    /// For Telegram documentation see [`GetCustomEmojiStickers`].
     fn get_custom_emoji_stickers<T0: IntoIterator<Item = types::CustomEmojiId>>(
         &self,
         custom_emoji_ids: T0,
     ) -> Self::GetCustomEmojiStickers;
     type GetFile: Request<Payload = GetFile, Err = Self::Err>;
-    /**Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where `<file_path>` is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile again.
-
-Note: This function may not preserve the original file name and MIME type. You should save the file's MIME type and name (if available) when the File object is received.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getfile).*/
+    /// For Telegram documentation see [`GetFile`].
     fn get_file(&self, file_id: types::FileId) -> Self::GetFile;
     type GetForumTopicIconStickers: Request<
             Payload = GetForumTopicIconStickers,
             Err = Self::Err,
         >;
-    /**Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no parameters. Returns an Array of Sticker objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getforumtopiciconstickers).*/
+    /// For Telegram documentation see [`GetForumTopicIconStickers`].
     fn get_forum_topic_icon_stickers(&self) -> Self::GetForumTopicIconStickers;
     type GetGameHighScores: Request<Payload = GetGameHighScores, Err = Self::Err>;
-    /**Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of GameHighScore objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getgamehighscores).*/
+    /// For Telegram documentation see [`GetGameHighScores`].
     fn get_game_high_scores<T0: Into<types::TargetMessage>>(
         &self,
         user_id: types::UserId,
@@ -38298,135 +38098,95 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = GetManagedBotAccessSettings,
             Err = Self::Err,
         >;
-    /**Use this method to get the access settings of a managed bot. Returns a BotAccessSettings object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmanagedbotaccesssettings).*/
+    /// For Telegram documentation see [`GetManagedBotAccessSettings`].
     fn get_managed_bot_access_settings(
         &self,
         user_id: types::UserId,
     ) -> Self::GetManagedBotAccessSettings;
     type GetManagedBotToken: Request<Payload = GetManagedBotToken, Err = Self::Err>;
-    /**Use this method to get the token of a managed bot. Returns the token as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmanagedbottoken).*/
+    /// For Telegram documentation see [`GetManagedBotToken`].
     fn get_managed_bot_token(&self, user_id: types::UserId) -> Self::GetManagedBotToken;
     type GetMe: Request<Payload = GetMe, Err = Self::Err>;
-    /**A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getme).*/
+    /// For Telegram documentation see [`GetMe`].
     fn get_me(&self) -> Self::GetMe;
     type GetMyCommands: Request<Payload = GetMyCommands, Err = Self::Err>;
-    /**Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmycommands).*/
+    /// For Telegram documentation see [`GetMyCommands`].
     fn get_my_commands(&self) -> Self::GetMyCommands;
     type GetMyDefaultAdministratorRights: Request<
             Payload = GetMyDefaultAdministratorRights,
             Err = Self::Err,
         >;
-    /**Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmydefaultadministratorrights).*/
+    /// For Telegram documentation see [`GetMyDefaultAdministratorRights`].
     fn get_my_default_administrator_rights(
         &self,
     ) -> Self::GetMyDefaultAdministratorRights;
     type GetMyDescription: Request<Payload = GetMyDescription, Err = Self::Err>;
-    /**Use this method to get the current bot description for the given user language. Returns BotDescription on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmydescription).*/
+    /// For Telegram documentation see [`GetMyDescription`].
     fn get_my_description(&self) -> Self::GetMyDescription;
     type GetMyName: Request<Payload = GetMyName, Err = Self::Err>;
-    /**Use this method to get the current bot name for the given user language. Returns BotName on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmyname).*/
+    /// For Telegram documentation see [`GetMyName`].
     fn get_my_name(&self) -> Self::GetMyName;
     type GetMyShortDescription: Request<
             Payload = GetMyShortDescription,
             Err = Self::Err,
         >;
-    /**Use this method to get the current bot short description for the given user language. Returns BotShortDescription on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmyshortdescription).*/
+    /// For Telegram documentation see [`GetMyShortDescription`].
     fn get_my_short_description(&self) -> Self::GetMyShortDescription;
     type GetMyStarBalance: Request<Payload = GetMyStarBalance, Err = Self::Err>;
-    /**A method to get the current Telegram Stars balance of the bot. Requires no parameters. On success, returns a StarAmount object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmystarbalance).*/
+    /// For Telegram documentation see [`GetMyStarBalance`].
     fn get_my_star_balance(&self) -> Self::GetMyStarBalance;
     type GetStarTransactions: Request<Payload = GetStarTransactions, Err = Self::Err>;
-    /**Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getstartransactions).*/
+    /// For Telegram documentation see [`GetStarTransactions`].
     fn get_star_transactions(&self) -> Self::GetStarTransactions;
     type GetStickerSet: Request<Payload = GetStickerSet, Err = Self::Err>;
-    /**Use this method to get a sticker set. On success, a StickerSet object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getstickerset).*/
+    /// For Telegram documentation see [`GetStickerSet`].
     fn get_sticker_set<T0: Into<String>>(&self, name: T0) -> Self::GetStickerSet;
     type GetUniqueGift: Request<Payload = GetUniqueGift, Err = Self::Err>;
-    /**Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuniquegift).*/
+    /// For Telegram documentation see [`GetUniqueGift`].
     fn get_unique_gift<T0: Into<String>>(&self, name: T0) -> Self::GetUniqueGift;
     type GetUpdates: Request<Payload = GetUpdates, Err = Self::Err>;
-    /**Use this method to receive incoming updates using long polling (wiki). Returns an Array of Update objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getupdates).*/
+    /// For Telegram documentation see [`GetUpdates`].
     fn get_updates(&self) -> Self::GetUpdates;
     type GetUserChatBoosts: Request<Payload = GetUserChatBoosts, Err = Self::Err>;
-    /**Use this method to get the list of boosts added to a chat by a user. Requires administrator rights in the chat. Returns a UserChatBoosts object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserchatboosts).*/
+    /// For Telegram documentation see [`GetUserChatBoosts`].
     fn get_user_chat_boosts<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::GetUserChatBoosts;
     type GetUserGifts: Request<Payload = GetUserGifts, Err = Self::Err>;
-    /**Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getusergifts).*/
+    /// For Telegram documentation see [`GetUserGifts`].
     fn get_user_gifts(&self, user_id: types::UserId) -> Self::GetUserGifts;
     type GetUserPersonalChatMessages: Request<
             Payload = GetUserPersonalChatMessages,
             Err = Self::Err,
         >;
-    /**Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an Array of Message objects is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserpersonalchatmessages).*/
+    /// For Telegram documentation see [`GetUserPersonalChatMessages`].
     fn get_user_personal_chat_messages(
         &self,
         user_id: types::UserId,
         limit: u8,
     ) -> Self::GetUserPersonalChatMessages;
     type GetUserProfileAudios: Request<Payload = GetUserProfileAudios, Err = Self::Err>;
-    /**Use this method to get a list of profile audios for a user. Returns a UserProfileAudios object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserprofileaudios).*/
+    /// For Telegram documentation see [`GetUserProfileAudios`].
     fn get_user_profile_audios(
         &self,
         user_id: types::UserId,
     ) -> Self::GetUserProfileAudios;
     type GetUserProfilePhotos: Request<Payload = GetUserProfilePhotos, Err = Self::Err>;
-    /**Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserprofilephotos).*/
+    /// For Telegram documentation see [`GetUserProfilePhotos`].
     fn get_user_profile_photos(
         &self,
         user_id: types::UserId,
     ) -> Self::GetUserProfilePhotos;
     type GetWebhookInfo: Request<Payload = GetWebhookInfo, Err = Self::Err>;
-    /**Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getwebhookinfo).*/
+    /// For Telegram documentation see [`GetWebhookInfo`].
     fn get_webhook_info(&self) -> Self::GetWebhookInfo;
     type GiftPremiumSubscription: Request<
             Payload = GiftPremiumSubscription,
             Err = Self::Err,
         >;
-    /**Gifts a Telegram Premium subscription to the given user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#giftpremiumsubscription).*/
+    /// For Telegram documentation see [`GiftPremiumSubscription`].
     fn gift_premium_subscription(
         &self,
         user_id: types::UserId,
@@ -38437,36 +38197,26 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = HideGeneralForumTopic,
             Err = Self::Err,
         >;
-    /**Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#hidegeneralforumtopic).*/
+    /// For Telegram documentation see [`HideGeneralForumTopic`].
     fn hide_general_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::HideGeneralForumTopic;
     type LeaveChat: Request<Payload = LeaveChat, Err = Self::Err>;
-    /**Use this method for your bot to leave a group, supergroup or channel. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#leavechat).*/
+    /// For Telegram documentation see [`LeaveChat`].
     fn leave_chat<T0: Into<types::Recipient>>(&self, chat_id: T0) -> Self::LeaveChat;
     type LogOut: Request<Payload = LogOut, Err = Self::Err>;
-    /**Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
-
-[Telegram documentation](https://core.telegram.org/bots/api#logout).*/
+    /// For Telegram documentation see [`LogOut`].
     fn log_out(&self) -> Self::LogOut;
     type PinChatMessage: Request<Payload = PinChatMessage, Err = Self::Err>;
-    /**Use this method to add a message to the list of pinned messages in a chat. In private chats and channel direct messages chats, all non-service messages can be pinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to pin messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#pinchatmessage).*/
+    /// For Telegram documentation see [`PinChatMessage`].
     fn pin_chat_message<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         message_id: types::MessageId,
     ) -> Self::PinChatMessage;
     type PostStory: Request<Payload = PostStory, Err = Self::Err>;
-    /**Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#poststory).*/
+    /// For Telegram documentation see [`PostStory`].
     fn post_story(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38474,18 +38224,14 @@ Note: This function may not preserve the original file name and MIME type. You s
         active_period: impl Into<types::Seconds>,
     ) -> Self::PostStory;
     type PromoteChatMember: Request<Payload = PromoteChatMember, Err = Self::Err>;
-    /**Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Pass False for all boolean parameters to demote a user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#promotechatmember).*/
+    /// For Telegram documentation see [`PromoteChatMember`].
     fn promote_chat_member<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::PromoteChatMember;
     type ReadBusinessMessage: Request<Payload = ReadBusinessMessage, Err = Self::Err>;
-    /**Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#readbusinessmessage).*/
+    /// For Telegram documentation see [`ReadBusinessMessage`].
     fn read_business_message<T0: Into<types::ChatId>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38493,9 +38239,7 @@ Note: This function may not preserve the original file name and MIME type. You s
         message_id: types::MessageId,
     ) -> Self::ReadBusinessMessage;
     type RefundStarPayment: Request<Payload = RefundStarPayment, Err = Self::Err>;
-    /**Refunds a successful payment in Telegram Stars. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#refundstarpayment).*/
+    /// For Telegram documentation see [`RefundStarPayment`].
     fn refund_star_payment(
         &self,
         user_id: types::UserId,
@@ -38505,9 +38249,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = RemoveBusinessAccountProfilePhoto,
             Err = Self::Err,
         >;
-    /**Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removebusinessaccountprofilephoto).*/
+    /// For Telegram documentation see [`RemoveBusinessAccountProfilePhoto`].
     fn remove_business_account_profile_photo(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38516,33 +38258,25 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = RemoveChatVerification,
             Err = Self::Err,
         >;
-    /**Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removechatverification).*/
+    /// For Telegram documentation see [`RemoveChatVerification`].
     fn remove_chat_verification<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::RemoveChatVerification;
     type RemoveMyProfilePhoto: Request<Payload = RemoveMyProfilePhoto, Err = Self::Err>;
-    /**Removes the profile photo of the bot. Requires no parameters. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removemyprofilephoto).*/
+    /// For Telegram documentation see [`RemoveMyProfilePhoto`].
     fn remove_my_profile_photo(&self) -> Self::RemoveMyProfilePhoto;
     type RemoveUserVerification: Request<
             Payload = RemoveUserVerification,
             Err = Self::Err,
         >;
-    /**Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removeuserverification).*/
+    /// For Telegram documentation see [`RemoveUserVerification`].
     fn remove_user_verification(
         &self,
         user_id: types::UserId,
     ) -> Self::RemoveUserVerification;
     type ReopenForumTopic: Request<Payload = ReopenForumTopic, Err = Self::Err>;
-    /**Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#reopenforumtopic).*/
+    /// For Telegram documentation see [`ReopenForumTopic`].
     fn reopen_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38552,9 +38286,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = ReopenGeneralForumTopic,
             Err = Self::Err,
         >;
-    /**Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#reopengeneralforumtopic).*/
+    /// For Telegram documentation see [`ReopenGeneralForumTopic`].
     fn reopen_general_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38563,17 +38295,13 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = ReplaceManagedBotToken,
             Err = Self::Err,
         >;
-    /**Use this method to revoke the current token of a managed bot and generate a new one. Returns the new token as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#replacemanagedbottoken).*/
+    /// For Telegram documentation see [`ReplaceManagedBotToken`].
     fn replace_managed_bot_token(
         &self,
         user_id: types::UserId,
     ) -> Self::ReplaceManagedBotToken;
     type ReplaceStickerInSet: Request<Payload = ReplaceStickerInSet, Err = Self::Err>;
-    /**Use this method to replace an existing sticker in a sticker set with a new one. The method is equivalent to calling deleteStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#replacestickerinset).*/
+    /// For Telegram documentation see [`ReplaceStickerInSet`].
     fn replace_sticker_in_set<T0: Into<String>, T1: Into<String>>(
         &self,
         user_id: types::UserId,
@@ -38582,9 +38310,7 @@ Note: This function may not preserve the original file name and MIME type. You s
         sticker: types::InputSticker,
     ) -> Self::ReplaceStickerInSet;
     type RepostStory: Request<Payload = RepostStory, Err = Self::Err>;
-    /**Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have been posted (or reposted) by the bot. Requires the can_manage_stories business bot right for both business accounts. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#repoststory).*/
+    /// For Telegram documentation see [`RepostStory`].
     fn repost_story<T0: Into<types::ChatId>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38593,9 +38319,7 @@ Note: This function may not preserve the original file name and MIME type. You s
         active_period: impl Into<types::Seconds>,
     ) -> Self::RepostStory;
     type RestrictChatMember: Request<Payload = RestrictChatMember, Err = Self::Err>;
-    /**Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this to work and must have the appropriate administrator rights. Pass True for all permissions to lift restrictions from a user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#restrictchatmember).*/
+    /// For Telegram documentation see [`RestrictChatMember`].
     fn restrict_chat_member<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38603,9 +38327,7 @@ Note: This function may not preserve the original file name and MIME type. You s
         permissions: types::ChatPermissions,
     ) -> Self::RestrictChatMember;
     type RevokeChatInviteLink: Request<Payload = RevokeChatInviteLink, Err = Self::Err>;
-    /**Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#revokechatinvitelink).*/
+    /// For Telegram documentation see [`RevokeChatInviteLink`].
     fn revoke_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -38615,9 +38337,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = SavePreparedInlineMessage,
             Err = Self::Err,
         >;
-    /**Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#savepreparedinlinemessage).*/
+    /// For Telegram documentation see [`SavePreparedInlineMessage`].
     fn save_prepared_inline_message(
         &self,
         user_id: types::UserId,
@@ -38627,18 +38347,14 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = SavePreparedKeyboardButton,
             Err = Self::Err,
         >;
-    /**Stores a keyboard button that can be used by a user within a Mini App. Returns a PreparedKeyboardButton object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#savepreparedkeyboardbutton).*/
+    /// For Telegram documentation see [`SavePreparedKeyboardButton`].
     fn save_prepared_keyboard_button(
         &self,
         user_id: types::UserId,
         button: types::KeyboardButton,
     ) -> Self::SavePreparedKeyboardButton;
     type SendAnimation: Request<Payload = SendAnimation, Err = Self::Err>;
-    /**Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendanimation).*/
+    /// For Telegram documentation see [`SendAnimation`].
     fn send_animation<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38648,42 +38364,28 @@ Note: This function may not preserve the original file name and MIME type. You s
             Payload = SendAnimationEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendanimation).*/
+    /// For Telegram documentation see [`SendAnimationEphemeral`].
     fn send_animation_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         animation: types::InputFile,
     ) -> Self::SendAnimationEphemeral;
     type SendAudio: Request<Payload = SendAudio, Err = Self::Err>;
-    /**Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
-
-For sending voice messages, use the sendVoice method instead.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendaudio).*/
+    /// For Telegram documentation see [`SendAudio`].
     fn send_audio<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         audio: types::InputFile,
     ) -> Self::SendAudio;
     type SendAudioEphemeral: Request<Payload = SendAudioEphemeral, Err = Self::Err>;
-    /**Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
-
-For sending voice messages, use the sendVoice method instead.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendaudio).*/
+    /// For Telegram documentation see [`SendAudioEphemeral`].
     fn send_audio_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         audio: types::InputFile,
     ) -> Self::SendAudioEphemeral;
     type SendChatAction: Request<Payload = SendChatAction, Err = Self::Err>;
-    /**Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less (when a message arrives from your bot, Telegram clients clear its typing status). Returns True on success.
-
-We only recommend using this method when a response from the bot will take a noticeable amount of time to arrive.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchataction).*/
+    /// For Telegram documentation see [`SendChatAction`].
     fn send_chat_action<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38693,18 +38395,14 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendChatJoinRequestWebApp,
             Err = Self::Err,
         >;
-    /**Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Call answerChatJoinRequestQuery to resolve the join request query based on the user interaction with the Mini App. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchatjoinrequestwebapp).*/
+    /// For Telegram documentation see [`SendChatJoinRequestWebApp`].
     fn send_chat_join_request_web_app<T0: Into<String>, T1: Into<String>>(
         &self,
         chat_join_request_query_id: T0,
         web_app_url: T1,
     ) -> Self::SendChatJoinRequestWebApp;
     type SendChecklist: Request<Payload = SendChecklist, Err = Self::Err>;
-    /**Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchecklist).*/
+    /// For Telegram documentation see [`SendChecklist`].
     fn send_checklist<T0: Into<types::Recipient>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -38712,9 +38410,7 @@ We only recommend using this method when a response from the bot will take a not
         checklist: types::InputChecklist,
     ) -> Self::SendChecklist;
     type SendContact: Request<Payload = SendContact, Err = Self::Err>;
-    /**Use this method to send phone contacts. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendcontact).*/
+    /// For Telegram documentation see [`SendContact`].
     fn send_contact<T0: Into<types::Recipient>, T1: Into<String>, T2: Into<String>>(
         &self,
         chat_id: T0,
@@ -38722,9 +38418,7 @@ We only recommend using this method when a response from the bot will take a not
         first_name: T2,
     ) -> Self::SendContact;
     type SendContactEphemeral: Request<Payload = SendContactEphemeral, Err = Self::Err>;
-    /**Use this method to send phone contacts. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendcontact).*/
+    /// For Telegram documentation see [`SendContactEphemeral`].
     fn send_contact_ephemeral<T0: Into<String>, T1: Into<String>>(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -38732,14 +38426,10 @@ We only recommend using this method when a response from the bot will take a not
         first_name: T1,
     ) -> Self::SendContactEphemeral;
     type SendDice: Request<Payload = SendDice, Err = Self::Err>;
-    /**Use this method to send an animated emoji that will display a random value. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddice).*/
+    /// For Telegram documentation see [`SendDice`].
     fn send_dice<T0: Into<types::Recipient>>(&self, chat_id: T0) -> Self::SendDice;
     type SendDocument: Request<Payload = SendDocument, Err = Self::Err>;
-    /**Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddocument).*/
+    /// For Telegram documentation see [`SendDocument`].
     fn send_document<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38749,45 +38439,35 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendDocumentEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddocument).*/
+    /// For Telegram documentation see [`SendDocumentEphemeral`].
     fn send_document_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         document: types::InputFile,
     ) -> Self::SendDocumentEphemeral;
     type SendGame: Request<Payload = SendGame, Err = Self::Err>;
-    /**Use this method to send a game. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgame).*/
+    /// For Telegram documentation see [`SendGame`].
     fn send_game<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         game_short_name: T1,
     ) -> Self::SendGame;
     type SendGift: Request<Payload = SendGift, Err = Self::Err>;
-    /**Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgift).*/
+    /// For Telegram documentation see [`SendGift`].
     fn send_gift(
         &self,
         user_id: types::UserId,
         gift_id: types::GiftId,
     ) -> Self::SendGift;
     type SendGiftChat: Request<Payload = SendGiftChat, Err = Self::Err>;
-    /**Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgift).*/
+    /// For Telegram documentation see [`SendGiftChat`].
     fn send_gift_chat<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         gift_id: types::GiftId,
     ) -> Self::SendGiftChat;
     type SendInvoice: Request<Payload = SendInvoice, Err = Self::Err>;
-    /**Use this method to send invoices. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendinvoice).*/
+    /// For Telegram documentation see [`SendInvoice`].
     fn send_invoice<
         T0: Into<types::Recipient>,
         T1: Into<String>,
@@ -38805,9 +38485,7 @@ We only recommend using this method when a response from the bot will take a not
         prices: T5,
     ) -> Self::SendInvoice;
     type SendLivePhoto: Request<Payload = SendLivePhoto, Err = Self::Err>;
-    /**Use this method to send live photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlivephoto).*/
+    /// For Telegram documentation see [`SendLivePhoto`].
     fn send_live_photo<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38818,9 +38496,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendLivePhotoEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send live photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlivephoto).*/
+    /// For Telegram documentation see [`SendLivePhotoEphemeral`].
     fn send_live_photo_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -38828,9 +38504,7 @@ We only recommend using this method when a response from the bot will take a not
         photo: types::InputFile,
     ) -> Self::SendLivePhotoEphemeral;
     type SendLocation: Request<Payload = SendLocation, Err = Self::Err>;
-    /**Use this method to send a point on the map. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlocation).*/
+    /// For Telegram documentation see [`SendLocation`].
     fn send_location<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38841,9 +38515,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendLocationEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send a point on the map. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlocation).*/
+    /// For Telegram documentation see [`SendLocationEphemeral`].
     fn send_location_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -38851,79 +38523,61 @@ We only recommend using this method when a response from the bot will take a not
         longitude: f64,
     ) -> Self::SendLocationEphemeral;
     type SendMediaGroup: Request<Payload = SendMediaGroup, Err = Self::Err>;
-    /**Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmediagroup).*/
+    /// For Telegram documentation see [`SendMediaGroup`].
     fn send_media_group<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::InputMedia>,
     >(&self, chat_id: T0, media: T1) -> Self::SendMediaGroup;
     type SendMessage: Request<Payload = SendMessage, Err = Self::Err>;
-    /**Use this method to send text messages. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessage).*/
+    /// For Telegram documentation see [`SendMessage`].
     fn send_message<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         text: T1,
     ) -> Self::SendMessage;
     type SendMessageEphemeral: Request<Payload = SendMessageEphemeral, Err = Self::Err>;
-    /**Use this method to send text messages. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessage).*/
+    /// For Telegram documentation see [`SendMessageEphemeral`].
     fn send_message_ephemeral<T0: Into<String>>(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         text: T0,
     ) -> Self::SendMessageEphemeral;
     type SendMessageDraft: Request<Payload = SendMessageDraft, Err = Self::Err>;
-    /**Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendMessage with the complete message to persist it in the user's chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessagedraft).*/
+    /// For Telegram documentation see [`SendMessageDraft`].
     fn send_message_draft<T0: Into<types::ChatId>>(
         &self,
         chat_id: T0,
         draft_id: i64,
     ) -> Self::SendMessageDraft;
     type SendPaidMedia: Request<Payload = SendPaidMedia, Err = Self::Err>;
-    /**Use this method to send paid media. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendpaidmedia).*/
+    /// For Telegram documentation see [`SendPaidMedia`].
     fn send_paid_media<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::InputPaidMedia>,
     >(&self, chat_id: T0, star_count: u32, media: T1) -> Self::SendPaidMedia;
     type SendPhoto: Request<Payload = SendPhoto, Err = Self::Err>;
-    /**Use this method to send photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendphoto).*/
+    /// For Telegram documentation see [`SendPhoto`].
     fn send_photo<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         photo: types::InputFile,
     ) -> Self::SendPhoto;
     type SendPhotoEphemeral: Request<Payload = SendPhotoEphemeral, Err = Self::Err>;
-    /**Use this method to send photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendphoto).*/
+    /// For Telegram documentation see [`SendPhotoEphemeral`].
     fn send_photo_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         photo: types::InputFile,
     ) -> Self::SendPhotoEphemeral;
     type SendPoll: Request<Payload = SendPoll, Err = Self::Err>;
-    /**Use this method to send a native poll. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendpoll).*/
+    /// For Telegram documentation see [`SendPoll`].
     fn send_poll<
         T0: Into<types::Recipient>,
         T1: Into<String>,
         T2: IntoIterator<Item = types::InputPollOption>,
     >(&self, chat_id: T0, question: T1, options: T2) -> Self::SendPoll;
     type SendRichMessage: Request<Payload = SendRichMessage, Err = Self::Err>;
-    /**Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessage).*/
+    /// For Telegram documentation see [`SendRichMessage`].
     fn send_rich_message<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -38933,18 +38587,14 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendRichMessageEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessage).*/
+    /// For Telegram documentation see [`SendRichMessageEphemeral`].
     fn send_rich_message_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         rich_message: types::InputRichMessage,
     ) -> Self::SendRichMessageEphemeral;
     type SendRichMessageDraft: Request<Payload = SendRichMessageDraft, Err = Self::Err>;
-    /**Use this method to stream a partial rich message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendRichMessage with the complete message to persist it in the user's chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessagedraft).*/
+    /// For Telegram documentation see [`SendRichMessageDraft`].
     fn send_rich_message_draft<T0: Into<types::ChatId>>(
         &self,
         chat_id: T0,
@@ -38952,36 +38602,28 @@ We only recommend using this method when a response from the bot will take a not
         rich_message: types::InputRichMessage,
     ) -> Self::SendRichMessageDraft;
     type SendSharedWidget: Request<Payload = SendSharedWidget, Err = Self::Err>;
-    /**Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsharedwidget).*/
+    /// For Telegram documentation see [`SendSharedWidget`].
     fn send_shared_widget<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         widget_id: T1,
     ) -> Self::SendSharedWidget;
     type SendSticker: Request<Payload = SendSticker, Err = Self::Err>;
-    /**Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsticker).*/
+    /// For Telegram documentation see [`SendSticker`].
     fn send_sticker<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         sticker: types::InputFile,
     ) -> Self::SendSticker;
     type SendStickerEphemeral: Request<Payload = SendStickerEphemeral, Err = Self::Err>;
-    /**Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsticker).*/
+    /// For Telegram documentation see [`SendStickerEphemeral`].
     fn send_sticker_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         sticker: types::InputFile,
     ) -> Self::SendStickerEphemeral;
     type SendVenue: Request<Payload = SendVenue, Err = Self::Err>;
-    /**Use this method to send information about a venue. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvenue).*/
+    /// For Telegram documentation see [`SendVenue`].
     fn send_venue<T0: Into<types::Recipient>, T1: Into<String>, T2: Into<String>>(
         &self,
         chat_id: T0,
@@ -38991,9 +38633,7 @@ We only recommend using this method when a response from the bot will take a not
         address: T2,
     ) -> Self::SendVenue;
     type SendVenueEphemeral: Request<Payload = SendVenueEphemeral, Err = Self::Err>;
-    /**Use this method to send information about a venue. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvenue).*/
+    /// For Telegram documentation see [`SendVenueEphemeral`].
     fn send_venue_ephemeral<T0: Into<String>, T1: Into<String>>(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -39003,27 +38643,21 @@ We only recommend using this method when a response from the bot will take a not
         address: T1,
     ) -> Self::SendVenueEphemeral;
     type SendVideo: Request<Payload = SendVideo, Err = Self::Err>;
-    /**Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideo).*/
+    /// For Telegram documentation see [`SendVideo`].
     fn send_video<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         video: types::InputFile,
     ) -> Self::SendVideo;
     type SendVideoEphemeral: Request<Payload = SendVideoEphemeral, Err = Self::Err>;
-    /**Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideo).*/
+    /// For Telegram documentation see [`SendVideoEphemeral`].
     fn send_video_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         video: types::InputFile,
     ) -> Self::SendVideoEphemeral;
     type SendVideoNote: Request<Payload = SendVideoNote, Err = Self::Err>;
-    /**Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideonote).*/
+    /// For Telegram documentation see [`SendVideoNote`].
     fn send_video_note<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -39033,36 +38667,28 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SendVideoNoteEphemeral,
             Err = Self::Err,
         >;
-    /**Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideonote).*/
+    /// For Telegram documentation see [`SendVideoNoteEphemeral`].
     fn send_video_note_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         video_note: types::InputFile,
     ) -> Self::SendVideoNoteEphemeral;
     type SendVoice: Request<Payload = SendVoice, Err = Self::Err>;
-    /**Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvoice).*/
+    /// For Telegram documentation see [`SendVoice`].
     fn send_voice<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         voice: types::InputFile,
     ) -> Self::SendVoice;
     type SendVoiceEphemeral: Request<Payload = SendVoiceEphemeral, Err = Self::Err>;
-    /**Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvoice).*/
+    /// For Telegram documentation see [`SendVoiceEphemeral`].
     fn send_voice_ephemeral(
         &self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
         voice: types::InputFile,
     ) -> Self::SendVoiceEphemeral;
     type SendWidget: Request<Payload = SendWidget, Err = Self::Err>;
-    /**Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendwidget).*/
+    /// For Telegram documentation see [`SendWidget`].
     fn send_widget<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -39072,9 +38698,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetBusinessAccountBio,
             Err = Self::Err,
         >;
-    /**Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountbio).*/
+    /// For Telegram documentation see [`SetBusinessAccountBio`].
     fn set_business_account_bio(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39083,9 +38707,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetBusinessAccountGiftSettings,
             Err = Self::Err,
         >;
-    /**Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can_change_gift_settings business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountgiftsettings).*/
+    /// For Telegram documentation see [`SetBusinessAccountGiftSettings`].
     fn set_business_account_gift_settings(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39096,9 +38718,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetBusinessAccountName,
             Err = Self::Err,
         >;
-    /**Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountname).*/
+    /// For Telegram documentation see [`SetBusinessAccountName`].
     fn set_business_account_name<T0: Into<String>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39108,9 +38728,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetBusinessAccountProfilePhoto,
             Err = Self::Err,
         >;
-    /**Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountprofilephoto).*/
+    /// For Telegram documentation see [`SetBusinessAccountProfilePhoto`].
     fn set_business_account_profile_photo(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39120,9 +38738,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetBusinessAccountUsername,
             Err = Self::Err,
         >;
-    /**Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountusername).*/
+    /// For Telegram documentation see [`SetBusinessAccountUsername`].
     fn set_business_account_username(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39131,9 +38747,7 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetChatAdministratorCustomTitle,
             Err = Self::Err,
         >;
-    /**Use this method to set a custom title for an administrator in a supergroup promoted by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatadministratorcustomtitle).*/
+    /// For Telegram documentation see [`SetChatAdministratorCustomTitle`].
     fn set_chat_administrator_custom_title<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -39141,58 +38755,44 @@ We only recommend using this method when a response from the bot will take a not
         custom_title: T1,
     ) -> Self::SetChatAdministratorCustomTitle;
     type SetChatDescription: Request<Payload = SetChatDescription, Err = Self::Err>;
-    /**Use this method to change the description of a group, a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatdescription).*/
+    /// For Telegram documentation see [`SetChatDescription`].
     fn set_chat_description<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::SetChatDescription;
     type SetChatMemberTag: Request<Payload = SetChatMemberTag, Err = Self::Err>;
-    /**Use this method to set a tag for a regular member in a group or a supergroup. The bot must be an administrator in the chat for this to work and must have the can_manage_tags administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatmembertag).*/
+    /// For Telegram documentation see [`SetChatMemberTag`].
     fn set_chat_member_tag<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::SetChatMemberTag;
     type SetChatMenuButton: Request<Payload = SetChatMenuButton, Err = Self::Err>;
-    /**Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatmenubutton).*/
+    /// For Telegram documentation see [`SetChatMenuButton`].
     fn set_chat_menu_button(&self) -> Self::SetChatMenuButton;
     type SetChatPermissions: Request<Payload = SetChatPermissions, Err = Self::Err>;
-    /**Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatpermissions).*/
+    /// For Telegram documentation see [`SetChatPermissions`].
     fn set_chat_permissions<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         permissions: types::ChatPermissions,
     ) -> Self::SetChatPermissions;
     type SetChatPhoto: Request<Payload = SetChatPhoto, Err = Self::Err>;
-    /**Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatphoto).*/
+    /// For Telegram documentation see [`SetChatPhoto`].
     fn set_chat_photo<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         photo: types::InputFile,
     ) -> Self::SetChatPhoto;
     type SetChatStickerSet: Request<Payload = SetChatStickerSet, Err = Self::Err>;
-    /**Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatstickerset).*/
+    /// For Telegram documentation see [`SetChatStickerSet`].
     fn set_chat_sticker_set<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
         sticker_set_name: T1,
     ) -> Self::SetChatStickerSet;
     type SetChatTitle: Request<Payload = SetChatTitle, Err = Self::Err>;
-    /**Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchattitle).*/
+    /// For Telegram documentation see [`SetChatTitle`].
     fn set_chat_title<T0: Into<types::Recipient>, T1: Into<String>>(
         &self,
         chat_id: T0,
@@ -39202,17 +38802,13 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetCustomEmojiStickerSetThumbnail,
             Err = Self::Err,
         >;
-    /**Use this method to set the thumbnail of a custom emoji sticker set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail).*/
+    /// For Telegram documentation see [`SetCustomEmojiStickerSetThumbnail`].
     fn set_custom_emoji_sticker_set_thumbnail<T0: Into<String>>(
         &self,
         name: T0,
     ) -> Self::SetCustomEmojiStickerSetThumbnail;
     type SetGameScore: Request<Payload = SetGameScore, Err = Self::Err>;
-    /**Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setgamescore).*/
+    /// For Telegram documentation see [`SetGameScore`].
     fn set_game_score(
         &self,
         user_id: types::UserId,
@@ -39221,9 +38817,7 @@ We only recommend using this method when a response from the bot will take a not
         message_id: types::MessageId,
     ) -> Self::SetGameScore;
     type SetGameScoreInline: Request<Payload = SetGameScoreInline, Err = Self::Err>;
-    /**Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setgamescore).*/
+    /// For Telegram documentation see [`SetGameScoreInline`].
     fn set_game_score_inline<T0: Into<String>>(
         &self,
         user_id: types::UserId,
@@ -39234,27 +38828,21 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetManagedBotAccessSettings,
             Err = Self::Err,
         >;
-    /**Use this method to change the access settings of a managed bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmanagedbotaccesssettings).*/
+    /// For Telegram documentation see [`SetManagedBotAccessSettings`].
     fn set_managed_bot_access_settings(
         &self,
         user_id: types::UserId,
         is_access_restricted: bool,
     ) -> Self::SetManagedBotAccessSettings;
     type SetMessageReaction: Request<Payload = SetMessageReaction, Err = Self::Err>;
-    /**Use this method to change the chosen reactions on a message. Service messages of some types can't be reacted to. Automatically forwarded messages from a channel to its discussion group have the same available reactions as messages in the channel. Bots can't use paid reactions. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmessagereaction).*/
+    /// For Telegram documentation see [`SetMessageReaction`].
     fn set_message_reaction<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         message_id: types::MessageId,
     ) -> Self::SetMessageReaction;
     type SetMyCommands: Request<Payload = SetMyCommands, Err = Self::Err>;
-    /**Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmycommands).*/
+    /// For Telegram documentation see [`SetMyCommands`].
     fn set_my_commands<T0: IntoIterator<Item = types::BotCommand>>(
         &self,
         commands: T0,
@@ -39263,70 +38851,50 @@ We only recommend using this method when a response from the bot will take a not
             Payload = SetMyDefaultAdministratorRights,
             Err = Self::Err,
         >;
-    /**Use this method to change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. These rights will be suggested to users, but they are free to modify the list before adding the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmydefaultadministratorrights).*/
+    /// For Telegram documentation see [`SetMyDefaultAdministratorRights`].
     fn set_my_default_administrator_rights(
         &self,
     ) -> Self::SetMyDefaultAdministratorRights;
     type SetMyDescription: Request<Payload = SetMyDescription, Err = Self::Err>;
-    /**Use this method to change the bot's description, which is shown in the chat with the bot if the chat is empty. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmydescription).*/
+    /// For Telegram documentation see [`SetMyDescription`].
     fn set_my_description(&self) -> Self::SetMyDescription;
     type SetMyName: Request<Payload = SetMyName, Err = Self::Err>;
-    /**Use this method to change the bot's name. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyname).*/
+    /// For Telegram documentation see [`SetMyName`].
     fn set_my_name(&self) -> Self::SetMyName;
     type SetMyProfilePhoto: Request<Payload = SetMyProfilePhoto, Err = Self::Err>;
-    /**Changes the profile photo of the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyprofilephoto).*/
+    /// For Telegram documentation see [`SetMyProfilePhoto`].
     fn set_my_profile_photo(
         &self,
         photo: types::InputProfilePhoto,
     ) -> Self::SetMyProfilePhoto;
     type SetMySettings: Request<Payload = SetMySettings, Err = Self::Err>;
-    /**Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmysettings).*/
+    /// For Telegram documentation see [`SetMySettings`].
     fn set_my_settings(&self) -> Self::SetMySettings;
     type SetMyShortDescription: Request<
             Payload = SetMyShortDescription,
             Err = Self::Err,
         >;
-    /**Use this method to change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyshortdescription).*/
+    /// For Telegram documentation see [`SetMyShortDescription`].
     fn set_my_short_description(&self) -> Self::SetMyShortDescription;
     type SetPassportDataErrors: Request<
             Payload = SetPassportDataErrors,
             Err = Self::Err,
         >;
-    /**Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
-
-Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setpassportdataerrors).*/
+    /// For Telegram documentation see [`SetPassportDataErrors`].
     fn set_passport_data_errors<T0: IntoIterator<Item = types::PassportElementError>>(
         &self,
         user_id: types::UserId,
         errors: T0,
     ) -> Self::SetPassportDataErrors;
     type SetStickerEmojiList: Request<Payload = SetStickerEmojiList, Err = Self::Err>;
-    /**Use this method to change the list of emoji assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickeremojilist).*/
+    /// For Telegram documentation see [`SetStickerEmojiList`].
     fn set_sticker_emoji_list<T0: Into<String>, T1: IntoIterator<Item = String>>(
         &self,
         sticker: T0,
         emoji_list: T1,
     ) -> Self::SetStickerEmojiList;
     type SetStickerKeywords: Request<Payload = SetStickerKeywords, Err = Self::Err>;
-    /**Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickerkeywords).*/
+    /// For Telegram documentation see [`SetStickerKeywords`].
     fn set_sticker_keywords<T0: Into<String>>(
         &self,
         sticker: T0,
@@ -39335,9 +38903,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
             Payload = SetStickerMaskPosition,
             Err = Self::Err,
         >;
-    /**Use this method to change the mask position of a mask sticker. The sticker must belong to a sticker set that was created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickermaskposition).*/
+    /// For Telegram documentation see [`SetStickerMaskPosition`].
     fn set_sticker_mask_position<T0: Into<String>>(
         &self,
         sticker: T0,
@@ -39346,9 +38912,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
             Payload = SetStickerPositionInSet,
             Err = Self::Err,
         >;
-    /**Use this method to move a sticker in a set created by the bot to a specific position. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickerpositioninset).*/
+    /// For Telegram documentation see [`SetStickerPositionInSet`].
     fn set_sticker_position_in_set<T0: Into<String>>(
         &self,
         sticker: T0,
@@ -39358,9 +38922,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
             Payload = SetStickerSetThumbnail,
             Err = Self::Err,
         >;
-    /**Use this method to set the thumbnail of a regular or mask sticker set. The format of the thumbnail file must match the format of the stickers in the set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickersetthumbnail).*/
+    /// For Telegram documentation see [`SetStickerSetThumbnail`].
     fn set_sticker_set_thumbnail<T0: Into<String>>(
         &self,
         name: T0,
@@ -39368,33 +38930,23 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
         format: types::StickerFormat,
     ) -> Self::SetStickerSetThumbnail;
     type SetStickerSetTitle: Request<Payload = SetStickerSetTitle, Err = Self::Err>;
-    /**Use this method to set the title of a created sticker set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickersettitle).*/
+    /// For Telegram documentation see [`SetStickerSetTitle`].
     fn set_sticker_set_title<T0: Into<String>, T1: Into<String>>(
         &self,
         name: T0,
         title: T1,
     ) -> Self::SetStickerSetTitle;
     type SetUserEmojiStatus: Request<Payload = SetUserEmojiStatus, Err = Self::Err>;
-    /**Changes the emoji status for a given user that previously allowed the bot to manage their emoji status via the Mini App method requestEmojiStatusAccess. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setuseremojistatus).*/
+    /// For Telegram documentation see [`SetUserEmojiStatus`].
     fn set_user_emoji_status(&self, user_id: types::UserId) -> Self::SetUserEmojiStatus;
     type SetWebhook: Request<Payload = SetWebhook, Err = Self::Err>;
-    /**Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.
-
-If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header "X-Telegram-Bot-Api-Secret-Token" with the secret token as content.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setwebhook).*/
+    /// For Telegram documentation see [`SetWebhook`].
     fn set_webhook(&self, url: url::Url) -> Self::SetWebhook;
     type StopMessageLiveLocation: Request<
             Payload = StopMessageLiveLocation,
             Err = Self::Err,
         >;
-    /**Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stopmessagelivelocation).*/
+    /// For Telegram documentation see [`StopMessageLiveLocation`].
     fn stop_message_live_location<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -39404,17 +38956,13 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             Payload = StopMessageLiveLocationInline,
             Err = Self::Err,
         >;
-    /**Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stopmessagelivelocation).*/
+    /// For Telegram documentation see [`StopMessageLiveLocationInline`].
     fn stop_message_live_location_inline<T0: Into<String>>(
         &self,
         inline_message_id: T0,
     ) -> Self::StopMessageLiveLocationInline;
     type StopPoll: Request<Payload = StopPoll, Err = Self::Err>;
-    /**Use this method to stop a poll which was sent by the bot. On success, the stopped Poll is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stoppoll).*/
+    /// For Telegram documentation see [`StopPoll`].
     fn stop_poll<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -39424,18 +38972,14 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             Payload = TransferBusinessAccountStars,
             Err = Self::Err,
         >;
-    /**Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can_transfer_stars business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#transferbusinessaccountstars).*/
+    /// For Telegram documentation see [`TransferBusinessAccountStars`].
     fn transfer_business_account_stars(
         &self,
         business_connection_id: types::BusinessConnectionId,
         star_count: u32,
     ) -> Self::TransferBusinessAccountStars;
     type TransferGift: Request<Payload = TransferGift, Err = Self::Err>;
-    /**Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#transfergift).*/
+    /// For Telegram documentation see [`TransferGift`].
     fn transfer_gift<T0: Into<types::ChatId>>(
         &self,
         business_connection_id: types::BusinessConnectionId,
@@ -39443,18 +38987,14 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
         new_owner_chat_id: T0,
     ) -> Self::TransferGift;
     type UnbanChatMember: Request<Payload = UnbanChatMember, Err = Self::Err>;
-    /**Use this method to unban a previously banned user in a supergroup or channel. The user will not return to the group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for this to work. By default, this method guarantees that after the call the user is not a member of the chat, but will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you don't want this, use the parameter only_if_banned. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unbanchatmember).*/
+    /// For Telegram documentation see [`UnbanChatMember`].
     fn unban_chat_member<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
         user_id: types::UserId,
     ) -> Self::UnbanChatMember;
     type UnbanChatSenderChat: Request<Payload = UnbanChatSenderChat, Err = Self::Err>;
-    /**Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an administrator for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unbanchatsenderchat).*/
+    /// For Telegram documentation see [`UnbanChatSenderChat`].
     fn unban_chat_sender_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
         &self,
         chat_id: T0,
@@ -39464,17 +39004,13 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             Payload = UnhideGeneralForumTopic,
             Err = Self::Err,
         >;
-    /**Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unhidegeneralforumtopic).*/
+    /// For Telegram documentation see [`UnhideGeneralForumTopic`].
     fn unhide_general_forum_topic<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::UnhideGeneralForumTopic;
     type UnpinAllChatMessages: Request<Payload = UnpinAllChatMessages, Err = Self::Err>;
-    /**Use this method to clear the list of pinned messages in a chat. In private chats and channel direct messages chats, no additional rights are required to unpin all pinned messages. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin all pinned messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallchatmessages).*/
+    /// For Telegram documentation see [`UnpinAllChatMessages`].
     fn unpin_all_chat_messages<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -39483,9 +39019,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             Payload = UnpinAllForumTopicMessages,
             Err = Self::Err,
         >;
-    /**Use this method to clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallforumtopicmessages).*/
+    /// For Telegram documentation see [`UnpinAllForumTopicMessages`].
     fn unpin_all_forum_topic_messages<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
@@ -39495,34 +39029,26 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             Payload = UnpinAllGeneralForumTopicMessages,
             Err = Self::Err,
         >;
-    /**Use this method to clear the list of pinned messages in a General forum topic. The bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages).*/
+    /// For Telegram documentation see [`UnpinAllGeneralForumTopicMessages`].
     fn unpin_all_general_forum_topic_messages<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::UnpinAllGeneralForumTopicMessages;
     type UnpinChatMessage: Request<Payload = UnpinChatMessage, Err = Self::Err>;
-    /**Use this method to remove a message from the list of pinned messages in a chat. In private chats and channel direct messages chats, all messages can be unpinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinchatmessage).*/
+    /// For Telegram documentation see [`UnpinChatMessage`].
     fn unpin_chat_message<T0: Into<types::Recipient>>(
         &self,
         chat_id: T0,
     ) -> Self::UnpinChatMessage;
     type UpgradeGift: Request<Payload = UpgradeGift, Err = Self::Err>;
-    /**Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right. Additionally requires the can_transfer_stars business bot right if the upgrade is paid. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#upgradegift).*/
+    /// For Telegram documentation see [`UpgradeGift`].
     fn upgrade_gift(
         &self,
         business_connection_id: types::BusinessConnectionId,
         owned_gift_id: types::OwnedGiftId,
     ) -> Self::UpgradeGift;
     type UploadStickerFile: Request<Payload = UploadStickerFile, Err = Self::Err>;
-    /**Use this method to upload a file with a sticker for later use in the createNewStickerSet, addStickerToSet, or replaceStickerInSet methods (the file can be used multiple times). Returns the uploaded File on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#uploadstickerfile).*/
+    /// For Telegram documentation see [`UploadStickerFile`].
     fn upload_sticker_file(
         &self,
         user_id: types::UserId,
@@ -39530,21 +39056,15 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
         sticker_format: types::StickerFormat,
     ) -> Self::UploadStickerFile;
     type VerifyChat: Request<Payload = VerifyChat, Err = Self::Err>;
-    /**Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#verifychat).*/
+    /// For Telegram documentation see [`VerifyChat`].
     fn verify_chat<T0: Into<types::Recipient>>(&self, chat_id: T0) -> Self::VerifyChat;
     type VerifyUser: Request<Payload = VerifyUser, Err = Self::Err>;
-    /**Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#verifyuser).*/
+    /// For Telegram documentation see [`VerifyUser`].
     fn verify_user(&self, user_id: types::UserId) -> Self::VerifyUser;
 }
 #[allow(clippy::too_many_arguments)]
 impl Addon<'_> {
-    /**Use this method to add a new sticker to a set created by the bot. Emoji sticker sets can have up to 200 stickers. Other sticker sets can have up to 120 stickers. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#addstickertoset).*/
+    /// For Telegram documentation see [`AddStickerToSet`].
     pub fn add_sticker_to_set<T0: Into<String>>(
         self,
         user_id: impl Into<types::UserId>,
@@ -39553,18 +39073,14 @@ impl Addon<'_> {
     ) -> MultipartRequest<AddStickerToSet> {
         Requester::add_sticker_to_set(self.0, user_id.into(), name, sticker)
     }
-    /**Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answercallbackquery).*/
+    /// For Telegram documentation see [`AnswerCallbackQuery`].
     pub fn answer_callback_query(
         self,
         callback_query_id: impl Into<types::CallbackQueryId>,
     ) -> JsonRequest<AnswerCallbackQuery> {
         Requester::answer_callback_query(self.0, callback_query_id.into())
     }
-    /**Use this method to process a received chat join request query. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerchatjoinrequestquery).*/
+    /// For Telegram documentation see [`AnswerChatJoinRequestQuery`].
     pub fn answer_chat_join_request_query<T0: Into<String>, T1: Into<String>>(
         self,
         chat_join_request_query_id: T0,
@@ -39576,9 +39092,7 @@ impl Addon<'_> {
             result,
         )
     }
-    /**Use this method to reply to a received guest message. On success, a SentGuestMessage object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerguestquery).*/
+    /// For Telegram documentation see [`AnswerGuestQuery`].
     pub fn answer_guest_query<T0: Into<String>>(
         self,
         guest_query_id: T0,
@@ -39586,11 +39100,7 @@ impl Addon<'_> {
     ) -> MultipartRequest<AnswerGuestQuery> {
         Requester::answer_guest_query(self.0, guest_query_id, result)
     }
-    /**Use this method to send answers to an inline query. On success, True is returned.
-
-No more than 50 results per query are allowed.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerinlinequery).*/
+    /// For Telegram documentation see [`AnswerInlineQuery`].
     pub fn answer_inline_query<T0: IntoIterator<Item = types::InlineQueryResult>>(
         self,
         inline_query_id: impl Into<types::InlineQueryId>,
@@ -39598,9 +39108,7 @@ No more than 50 results per query are allowed.
     ) -> MultipartRequest<AnswerInlineQuery> {
         Requester::answer_inline_query(self.0, inline_query_id.into(), results)
     }
-    /**Once the user has confirmed their payment and shipping details, the Bot API sends the final confirmation in the form of an Update with the field pre_checkout_query. Use this method to respond to such pre-checkout queries. On success, True is returned. Note: The Bot API must receive an answer within 10 seconds after the pre-checkout query was sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerprecheckoutquery).*/
+    /// For Telegram documentation see [`AnswerPreCheckoutQuery`].
     pub fn answer_pre_checkout_query(
         self,
         pre_checkout_query_id: impl Into<types::PreCheckoutQueryId>,
@@ -39608,9 +39116,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<AnswerPreCheckoutQuery> {
         Requester::answer_pre_checkout_query(self.0, pre_checkout_query_id.into(), ok)
     }
-    /**If you sent an invoice requesting a shipping address and the parameter is_flexible was specified, the Bot API will send an Update with a shipping_query field to the bot. Use this method to reply to shipping queries. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answershippingquery).*/
+    /// For Telegram documentation see [`AnswerShippingQuery`].
     pub fn answer_shipping_query(
         self,
         shipping_query_id: impl Into<types::ShippingQueryId>,
@@ -39618,9 +39124,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<AnswerShippingQuery> {
         Requester::answer_shipping_query(self.0, shipping_query_id.into(), ok)
     }
-    /**Use this method to set the result of an interaction with a Web App and send a corresponding message on behalf of the user to the chat from which the query originated. On success, a SentWebAppMessage object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerwebappquery).*/
+    /// For Telegram documentation see [`AnswerWebAppQuery`].
     pub fn answer_web_app_query<T0: Into<String>>(
         self,
         web_app_query_id: T0,
@@ -39628,18 +39132,14 @@ No more than 50 results per query are allowed.
     ) -> MultipartRequest<AnswerWebAppQuery> {
         Requester::answer_web_app_query(self.0, web_app_query_id, result)
     }
-    /**Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#answerwidgetquery).*/
+    /// For Telegram documentation see [`AnswerWidgetQuery`].
     pub fn answer_widget_query<T0: Into<String>>(
         self,
         widget_query_id: T0,
     ) -> JsonRequest<AnswerWidgetQuery> {
         Requester::answer_widget_query(self.0, widget_query_id)
     }
-    /**Use this method to approve a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#approvechatjoinrequest).*/
+    /// For Telegram documentation see [`ApproveChatJoinRequest`].
     pub fn approve_chat_join_request<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39647,9 +39147,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<ApproveChatJoinRequest> {
         Requester::approve_chat_join_request(self.0, chat_id, user_id.into())
     }
-    /**Use this method to approve a suggested post in a direct messages chat. The bot must have the 'can_post_messages' administrator right in the corresponding channel chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#approvesuggestedpost).*/
+    /// For Telegram documentation see [`ApproveSuggestedPost`].
     pub fn approve_suggested_post<T0: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -39657,9 +39155,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<ApproveSuggestedPost> {
         Requester::approve_suggested_post(self.0, chat_id, message_id.into())
     }
-    /**Use this method to ban a user in a group, a supergroup or a channel. In the case of supergroups and channels, the user will not be able to return to the chat on their own using invite links, etc., unless unbanned first. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#banchatmember).*/
+    /// For Telegram documentation see [`BanChatMember`].
     pub fn ban_chat_member<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39675,9 +39171,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<BanChatMember> {
         self.ban_chat_member(chat_id, user_id)
     }
-    /**Use this method to ban a channel chat in a supergroup or a channel. Until the chat is unbanned, the owner of the banned chat won't be able to send messages on behalf of any of their channels. The bot must be an administrator in the supergroup or channel for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#banchatsenderchat).*/
+    /// For Telegram documentation see [`BanChatSenderChat`].
     pub fn ban_chat_sender_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -39685,15 +39179,11 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<BanChatSenderChat> {
         Requester::ban_chat_sender_chat(self.0, chat_id, sender_chat_id)
     }
-    /**Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't launched again after server restart. The method will return error 429 in the first 10 minutes after the bot is launched. Returns True on success. Requires no parameters.
-
-[Telegram documentation](https://core.telegram.org/bots/api#close).*/
+    /// For Telegram documentation see [`Close`].
     pub fn close(self) -> JsonRequest<Close> {
         Requester::close(self.0)
     }
-    /**Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#closeforumtopic).*/
+    /// For Telegram documentation see [`CloseForumTopic`].
     pub fn close_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39701,18 +39191,14 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<CloseForumTopic> {
         Requester::close_forum_topic(self.0, chat_id, message_thread_id.into())
     }
-    /**Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#closegeneralforumtopic).*/
+    /// For Telegram documentation see [`CloseGeneralForumTopic`].
     pub fn close_general_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<CloseGeneralForumTopic> {
         Requester::close_general_forum_topic(self.0, chat_id)
     }
-    /**Converts a given regular gift to Telegram Stars. Requires the can_convert_gifts_to_stars business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#convertgifttostars).*/
+    /// For Telegram documentation see [`ConvertGiftToStars`].
     pub fn convert_gift_to_stars(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -39724,9 +39210,7 @@ No more than 50 results per query are allowed.
             owned_gift_id.into(),
         )
     }
-    /**Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#copymessage).*/
+    /// For Telegram documentation see [`CopyMessage`].
     pub fn copy_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39735,9 +39219,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<CopyMessage> {
         Requester::copy_message(self.0, chat_id, from_chat_id, message_id.into())
     }
-    /**Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field correct_option_ids is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#copymessages).*/
+    /// For Telegram documentation see [`CopyMessages`].
     pub fn copy_messages<
         T0: Into<types::Recipient>,
         T1: Into<types::Recipient>,
@@ -39750,18 +39232,14 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<CopyMessages> {
         Requester::copy_messages(self.0, chat_id, from_chat_id, message_ids)
     }
-    /**Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createchatinvitelink).*/
+    /// For Telegram documentation see [`CreateChatInviteLink`].
     pub fn create_chat_invite_link<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<CreateChatInviteLink> {
         Requester::create_chat_invite_link(self.0, chat_id)
     }
-    /**Use this method to create a subscription invite link for a channel chat. The bot must have the can_invite_users administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createchatsubscriptioninvitelink).*/
+    /// For Telegram documentation see [`CreateChatSubscriptionInviteLink`].
     pub fn create_chat_subscription_invite_link<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39775,9 +39253,7 @@ No more than 50 results per query are allowed.
             subscription_price,
         )
     }
-    /**Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createforumtopic).*/
+    /// For Telegram documentation see [`CreateForumTopic`].
     pub fn create_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -39785,9 +39261,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<CreateForumTopic> {
         Requester::create_forum_topic(self.0, chat_id, name)
     }
-    /**Use this method to create a link for an invoice. Returns the created invoice link as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createinvoicelink).*/
+    /// For Telegram documentation see [`CreateInvoiceLink`].
     pub fn create_invoice_link<
         T0: Into<String>,
         T1: Into<String>,
@@ -39811,9 +39285,7 @@ No more than 50 results per query are allowed.
             prices,
         )
     }
-    /**Use this method to create a new sticker set owned by a user. The bot will be able to edit the sticker set thus created. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#createnewstickerset).*/
+    /// For Telegram documentation see [`CreateNewStickerSet`].
     pub fn create_new_sticker_set<
         T0: Into<String>,
         T1: Into<String>,
@@ -39827,9 +39299,7 @@ No more than 50 results per query are allowed.
     ) -> MultipartRequest<CreateNewStickerSet> {
         Requester::create_new_sticker_set(self.0, user_id.into(), name, title, stickers)
     }
-    /**Use this method to decline a chat join request. The bot must be an administrator in the chat for this to work and must have the can_invite_users administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#declinechatjoinrequest).*/
+    /// For Telegram documentation see [`DeclineChatJoinRequest`].
     pub fn decline_chat_join_request<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39837,9 +39307,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<DeclineChatJoinRequest> {
         Requester::decline_chat_join_request(self.0, chat_id, user_id.into())
     }
-    /**Use this method to decline a suggested post in a direct messages chat. The bot must have the 'can_manage_direct_messages' administrator right in the corresponding channel chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#declinesuggestedpost).*/
+    /// For Telegram documentation see [`DeclineSuggestedPost`].
     pub fn decline_suggested_post<T0: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -39847,9 +39315,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<DeclineSuggestedPost> {
         Requester::decline_suggested_post(self.0, chat_id, message_id.into())
     }
-    /**Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteallmessagereactions).*/
+    /// For Telegram documentation see [`DeleteAllMessageReactions`].
     pub fn delete_all_message_reactions<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39857,9 +39323,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<DeleteAllMessageReactions> {
         Requester::delete_all_message_reactions(self.0, chat_id, user_id.into())
     }
-    /**Use this method to remove up to 10000 recent reactions in a group or a supergroup chat added by a given user or chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteallmessagereactions).*/
+    /// For Telegram documentation see [`DeleteAllMessageReactionsChat`].
     pub fn delete_all_message_reactions_chat<
         T0: Into<types::Recipient>,
         T1: Into<types::ChatId>,
@@ -39870,9 +39334,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<DeleteAllMessageReactionsChat> {
         Requester::delete_all_message_reactions_chat(self.0, chat_id, actor_chat_id)
     }
-    /**Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the can_convert_gifts_to_stars business bot right. The gift can be deleted only if it isn't limited (the field total_count of the Gift is omitted) and wasn't refunded. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletebusinessaccountgift).*/
+    /// For Telegram documentation see [`DeleteBusinessAccountGift`].
     pub fn delete_business_account_gift(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -39884,9 +39346,7 @@ No more than 50 results per query are allowed.
             owned_gift_id.into(),
         )
     }
-    /**Deletes messages on behalf of a business account. Requires the can_delete_sent_messages business bot right to delete messages sent by the bot itself, or the can_delete_all_messages business bot right to delete any message. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletebusinessmessages).*/
+    /// For Telegram documentation see [`DeleteBusinessMessages`].
     pub fn delete_business_messages<T0: IntoIterator<Item = types::MessageId>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -39898,27 +39358,21 @@ No more than 50 results per query are allowed.
             message_ids,
         )
     }
-    /**Use this method to delete a chat photo. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletechatphoto).*/
+    /// For Telegram documentation see [`DeleteChatPhoto`].
     pub fn delete_chat_photo<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<DeleteChatPhoto> {
         Requester::delete_chat_photo(self.0, chat_id)
     }
-    /**Use this method to delete a group sticker set from a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletechatstickerset).*/
+    /// For Telegram documentation see [`DeleteChatStickerSet`].
     pub fn delete_chat_sticker_set<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<DeleteChatStickerSet> {
         Requester::delete_chat_sticker_set(self.0, chat_id)
     }
-    /**Use this method to delete an ephemeral message. Note that it is not guaranteed that the user will receive the message deletion event, especially if they are offline. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteephemeralmessage).*/
+    /// For Telegram documentation see [`DeleteEphemeralMessage`].
     pub fn delete_ephemeral_message<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39932,9 +39386,7 @@ No more than 50 results per query are allowed.
             ephemeral_message_id,
         )
     }
-    /**Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_delete_messages administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deleteforumtopic).*/
+    /// For Telegram documentation see [`DeleteForumTopic`].
     pub fn delete_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39942,29 +39394,7 @@ No more than 50 results per query are allowed.
     ) -> JsonRequest<DeleteForumTopic> {
         Requester::delete_forum_topic(self.0, chat_id, message_thread_id.into())
     }
-    /**Use this method to delete a message, including service messages, with the following limitations:
-
-- A message can only be deleted if it was sent less than 48 hours ago.
-
-- Service messages about a supergroup, channel, or forum topic creation can't be deleted.
-
-- A dice message in a private chat can only be deleted if it was sent more than 24 hours ago.
-
-- Bots can delete outgoing messages in private chats, groups, and supergroups.
-
-- Bots can delete incoming messages in private chats.
-
-- Bots granted can_post_messages permissions can delete outgoing messages in channels.
-
-- If the bot is an administrator of a group, it can delete any message there.
-
-- If the bot has the can_delete_messages administrator right in a supergroup or a channel, it can delete any message there.
-
-- If the bot has the can_manage_direct_messages administrator right in a channel, it can delete any message in the corresponding direct messages chat.
-
-Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessage).*/
+    /// For Telegram documentation see [`DeleteMessage`].
     pub fn delete_message<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39972,9 +39402,7 @@ Returns True on success.
     ) -> JsonRequest<DeleteMessage> {
         Requester::delete_message(self.0, chat_id, message_id.into())
     }
-    /**Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessagereaction).*/
+    /// For Telegram documentation see [`DeleteMessageReaction`].
     pub fn delete_message_reaction<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -39988,9 +39416,7 @@ Returns True on success.
             user_id.into(),
         )
     }
-    /**Use this method to remove a reaction from a message in a group or a supergroup chat. The bot must have the 'can_delete_messages' administrator right in the chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessagereaction).*/
+    /// For Telegram documentation see [`DeleteMessageReactionChat`].
     pub fn delete_message_reaction_chat<
         T0: Into<types::Recipient>,
         T1: Into<types::ChatId>,
@@ -40007,42 +39433,32 @@ Returns True on success.
             actor_chat_id,
         )
     }
-    /**Use this method to delete multiple messages simultaneously. If some of the specified messages can't be found, they are skipped. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemessages).*/
+    /// For Telegram documentation see [`DeleteMessages`].
     pub fn delete_messages<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::MessageId>,
     >(self, chat_id: T0, message_ids: T1) -> JsonRequest<DeleteMessages> {
         Requester::delete_messages(self.0, chat_id, message_ids)
     }
-    /**Use this method to delete the list of the bot's commands for the given scope and user language. After deletion, higher level commands will be shown to affected users. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletemycommands).*/
+    /// For Telegram documentation see [`DeleteMyCommands`].
     pub fn delete_my_commands(self) -> JsonRequest<DeleteMyCommands> {
         Requester::delete_my_commands(self.0)
     }
-    /**Use this method to delete a sticker from a set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestickerfromset).*/
+    /// For Telegram documentation see [`DeleteStickerFromSet`].
     pub fn delete_sticker_from_set<T0: Into<String>>(
         self,
         sticker: T0,
     ) -> JsonRequest<DeleteStickerFromSet> {
         Requester::delete_sticker_from_set(self.0, sticker)
     }
-    /**Use this method to delete a sticker set that was created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestickerset).*/
+    /// For Telegram documentation see [`DeleteStickerSet`].
     pub fn delete_sticker_set<T0: Into<String>>(
         self,
         name: T0,
     ) -> JsonRequest<DeleteStickerSet> {
         Requester::delete_sticker_set(self.0, name)
     }
-    /**Deletes a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletestory).*/
+    /// For Telegram documentation see [`DeleteStory`].
     pub fn delete_story(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40050,15 +39466,11 @@ Returns True on success.
     ) -> JsonRequest<DeleteStory> {
         Requester::delete_story(self.0, business_connection_id.into(), story_id.into())
     }
-    /**Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#deletewebhook).*/
+    /// For Telegram documentation see [`DeleteWebhook`].
     pub fn delete_webhook(self) -> JsonRequest<DeleteWebhook> {
         Requester::delete_webhook(self.0)
     }
-    /**Use this method to edit a non-primary invite link created by the bot. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the edited invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editchatinvitelink).*/
+    /// For Telegram documentation see [`EditChatInviteLink`].
     pub fn edit_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -40066,9 +39478,7 @@ Returns True on success.
     ) -> JsonRequest<EditChatInviteLink> {
         Requester::edit_chat_invite_link(self.0, chat_id, invite_link)
     }
-    /**Use this method to edit a subscription invite link created by the bot. The bot must have the can_invite_users administrator right. Returns the edited invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink).*/
+    /// For Telegram documentation see [`EditChatSubscriptionInviteLink`].
     pub fn edit_chat_subscription_invite_link<
         T0: Into<types::Recipient>,
         T1: Into<String>,
@@ -40079,9 +39489,7 @@ Returns True on success.
     ) -> JsonRequest<EditChatSubscriptionInviteLink> {
         Requester::edit_chat_subscription_invite_link(self.0, chat_id, invite_link)
     }
-    /**Use this method to edit the caption of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagecaption).*/
+    /// For Telegram documentation see [`EditEphemeralMessageCaption`].
     pub fn edit_ephemeral_message_caption<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40095,9 +39503,7 @@ Returns True on success.
             ephemeral_message_id,
         )
     }
-    /**Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagemedia).*/
+    /// For Telegram documentation see [`EditEphemeralMessageMedia`].
     pub fn edit_ephemeral_message_media<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40113,9 +39519,7 @@ Returns True on success.
             media,
         )
     }
-    /**Use this method to edit only the reply markup of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditEphemeralMessageReplyMarkup`].
     pub fn edit_ephemeral_message_reply_markup<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40129,9 +39533,7 @@ Returns True on success.
             ephemeral_message_id,
         )
     }
-    /**Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagetext).*/
+    /// For Telegram documentation see [`EditEphemeralMessageText`].
     pub fn edit_ephemeral_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -40147,9 +39549,7 @@ Returns True on success.
             text,
         )
     }
-    /**Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editephemeralmessagetext).*/
+    /// For Telegram documentation see [`EditEphemeralMessageTextRich`].
     pub fn edit_ephemeral_message_text_rich<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40165,9 +39565,7 @@ Returns True on success.
             rich_message,
         )
     }
-    /**Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editforumtopic).*/
+    /// For Telegram documentation see [`EditForumTopic`].
     pub fn edit_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40175,9 +39573,7 @@ Returns True on success.
     ) -> JsonRequest<EditForumTopic> {
         Requester::edit_forum_topic(self.0, chat_id, message_thread_id.into())
     }
-    /**Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editgeneralforumtopic).*/
+    /// For Telegram documentation see [`EditGeneralForumTopic`].
     pub fn edit_general_forum_topic<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -40185,9 +39581,7 @@ Returns True on success.
     ) -> JsonRequest<EditGeneralForumTopic> {
         Requester::edit_general_forum_topic(self.0, chat_id, name)
     }
-    /**Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagecaption).*/
+    /// For Telegram documentation see [`EditMessageCaption`].
     pub fn edit_message_caption<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40195,18 +39589,14 @@ Returns True on success.
     ) -> JsonRequest<EditMessageCaption> {
         Requester::edit_message_caption(self.0, chat_id, message_id.into())
     }
-    /**Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagecaption).*/
+    /// For Telegram documentation see [`EditMessageCaptionInline`].
     pub fn edit_message_caption_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
     ) -> JsonRequest<EditMessageCaptionInline> {
         Requester::edit_message_caption_inline(self.0, inline_message_id)
     }
-    /**Use this method to edit a checklist on behalf of a connected business account. On success, the edited Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagechecklist).*/
+    /// For Telegram documentation see [`EditMessageChecklist`].
     pub fn edit_message_checklist<T0: Into<types::Recipient>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40222,9 +39612,7 @@ Returns True on success.
             checklist,
         )
     }
-    /**Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagelivelocation).*/
+    /// For Telegram documentation see [`EditMessageLiveLocation`].
     pub fn edit_message_live_location<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40240,9 +39628,7 @@ Returns True on success.
             longitude,
         )
     }
-    /**Use this method to edit live location messages. A location can be edited until its live_period expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagelivelocation).*/
+    /// For Telegram documentation see [`EditMessageLiveLocationInline`].
     pub fn edit_message_live_location_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
@@ -40256,9 +39642,7 @@ Returns True on success.
             longitude,
         )
     }
-    /**Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagemedia).*/
+    /// For Telegram documentation see [`EditMessageMedia`].
     pub fn edit_message_media<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40267,9 +39651,7 @@ Returns True on success.
     ) -> MultipartRequest<EditMessageMedia> {
         Requester::edit_message_media(self.0, chat_id, message_id.into(), media)
     }
-    /**Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagemedia).*/
+    /// For Telegram documentation see [`EditMessageMediaInline`].
     pub fn edit_message_media_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
@@ -40277,9 +39659,7 @@ Returns True on success.
     ) -> MultipartRequest<EditMessageMediaInline> {
         Requester::edit_message_media_inline(self.0, inline_message_id, media)
     }
-    /**Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditMessageReplyMarkup`].
     pub fn edit_message_reply_markup<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40287,18 +39667,14 @@ Returns True on success.
     ) -> JsonRequest<EditMessageReplyMarkup> {
         Requester::edit_message_reply_markup(self.0, chat_id, message_id.into())
     }
-    /**Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagereplymarkup).*/
+    /// For Telegram documentation see [`EditMessageReplyMarkupInline`].
     pub fn edit_message_reply_markup_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
     ) -> JsonRequest<EditMessageReplyMarkupInline> {
         Requester::edit_message_reply_markup_inline(self.0, inline_message_id)
     }
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageText`].
     pub fn edit_message_text<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -40307,9 +39683,7 @@ Returns True on success.
     ) -> JsonRequest<EditMessageText> {
         Requester::edit_message_text(self.0, chat_id, message_id.into(), text)
     }
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextRich`].
     pub fn edit_message_text_rich<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40323,9 +39697,7 @@ Returns True on success.
             rich_message,
         )
     }
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextInline`].
     pub fn edit_message_text_inline<T0: Into<String>, T1: Into<String>>(
         self,
         inline_message_id: T0,
@@ -40333,9 +39705,7 @@ Returns True on success.
     ) -> JsonRequest<EditMessageTextInline> {
         Requester::edit_message_text_inline(self.0, inline_message_id, text)
     }
-    /**Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, True is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within 48 hours from the time they were sent.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagetext).*/
+    /// For Telegram documentation see [`EditMessageTextInlineRich`].
     pub fn edit_message_text_inline_rich<T0: Into<String>>(
         self,
         inline_message_id: T0,
@@ -40343,9 +39713,7 @@ Returns True on success.
     ) -> MultipartRequest<EditMessageTextInlineRich> {
         Requester::edit_message_text_inline_rich(self.0, inline_message_id, rich_message)
     }
-    /**Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagewidgetdata).*/
+    /// For Telegram documentation see [`EditMessageWidgetData`].
     pub fn edit_message_widget_data<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40353,18 +39721,14 @@ Returns True on success.
     ) -> JsonRequest<EditMessageWidgetData> {
         Requester::edit_message_widget_data(self.0, chat_id, message_id.into())
     }
-    /**Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editmessagewidgetdata).*/
+    /// For Telegram documentation see [`EditMessageWidgetDataInline`].
     pub fn edit_message_widget_data_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
     ) -> JsonRequest<EditMessageWidgetDataInline> {
         Requester::edit_message_widget_data_inline(self.0, inline_message_id)
     }
-    /**Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editsharedwidgetdata).*/
+    /// For Telegram documentation see [`EditSharedWidgetData`].
     pub fn edit_shared_widget_data<T0: Into<String>, T1: Into<String>>(
         self,
         widget_id: T0,
@@ -40372,9 +39736,7 @@ Returns True on success.
     ) -> JsonRequest<EditSharedWidgetData> {
         Requester::edit_shared_widget_data(self.0, widget_id, public_data)
     }
-    /**Edits a story previously posted by the bot on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#editstory).*/
+    /// For Telegram documentation see [`EditStory`].
     pub fn edit_story(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40388,9 +39750,7 @@ Returns True on success.
             content,
         )
     }
-    /**Allows the bot to cancel or re-enable extension of a subscription paid in Telegram Stars. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#edituserstarsubscription).*/
+    /// For Telegram documentation see [`EditUserStarSubscription`].
     pub fn edit_user_star_subscription(
         self,
         user_id: impl Into<types::UserId>,
@@ -40404,18 +39764,14 @@ Returns True on success.
             is_canceled,
         )
     }
-    /**Use this method to generate a new primary invite link for a chat; any previously generated primary link is revoked. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the new invite link as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#exportchatinvitelink).*/
+    /// For Telegram documentation see [`ExportChatInviteLink`].
     pub fn export_chat_invite_link<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<ExportChatInviteLink> {
         Requester::export_chat_invite_link(self.0, chat_id)
     }
-    /**Use this method to forward messages of any kind. Service messages and messages with protected content can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#forwardmessage).*/
+    /// For Telegram documentation see [`ForwardMessage`].
     pub fn forward_message<T0: Into<types::Recipient>, T1: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40424,9 +39780,7 @@ Returns True on success.
     ) -> JsonRequest<ForwardMessage> {
         Requester::forward_message(self.0, chat_id, from_chat_id, message_id.into())
     }
-    /**Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of MessageId of the sent messages is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#forwardmessages).*/
+    /// For Telegram documentation see [`ForwardMessages`].
     pub fn forward_messages<
         T0: Into<types::Recipient>,
         T1: Into<types::Recipient>,
@@ -40439,24 +39793,18 @@ Returns True on success.
     ) -> JsonRequest<ForwardMessages> {
         Requester::forward_messages(self.0, chat_id, from_chat_id, message_ids)
     }
-    /**Returns the list of gifts that can be sent by the bot to users and channel chats. Requires no parameters. Returns a Gifts object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getavailablegifts).*/
+    /// For Telegram documentation see [`GetAvailableGifts`].
     pub fn get_available_gifts(self) -> JsonRequest<GetAvailableGifts> {
         Requester::get_available_gifts(self.0)
     }
-    /**Returns the gifts received and owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessaccountgifts).*/
+    /// For Telegram documentation see [`GetBusinessAccountGifts`].
     pub fn get_business_account_gifts(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
     ) -> JsonRequest<GetBusinessAccountGifts> {
         Requester::get_business_account_gifts(self.0, business_connection_id.into())
     }
-    /**Returns the amount of Telegram Stars owned by a managed business account. Requires the can_view_gifts_and_stars business bot right. Returns StarAmount on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessaccountstarbalance).*/
+    /// For Telegram documentation see [`GetBusinessAccountStarBalance`].
     pub fn get_business_account_star_balance(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40466,45 +39814,35 @@ Returns True on success.
             business_connection_id.into(),
         )
     }
-    /**Use this method to get information about the connection of the bot with a business account. Returns a BusinessConnection object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getbusinessconnection).*/
+    /// For Telegram documentation see [`GetBusinessConnection`].
     pub fn get_business_connection(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
     ) -> JsonRequest<GetBusinessConnection> {
         Requester::get_business_connection(self.0, business_connection_id.into())
     }
-    /**Use this method to get up-to-date information about the chat. Returns a ChatFullInfo object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchat).*/
+    /// For Telegram documentation see [`GetChat`].
     pub fn get_chat<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<GetChat> {
         Requester::get_chat(self.0, chat_id)
     }
-    /**Use this method to get a list of administrators in a chat. Returns an Array of ChatMember objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatadministrators).*/
+    /// For Telegram documentation see [`GetChatAdministrators`].
     pub fn get_chat_administrators<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<GetChatAdministrators> {
         Requester::get_chat_administrators(self.0, chat_id)
     }
-    /**Returns the gifts owned by a chat. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatgifts).*/
+    /// For Telegram documentation see [`GetChatGifts`].
     pub fn get_chat_gifts<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<GetChatGifts> {
         Requester::get_chat_gifts(self.0, chat_id)
     }
-    /**Use this method to get information about a member of a chat. The method is only guaranteed to work for other users if the bot is an administrator in the chat. Returns a ChatMember object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmember).*/
+    /// For Telegram documentation see [`GetChatMember`].
     pub fn get_chat_member<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40512,9 +39850,7 @@ Returns True on success.
     ) -> JsonRequest<GetChatMember> {
         Requester::get_chat_member(self.0, chat_id, user_id.into())
     }
-    /**Use this method to get the number of members in a chat. Returns Integer on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmembercount).*/
+    /// For Telegram documentation see [`GetChatMemberCount`].
     pub fn get_chat_member_count<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40528,48 +39864,34 @@ Returns True on success.
     ) -> JsonRequest<GetChatMemberCount> {
         self.get_chat_member_count(chat_id)
     }
-    /**Use this method to get the current value of the bot's menu button in a private chat, or the default menu button. Returns MenuButton on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatmenubutton).*/
+    /// For Telegram documentation see [`GetChatMenuButton`].
     pub fn get_chat_menu_button(self) -> JsonRequest<GetChatMenuButton> {
         Requester::get_chat_menu_button(self.0)
     }
-    /**Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getchatsharethemebackdrops).*/
+    /// For Telegram documentation see [`GetChatShareThemeBackdrops`].
     pub fn get_chat_share_theme_backdrops(
         self,
     ) -> JsonRequest<GetChatShareThemeBackdrops> {
         Requester::get_chat_share_theme_backdrops(self.0)
     }
-    /**Use this method to get information about custom emoji stickers by their identifiers. Returns an Array of Sticker objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getcustomemojistickers).*/
+    /// For Telegram documentation see [`GetCustomEmojiStickers`].
     pub fn get_custom_emoji_stickers<T0: IntoIterator<Item = types::CustomEmojiId>>(
         self,
         custom_emoji_ids: T0,
     ) -> JsonRequest<GetCustomEmojiStickers> {
         Requester::get_custom_emoji_stickers(self.0, custom_emoji_ids)
     }
-    /**Use this method to get basic information about a file and prepare it for downloading. For the moment, bots can download files of up to 20MB in size. On success, a File object is returned. The file can then be downloaded via the link `https://api.telegram.org/file/bot<token>/<file_path>`, where `<file_path>` is taken from the response. It is guaranteed that the link will be valid for at least 1 hour. When the link expires, a new one can be requested by calling getFile again.
-
-Note: This function may not preserve the original file name and MIME type. You should save the file's MIME type and name (if available) when the File object is received.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getfile).*/
+    /// For Telegram documentation see [`GetFile`].
     pub fn get_file(self, file_id: impl Into<types::FileId>) -> JsonRequest<GetFile> {
         Requester::get_file(self.0, file_id.into())
     }
-    /**Use this method to get custom emoji stickers, which can be used as a forum topic icon by any user. Requires no parameters. Returns an Array of Sticker objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getforumtopiciconstickers).*/
+    /// For Telegram documentation see [`GetForumTopicIconStickers`].
     pub fn get_forum_topic_icon_stickers(
         self,
     ) -> JsonRequest<GetForumTopicIconStickers> {
         Requester::get_forum_topic_icon_stickers(self.0)
     }
-    /**Use this method to get data for high score tables. Will return the score of the specified user and several of their neighbors in a game. Returns an Array of GameHighScore objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getgamehighscores).*/
+    /// For Telegram documentation see [`GetGameHighScores`].
     pub fn get_game_high_scores<T0: Into<types::TargetMessage>>(
         self,
         user_id: impl Into<types::UserId>,
@@ -40577,101 +39899,73 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<GetGameHighScores> {
         Requester::get_game_high_scores(self.0, user_id.into(), target)
     }
-    /**Use this method to get the access settings of a managed bot. Returns a BotAccessSettings object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmanagedbotaccesssettings).*/
+    /// For Telegram documentation see [`GetManagedBotAccessSettings`].
     pub fn get_managed_bot_access_settings(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<GetManagedBotAccessSettings> {
         Requester::get_managed_bot_access_settings(self.0, user_id.into())
     }
-    /**Use this method to get the token of a managed bot. Returns the token as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmanagedbottoken).*/
+    /// For Telegram documentation see [`GetManagedBotToken`].
     pub fn get_managed_bot_token(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<GetManagedBotToken> {
         Requester::get_managed_bot_token(self.0, user_id.into())
     }
-    /**A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getme).*/
+    /// For Telegram documentation see [`GetMe`].
     pub fn get_me(self) -> JsonRequest<GetMe> {
         Requester::get_me(self.0)
     }
-    /**Use this method to get the current list of the bot's commands for the given scope and user language. Returns an Array of BotCommand objects. If commands aren't set, an empty list is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmycommands).*/
+    /// For Telegram documentation see [`GetMyCommands`].
     pub fn get_my_commands(self) -> JsonRequest<GetMyCommands> {
         Requester::get_my_commands(self.0)
     }
-    /**Use this method to get the current default administrator rights of the bot. Returns ChatAdministratorRights on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmydefaultadministratorrights).*/
+    /// For Telegram documentation see [`GetMyDefaultAdministratorRights`].
     pub fn get_my_default_administrator_rights(
         self,
     ) -> JsonRequest<GetMyDefaultAdministratorRights> {
         Requester::get_my_default_administrator_rights(self.0)
     }
-    /**Use this method to get the current bot description for the given user language. Returns BotDescription on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmydescription).*/
+    /// For Telegram documentation see [`GetMyDescription`].
     pub fn get_my_description(self) -> JsonRequest<GetMyDescription> {
         Requester::get_my_description(self.0)
     }
-    /**Use this method to get the current bot name for the given user language. Returns BotName on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmyname).*/
+    /// For Telegram documentation see [`GetMyName`].
     pub fn get_my_name(self) -> JsonRequest<GetMyName> {
         Requester::get_my_name(self.0)
     }
-    /**Use this method to get the current bot short description for the given user language. Returns BotShortDescription on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmyshortdescription).*/
+    /// For Telegram documentation see [`GetMyShortDescription`].
     pub fn get_my_short_description(self) -> JsonRequest<GetMyShortDescription> {
         Requester::get_my_short_description(self.0)
     }
-    /**A method to get the current Telegram Stars balance of the bot. Requires no parameters. On success, returns a StarAmount object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getmystarbalance).*/
+    /// For Telegram documentation see [`GetMyStarBalance`].
     pub fn get_my_star_balance(self) -> JsonRequest<GetMyStarBalance> {
         Requester::get_my_star_balance(self.0)
     }
-    /**Returns the bot's Telegram Star transactions in chronological order. On success, returns a StarTransactions object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getstartransactions).*/
+    /// For Telegram documentation see [`GetStarTransactions`].
     pub fn get_star_transactions(self) -> JsonRequest<GetStarTransactions> {
         Requester::get_star_transactions(self.0)
     }
-    /**Use this method to get a sticker set. On success, a StickerSet object is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getstickerset).*/
+    /// For Telegram documentation see [`GetStickerSet`].
     pub fn get_sticker_set<T0: Into<String>>(
         self,
         name: T0,
     ) -> JsonRequest<GetStickerSet> {
         Requester::get_sticker_set(self.0, name)
     }
-    /**Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuniquegift).*/
+    /// For Telegram documentation see [`GetUniqueGift`].
     pub fn get_unique_gift<T0: Into<String>>(
         self,
         name: T0,
     ) -> JsonRequest<GetUniqueGift> {
         Requester::get_unique_gift(self.0, name)
     }
-    /**Use this method to receive incoming updates using long polling (wiki). Returns an Array of Update objects.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getupdates).*/
+    /// For Telegram documentation see [`GetUpdates`].
     pub fn get_updates(self) -> JsonRequest<GetUpdates> {
         Requester::get_updates(self.0)
     }
-    /**Use this method to get the list of boosts added to a chat by a user. Requires administrator rights in the chat. Returns a UserChatBoosts object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserchatboosts).*/
+    /// For Telegram documentation see [`GetUserChatBoosts`].
     pub fn get_user_chat_boosts<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40679,18 +39973,14 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<GetUserChatBoosts> {
         Requester::get_user_chat_boosts(self.0, chat_id, user_id.into())
     }
-    /**Returns the gifts owned and hosted by a user. Returns OwnedGifts on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getusergifts).*/
+    /// For Telegram documentation see [`GetUserGifts`].
     pub fn get_user_gifts(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<GetUserGifts> {
         Requester::get_user_gifts(self.0, user_id.into())
     }
-    /**Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an Array of Message objects is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserpersonalchatmessages).*/
+    /// For Telegram documentation see [`GetUserPersonalChatMessages`].
     pub fn get_user_personal_chat_messages(
         self,
         user_id: impl Into<types::UserId>,
@@ -40698,33 +39988,25 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<GetUserPersonalChatMessages> {
         Requester::get_user_personal_chat_messages(self.0, user_id.into(), limit)
     }
-    /**Use this method to get a list of profile audios for a user. Returns a UserProfileAudios object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserprofileaudios).*/
+    /// For Telegram documentation see [`GetUserProfileAudios`].
     pub fn get_user_profile_audios(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<GetUserProfileAudios> {
         Requester::get_user_profile_audios(self.0, user_id.into())
     }
-    /**Use this method to get a list of profile pictures for a user. Returns a UserProfilePhotos object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getuserprofilephotos).*/
+    /// For Telegram documentation see [`GetUserProfilePhotos`].
     pub fn get_user_profile_photos(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<GetUserProfilePhotos> {
         Requester::get_user_profile_photos(self.0, user_id.into())
     }
-    /**Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the url field empty.
-
-[Telegram documentation](https://core.telegram.org/bots/api#getwebhookinfo).*/
+    /// For Telegram documentation see [`GetWebhookInfo`].
     pub fn get_webhook_info(self) -> JsonRequest<GetWebhookInfo> {
         Requester::get_webhook_info(self.0)
     }
-    /**Gifts a Telegram Premium subscription to the given user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#giftpremiumsubscription).*/
+    /// For Telegram documentation see [`GiftPremiumSubscription`].
     pub fn gift_premium_subscription(
         self,
         user_id: impl Into<types::UserId>,
@@ -40738,33 +40020,25 @@ Note: This function may not preserve the original file name and MIME type. You s
             star_count,
         )
     }
-    /**Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically closed if it was open. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#hidegeneralforumtopic).*/
+    /// For Telegram documentation see [`HideGeneralForumTopic`].
     pub fn hide_general_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<HideGeneralForumTopic> {
         Requester::hide_general_forum_topic(self.0, chat_id)
     }
-    /**Use this method for your bot to leave a group, supergroup or channel. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#leavechat).*/
+    /// For Telegram documentation see [`LeaveChat`].
     pub fn leave_chat<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<LeaveChat> {
         Requester::leave_chat(self.0, chat_id)
     }
-    /**Use this method to log out from the cloud Bot API server before launching the bot locally. You must log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns True on success. Requires no parameters.
-
-[Telegram documentation](https://core.telegram.org/bots/api#logout).*/
+    /// For Telegram documentation see [`LogOut`].
     pub fn log_out(self) -> JsonRequest<LogOut> {
         Requester::log_out(self.0)
     }
-    /**Use this method to add a message to the list of pinned messages in a chat. In private chats and channel direct messages chats, all non-service messages can be pinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to pin messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#pinchatmessage).*/
+    /// For Telegram documentation see [`PinChatMessage`].
     pub fn pin_chat_message<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40772,9 +40046,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<PinChatMessage> {
         Requester::pin_chat_message(self.0, chat_id, message_id.into())
     }
-    /**Posts a story on behalf of a managed business account. Requires the can_manage_stories business bot right. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#poststory).*/
+    /// For Telegram documentation see [`PostStory`].
     pub fn post_story(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40788,9 +40060,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             active_period,
         )
     }
-    /**Use this method to promote or demote a user in a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Pass False for all boolean parameters to demote a user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#promotechatmember).*/
+    /// For Telegram documentation see [`PromoteChatMember`].
     pub fn promote_chat_member<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40798,9 +40068,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<PromoteChatMember> {
         Requester::promote_chat_member(self.0, chat_id, user_id.into())
     }
-    /**Marks an incoming message as read on behalf of a business account. Requires the can_read_messages business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#readbusinessmessage).*/
+    /// For Telegram documentation see [`ReadBusinessMessage`].
     pub fn read_business_message<T0: Into<types::ChatId>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40814,9 +40082,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             message_id.into(),
         )
     }
-    /**Refunds a successful payment in Telegram Stars. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#refundstarpayment).*/
+    /// For Telegram documentation see [`RefundStarPayment`].
     pub fn refund_star_payment(
         self,
         user_id: impl Into<types::UserId>,
@@ -40828,9 +40094,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             telegram_payment_charge_id.into(),
         )
     }
-    /**Removes the current profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removebusinessaccountprofilephoto).*/
+    /// For Telegram documentation see [`RemoveBusinessAccountProfilePhoto`].
     pub fn remove_business_account_profile_photo(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40840,33 +40104,25 @@ Note: This function may not preserve the original file name and MIME type. You s
             business_connection_id.into(),
         )
     }
-    /**Removes verification from a chat that is currently verified on behalf of the organization represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removechatverification).*/
+    /// For Telegram documentation see [`RemoveChatVerification`].
     pub fn remove_chat_verification<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<RemoveChatVerification> {
         Requester::remove_chat_verification(self.0, chat_id)
     }
-    /**Removes the profile photo of the bot. Requires no parameters. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removemyprofilephoto).*/
+    /// For Telegram documentation see [`RemoveMyProfilePhoto`].
     pub fn remove_my_profile_photo(self) -> JsonRequest<RemoveMyProfilePhoto> {
         Requester::remove_my_profile_photo(self.0)
     }
-    /**Removes verification from a user who is currently verified on behalf of the organization represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#removeuserverification).*/
+    /// For Telegram documentation see [`RemoveUserVerification`].
     pub fn remove_user_verification(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<RemoveUserVerification> {
         Requester::remove_user_verification(self.0, user_id.into())
     }
-    /**Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right, unless it is the creator of the topic. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#reopenforumtopic).*/
+    /// For Telegram documentation see [`ReopenForumTopic`].
     pub fn reopen_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40874,27 +40130,21 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<ReopenForumTopic> {
         Requester::reopen_forum_topic(self.0, chat_id, message_thread_id.into())
     }
-    /**Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. The topic will be automatically unhidden if it was hidden. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#reopengeneralforumtopic).*/
+    /// For Telegram documentation see [`ReopenGeneralForumTopic`].
     pub fn reopen_general_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<ReopenGeneralForumTopic> {
         Requester::reopen_general_forum_topic(self.0, chat_id)
     }
-    /**Use this method to revoke the current token of a managed bot and generate a new one. Returns the new token as String on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#replacemanagedbottoken).*/
+    /// For Telegram documentation see [`ReplaceManagedBotToken`].
     pub fn replace_managed_bot_token(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<ReplaceManagedBotToken> {
         Requester::replace_managed_bot_token(self.0, user_id.into())
     }
-    /**Use this method to replace an existing sticker in a sticker set with a new one. The method is equivalent to calling deleteStickerFromSet, then addStickerToSet, then setStickerPositionInSet. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#replacestickerinset).*/
+    /// For Telegram documentation see [`ReplaceStickerInSet`].
     pub fn replace_sticker_in_set<T0: Into<String>, T1: Into<String>>(
         self,
         user_id: impl Into<types::UserId>,
@@ -40910,9 +40160,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             sticker,
         )
     }
-    /**Reposts a story on behalf of a business account from another business account. Both business accounts must be managed by the same bot, and the story on the source account must have been posted (or reposted) by the bot. Requires the can_manage_stories business bot right for both business accounts. Returns Story on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#repoststory).*/
+    /// For Telegram documentation see [`RepostStory`].
     pub fn repost_story<T0: Into<types::ChatId>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -40928,9 +40176,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             active_period,
         )
     }
-    /**Use this method to restrict a user in a supergroup. The bot must be an administrator in the supergroup for this to work and must have the appropriate administrator rights. Pass True for all permissions to lift restrictions from a user. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#restrictchatmember).*/
+    /// For Telegram documentation see [`RestrictChatMember`].
     pub fn restrict_chat_member<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40939,9 +40185,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<RestrictChatMember> {
         Requester::restrict_chat_member(self.0, chat_id, user_id.into(), permissions)
     }
-    /**Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#revokechatinvitelink).*/
+    /// For Telegram documentation see [`RevokeChatInviteLink`].
     pub fn revoke_chat_invite_link<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -40949,9 +40193,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<RevokeChatInviteLink> {
         Requester::revoke_chat_invite_link(self.0, chat_id, invite_link)
     }
-    /**Stores a message that can be sent by a user of a Mini App. Returns a PreparedInlineMessage object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#savepreparedinlinemessage).*/
+    /// For Telegram documentation see [`SavePreparedInlineMessage`].
     pub fn save_prepared_inline_message(
         self,
         user_id: impl Into<types::UserId>,
@@ -40959,9 +40201,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> MultipartRequest<SavePreparedInlineMessage> {
         Requester::save_prepared_inline_message(self.0, user_id.into(), result)
     }
-    /**Stores a keyboard button that can be used by a user within a Mini App. Returns a PreparedKeyboardButton object.
-
-[Telegram documentation](https://core.telegram.org/bots/api#savepreparedkeyboardbutton).*/
+    /// For Telegram documentation see [`SavePreparedKeyboardButton`].
     pub fn save_prepared_keyboard_button(
         self,
         user_id: impl Into<types::UserId>,
@@ -40969,9 +40209,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> JsonRequest<SavePreparedKeyboardButton> {
         Requester::save_prepared_keyboard_button(self.0, user_id.into(), button)
     }
-    /**Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendanimation).*/
+    /// For Telegram documentation see [`SendAnimation`].
     pub fn send_animation<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -40979,9 +40217,7 @@ Note: This function may not preserve the original file name and MIME type. You s
     ) -> MultipartRequest<SendAnimation> {
         Requester::send_animation(self.0, chat_id, animation.into())
     }
-    /**Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendanimation).*/
+    /// For Telegram documentation see [`SendAnimationEphemeral`].
     pub fn send_animation_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -40993,11 +40229,7 @@ Note: This function may not preserve the original file name and MIME type. You s
             animation.into(),
         )
     }
-    /**Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
-
-For sending voice messages, use the sendVoice method instead.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendaudio).*/
+    /// For Telegram documentation see [`SendAudio`].
     pub fn send_audio<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41005,11 +40237,7 @@ For sending voice messages, use the sendVoice method instead.
     ) -> MultipartRequest<SendAudio> {
         Requester::send_audio(self.0, chat_id, audio.into())
     }
-    /**Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
-
-For sending voice messages, use the sendVoice method instead.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendaudio).*/
+    /// For Telegram documentation see [`SendAudioEphemeral`].
     pub fn send_audio_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41021,11 +40249,7 @@ For sending voice messages, use the sendVoice method instead.
             audio.into(),
         )
     }
-    /**Use this method when you need to tell the user that something is happening on the bot's side. The status is set for 5 seconds or less (when a message arrives from your bot, Telegram clients clear its typing status). Returns True on success.
-
-We only recommend using this method when a response from the bot will take a noticeable amount of time to arrive.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchataction).*/
+    /// For Telegram documentation see [`SendChatAction`].
     pub fn send_chat_action<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41033,9 +40257,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendChatAction> {
         Requester::send_chat_action(self.0, chat_id, action)
     }
-    /**Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Call answerChatJoinRequestQuery to resolve the join request query based on the user interaction with the Mini App. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchatjoinrequestwebapp).*/
+    /// For Telegram documentation see [`SendChatJoinRequestWebApp`].
     pub fn send_chat_join_request_web_app<T0: Into<String>, T1: Into<String>>(
         self,
         chat_join_request_query_id: T0,
@@ -41047,9 +40269,7 @@ We only recommend using this method when a response from the bot will take a not
             web_app_url,
         )
     }
-    /**Use this method to send a checklist on behalf of a connected business account. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendchecklist).*/
+    /// For Telegram documentation see [`SendChecklist`].
     pub fn send_checklist<T0: Into<types::Recipient>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41063,9 +40283,7 @@ We only recommend using this method when a response from the bot will take a not
             checklist,
         )
     }
-    /**Use this method to send phone contacts. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendcontact).*/
+    /// For Telegram documentation see [`SendContact`].
     pub fn send_contact<T0: Into<types::Recipient>, T1: Into<String>, T2: Into<String>>(
         self,
         chat_id: T0,
@@ -41074,9 +40292,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendContact> {
         Requester::send_contact(self.0, chat_id, phone_number, first_name)
     }
-    /**Use this method to send phone contacts. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendcontact).*/
+    /// For Telegram documentation see [`SendContactEphemeral`].
     pub fn send_contact_ephemeral<T0: Into<String>, T1: Into<String>>(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41090,18 +40306,14 @@ We only recommend using this method when a response from the bot will take a not
             first_name,
         )
     }
-    /**Use this method to send an animated emoji that will display a random value. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddice).*/
+    /// For Telegram documentation see [`SendDice`].
     pub fn send_dice<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<SendDice> {
         Requester::send_dice(self.0, chat_id)
     }
-    /**Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddocument).*/
+    /// For Telegram documentation see [`SendDocument`].
     pub fn send_document<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41109,9 +40321,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendDocument> {
         Requester::send_document(self.0, chat_id, document.into())
     }
-    /**Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#senddocument).*/
+    /// For Telegram documentation see [`SendDocumentEphemeral`].
     pub fn send_document_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41123,9 +40333,7 @@ We only recommend using this method when a response from the bot will take a not
             document.into(),
         )
     }
-    /**Use this method to send a game. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgame).*/
+    /// For Telegram documentation see [`SendGame`].
     pub fn send_game<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41133,9 +40341,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendGame> {
         Requester::send_game(self.0, chat_id, game_short_name)
     }
-    /**Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgift).*/
+    /// For Telegram documentation see [`SendGift`].
     pub fn send_gift(
         self,
         user_id: impl Into<types::UserId>,
@@ -41143,9 +40349,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendGift> {
         Requester::send_gift(self.0, user_id.into(), gift_id.into())
     }
-    /**Sends a gift to the given user or channel chat. The gift can't be converted to Telegram Stars by the receiver. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendgift).*/
+    /// For Telegram documentation see [`SendGiftChat`].
     pub fn send_gift_chat<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41153,9 +40357,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendGiftChat> {
         Requester::send_gift_chat(self.0, chat_id, gift_id.into())
     }
-    /**Use this method to send invoices. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendinvoice).*/
+    /// For Telegram documentation see [`SendInvoice`].
     pub fn send_invoice<
         T0: Into<types::Recipient>,
         T1: Into<String>,
@@ -41182,9 +40384,7 @@ We only recommend using this method when a response from the bot will take a not
             prices,
         )
     }
-    /**Use this method to send live photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlivephoto).*/
+    /// For Telegram documentation see [`SendLivePhoto`].
     pub fn send_live_photo<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41193,9 +40393,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendLivePhoto> {
         Requester::send_live_photo(self.0, chat_id, live_photo.into(), photo.into())
     }
-    /**Use this method to send live photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlivephoto).*/
+    /// For Telegram documentation see [`SendLivePhotoEphemeral`].
     pub fn send_live_photo_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41209,9 +40407,7 @@ We only recommend using this method when a response from the bot will take a not
             photo.into(),
         )
     }
-    /**Use this method to send a point on the map. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlocation).*/
+    /// For Telegram documentation see [`SendLocation`].
     pub fn send_location<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41220,9 +40416,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendLocation> {
         Requester::send_location(self.0, chat_id, latitude, longitude)
     }
-    /**Use this method to send a point on the map. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendlocation).*/
+    /// For Telegram documentation see [`SendLocationEphemeral`].
     pub fn send_location_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41236,18 +40430,14 @@ We only recommend using this method when a response from the bot will take a not
             longitude,
         )
     }
-    /**Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmediagroup).*/
+    /// For Telegram documentation see [`SendMediaGroup`].
     pub fn send_media_group<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::InputMedia>,
     >(self, chat_id: T0, media: T1) -> MultipartRequest<SendMediaGroup> {
         Requester::send_media_group(self.0, chat_id, media)
     }
-    /**Use this method to send text messages. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessage).*/
+    /// For Telegram documentation see [`SendMessage`].
     pub fn send_message<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41255,9 +40445,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendMessage> {
         Requester::send_message(self.0, chat_id, text)
     }
-    /**Use this method to send text messages. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessage).*/
+    /// For Telegram documentation see [`SendMessageEphemeral`].
     pub fn send_message_ephemeral<T0: Into<String>>(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41265,9 +40453,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendMessageEphemeral> {
         Requester::send_message_ephemeral(self.0, ephemeral_message_parameters, text)
     }
-    /**Use this method to stream a partial message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendMessage with the complete message to persist it in the user's chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendmessagedraft).*/
+    /// For Telegram documentation see [`SendMessageDraft`].
     pub fn send_message_draft<T0: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -41275,18 +40461,14 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendMessageDraft> {
         Requester::send_message_draft(self.0, chat_id, draft_id)
     }
-    /**Use this method to send paid media. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendpaidmedia).*/
+    /// For Telegram documentation see [`SendPaidMedia`].
     pub fn send_paid_media<
         T0: Into<types::Recipient>,
         T1: IntoIterator<Item = types::InputPaidMedia>,
     >(self, chat_id: T0, star_count: u32, media: T1) -> MultipartRequest<SendPaidMedia> {
         Requester::send_paid_media(self.0, chat_id, star_count, media)
     }
-    /**Use this method to send photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendphoto).*/
+    /// For Telegram documentation see [`SendPhoto`].
     pub fn send_photo<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41294,9 +40476,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendPhoto> {
         Requester::send_photo(self.0, chat_id, photo.into())
     }
-    /**Use this method to send photos. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendphoto).*/
+    /// For Telegram documentation see [`SendPhotoEphemeral`].
     pub fn send_photo_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41308,9 +40488,7 @@ We only recommend using this method when a response from the bot will take a not
             photo.into(),
         )
     }
-    /**Use this method to send a native poll. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendpoll).*/
+    /// For Telegram documentation see [`SendPoll`].
     pub fn send_poll<
         T0: Into<types::Recipient>,
         T1: Into<String>,
@@ -41318,9 +40496,7 @@ We only recommend using this method when a response from the bot will take a not
     >(self, chat_id: T0, question: T1, options: T2) -> MultipartRequest<SendPoll> {
         Requester::send_poll(self.0, chat_id, question, options)
     }
-    /**Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessage).*/
+    /// For Telegram documentation see [`SendRichMessage`].
     pub fn send_rich_message<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41328,9 +40504,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendRichMessage> {
         Requester::send_rich_message(self.0, chat_id, rich_message)
     }
-    /**Use this method to send rich messages. If the message contains a block with a media element, then the bot must have the right to send the media to the chat. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessage).*/
+    /// For Telegram documentation see [`SendRichMessageEphemeral`].
     pub fn send_rich_message_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41342,9 +40516,7 @@ We only recommend using this method when a response from the bot will take a not
             rich_message,
         )
     }
-    /**Use this method to stream a partial rich message to a user while the message is being generated. Note that the streamed draft is ephemeral and acts as a temporary 30-second preview - once the output is finalized, you must call sendRichMessage with the complete message to persist it in the user's chat. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendrichmessagedraft).*/
+    /// For Telegram documentation see [`SendRichMessageDraft`].
     pub fn send_rich_message_draft<T0: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -41353,9 +40525,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendRichMessageDraft> {
         Requester::send_rich_message_draft(self.0, chat_id, draft_id, rich_message)
     }
-    /**Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsharedwidget).*/
+    /// For Telegram documentation see [`SendSharedWidget`].
     pub fn send_shared_widget<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41363,9 +40533,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendSharedWidget> {
         Requester::send_shared_widget(self.0, chat_id, widget_id)
     }
-    /**Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsticker).*/
+    /// For Telegram documentation see [`SendSticker`].
     pub fn send_sticker<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41373,9 +40541,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendSticker> {
         Requester::send_sticker(self.0, chat_id, sticker.into())
     }
-    /**Use this method to send static .WEBP, animated .TGS, or video .WEBM stickers. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendsticker).*/
+    /// For Telegram documentation see [`SendStickerEphemeral`].
     pub fn send_sticker_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41387,9 +40553,7 @@ We only recommend using this method when a response from the bot will take a not
             sticker.into(),
         )
     }
-    /**Use this method to send information about a venue. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvenue).*/
+    /// For Telegram documentation see [`SendVenue`].
     pub fn send_venue<T0: Into<types::Recipient>, T1: Into<String>, T2: Into<String>>(
         self,
         chat_id: T0,
@@ -41400,9 +40564,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendVenue> {
         Requester::send_venue(self.0, chat_id, latitude, longitude, title, address)
     }
-    /**Use this method to send information about a venue. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvenue).*/
+    /// For Telegram documentation see [`SendVenueEphemeral`].
     pub fn send_venue_ephemeral<T0: Into<String>, T1: Into<String>>(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41420,9 +40582,7 @@ We only recommend using this method when a response from the bot will take a not
             address,
         )
     }
-    /**Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideo).*/
+    /// For Telegram documentation see [`SendVideo`].
     pub fn send_video<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41430,9 +40590,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendVideo> {
         Requester::send_video(self.0, chat_id, video.into())
     }
-    /**Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideo).*/
+    /// For Telegram documentation see [`SendVideoEphemeral`].
     pub fn send_video_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41444,9 +40602,7 @@ We only recommend using this method when a response from the bot will take a not
             video.into(),
         )
     }
-    /**Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideonote).*/
+    /// For Telegram documentation see [`SendVideoNote`].
     pub fn send_video_note<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41454,9 +40610,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendVideoNote> {
         Requester::send_video_note(self.0, chat_id, video_note.into())
     }
-    /**Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvideonote).*/
+    /// For Telegram documentation see [`SendVideoNoteEphemeral`].
     pub fn send_video_note_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41468,9 +40622,7 @@ We only recommend using this method when a response from the bot will take a not
             video_note.into(),
         )
     }
-    /**Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvoice).*/
+    /// For Telegram documentation see [`SendVoice`].
     pub fn send_voice<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41478,9 +40630,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SendVoice> {
         Requester::send_voice(self.0, chat_id, voice.into())
     }
-    /**Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendvoice).*/
+    /// For Telegram documentation see [`SendVoiceEphemeral`].
     pub fn send_voice_ephemeral(
         self,
         ephemeral_message_parameters: types::EphemeralMessageParameters,
@@ -41492,9 +40642,7 @@ We only recommend using this method when a response from the bot will take a not
             voice.into(),
         )
     }
-    /**Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#sendwidget).*/
+    /// For Telegram documentation see [`SendWidget`].
     pub fn send_widget<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41502,18 +40650,14 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SendWidget> {
         Requester::send_widget(self.0, chat_id, html)
     }
-    /**Changes the bio of a managed business account. Requires the can_edit_bio business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountbio).*/
+    /// For Telegram documentation see [`SetBusinessAccountBio`].
     pub fn set_business_account_bio(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
     ) -> JsonRequest<SetBusinessAccountBio> {
         Requester::set_business_account_bio(self.0, business_connection_id.into())
     }
-    /**Changes the privacy settings pertaining to incoming gifts in a managed business account. Requires the can_change_gift_settings business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountgiftsettings).*/
+    /// For Telegram documentation see [`SetBusinessAccountGiftSettings`].
     pub fn set_business_account_gift_settings(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41527,9 +40671,7 @@ We only recommend using this method when a response from the bot will take a not
             accepted_gift_types,
         )
     }
-    /**Changes the first and last name of a managed business account. Requires the can_edit_name business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountname).*/
+    /// For Telegram documentation see [`SetBusinessAccountName`].
     pub fn set_business_account_name<T0: Into<String>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41541,9 +40683,7 @@ We only recommend using this method when a response from the bot will take a not
             first_name,
         )
     }
-    /**Changes the profile photo of a managed business account. Requires the can_edit_profile_photo business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountprofilephoto).*/
+    /// For Telegram documentation see [`SetBusinessAccountProfilePhoto`].
     pub fn set_business_account_profile_photo(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41555,18 +40695,14 @@ We only recommend using this method when a response from the bot will take a not
             photo,
         )
     }
-    /**Changes the username of a managed business account. Requires the can_edit_username business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setbusinessaccountusername).*/
+    /// For Telegram documentation see [`SetBusinessAccountUsername`].
     pub fn set_business_account_username(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
     ) -> JsonRequest<SetBusinessAccountUsername> {
         Requester::set_business_account_username(self.0, business_connection_id.into())
     }
-    /**Use this method to set a custom title for an administrator in a supergroup promoted by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatadministratorcustomtitle).*/
+    /// For Telegram documentation see [`SetChatAdministratorCustomTitle`].
     pub fn set_chat_administrator_custom_title<
         T0: Into<types::Recipient>,
         T1: Into<String>,
@@ -41583,18 +40719,14 @@ We only recommend using this method when a response from the bot will take a not
             custom_title,
         )
     }
-    /**Use this method to change the description of a group, a supergroup or a channel. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatdescription).*/
+    /// For Telegram documentation see [`SetChatDescription`].
     pub fn set_chat_description<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<SetChatDescription> {
         Requester::set_chat_description(self.0, chat_id)
     }
-    /**Use this method to set a tag for a regular member in a group or a supergroup. The bot must be an administrator in the chat for this to work and must have the can_manage_tags administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatmembertag).*/
+    /// For Telegram documentation see [`SetChatMemberTag`].
     pub fn set_chat_member_tag<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41602,15 +40734,11 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SetChatMemberTag> {
         Requester::set_chat_member_tag(self.0, chat_id, user_id.into())
     }
-    /**Use this method to change the bot's menu button in a private chat, or the default menu button. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatmenubutton).*/
+    /// For Telegram documentation see [`SetChatMenuButton`].
     pub fn set_chat_menu_button(self) -> JsonRequest<SetChatMenuButton> {
         Requester::set_chat_menu_button(self.0)
     }
-    /**Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the can_restrict_members administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatpermissions).*/
+    /// For Telegram documentation see [`SetChatPermissions`].
     pub fn set_chat_permissions<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41618,9 +40746,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SetChatPermissions> {
         Requester::set_chat_permissions(self.0, chat_id, permissions)
     }
-    /**Use this method to set a new profile photo for the chat. Photos can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatphoto).*/
+    /// For Telegram documentation see [`SetChatPhoto`].
     pub fn set_chat_photo<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41628,9 +40754,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> MultipartRequest<SetChatPhoto> {
         Requester::set_chat_photo(self.0, chat_id, photo.into())
     }
-    /**Use this method to set a new group sticker set for a supergroup. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Use the field can_set_sticker_set optionally returned in getChat requests to check if the bot can use this method. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchatstickerset).*/
+    /// For Telegram documentation see [`SetChatStickerSet`].
     pub fn set_chat_sticker_set<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41638,9 +40762,7 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SetChatStickerSet> {
         Requester::set_chat_sticker_set(self.0, chat_id, sticker_set_name)
     }
-    /**Use this method to change the title of a chat. Titles can't be changed for private chats. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setchattitle).*/
+    /// For Telegram documentation see [`SetChatTitle`].
     pub fn set_chat_title<T0: Into<types::Recipient>, T1: Into<String>>(
         self,
         chat_id: T0,
@@ -41648,18 +40770,14 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SetChatTitle> {
         Requester::set_chat_title(self.0, chat_id, title)
     }
-    /**Use this method to set the thumbnail of a custom emoji sticker set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setcustomemojistickersetthumbnail).*/
+    /// For Telegram documentation see [`SetCustomEmojiStickerSetThumbnail`].
     pub fn set_custom_emoji_sticker_set_thumbnail<T0: Into<String>>(
         self,
         name: T0,
     ) -> JsonRequest<SetCustomEmojiStickerSetThumbnail> {
         Requester::set_custom_emoji_sticker_set_thumbnail(self.0, name)
     }
-    /**Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setgamescore).*/
+    /// For Telegram documentation see [`SetGameScore`].
     pub fn set_game_score(
         self,
         user_id: impl Into<types::UserId>,
@@ -41675,9 +40793,7 @@ We only recommend using this method when a response from the bot will take a not
             message_id.into(),
         )
     }
-    /**Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, True is returned. Returns an error if the new score is not greater than the user's current score in the chat and force is False.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setgamescore).*/
+    /// For Telegram documentation see [`SetGameScoreInline`].
     pub fn set_game_score_inline<T0: Into<String>>(
         self,
         user_id: impl Into<types::UserId>,
@@ -41691,9 +40807,7 @@ We only recommend using this method when a response from the bot will take a not
             inline_message_id,
         )
     }
-    /**Use this method to change the access settings of a managed bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmanagedbotaccesssettings).*/
+    /// For Telegram documentation see [`SetManagedBotAccessSettings`].
     pub fn set_managed_bot_access_settings(
         self,
         user_id: impl Into<types::UserId>,
@@ -41705,9 +40819,7 @@ We only recommend using this method when a response from the bot will take a not
             is_access_restricted,
         )
     }
-    /**Use this method to change the chosen reactions on a message. Service messages of some types can't be reacted to. Automatically forwarded messages from a channel to its discussion group have the same available reactions as messages in the channel. Bots can't use paid reactions. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmessagereaction).*/
+    /// For Telegram documentation see [`SetMessageReaction`].
     pub fn set_message_reaction<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41715,61 +40827,43 @@ We only recommend using this method when a response from the bot will take a not
     ) -> JsonRequest<SetMessageReaction> {
         Requester::set_message_reaction(self.0, chat_id, message_id.into())
     }
-    /**Use this method to change the list of the bot's commands. See this manual for more details about bot commands. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmycommands).*/
+    /// For Telegram documentation see [`SetMyCommands`].
     pub fn set_my_commands<T0: IntoIterator<Item = types::BotCommand>>(
         self,
         commands: T0,
     ) -> JsonRequest<SetMyCommands> {
         Requester::set_my_commands(self.0, commands)
     }
-    /**Use this method to change the default administrator rights requested by the bot when it's added as an administrator to groups or channels. These rights will be suggested to users, but they are free to modify the list before adding the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmydefaultadministratorrights).*/
+    /// For Telegram documentation see [`SetMyDefaultAdministratorRights`].
     pub fn set_my_default_administrator_rights(
         self,
     ) -> JsonRequest<SetMyDefaultAdministratorRights> {
         Requester::set_my_default_administrator_rights(self.0)
     }
-    /**Use this method to change the bot's description, which is shown in the chat with the bot if the chat is empty. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmydescription).*/
+    /// For Telegram documentation see [`SetMyDescription`].
     pub fn set_my_description(self) -> JsonRequest<SetMyDescription> {
         Requester::set_my_description(self.0)
     }
-    /**Use this method to change the bot's name. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyname).*/
+    /// For Telegram documentation see [`SetMyName`].
     pub fn set_my_name(self) -> JsonRequest<SetMyName> {
         Requester::set_my_name(self.0)
     }
-    /**Changes the profile photo of the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyprofilephoto).*/
+    /// For Telegram documentation see [`SetMyProfilePhoto`].
     pub fn set_my_profile_photo(
         self,
         photo: types::InputProfilePhoto,
     ) -> MultipartRequest<SetMyProfilePhoto> {
         Requester::set_my_profile_photo(self.0, photo)
     }
-    /**Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmysettings).*/
+    /// For Telegram documentation see [`SetMySettings`].
     pub fn set_my_settings(self) -> JsonRequest<SetMySettings> {
         Requester::set_my_settings(self.0)
     }
-    /**Use this method to change the bot's short description, which is shown on the bot's profile page and is sent together with the link when users share the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setmyshortdescription).*/
+    /// For Telegram documentation see [`SetMyShortDescription`].
     pub fn set_my_short_description(self) -> JsonRequest<SetMyShortDescription> {
         Requester::set_my_short_description(self.0)
     }
-    /**Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns True on success.
-
-Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setpassportdataerrors).*/
+    /// For Telegram documentation see [`SetPassportDataErrors`].
     pub fn set_passport_data_errors<
         T0: IntoIterator<Item = types::PassportElementError>,
     >(
@@ -41779,9 +40873,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
     ) -> JsonRequest<SetPassportDataErrors> {
         Requester::set_passport_data_errors(self.0, user_id.into(), errors)
     }
-    /**Use this method to change the list of emoji assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickeremojilist).*/
+    /// For Telegram documentation see [`SetStickerEmojiList`].
     pub fn set_sticker_emoji_list<T0: Into<String>, T1: IntoIterator<Item = String>>(
         self,
         sticker: T0,
@@ -41789,27 +40881,21 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
     ) -> JsonRequest<SetStickerEmojiList> {
         Requester::set_sticker_emoji_list(self.0, sticker, emoji_list)
     }
-    /**Use this method to change search keywords assigned to a regular or custom emoji sticker. The sticker must belong to a sticker set created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickerkeywords).*/
+    /// For Telegram documentation see [`SetStickerKeywords`].
     pub fn set_sticker_keywords<T0: Into<String>>(
         self,
         sticker: T0,
     ) -> JsonRequest<SetStickerKeywords> {
         Requester::set_sticker_keywords(self.0, sticker)
     }
-    /**Use this method to change the mask position of a mask sticker. The sticker must belong to a sticker set that was created by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickermaskposition).*/
+    /// For Telegram documentation see [`SetStickerMaskPosition`].
     pub fn set_sticker_mask_position<T0: Into<String>>(
         self,
         sticker: T0,
     ) -> JsonRequest<SetStickerMaskPosition> {
         Requester::set_sticker_mask_position(self.0, sticker)
     }
-    /**Use this method to move a sticker in a set created by the bot to a specific position. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickerpositioninset).*/
+    /// For Telegram documentation see [`SetStickerPositionInSet`].
     pub fn set_sticker_position_in_set<T0: Into<String>>(
         self,
         sticker: T0,
@@ -41817,9 +40903,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
     ) -> JsonRequest<SetStickerPositionInSet> {
         Requester::set_sticker_position_in_set(self.0, sticker, position)
     }
-    /**Use this method to set the thumbnail of a regular or mask sticker set. The format of the thumbnail file must match the format of the stickers in the set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickersetthumbnail).*/
+    /// For Telegram documentation see [`SetStickerSetThumbnail`].
     pub fn set_sticker_set_thumbnail<T0: Into<String>>(
         self,
         name: T0,
@@ -41828,9 +40912,7 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
     ) -> MultipartRequest<SetStickerSetThumbnail> {
         Requester::set_sticker_set_thumbnail(self.0, name, user_id.into(), format)
     }
-    /**Use this method to set the title of a created sticker set. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setstickersettitle).*/
+    /// For Telegram documentation see [`SetStickerSetTitle`].
     pub fn set_sticker_set_title<T0: Into<String>, T1: Into<String>>(
         self,
         name: T0,
@@ -41838,26 +40920,18 @@ Use this if the data submitted by the user doesn't satisfy the standards your se
     ) -> JsonRequest<SetStickerSetTitle> {
         Requester::set_sticker_set_title(self.0, name, title)
     }
-    /**Changes the emoji status for a given user that previously allowed the bot to manage their emoji status via the Mini App method requestEmojiStatusAccess. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setuseremojistatus).*/
+    /// For Telegram documentation see [`SetUserEmojiStatus`].
     pub fn set_user_emoji_status(
         self,
         user_id: impl Into<types::UserId>,
     ) -> JsonRequest<SetUserEmojiStatus> {
         Requester::set_user_emoji_status(self.0, user_id.into())
     }
-    /**Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from 2XY), we will repeat the request and give up after a reasonable number of attempts. Returns True on success.
-
-If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header "X-Telegram-Bot-Api-Secret-Token" with the secret token as content.
-
-[Telegram documentation](https://core.telegram.org/bots/api#setwebhook).*/
+    /// For Telegram documentation see [`SetWebhook`].
     pub fn set_webhook(self, url: url::Url) -> MultipartRequest<SetWebhook> {
         Requester::set_webhook(self.0, url)
     }
-    /**Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stopmessagelivelocation).*/
+    /// For Telegram documentation see [`StopMessageLiveLocation`].
     pub fn stop_message_live_location<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41865,18 +40939,14 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
     ) -> JsonRequest<StopMessageLiveLocation> {
         Requester::stop_message_live_location(self.0, chat_id, message_id.into())
     }
-    /**Use this method to stop updating a live location message before live_period expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, True is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stopmessagelivelocation).*/
+    /// For Telegram documentation see [`StopMessageLiveLocationInline`].
     pub fn stop_message_live_location_inline<T0: Into<String>>(
         self,
         inline_message_id: T0,
     ) -> JsonRequest<StopMessageLiveLocationInline> {
         Requester::stop_message_live_location_inline(self.0, inline_message_id)
     }
-    /**Use this method to stop a poll which was sent by the bot. On success, the stopped Poll is returned.
-
-[Telegram documentation](https://core.telegram.org/bots/api#stoppoll).*/
+    /// For Telegram documentation see [`StopPoll`].
     pub fn stop_poll<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41884,9 +40954,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
     ) -> JsonRequest<StopPoll> {
         Requester::stop_poll(self.0, chat_id, message_id.into())
     }
-    /**Transfers Telegram Stars from the business account balance to the bot's balance. Requires the can_transfer_stars business bot right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#transferbusinessaccountstars).*/
+    /// For Telegram documentation see [`TransferBusinessAccountStars`].
     pub fn transfer_business_account_stars(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41898,9 +40966,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             star_count,
         )
     }
-    /**Transfers an owned unique gift to another user. Requires the can_transfer_and_upgrade_gifts business bot right. Requires the can_transfer_stars business bot right if the transfer is paid. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#transfergift).*/
+    /// For Telegram documentation see [`TransferGift`].
     pub fn transfer_gift<T0: Into<types::ChatId>>(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41914,9 +40980,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             new_owner_chat_id,
         )
     }
-    /**Use this method to unban a previously banned user in a supergroup or channel. The user will not return to the group or channel automatically, but will be able to join via link, etc. The bot must be an administrator for this to work. By default, this method guarantees that after the call the user is not a member of the chat, but will be able to join it. So if the user is a member of the chat they will also be removed from the chat. If you don't want this, use the parameter only_if_banned. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unbanchatmember).*/
+    /// For Telegram documentation see [`UnbanChatMember`].
     pub fn unban_chat_member<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41924,9 +40988,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
     ) -> JsonRequest<UnbanChatMember> {
         Requester::unban_chat_member(self.0, chat_id, user_id.into())
     }
-    /**Use this method to unban a previously banned channel chat in a supergroup or channel. The bot must be an administrator for this to work and must have the appropriate administrator rights. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unbanchatsenderchat).*/
+    /// For Telegram documentation see [`UnbanChatSenderChat`].
     pub fn unban_chat_sender_chat<T0: Into<types::Recipient>, T1: Into<types::ChatId>>(
         self,
         chat_id: T0,
@@ -41934,27 +40996,21 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
     ) -> JsonRequest<UnbanChatSenderChat> {
         Requester::unban_chat_sender_chat(self.0, chat_id, sender_chat_id)
     }
-    /**Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the can_manage_topics administrator right. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unhidegeneralforumtopic).*/
+    /// For Telegram documentation see [`UnhideGeneralForumTopic`].
     pub fn unhide_general_forum_topic<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<UnhideGeneralForumTopic> {
         Requester::unhide_general_forum_topic(self.0, chat_id)
     }
-    /**Use this method to clear the list of pinned messages in a chat. In private chats and channel direct messages chats, no additional rights are required to unpin all pinned messages. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin all pinned messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallchatmessages).*/
+    /// For Telegram documentation see [`UnpinAllChatMessages`].
     pub fn unpin_all_chat_messages<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<UnpinAllChatMessages> {
         Requester::unpin_all_chat_messages(self.0, chat_id)
     }
-    /**Use this method to clear the list of pinned messages in a forum topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallforumtopicmessages).*/
+    /// For Telegram documentation see [`UnpinAllForumTopicMessages`].
     pub fn unpin_all_forum_topic_messages<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
@@ -41966,27 +41022,21 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             message_thread_id.into(),
         )
     }
-    /**Use this method to clear the list of pinned messages in a General forum topic. The bot must be an administrator in the chat for this to work and must have the can_pin_messages administrator right in the supergroup. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages).*/
+    /// For Telegram documentation see [`UnpinAllGeneralForumTopicMessages`].
     pub fn unpin_all_general_forum_topic_messages<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<UnpinAllGeneralForumTopicMessages> {
         Requester::unpin_all_general_forum_topic_messages(self.0, chat_id)
     }
-    /**Use this method to remove a message from the list of pinned messages in a chat. In private chats and channel direct messages chats, all messages can be unpinned. Conversely, the bot must be an administrator with the 'can_pin_messages' right or the 'can_edit_messages' right to unpin messages in groups and channels respectively. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#unpinchatmessage).*/
+    /// For Telegram documentation see [`UnpinChatMessage`].
     pub fn unpin_chat_message<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<UnpinChatMessage> {
         Requester::unpin_chat_message(self.0, chat_id)
     }
-    /**Upgrades a given regular gift to a unique gift. Requires the can_transfer_and_upgrade_gifts business bot right. Additionally requires the can_transfer_stars business bot right if the upgrade is paid. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#upgradegift).*/
+    /// For Telegram documentation see [`UpgradeGift`].
     pub fn upgrade_gift(
         self,
         business_connection_id: impl Into<types::BusinessConnectionId>,
@@ -41998,9 +41048,7 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             owned_gift_id.into(),
         )
     }
-    /**Use this method to upload a file with a sticker for later use in the createNewStickerSet, addStickerToSet, or replaceStickerInSet methods (the file can be used multiple times). Returns the uploaded File on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#uploadstickerfile).*/
+    /// For Telegram documentation see [`UploadStickerFile`].
     pub fn upload_sticker_file(
         self,
         user_id: impl Into<types::UserId>,
@@ -42014,18 +41062,14 @@ If you'd like to make sure that the webhook was set by you, you can specify secr
             sticker_format,
         )
     }
-    /**Verifies a chat on behalf of the organization which is represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#verifychat).*/
+    /// For Telegram documentation see [`VerifyChat`].
     pub fn verify_chat<T0: Into<types::Recipient>>(
         self,
         chat_id: T0,
     ) -> JsonRequest<VerifyChat> {
         Requester::verify_chat(self.0, chat_id)
     }
-    /**Verifies a user on behalf of the organization which is represented by the bot. Returns True on success.
-
-[Telegram documentation](https://core.telegram.org/bots/api#verifyuser).*/
+    /// For Telegram documentation see [`VerifyUser`].
     pub fn verify_user(
         self,
         user_id: impl Into<types::UserId>,

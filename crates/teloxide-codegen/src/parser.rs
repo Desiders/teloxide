@@ -1,5 +1,4 @@
-//! Like telers, keep the JSON format at the edge. All emitters use the same
-//! resolved field types, union variants and upload information.
+//! Normalize the Bot API schema before generating Rust.
 mod fields;
 pub(crate) mod message;
 mod methods;

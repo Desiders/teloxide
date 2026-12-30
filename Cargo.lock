@@ -2888,6 +2888,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "teloxide-methods"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "chrono",
+ "serde",
+ "serde_json",
+ "teloxide",
+ "teloxide-core",
+ "teloxide-types",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "teloxide-types"
 version = "0.1.0"
 dependencies = [

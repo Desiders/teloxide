@@ -44,6 +44,40 @@ provides direct calls on `Bot` and the generated `requests::Requester` for
 generic code. Importing both preludes makes common methods ambiguous.
 For data only, depend on `teloxide-types`.
 
+## Use generated types throughout a bot
+
+For handlers, filters and requests to agree on the concrete `Message`,
+`Update` and `Me` types, use the optional `teloxide-addon` package. It
+compiles the existing teloxide dispatcher, dialogue, REPL and utilities
+against `teloxide-methods`. A handler using the other package's
+`Message` can compile but fail dependency injection at runtime.
+
+The following dependency name also works with `#[derive(BotCommands)]`
+in submodules. Keep your existing `use teloxide::prelude::*;`.
+
+```toml
+[dependencies]
+teloxide = { package = "teloxide-addon", path = "../teloxide/crates/teloxide-addon", features = ["macros"] }
+```
+
+For direct imports such as `teloxide_core::adaptors::DefaultParseMode`
+use `teloxide::adaptors::DefaultParseMode`. Alternatively, give
+`teloxide-methods` the dependency name `teloxide-core`.
+The generated requester supports references, smart pointers, default
+parse modes, tracing and type erasure. Default formatting is applied
+when sending and preserves explicit modes and entities, including
+those on individual items in an album.
+
+The generated models include the fields and variants of the newer API.
+Code that lists every field in a `Message` or `Me` literal, or matches
+every variant of `AllowedUpdate`, may need updating. Prefer constructors
+or JSON fixtures when testing handlers.
+
+This package uses the framework's existing update filters. For newer
+events without a matching filter, use the generated `get_updates`
+request directly. The `throttle` and `cache-me` adaptors are only
+available with the original framework.
+
 ## Use an add-on result with an existing handler
 
 The Rust field is `thread_id` on both sides. Convert the ID when passing
@@ -143,6 +177,7 @@ the source link above. The following checks leave the bindings untouched.
 ```sh
 cargo run --locked -p teloxide-codegen -- --check
 cargo test --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets
+cargo test --locked -p teloxide-addon --features full --test examples --test dispatch
 cargo clippy --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets --no-deps -- -D warnings
 ```
 
@@ -155,6 +190,7 @@ requiring Rust-specific decisions, start here.
 | Identifier, scalar, URL or timestamp | [Field normalization](src/parser/fields.rs), [IDs](../teloxide-types/src/ids.rs), [scalars](../teloxide-types/src/scalar.rs) |
 | Alternate method targets or results | [Method normalization](src/parser/methods.rs) |
 | Tagged union or mutually exclusive fields | [Union normalization](src/parser/unions.rs) |
+| Requester adaptors and default formatting | [Forwarding](src/adaptors.rs) and [input traversal](src/parse_mode.rs) |
 | Chat kinds and identity fields | [Chat generation](src/types/identity.rs) |
 | Message service event, media group or fallback | [Message classification](src/parser/message.rs) |
 | Entity tags and button variants | [Special types](src/types/special.rs) |
@@ -172,5 +208,9 @@ when inspecting such a multipart payload with `serde_json::to_value`.
 [Coverage tests](tests/coverage.rs) verify the generated API against the
 schema and the original request methods. [Compatibility tests](tests/compatibility.rs)
 compare fields, return types, names, receivers and argument counts.
-The runtime suites compile examples for both APIs and exercise JSON and
-multipart requests against local servers. No bot token is required.
+The [example suite](../teloxide-addon/tests/examples.rs) imports the original
+teloxide and teloxide-core examples as modules. It checks their bodies
+without starting the bots. [Dispatch tests](../teloxide-addon/tests/dispatch.rs)
+run commands and callback queries through the generated types. The request
+tests exercise JSON and multipart requests against local servers. No bot
+token is required.

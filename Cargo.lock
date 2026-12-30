@@ -2848,6 +2848,41 @@ dependencies = [
 ]
 
 [[package]]
+name = "teloxide-addon"
+version = "0.1.0"
+dependencies = [
+ "aquamarine",
+ "axum",
+ "bincode",
+ "bytes",
+ "chrono",
+ "deadpool-redis",
+ "derive_more",
+ "dptree",
+ "either",
+ "futures",
+ "log",
+ "mime",
+ "pin-project",
+ "pretty_env_logger",
+ "rand 0.9.4",
+ "serde",
+ "serde_cbor",
+ "serde_json",
+ "sqlx",
+ "teloxide-macros",
+ "teloxide-methods",
+ "thiserror",
+ "tokio",
+ "tokio-stream",
+ "tokio-util",
+ "tower",
+ "tower-http",
+ "tracing",
+ "url",
+]
+
+[[package]]
 name = "teloxide-codegen"
 version = "0.1.0"
 dependencies = [

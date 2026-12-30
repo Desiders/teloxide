@@ -1,7 +1,7 @@
 //! Regenerate the checked-in bindings, or verify them without writing files.
 use std::{env, fs, path::Path, process::ExitCode};
 
-use teloxide_codegen::{generate_methods, generate_types, SCHEMA};
+use teloxide_codegen::{generate_bindings, SCHEMA};
 
 fn run() -> Result<(), String> {
     let mut check = false;
@@ -16,8 +16,8 @@ fn run() -> Result<(), String> {
         }
     }
 
-    // Render both before touching either library.
-    let bindings = [("types", generate_types(SCHEMA)?), ("methods", generate_methods(SCHEMA)?)];
+    // Render everything before touching any library.
+    let bindings = generate_bindings(SCHEMA)?;
     let crates = Path::new(env!("CARGO_MANIFEST_DIR")).parent().unwrap();
     let mut stale = false;
     for (name, body) in bindings {

@@ -6,14 +6,7 @@
 #![forbid(unsafe_code)]
 #![cfg_attr(all(docsrs, feature = "nightly"), feature(doc_cfg))]
 
-// The framework's unit tests construct exhaustive literals for the original
-// Bot API and run in teloxide. Test this combination from tests/ instead,
-// including when Cargo forces a second test harness with --all-targets.
+// The shared framework's own unit tests target the original Bot API.
+// This combination is exercised through the public API in tests/.
 #[cfg(not(test))]
-// The shared root also sets a crate-only rustdoc logo and favicon.
-#[allow(invalid_doc_attributes)]
-#[path = "../../teloxide/src/lib.rs"]
-mod framework;
-
-#[cfg(not(test))]
-pub use framework::*;
+include!("generated.rs");

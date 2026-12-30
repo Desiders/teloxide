@@ -8,7 +8,7 @@ use quote::{format_ident, quote};
 use super::Member;
 use crate::{
     ident,
-    parser::message::{fallback, split_message},
+    parser::message::{fallback, getter_name, split_message},
     Field, Object, TypeKind,
 };
 
@@ -71,13 +71,7 @@ fn getter(
     cases: impl IntoIterator<Item = (TokenStream, bool)>,
 ) -> Result<TokenStream, String> {
     let name = field.rust_name("Message")?;
-    let method = ident(match field.name.as_str() {
-        "chat_shared" => "shared_chat",
-        "users_shared" => "shared_users",
-        "gift" => "gift_info",
-        "unique_gift" => "unique_gift_info",
-        other => other,
-    })?;
+    let method = getter_name(&field.name)?;
     let ty = &field.kind;
     let (result, missing) = match ty {
         TypeKind::Boolean => (quote!(bool), quote!(false)),
@@ -150,11 +144,7 @@ pub(super) fn generate(object: &Object) -> Result<TokenStream, String> {
         let extras = markup.filter(|_| matches!(key, "dice" | "invoice"));
         events.push(field, &variant, &record, extras.as_slice())?;
         if matches!(field.kind, TypeKind::Boolean) {
-            let method = ident(if key == "supergroup_chat_created" {
-                "super_group_chat_created"
-            } else {
-                key
-            })?;
+            let method = getter_name(key)?;
             let predicate = format_ident!("is_{method}");
             getters.extend(quote! {
                 #[must_use]

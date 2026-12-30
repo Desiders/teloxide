@@ -3,7 +3,7 @@
 use std::{collections::BTreeMap, env, fs, path::PathBuf, process::ExitCode};
 
 use serde::Deserialize;
-use teloxide_codegen::{generate_methods, generate_types, SCHEMA};
+use teloxide_codegen::{generate_bindings, SCHEMA};
 
 // Compare the raw shape before normalization reorders fields or splits methods.
 #[derive(Deserialize)]
@@ -111,7 +111,8 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
 
     let mut api = BTreeMap::new();
     let file = syn::parse_file(source).map_err(|e| e.to_string())?;
-    for item in file.items {
+    let mut items = file.items;
+    while let Some(item) = items.pop() {
         let declaration = match &item {
             Item::Struct(s) => Some((&s.ident, &s.vis, &s.attrs)),
             Item::Enum(e) => Some((&e.ident, &e.vis, &e.attrs)),
@@ -130,6 +131,30 @@ fn public_api(source: &str) -> Result<BTreeMap<String, String>, String> {
             }
         }
         match item {
+            Item::Mod(m)
+                if matches!(
+                    m.ident.to_string().as_str(),
+                    "framework" | "dispatching" | "filter_ext"
+                ) =>
+            {
+                if let Some((_, inner)) = m.content {
+                    items.extend(inner);
+                }
+            }
+            Item::Macro(m)
+                if m.mac.path.is_ident("define_update_ext")
+                    || m.mac.path.is_ident("define_message_ext") =>
+            {
+                let owner =
+                    if m.mac.path.is_ident("define_update_ext") { "Update" } else { "Message" };
+                let filters = m.mac.parse_body_with(
+                    syn::punctuated::Punctuated::<syn::ExprTuple, syn::Token![,]>::parse_terminated
+                ).map_err(|e| e.to_string())?;
+                for entry in filters {
+                    let name = entry.elems.first().ok_or("missing filter name")?.to_token_stream();
+                    api.insert(format!("{owner}::{name}"), entry.to_token_stream().to_string());
+                }
+            }
             Item::Struct(s) if matches!(s.vis, Visibility::Public(_)) => {
                 let owner = s.ident;
                 api.insert(owner.to_string(), "struct".into());
@@ -224,8 +249,7 @@ fn check() -> Result<(), String> {
     println!("{}", diff(&old, &new));
 
     let mut incompatible = false;
-    for (kind, result) in [("types", generate_types(&json)), ("methods", generate_methods(&json))] {
-        let candidate = result.map_err(|e| format!("Failed to generate {kind}: {e}"))?;
+    for (kind, candidate) in generate_bindings(&json)? {
         let path = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
             .join(format!("../teloxide-{kind}/src/generated.rs"));
         let previous = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
@@ -275,6 +299,21 @@ mod tests {
             assert!(changed.contains(name), "{changed}");
         }
         assert!(compare_api(old, &format!("/// New docs\n{old}")).unwrap().is_empty());
+    }
+
+    #[test]
+    fn reports_dispatcher_filter_changes() {
+        let source = "mod framework {pub mod dispatching {mod filter_ext {
+            define_update_ext! { (filter_ping, UpdateKind::Ping, Ping), }
+            define_message_ext! { (filter_text, Message::text), }
+        }}}";
+        let new = source
+            .replace("filter_ping", "filter_pong")
+            .replace("Message::text", "Message::caption");
+        let changes = compare_api(source, &new).unwrap().join("\n");
+        assert!(changes.contains("- Update::filter_ping"));
+        assert!(changes.contains("+ Update::filter_pong"));
+        assert!(changes.contains("~ Message::filter_text"));
     }
 
     fn snapshot() -> Snapshot {

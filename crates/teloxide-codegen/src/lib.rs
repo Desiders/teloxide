@@ -3,6 +3,7 @@
 
 mod adaptors;
 mod core_adaptors;
+mod dispatching;
 mod generator;
 mod methods;
 mod parse_mode;
@@ -15,8 +16,7 @@ use parser::{Field, NormalizedSchema, Object, Schema, TypeKind};
 
 use proc_macro2::{Ident, TokenStream};
 
-/// The snapshot shared by both emitters, also usable by downstream
-/// generators.
+/// The snapshot shared by the bindings and dispatcher.
 pub const SCHEMA: &str = include_str!("../schema/api.json");
 
 /// Generate Telegram objects and unions.
@@ -29,9 +29,29 @@ pub fn generate_types(json: &str) -> Result<String, String> {
 /// teloxide-core's Bot.
 pub fn generate_methods(json: &str) -> Result<String, String> {
     let schema = Schema::parse(json)?.normalize()?;
-    let helpers = uploads::helpers(&schema);
-    let methods = methods::generate(&schema)?;
+    render_methods(&schema)
+}
+
+fn render_methods(schema: &NormalizedSchema) -> Result<String, String> {
+    let helpers = uploads::helpers(schema);
+    let methods = methods::generate(schema)?;
     render(quote::quote!(#helpers #methods))
+}
+
+/// Generate the framework's dispatcher filters and allowed update kinds.
+pub fn generate_dispatcher(json: &str) -> Result<String, String> {
+    let schema = Schema::parse(json)?.normalize()?;
+    render(dispatching::generate(&schema)?)
+}
+
+/// Render all checked-in libraries from one normalized snapshot.
+pub fn generate_bindings(json: &str) -> Result<[(&'static str, String); 3], String> {
+    let schema = Schema::parse(json)?.normalize()?;
+    Ok([
+        ("types", render(types::generate(&schema)?)?),
+        ("methods", render_methods(&schema)?),
+        ("addon", render(dispatching::generate(&schema)?)?),
+    ])
 }
 
 fn ident(name: &str) -> Result<Ident, String> {

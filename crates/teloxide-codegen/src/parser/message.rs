@@ -1,7 +1,7 @@
 //! Split Telegram's flat Message into teloxide's envelope, service events
 //! and ordinary messages with a media kind. Field order has no wire meaning.
 
-use crate::{Field, Object};
+use crate::{Field, Object, TypeKind};
 
 #[derive(Default)]
 pub(crate) struct MessageParts<'a> {
@@ -29,6 +29,17 @@ pub(crate) fn fallback(key: &str) -> Option<&'static str> {
     }
 }
 
+pub(crate) fn getter_name(key: &str) -> Result<proc_macro2::Ident, String> {
+    crate::ident(match key {
+        "chat_shared" => "shared_chat",
+        "users_shared" => "shared_users",
+        "gift" => "gift_info",
+        "unique_gift" => "unique_gift_info",
+        "supergroup_chat_created" => "super_group_chat_created",
+        other => other,
+    })
+}
+
 fn captioned(key: &str) -> bool {
     matches!(
         key,
@@ -42,6 +53,17 @@ fn captioned(key: &str) -> bool {
             | "voice"
             | "widget"
     )
+}
+
+// Only infer a new service event for optional objects that Telegram
+// explicitly identifies as such. Known keys keep their layout if the
+// wording changes, and ambiguous fields still require a decision.
+fn service_event(field: &Field) -> bool {
+    let description = field.description.trim_start_matches("Optional. ");
+    !field.required
+        && matches!(field.kind, TypeKind::Telegram(_))
+        && (description.starts_with("Service message:")
+            || description.starts_with("Message is a service message "))
 }
 
 pub(crate) fn split_message(object: &Object) -> Result<MessageParts<'_>, String> {
@@ -164,6 +186,7 @@ pub(crate) fn split_message(object: &Object) -> Result<MessageParts<'_>, String>
             | "widget" | "checklist" | "contact" | "game" | "poll" | "venue" | "location" => {
                 parts.media.push(Media { field, extras: Vec::new() });
             }
+            _ if service_event(field) => parts.events.push(field),
             key => return Err(format!("classify Message.{key} in split_message")),
         }
     }

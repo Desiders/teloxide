@@ -3,7 +3,7 @@
 The optional libraries cover all 426 types and 194 methods in the
 [Bot API 10.5 snapshot](schema/api.json) from
 [telers](https://github.com/Desiders/telers/blob/5e8a3e9485cd17b813ca3b14f1d23f65a1b9a66c/telers-codegen/schemas/api.json).
-Both libraries ship Rust source. Applications can build them without
+The libraries ship Rust source. Applications can build them without
 `teloxide-codegen`, its JSON schema or a build script.
 
 ## Use a new method in an existing bot
@@ -73,10 +73,6 @@ Code that lists every field in a `Message` or `Me` literal, or matches
 every variant of `AllowedUpdate`, may need updating. Prefer constructors
 or JSON fixtures when testing handlers.
 
-This package uses the framework's existing update filters. For newer
-events without a matching filter, use the generated `get_updates`
-request directly.
-
 ### Throttle sends and cache the bot profile
 
 Enable `throttle` and `cache-me` on `teloxide-addon` as shown above, or
@@ -90,8 +86,8 @@ use teloxide::{adaptors::throttle::Limits, prelude::*};
 async fn main() -> ResponseResult<()> {
     let bot = Bot::from_env().throttle(Limits::default()).cache_me();
     let me = bot.get_me().await?;
-    let handler = Update::filter_message().endpoint(|msg: Message| async move {
-        log::info!("Message in {}", msg.chat.id);
+    let handler = Update::filter_guest_message().endpoint(|msg: Message| async move {
+        log::info!("Guest message in {}", msg.chat.id);
         respond(())
     });
     log::info!("Listening as {}", me.username());
@@ -109,6 +105,15 @@ so core can replay requests. For a one-shot video stream, use
 `Throttle::spawn_with_settings(bot, Settings::default().no_retry())`
 and send the request by value. Import both types from
 `teloxide::adaptors::throttle` in the add-on.
+
+### Filter incoming events
+
+`Update::filter_widget_query()` injects a `WidgetQuery`. The dispatcher
+also includes the corresponding kind when it passes `allowed_updates`
+to a listener. Chain message filters such as `Message::filter_live_photo()`
+or `Message::filter_poll_option_added()` after `Update::filter_message()`.
+Existing projections retain their teloxide names, including
+`Update::filter_message_reaction_updated()`.
 
 ## Use an add-on result with an existing handler
 
@@ -138,8 +143,9 @@ async fn open_topic(bot: Bot, chat: ChatId) -> ResponseResult<()> {
   add-on, even where today's fields match core exactly. This lets a future
   schema change either side independently. IDs can be converted at the
   boundary. Build compound values such as keyboards with
-  `teloxide_methods::types`. To read new events use
-  `addon(&bot).get_updates()`. Choose one polling loop per bot token.
+  `teloxide_methods::types`. Use the add-on dispatcher for new events
+  or poll directly with `addon(&bot).get_updates()`. Choose one polling
+  loop per bot token.
 - The requests use core's `Bot`, `JsonRequest`, `MultipartRequest` and error
   handling. The local `InputFile` wraps core's file source. Core owns the
   reader, file opening, multipart encoding and HTTP transfer. No core patch
@@ -195,26 +201,26 @@ the comparison exit with a failure so it can be reviewed before replacing
 the snapshot. Also review the [Bot API changelog](https://core.telegram.org/bots/api-changelog)
 for constraints that a field table cannot express.
 
-After updating the snapshot, regenerate both libraries with one command.
+After updating the snapshot, regenerate the three libraries with one command.
 
 ```sh
 cp "$candidate" crates/teloxide-codegen/schema/api.json
 cargo run --locked -p teloxide-codegen
 ```
 
-Review the two generated files under `teloxide-types/src` and
-`teloxide-methods/src` and commit them together with the schema. Update
+Review `src/generated.rs` in `teloxide-types`, `teloxide-methods` and
+`teloxide-addon`. Commit them together with the schema. Update
 the source link above. The following checks leave the bindings untouched.
 
 ```sh
 cargo run --locked -p teloxide-codegen -- --check
 cargo test --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets
 cargo test --locked -p teloxide-methods --features throttle,cache_me --test bot_adaptors --test multipart
-cargo test --locked -p teloxide-addon --features full --test examples --test dispatch
+cargo test --locked -p teloxide-addon --features full --test examples --test dispatch --test filters
 cargo clippy --locked -p teloxide-codegen -p teloxide-types -p teloxide-methods --all-targets --no-deps -- -D warnings
 ```
 
-The generator normalizes both libraries from the same JSON. Ordinary new
+The generator normalizes the JSON once for all three libraries. Ordinary new
 records, fields and requests need no per-name registration. For changes
 requiring Rust-specific decisions, start here.
 
@@ -224,11 +230,20 @@ requiring Rust-specific decisions, start here.
 | Alternate method targets or results | [Method normalization](src/parser/methods.rs) |
 | Tagged union or mutually exclusive fields | [Union normalization](src/parser/unions.rs) |
 | Cache and throttle forwarding | [Core adaptors](src/core_adaptors.rs) |
+| Dispatcher filters and listener subscriptions | [Dispatcher generation](src/dispatching.rs) |
 | Requester adaptors and default formatting | [Forwarding](src/adaptors.rs) and [input traversal](src/parse_mode.rs) |
 | Chat kinds and identity fields | [Chat generation](src/types/identity.rs) |
 | Message service event, media group or fallback | [Message classification](src/parser/message.rs) |
 | Entity tags and button variants | [Special types](src/types/special.rs) |
 | Constructor, setter or getter | [Type generation](src/types.rs) and [helpers](../teloxide-types/src) |
+
+The generator reads the original Rust modules in this checkout to keep
+the cache, rate limiter, filter macros and dispatcher in sync. Regenerate
+after updating these sources. A new `Update` payload automatically gets
+a filter and an entry in the dispatcher's full set. Message filters use
+the same media and service-event classification as the generated getters.
+Optional objects explicitly described as service messages are recognized
+automatically. Ambiguous new message fields need a layout in `split_message`.
 
 Requests with a required chat recipient that send, forward or copy a
 message and return messages or message IDs join the throttle queue.

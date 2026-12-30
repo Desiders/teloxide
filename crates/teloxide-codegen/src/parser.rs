@@ -1,4 +1,4 @@
-//! Like telers, keep the JSON format at the edge. Both emitters use the same
+//! Like telers, keep the JSON format at the edge. All emitters use the same
 //! resolved field types, union variants and upload information.
 mod fields;
 pub(crate) mod message;
@@ -7,6 +7,7 @@ mod unions;
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use heck::ToUpperCamelCase;
 use serde::Deserialize;
 
 use crate::ident;
@@ -183,6 +184,15 @@ impl Schema {
 }
 
 impl Object {
+    // UpdateKind, AllowedUpdate and dispatcher filters share this mapping.
+    pub fn update_variants(&self) -> Result<Vec<(&Field, proc_macro2::Ident)>, String> {
+        self.fields
+            .iter()
+            .filter(|f| f.name != "update_id")
+            .map(|field| Ok((field, ident(&field.name.to_upper_camel_case())?)))
+            .collect()
+    }
+
     pub fn members(&self) -> impl Iterator<Item = &TypeKind> {
         self.fields.iter().map(|f| &f.kind).chain(self.variants.iter().map(|v| &v.kind))
     }

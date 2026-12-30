@@ -79,9 +79,8 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
     let mut chats = TokenStream::new();
     let mut variants = TokenStream::new();
     let mut allowed = TokenStream::new();
-    for field in object.fields.iter().filter(|f| f.name != "update_id") {
+    for (field, variant) in object.update_variants()? {
         let key = &field.name;
-        let variant = ident(&key.to_upper_camel_case())?;
         let ty = &field.kind;
         let payload = ty
             .reference()

@@ -50,7 +50,7 @@ fn new_entity_tags_and_payloads_require_an_explicit_mapping() {
 }
 
 #[test]
-fn new_message_fields_require_a_layout_even_if_the_description_suggests_one() {
+fn new_scalar_message_fields_require_a_layout_even_if_the_description_suggests_one() {
     let schema = json!({"types":{"Message":{"name":"Message","fields":[{
         "name":"new_field","types":["String"],"required":false,
         "description":"Optional. Service message: new field."

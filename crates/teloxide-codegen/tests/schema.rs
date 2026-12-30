@@ -103,6 +103,7 @@ fn ambiguous_new_tags_report_the_union_and_subtype() {
 #[test]
 fn the_checked_in_bindings_match_the_snapshot() {
     let status = std::process::Command::new(env!("CARGO_BIN_EXE_teloxide-codegen"))
+        .env("RUSTUP_TOOLCHAIN", "stable")
         .arg("--check")
         .status()
         .unwrap();

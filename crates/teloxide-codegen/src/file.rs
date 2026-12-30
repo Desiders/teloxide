@@ -108,10 +108,14 @@ pub fn read_bindings() -> Result<Files, String> {
 // libraries.
 fn format_files(files: &mut Files) -> std::io::Result<()> {
     let dir = tempfile::tempdir()?;
+    let workspace = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let mut command = Command::new("rustfmt");
     command
+        // Use the workspace's rust-toolchain.toml even under cargo +stable.
+        .current_dir(&workspace)
+        .env_remove("RUSTUP_TOOLCHAIN")
         .args(["--edition", "2021", "--config", "skip_children=true", "--config-path"])
-        .arg(Path::new(env!("CARGO_MANIFEST_DIR")).join("../../rustfmt.toml"));
+        .arg(workspace.join("rustfmt.toml"));
     for (path, body) in files.iter() {
         let file = dir.path().join(path);
         fs::create_dir_all(file.parent().unwrap())?;

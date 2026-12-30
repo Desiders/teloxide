@@ -189,7 +189,7 @@ pub fn axum_no_setup(
         match serde_json::from_str::<Update>(&input) {
             Ok(mut update) => {
                 // See HACK comment in
-                // `teloxide_core::net::request::process_response::{closure#0}`
+                // `teloxide_methods::net::request::process_response::{closure#0}`
                 if let UpdateKind::Error(value) = &mut update.kind {
                     *value = serde_json::from_str(&input).unwrap_or_default();
                 }
@@ -199,7 +199,7 @@ pub fn axum_no_setup(
             Err(error) => {
                 log::error!(
                     "Cannot parse an update.\nError: {error:?}\nValue: {input}\n\
-                     This is a bug in teloxide-core, please open an issue here: \
+                     This is a bug in teloxide, please open an issue here: \
                      https://github.com/teloxide/teloxide/issues."
                 );
             }

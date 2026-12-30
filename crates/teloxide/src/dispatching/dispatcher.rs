@@ -478,7 +478,7 @@ where
                 if let UpdateKind::Error(err) = upd.kind {
                     log::error!(
                         "Cannot parse an update.\nError: {err:?}\n\
-                            This is a bug in teloxide-core, please open an issue here: \
+                            This is a bug in teloxide, please open an issue here: \
                             https://github.com/teloxide/teloxide/issues.",
                     );
                     return;
@@ -694,7 +694,7 @@ fn either<L, R>(x: future::Either<L, R>) -> Either<L, R> {
 mod tests {
     use std::convert::Infallible;
 
-    use teloxide_core::Bot;
+    use crate::Bot;
 
     use super::*;
 

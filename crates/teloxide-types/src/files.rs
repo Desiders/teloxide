@@ -1,60 +1,22 @@
-use std::{borrow::Cow, path::PathBuf};
-
-use teloxide_core::types::InputFile as CoreInputFile;
-
 use crate::{FileId, FileUniqueId};
 
-/// A Telegram upload or remote file reference. The underlying core file owns
-/// the source and its attachment ID throughout serialization and sending.
-#[derive(Clone, Debug, serde::Serialize)]
-#[serde(transparent)]
-pub struct InputFile(CoreInputFile);
+// Compile the streaming implementation with this crate's FileId and
+// InputSticker.
+#[path = "../../teloxide-core/src/types/input_file.rs"]
+#[allow(dead_code, rustdoc::broken_intra_doc_links)]
+mod input_file;
+pub use input_file::InputFile;
 
 impl InputFile {
-    /// Ask Telegram to fetch the URL.
-    #[must_use]
-    pub fn url(url: url::Url) -> Self {
-        Self(CoreInputFile::url(url))
-    }
-
-    /// Reuse a file already uploaded to Telegram.
-    pub fn file_id(file_id: FileId) -> Self {
-        Self(CoreInputFile::file_id(file_id.into()))
-    }
-
-    /// Open a local file on each send.
-    pub fn file(path: impl Into<PathBuf>) -> Self {
-        Self(CoreInputFile::file(path))
-    }
-
-    /// Upload bytes kept in memory.
-    pub fn memory(data: impl Into<bytes::Bytes>) -> Self {
-        Self(CoreInputFile::memory(data))
-    }
-
-    /// Upload a reader. Core can buffer the complete input for shared readers
-    /// (clones or `send_ref`). Prefer [`Self::file`] for large, repeatable
-    /// uploads.
-    pub fn read(reader: impl tokio::io::AsyncRead + Send + Unpin + 'static) -> Self {
-        Self(CoreInputFile::read(reader))
-    }
-
-    /// Set the file name used by Telegram.
-    #[must_use]
-    pub fn file_name(self, name: impl Into<Cow<'static, str>>) -> Self {
-        Self(self.0.file_name(name))
-    }
-}
-
-impl From<CoreInputFile> for InputFile {
-    fn from(file: CoreInputFile) -> Self {
-        Self(file)
-    }
-}
-
-impl From<InputFile> for CoreInputFile {
-    fn from(file: InputFile) -> Self {
-        file.0
+    #[doc(hidden)]
+    pub async fn attach(self, form: reqwest::multipart::Form) -> reqwest::multipart::Form {
+        if self.needs_attach() {
+            let id = self.id().to_owned();
+            if let Some(part) = self.into_part() {
+                return form.part(id, part.await);
+            }
+        }
+        form
     }
 }
 

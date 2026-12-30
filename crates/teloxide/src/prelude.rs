@@ -20,6 +20,6 @@ pub use crate::{
 };
 
 #[doc(no_inline)]
-pub use crate::api_prelude::*;
+pub use teloxide_methods::prelude::*;
 
 pub use dptree::{self, prelude::*};

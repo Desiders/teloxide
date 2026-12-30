@@ -1,38 +1,44 @@
 use std::time::Duration;
 
 use serde_json::{from_value, json, to_value};
-use teloxide_core::{
-    payloads,
-    requests::{HasPayload, Payload},
-    Bot,
-};
 use teloxide_methods::{
-    setters::*, types, BotMethods, DeleteMessage, DeleteMessages, GetUpdates, SendMessage,
-};
-use teloxide_types::{
-    AllowedUpdate, BotName, ChatId, GiftId, Message, MessageId, ParseMode, ThreadId, UserId,
+    payloads::{DeleteMessage, DeleteMessages, GetUpdates, SendMessage},
+    prelude::*,
+    requests::{HasPayload, Payload},
+    types::{self, AllowedUpdate, BotName, GiftId, Message, MessageId, ParseMode, ThreadId},
 };
 
 #[test]
-fn send_message_matches_core() {
-    use payloads::SendMessageSetters as _;
-    use teloxide_core::types as core;
+fn the_client_and_its_payloads_are_independent_of_core() {
+    use std::any::TypeId;
 
-    let preview = json!({"is_disabled": true});
-    let generated = SendMessage::new(ChatId(-42), "hello")
+    assert_ne!(TypeId::of::<Bot>(), TypeId::of::<teloxide_core::Bot>());
+    assert_ne!(TypeId::of::<SendMessage>(), TypeId::of::<teloxide_core::payloads::SendMessage>());
+    assert_ne!(TypeId::of::<types::InputFile>(), TypeId::of::<teloxide_core::types::InputFile>());
+    assert_ne!(TypeId::of::<Message>(), TypeId::of::<teloxide_core::types::Message>());
+}
+
+#[test]
+fn send_message_preserves_the_wire_format() {
+    let message = SendMessage::new(ChatId(-42), "hello")
         .parse_mode(ParseMode::Html)
         .message_thread_id(ThreadId(MessageId(17)))
-        .link_preview_options(from_value::<types::LinkPreviewOptions>(preview.clone()).unwrap())
-        .disable_notification(false);
-    let core = payloads::SendMessage::new(core::ChatId(-42), "hello")
-        .parse_mode(core::ParseMode::Html)
-        .message_thread_id(core::ThreadId(core::MessageId(17)))
-        .link_preview_options(from_value(preview).unwrap())
+        .link_preview_options(types::LinkPreviewOptions::new().is_disabled(true))
         .disable_notification(false);
 
     assert_eq!(SendMessage::NAME, "sendMessage");
-    assert_eq!(generated.payload_ref().disable_notification, Some(false));
-    assert_eq!(to_value(generated).unwrap(), to_value(core).unwrap());
+    assert_eq!(message.payload_ref().disable_notification, Some(false));
+    assert_eq!(
+        to_value(message).unwrap(),
+        json!({
+            "chat_id": -42,
+            "text": "hello",
+            "parse_mode": "HTML",
+            "message_thread_id": 17,
+            "link_preview_options": {"is_disabled": true},
+            "disable_notification": false
+        })
+    );
 }
 
 #[test]
@@ -44,7 +50,7 @@ fn json_requests_keep_empty_objects() {
 
 #[test]
 fn message_ids_are_numbers_in_single_and_batch_requests() {
-    use teloxide_methods::UnpinChatMessage;
+    use teloxide_methods::payloads::UnpinChatMessage;
 
     let chat = ChatId(42);
     let single = DeleteMessage::new(chat, MessageId(3));
@@ -57,7 +63,7 @@ fn message_ids_are_numbers_in_single_and_batch_requests() {
 
 #[test]
 fn live_locations_and_polls_preserve_the_full_range_of_seconds() {
-    use teloxide_methods::{SendLocation, SendPoll};
+    use teloxide_methods::payloads::{SendLocation, SendPoll};
 
     let location = SendLocation::new(ChatId(42), 60.0, 30.0);
     let indefinite = location.clone().live_period(types::LivePeriod::Indefinite);
@@ -74,7 +80,7 @@ fn live_locations_and_polls_preserve_the_full_range_of_seconds() {
 #[test]
 #[should_panic(expected = "open_period must fit in u32")]
 fn poll_period_cannot_wrap_to_a_shorter_duration() {
-    let _poll = teloxide_methods::SendPoll::new(ChatId(42), "Lunch?", [])
+    let _poll = teloxide_methods::payloads::SendPoll::new(ChatId(42), "Lunch?", [])
         .open_period(u64::from(u32::MAX) + 1);
 }
 
@@ -82,7 +88,7 @@ fn poll_period_cannot_wrap_to_a_shorter_duration() {
 fn inline_keyboards_can_be_passed_wrapped_in_reply_markup() {
     let keyboard = types::InlineKeyboardMarkup::default();
     let wrapped = types::ReplyMarkup::InlineKeyboard(keyboard.clone());
-    let game = teloxide_methods::SendGame::new(ChatId(42), "game");
+    let game = teloxide_methods::payloads::SendGame::new(ChatId(42), "game");
     let direct = game.clone().reply_markup(keyboard);
     let legacy = game.reply_markup(wrapped);
     assert_eq!(to_value(direct).unwrap(), to_value(legacy).unwrap());
@@ -90,7 +96,7 @@ fn inline_keyboards_can_be_passed_wrapped_in_reply_markup() {
 
 #[test]
 fn inline_edits_keep_the_same_method_but_return_true() {
-    use teloxide_methods::{EditMessageText, EditMessageTextInline};
+    use teloxide_methods::payloads::{EditMessageText, EditMessageTextInline};
 
     let chat = EditMessageText::new(ChatId(-42), MessageId(3), "edit");
     let inline = EditMessageTextInline::new("inline-id", "edit");
@@ -109,7 +115,7 @@ fn inline_edits_keep_the_same_method_but_return_true() {
 
 #[test]
 fn gifts_have_exactly_one_target() {
-    use teloxide_methods::{SendGift, SendGiftChat};
+    use teloxide_methods::payloads::{SendGift, SendGiftChat};
 
     let user = SendGift::new(UserId(7), GiftId("g".into()));
     let chat = SendGiftChat::new(ChatId(-42), GiftId("g".into()));
@@ -120,7 +126,7 @@ fn gifts_have_exactly_one_target() {
 
 #[test]
 fn sticker_types_are_single_string_arguments() {
-    use teloxide_methods::CreateNewStickerSet;
+    use teloxide_methods::payloads::CreateNewStickerSet;
 
     let payload = CreateNewStickerSet::new(UserId(7), "set", "Title", [])
         .sticker_type(types::StickerType::CustomEmoji);
@@ -129,7 +135,7 @@ fn sticker_types_are_single_string_arguments() {
 
 #[test]
 fn ephemeral_replies_can_omit_the_chat() {
-    use teloxide_methods::SendMessageEphemeral;
+    use teloxide_methods::payloads::SendMessageEphemeral;
 
     let params = json!({"callback_query_id": "query"});
     let reply = SendMessageEphemeral::new(from_value(params.clone()).unwrap(), "hello");
@@ -142,7 +148,7 @@ fn ephemeral_replies_can_omit_the_chat() {
 
 #[test]
 fn widget_requests_support_the_new_fields() {
-    use teloxide_methods::SendWidget;
+    use teloxide_methods::payloads::SendWidget;
 
     let widget = SendWidget::new(ChatId(42), "<p>Hello</p>").width(320).allow_queries(true);
     assert_eq!(SendWidget::NAME, "sendWidget");
@@ -165,7 +171,7 @@ fn long_polling_sets_the_request_timeout_hint() {
 }
 
 #[tokio::test]
-async fn generated_request_round_trips_through_the_core_client() {
+async fn get_my_name_uses_the_configured_api_url() {
     use axum::{routing::post, Json, Router};
     use tokio::net::TcpListener;
 
@@ -188,7 +194,7 @@ async fn generated_request_round_trips_through_the_core_client() {
 #[test]
 fn optional_dates_use_unix_seconds() {
     use chrono::DateTime;
-    use teloxide_methods::BanChatMember;
+    use teloxide_methods::payloads::BanChatMember;
 
     let payload = BanChatMember::new(ChatId(-42), UserId(7));
     assert_eq!(to_value(&payload).unwrap(), json!({"chat_id": -42, "user_id": 7}));
@@ -199,13 +205,12 @@ fn optional_dates_use_unix_seconds() {
 
 #[test]
 fn direct_message_topics_keep_all_52_bits() {
-    let topic = from_value::<teloxide_types::DirectMessagesTopic>(json!({"topic_id": 1_i64 << 51}))
-        .unwrap();
+    let topic = from_value::<types::DirectMessagesTopic>(json!({"topic_id": 1_i64 << 51})).unwrap();
     let msg = SendMessage::new(ChatId(42), "Hi");
     let wide = msg.clone().direct_messages_topic_id(topic.topic_id);
     assert_eq!(to_value(wide).unwrap()["direct_messages_topic_id"], 1_i64 << 51);
-    let legacy = msg.direct_messages_topic_id(teloxide_core::types::TopicId(23));
-    assert_eq!(to_value(legacy).unwrap()["direct_messages_topic_id"], 23);
+    let small = msg.direct_messages_topic_id(types::TopicId(23));
+    assert_eq!(to_value(small).unwrap()["direct_messages_topic_id"], 23);
 }
 
 mod compatibility {
@@ -243,7 +248,7 @@ mod compatibility {
     }
 
     #[test]
-    fn core_style_imports_and_generic_requesters() {
+    fn prelude_supports_generic_requesters() {
         let bot = Bot::new("TOKEN");
         let chat = ChatId(-42);
         let message: JsonRequest<SendMessage> = greet(&bot, chat);
@@ -251,15 +256,41 @@ mod compatibility {
         let _: MultipartRequest<SendMediaGroup> = media(&bot, chat, vec![]);
         let _: (JsonRequest<KickChatMember>, JsonRequest<GetChatMembersCount>) =
             aliases(&bot, chat);
-        assert_eq!(KickChatMember::NAME, teloxide_methods::BanChatMember::NAME);
-        assert_eq!(GetChatMembersCount::NAME, teloxide_methods::GetChatMemberCount::NAME);
+        assert_eq!(KickChatMember::NAME, teloxide_methods::payloads::BanChatMember::NAME);
+        assert_eq!(GetChatMembersCount::NAME, teloxide_methods::payloads::GetChatMemberCount::NAME);
+    }
+
+    #[test]
+    fn one_bot_builds_both_json_and_multipart_requests() {
+        use teloxide_methods::{
+            payloads::{DeleteMessage, GetMyName, SendRichMessage, SetChatPhoto},
+            types::{InputFile, InputRichMessage, ParseMode},
+        };
+
+        let bot = Bot::new("token");
+        let chat = ChatId(42);
+        let id = MessageId(7);
+        let delete: JsonRequest<DeleteMessage> = bot.delete_message(chat, id);
+        let _: MultipartRequest<SetChatPhoto> =
+            bot.set_chat_photo(chat, InputFile::memory("photo"));
+        let name: JsonRequest<GetMyName> = bot.get_my_name().language_code("en");
+        let rich: MultipartRequest<SendRichMessage> = bot
+            .send_rich_message(chat, InputRichMessage::html("<b>Hello</b>"))
+            .disable_notification(true);
+        assert_eq!(delete.payload_ref().message_id, id);
+        assert_eq!(name.payload_ref().language_code.as_deref(), Some("en"));
+        assert_eq!(rich.payload_ref().disable_notification, Some(true));
+
+        let adapted = bot.parse_mode(ParseMode::Html);
+        let request = adapted.send_message(chat, "formatted").disable_notification(false);
+        assert_eq!(request.payload_ref().disable_notification, Some(false));
     }
 
     #[test]
     fn chat_action_preserves_explicit_type_arguments() {
         let bot = Bot::new("TOKEN");
         let chat = ChatId(-42);
-        let req = bot.send_chat_action::<ChatId>(chat, teloxide_core::types::ChatAction::Typing);
+        let req = bot.send_chat_action::<ChatId>(chat, ChatAction::Typing);
         assert_eq!(req.payload_ref().action, ChatAction::Typing);
     }
 
@@ -278,8 +309,10 @@ mod compatibility {
 
 #[test]
 fn legacy_setters_write_current_api_fields() {
-    use teloxide_methods::{EditMessageTextInline, GetBusinessAccountGifts, SendPoll};
-    use teloxide_types::{BusinessConnectionId, InputPollOption};
+    use teloxide_methods::{
+        payloads::{EditMessageTextInline, GetBusinessAccountGifts, SendPoll},
+        types::{BusinessConnectionId, InputPollOption},
+    };
     let poll = SendPoll::new(ChatId(5), "Question", ["A", "B"].map(InputPollOption::from))
         .correct_option_id(1);
     let value = to_value(poll).unwrap();
@@ -305,7 +338,7 @@ fn legacy_setters_write_current_api_fields() {
 
 #[test]
 fn explicit_conversions_have_a_concrete_target() {
-    use teloxide_methods::{CreateForumTopic, GetFile};
+    use teloxide_methods::payloads::{CreateForumTopic, GetFile};
 
     let bot = Bot::new("token");
     let file = bot.get_file("abc".into());

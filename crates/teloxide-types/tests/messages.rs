@@ -209,12 +209,35 @@ fn forwarding_and_link_helpers_match_core() {
     );
     assert_eq!(message.forward_author_signature(), core.forward_author_signature());
     assert_eq!(message.url(), core.url());
-    let channel = ChatId(-1001160242915);
-    assert_eq!(
-        Message::url_of(channel, Some("news"), MessageId::from(&message)),
-        teloxide_core::types::Message::url_of(channel.into(), Some("news"), core.id),
-    );
+    assert_eq!(MessageId::from(&message).0, core.id.0);
     assert_eq!(MessageId::from(message).0, core.id.0);
+}
+
+#[test]
+fn links_use_bare_channel_ids_and_keep_thread_and_comment_targets() {
+    use teloxide_core::types as core;
+
+    for (id, name) in [
+        (-1_001_160_242_915, Some("news")),
+        (-1_001_160_242_915, None),
+        (-42, None),
+        (42, Some("alice")),
+    ] {
+        let chat = ChatId(id);
+        let old = core::ChatId(id);
+        assert_eq!(
+            Message::url_of(chat, name, MessageId(5)),
+            core::Message::url_of(old, name, core::MessageId(5))
+        );
+        assert_eq!(
+            Message::comment_url_of(chat, name, MessageId(5), MessageId(8)),
+            core::Message::comment_url_of(old, name, core::MessageId(5), core::MessageId(8))
+        );
+        assert_eq!(
+            Message::url_in_thread_of(chat, name, MessageId(5), MessageId(8)),
+            core::Message::url_in_thread_of(old, name, core::MessageId(5), core::MessageId(8))
+        );
+    }
 }
 
 #[test]

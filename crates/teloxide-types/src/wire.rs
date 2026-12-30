@@ -5,15 +5,13 @@ use crate::{Chat, FileId, InputFile, MaybeAnonymousUser, MessageId, User};
 
 // A method returning MessageId sends an object. Fields in other objects
 // carry only its integer, including lists of deleted messages.
-pub(crate) struct Id;
-
-impl SerializeAs<MessageId> for Id {
+impl SerializeAs<MessageId> for MessageId {
     fn serialize_as<S: Serializer>(id: &MessageId, serializer: S) -> Result<S::Ok, S::Error> {
         serializer.serialize_i32(id.0)
     }
 }
 
-impl<'de> DeserializeAs<'de, MessageId> for Id {
+impl<'de> DeserializeAs<'de, MessageId> for MessageId {
     fn deserialize_as<D: Deserializer<'de>>(deserializer: D) -> Result<MessageId, D::Error> {
         i32::deserialize(deserializer).map(MessageId)
     }

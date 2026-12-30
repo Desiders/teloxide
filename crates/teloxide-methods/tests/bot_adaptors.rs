@@ -154,7 +154,11 @@ mod throttle {
         let (bot, server) = mock_bot(api).await;
         let bot = bot.throttle(Limits::default()).cache_me();
         let mut bytes = Vec::new();
-        bot.download_file("data", &mut bytes).await.unwrap();
+        bot.clone()
+            .parse_mode(teloxide_methods::types::ParseMode::Html)
+            .download_file("data", &mut bytes)
+            .await
+            .unwrap();
         assert_eq!(bytes, b"content");
         let request: ThrottlingRequest<_> = bot
             .send_rich_message(ChatId(42), InputRichMessage::html("Text"))

@@ -1,8 +1,6 @@
-//! Typed identifiers keep similar wire values distinct. Conversions let an
-//! existing dispatcher pass IDs to the add-on without unpacking them first.
+//! Typed identifiers keep similar wire values distinct.
 use derive_more::Display;
 use serde::{Deserialize, Serialize};
-use teloxide_core::types as core;
 
 use crate::{ChatId, MessageId, UpdateId, UserId};
 
@@ -24,63 +22,87 @@ impl From<MessageId> for MessageIdObject {
 }
 
 #[derive(Clone, Copy, Debug, Display, Eq, Hash, PartialEq, Serialize, Deserialize)]
-pub struct ThreadId(#[serde(with = "serde_with::As::<crate::wire::Id>")] pub MessageId);
-
-impl From<core::ThreadId> for ThreadId {
-    fn from(id: core::ThreadId) -> Self {
-        Self(id.0.into())
-    }
-}
-impl From<ThreadId> for core::ThreadId {
-    fn from(id: ThreadId) -> Self {
-        Self(id.0.into())
-    }
-}
+pub struct ThreadId(#[serde(with = "serde_with::As::<MessageId>")] pub MessageId);
 
 impl UpdateId {
+    /// The next offset for `get_updates` after processing this update.
     #[must_use]
     pub fn as_offset(self) -> i32 {
-        core::UpdateId::from(self).as_offset()
+        debug_assert!(self.0 < i32::MAX as u32);
+        self.0 as i32 + 1
     }
+}
+
+// Bot API IDs encode the peer kind. Private t.me/c links use the channel's
+// underlying MTProto ID without the Bot API marker.
+pub(crate) enum BareChatId {
+    User(UserId),
+    Group,
+    Channel(u64),
 }
 
 impl ChatId {
+    pub(crate) fn to_bare(self) -> BareChatId {
+        const MIN_CHANNEL: i64 = -1_997_852_516_352;
+        const MAX_CHANNEL: i64 = -1_000_000_000_000;
+        const MIN_GROUP: i64 = MAX_CHANNEL + 1;
+        const MAX_USER: i64 = UserId::MAX.0 as i64;
+        match self.0 {
+            id @ MIN_CHANNEL..=MAX_CHANNEL => BareChatId::Channel((MAX_CHANNEL - id) as u64),
+            MIN_GROUP..=-1 => BareChatId::Group,
+            id @ 0..=MAX_USER => BareChatId::User(UserId(id as u64)),
+            id => panic!("malformed chat id: {id}"),
+        }
+    }
+
     #[must_use]
     pub fn is_user(self) -> bool {
-        core::ChatId::from(self).is_user()
+        matches!(self.to_bare(), BareChatId::User(_))
     }
+
     #[must_use]
     pub fn is_group(self) -> bool {
-        core::ChatId::from(self).is_group()
+        matches!(self.to_bare(), BareChatId::Group)
     }
+
     #[must_use]
     pub fn is_channel_or_supergroup(self) -> bool {
-        core::ChatId::from(self).is_channel_or_supergroup()
+        matches!(self.to_bare(), BareChatId::Channel(_))
     }
+
     #[must_use]
     pub fn as_user(self) -> Option<UserId> {
-        core::ChatId::from(self).as_user().map(Into::into)
+        match self.to_bare() {
+            BareChatId::User(user) => Some(user),
+            BareChatId::Group | BareChatId::Channel(_) => None,
+        }
     }
 }
 
 impl UserId {
-    pub const MIN: Self = Self(core::UserId::MIN.0);
-    pub const MAX: Self = Self(core::UserId::MAX.0);
+    pub const MIN: Self = Self(0);
+    pub const MAX: Self = Self((1 << 40) - 1);
+
     #[must_use]
     pub fn url(self) -> url::Url {
-        core::UserId::from(self).url()
+        url::Url::parse(&format!("tg://user/?id={self}")).unwrap()
     }
+
+    /// Telegram's stand-in for an anonymous group administrator.
     #[must_use]
     pub fn is_anonymous(self) -> bool {
-        core::UserId::from(self).is_anonymous()
+        self == Self(1_087_968_824)
     }
+
+    /// Telegram's stand-in for a sender posting on behalf of a channel.
     #[must_use]
     pub fn is_channel(self) -> bool {
-        core::UserId::from(self).is_channel()
+        self == Self(136_817_688)
     }
+
     #[must_use]
     pub fn is_telegram(self) -> bool {
-        core::UserId::from(self).is_telegram()
+        self == Self(777_000)
     }
 }
 
@@ -89,11 +111,7 @@ impl From<UserId> for ChatId {
         Self(id.0 as i64)
     }
 }
-impl From<core::UserId> for ChatId {
-    fn from(id: core::UserId) -> Self {
-        UserId::from(id).into()
-    }
-}
+
 impl PartialEq<UserId> for ChatId {
     fn eq(&self, user: &UserId) -> bool {
         self.as_user() == Some(*user)
@@ -118,24 +136,6 @@ impl From<UserId> for Recipient {
         Self::Id(id.into())
     }
 }
-impl From<core::ChatId> for Recipient {
-    fn from(id: core::ChatId) -> Self {
-        Self::Id(id.into())
-    }
-}
-impl From<core::UserId> for Recipient {
-    fn from(id: core::UserId) -> Self {
-        Self::Id(id.into())
-    }
-}
-impl From<core::Recipient> for Recipient {
-    fn from(recipient: core::Recipient) -> Self {
-        match recipient {
-            core::Recipient::Id(id) => id.into(),
-            core::Recipient::ChannelUsername(name) => Self::ChannelUsername(name),
-        }
-    }
-}
 
 #[derive(Clone, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -153,16 +153,5 @@ pub enum TargetMessage {
 impl From<String> for TargetMessage {
     fn from(inline_message_id: String) -> Self {
         Self::Inline { inline_message_id }
-    }
-}
-
-impl From<core::TargetMessage> for TargetMessage {
-    fn from(value: core::TargetMessage) -> Self {
-        match value {
-            core::TargetMessage::Common { chat_id, message_id } => {
-                Self::Common { chat_id: chat_id.into(), message_id: message_id.into() }
-            }
-            core::TargetMessage::Inline { inline_message_id } => Self::Inline { inline_message_id },
-        }
     }
 }

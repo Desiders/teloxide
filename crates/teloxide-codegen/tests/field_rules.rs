@@ -77,3 +77,28 @@ fn descriptions_distinguish_units_and_bounds_on_elements_from_array_lengths() {
         assert!(source.contains(&format!("pub {field},")), "{field}");
     }
 }
+
+#[test]
+fn nested_wire_values_keep_their_scalar_format() {
+    let fields = json!([
+        {"name":"forwarded_message_ids","types":["Array of Array of Integer"],"required":false},
+        {"name":"release_dates","types":["Array of Integer"],"required":true},
+        {"name":"is_muted","types":["Boolean"],"required":false,"description":"Optional. True, if muted"},
+        {"name":"is_visible","types":["Boolean"],"required":false,"description":"Optional. Pass True or False"}
+    ]);
+    let schema = json!({
+        "types":{"Summary":{"name":"Summary","fields":fields}},
+        "methods":{"setSummary":{"name":"setSummary","fields":fields,"returns":["Boolean"]}}
+    })
+    .to_string();
+
+    let types = generate_types(&schema).unwrap();
+    let methods = generate_methods(&schema).unwrap();
+    for source in [&types, &methods] {
+        assert!(source.contains("As::<Option<Vec<Vec<crate::types::MessageId>>>>"));
+        assert!(source.contains("As::<Vec<serde_with::TimestampSeconds>>"));
+        assert!(source.contains("pub is_visible: Option<bool>"));
+    }
+    assert!(types.contains("pub is_muted: bool"));
+    assert!(methods.contains("pub is_muted: Option<bool>"));
+}

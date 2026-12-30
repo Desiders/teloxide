@@ -2,12 +2,11 @@
 use std::ops::Range;
 
 use chrono::{DateTime, Utc};
-use teloxide_core::types as core;
 use url::Url;
 
 use crate::{
-    Chat, ChatId, Game, MediaKind, Message, MessageEntity, MessageEntityKind, MessageId,
-    MessageOrigin, Poll, User,
+    ids::BareChatId, Chat, ChatId, Game, MediaKind, Message, MessageEntity, MessageEntityKind,
+    MessageId, MessageOrigin, Poll, User,
 };
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
@@ -135,7 +134,12 @@ impl Message {
 
     #[must_use]
     pub fn url_of(chat_id: ChatId, username: Option<&str>, message_id: MessageId) -> Option<Url> {
-        core::Message::url_of(chat_id.into(), username, message_id.into())
+        let BareChatId::Channel(channel) = chat_id.to_bare() else { return None };
+        let link = match username {
+            Some(name) => format!("https://t.me/{name}/{message_id}"),
+            None => format!("https://t.me/c/{channel}/{message_id}"),
+        };
+        Some(Url::parse(&link).unwrap())
     }
 
     #[must_use]
@@ -150,7 +154,9 @@ impl Message {
         post_id: MessageId,
         comment_id: MessageId,
     ) -> Option<Url> {
-        core::Message::comment_url_of(chat_id.into(), username, post_id.into(), comment_id.into())
+        let mut url = Self::url_of(chat_id, username, post_id)?;
+        url.set_query(Some(&format!("comment={comment_id}")));
+        Some(url)
     }
 
     #[must_use]
@@ -165,12 +171,9 @@ impl Message {
         thread_starter_msg_id: MessageId,
         message_id: MessageId,
     ) -> Option<Url> {
-        core::Message::url_in_thread_of(
-            chat_id.into(),
-            username,
-            thread_starter_msg_id.into(),
-            message_id.into(),
-        )
+        let mut url = Self::url_of(chat_id, username, message_id)?;
+        url.set_query(Some(&format!("thread={thread_starter_msg_id}")));
+        Some(url)
     }
 
     #[must_use]

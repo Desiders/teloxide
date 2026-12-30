@@ -18,7 +18,7 @@ categories = ["web-programming", "api-bindings", "asynchronous"]
 
 
 [features]
-default = ["native-tls", "ctrlc_handler", "teloxide-core/default"]
+default = ["native-tls", "ctrlc_handler"]
 
 webhooks = ["rand"]
 webhooks-axum = ["webhooks", "axum", "tower", "tower-http"]
@@ -46,19 +46,17 @@ ctrlc_handler = ["tokio/signal"]
 
 tracing = ["dep:tracing"]
 
-native-tls = ["teloxide-core/native-tls"]
-rustls = ["teloxide-core/rustls"]
-rustls-native-roots = ["teloxide-core/rustls-native-roots"]
-throttle = ["teloxide-core/throttle"]
-cache-me = [
-    "teloxide-core/cache_me",
-] # FIXME: why teloxide and core use - _ differently?
-trace-adaptor = ["teloxide-core/trace_adaptor"]
-erased = ["teloxide-core/erased"]
+native-tls = ["teloxide-methods/native-tls"]
+rustls = ["teloxide-methods/rustls"]
+rustls-native-roots = ["teloxide-methods/rustls-native-roots"]
+throttle = ["teloxide-methods/throttle"]
+cache-me = ["teloxide-methods/cache_me"]
+trace-adaptor = ["teloxide-methods/trace_adaptor"]
+erased = ["teloxide-methods/erased"]
 
 # currently used for `README.md` tests, building docs for `docsrs` to add `This is supported on feature="..." only.`,
-# and for teloxide-core.
-nightly = ["teloxide-core/nightly"]
+# and for teloxide-methods.
+nightly = ["teloxide-methods/nightly"]
 
 full = [
     "webhooks",
@@ -72,7 +70,6 @@ full = [
     "bincode-serializer",
     "macros",
     "ctrlc_handler",
-    "teloxide-core/full",
     "native-tls",
     "rustls",
     "throttle",
@@ -85,7 +82,7 @@ full = [
 
 [dependencies]
 # replace me by the actual version when release, and return path when it's time to make 0-day fixes
-teloxide-core = { path = "../teloxide-core", default-features = false }
+teloxide-methods = { path = "../teloxide-methods", default-features = false }
 teloxide-macros = { path = "../teloxide-macros", optional = true }
 
 serde_json = "1.0"

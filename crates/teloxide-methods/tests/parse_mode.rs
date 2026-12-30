@@ -135,9 +135,8 @@ async fn inline_articles_apply_the_default_to_nested_message_text() {
     let content = InputMessageContent::Text(InputMessageContentText::new("Text"));
     let article = InlineQueryResult::Article(InlineQueryResultArticle::new("id", "Title", content));
     bot.answer_inline_query(InlineQueryId("query".into()), [article]).await.unwrap();
-    let body = bodies.try_recv().unwrap();
-    let results: Value = serde_json::from_str(part(&body, "results").unwrap()).unwrap();
-    assert_eq!(results[0]["input_message_content"]["parse_mode"], "HTML");
+    let body: Value = serde_json::from_str(&bodies.try_recv().unwrap()).unwrap();
+    assert_eq!(body["results"][0]["input_message_content"]["parse_mode"], "HTML");
     server.abort();
 }
 

@@ -1,29 +1,27 @@
 //! Telegram Bot API types.
 #![forbid(unsafe_code)]
 
-use crate as types;
-
 mod compat;
 mod files;
-mod generated;
 mod ids;
 mod input;
 mod media;
 mod member;
 mod message;
 mod scalar;
+mod types;
 mod update;
 mod user;
 mod wire;
 
 pub use compat::*;
 pub use files::{FileMeta, InputFile};
-pub use generated::*;
 pub use ids::*;
 pub use input::*;
 pub use media::*;
 pub use message::*;
 pub use scalar::*;
+pub use types::*;
 pub use update::ChatAction;
 pub use user::MaybeAnonymousUser;
 pub use ReplyKeyboardRemove as KeyboardRemove;
@@ -46,12 +44,6 @@ pub type Me = BotFullInfo;
 )]
 #[serde(transparent)]
 pub struct TopicId(pub i64);
-
-impl From<teloxide_core::types::TopicId> for TopicId {
-    fn from(id: teloxide_core::types::TopicId) -> Self {
-        Self(i64::from(id.0))
-    }
-}
 
 impl std::ops::Deref for File {
     type Target = FileMeta;

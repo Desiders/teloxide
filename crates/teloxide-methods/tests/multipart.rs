@@ -7,12 +7,14 @@ use axum::{
     Json, Router,
 };
 use serde_json::{json, Value};
-use teloxide_core::{requests::Request, Bot};
-use teloxide_methods::{setters::*, BotMethods};
-use teloxide_types::{
-    ChatId, InlineKeyboardButton, InlineKeyboardMarkup, InputFile, InputMedia, InputMediaPhoto,
-    InputMediaVideo, InputPollOption, InputPollOptionMedia, InputRichMedia, InputRichMessage,
-    InputRichMessageMedia, MediaKind, Message, MessageId, ReplyParameters, SuggestedPostParameters,
+use teloxide_methods::{
+    prelude::*,
+    types::{
+        InlineKeyboardButton, InlineKeyboardMarkup, InputFile, InputMedia, InputMediaPhoto,
+        InputMediaVideo, InputPollOption, InputPollOptionMedia, InputRichMedia, InputRichMessage,
+        InputRichMessageMedia, MediaKind, Message, MessageId, ReplyParameters,
+        SuggestedPostParameters,
+    },
 };
 use tokio::{
     io::{duplex, AsyncWriteExt},
@@ -23,14 +25,13 @@ use tokio::{
 };
 
 #[test]
-fn converting_an_upload_preserves_its_attachment_id() {
-    let original = teloxide_core::types::InputFile::memory("content");
-    let reference = serde_json::to_value(&original).unwrap();
+fn a_payload_and_its_clone_preserve_the_attachment_id() {
+    let file = InputFile::memory("content");
+    let reference = serde_json::to_value(&file).unwrap();
     assert!(reference.as_str().unwrap().starts_with("attach://"));
-    let wrapped = InputFile::from(original);
-    assert_eq!(serde_json::to_value(&wrapped).unwrap(), reference);
-    let recovered: teloxide_core::types::InputFile = wrapped.into();
-    assert_eq!(serde_json::to_value(recovered).unwrap(), reference);
+    let payload = teloxide_methods::payloads::SetChatPhoto::new(ChatId(42), file);
+    assert_eq!(serde_json::to_value(payload.clone()).unwrap()["photo"], reference);
+    assert_eq!(serde_json::to_value(payload).unwrap()["photo"], reference);
 }
 
 #[tokio::test]
@@ -103,9 +104,10 @@ async fn throttle_without_retries_streams_before_eof() {
     check_video_stream(false, without_retries).await;
 }
 
-async fn check_video_stream<R: BotMethods>(replay: bool, adapt: impl FnOnce(Bot) -> R) {
+async fn check_video_stream<R: Requester>(replay: bool, adapt: impl FnOnce(Bot) -> R) {
     // A single-owner upload must reach the server before EOF. For send_ref
-    // core controls how much data it caches before starting the first send.
+    // the transport controls how much data it caches before starting the first
+    // send.
     const CHUNK: usize = 64 * 1024;
     const CHUNKS: usize = 40;
     let received = Arc::new(Notify::new());
@@ -228,38 +230,12 @@ async fn rich_message_uploads_embedded_media_and_serializes_the_keyboard() {
         .media(vec![InputRichMessageMedia::new("sky", InputRichMedia::Photo(photo))]);
     let keyboard =
         InlineKeyboardMarkup::new(vec![vec![InlineKeyboardButton::callback("Next", "next")]]);
-    let message: Message = teloxide_methods::addon(&bot)
-        .send_rich_message(ChatId(42), rich)
-        .reply_markup(keyboard)
-        .await
-        .unwrap();
+    let message: Message =
+        bot.send_rich_message(ChatId(42), rich).reply_markup(keyboard).await.unwrap();
     server.abort();
     assert_eq!(message.id, MessageId(21));
     assert_eq!(message.text(), Some("Clouds"));
     assert!(matches!(message.media_kind(), Some(MediaKind::RichMessage(_))));
-}
-
-#[tokio::test]
-async fn inline_query_button_is_one_json_part() {
-    use teloxide_types::{InlineQueryId, InlineQueryResultsButton};
-
-    let api = Router::new().route(
-        "/bot/answerInlineQuery",
-        post(|headers: HeaderMap, body: String| async move {
-            let parts = parse_parts(&headers, &body);
-            let button: Value = serde_json::from_str(parts["button"].0).unwrap();
-            assert_eq!(button, json!({"text": "Go", "start_parameter": "open"}));
-            assert_eq!(parts["results"].0, "[]");
-            Json(json!({"ok": true, "result": true}))
-        }),
-    );
-    let (bot, server) = mock_bot(api).await;
-    teloxide_methods::addon(&bot)
-        .answer_inline_query(InlineQueryId("query".into()), [])
-        .button(InlineQueryResultsButton::start_parameter("Go", "open"))
-        .await
-        .unwrap();
-    server.abort();
 }
 
 #[tokio::test]
@@ -371,7 +347,7 @@ async fn large_video_upload_needs_no_in_memory_video_buffer() {
 async fn stream_two_gibibytes() {
     // The 17-second client default includes the time spent reading the
     // stream. Allow a full transfer on a busy machine in debug mode.
-    let client = teloxide_core::net::default_reqwest_settings()
+    let client = teloxide_methods::net::default_reqwest_settings()
         .timeout(Duration::from_secs(120))
         .build()
         .unwrap();

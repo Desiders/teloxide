@@ -362,6 +362,50 @@ fn empty_transaction_variants_do_not_require_a_payload() {
 }
 
 #[test]
+fn ids_keep_peer_boundaries_and_special_accounts() {
+    use teloxide_core::types as core;
+    use teloxide_types::{ChatId, UpdateId, UserId};
+
+    assert_eq!(UserId::MIN.0, core::UserId::MIN.0);
+    assert_eq!(UserId::MAX.0, core::UserId::MAX.0);
+    for raw in [-1_997_852_516_352, -1_000_000_000_000, -999_999_999_999, -1, 0, (1 << 40) - 1] {
+        let chat = ChatId(raw);
+        let original = core::ChatId(raw);
+        assert_eq!(chat.is_user(), original.is_user());
+        assert_eq!(chat.is_group(), original.is_group());
+        assert_eq!(chat.is_channel_or_supergroup(), original.is_channel_or_supergroup());
+        assert_eq!(chat.as_user().map(|u| u.0), original.as_user().map(|u| u.0));
+    }
+    for raw in [1_087_968_824, 136_817_688, 777_000, 42] {
+        let user = UserId(raw);
+        let original = core::UserId(raw);
+        assert_eq!(user.url(), original.url());
+        assert_eq!(user.is_anonymous(), original.is_anonymous());
+        assert_eq!(user.is_channel(), original.is_channel());
+        assert_eq!(user.is_telegram(), original.is_telegram());
+        assert_eq!(ChatId::from(user), user);
+    }
+    for raw in [0, 42, i32::MAX as u32 - 1] {
+        assert_eq!(UpdateId(raw).as_offset(), core::UpdateId(raw).as_offset());
+    }
+}
+
+#[test]
+fn scalar_parsing_and_color_channels_match_core() {
+    use teloxide_types::{Argb, Rgb};
+
+    for mode in ["HTML", "html", "MarkDown", "markdownV2", "", "invalid"] {
+        assert_core_json!(mode.parse::<ParseMode>().ok());
+    }
+    assert_core_json!(Rgb::from_u32(0x99aabbcc));
+    assert_core_json!(Argb::from_u32(0x99aabbcc));
+    let rgb = rgb::RGB8::new(0xaa, 0xbb, 0xcc);
+    let argb = rgb::Argb { a: 0x99, r: 0xaa, g: 0xbb, b: 0xcc };
+    assert_eq!(Rgb::from(rgb).to_u32(), 0xaabbcc);
+    assert_eq!(Argb::from(argb).to_u32(), 0x99aabbcc);
+}
+
+#[test]
 fn topic_ids_and_colors_keep_their_teloxide_interface() {
     let json = json!({"message_thread_id":42, "name":"Rust", "icon_color":0x6fb9f0});
     macro_rules! read_topic {

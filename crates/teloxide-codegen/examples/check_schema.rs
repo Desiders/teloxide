@@ -210,7 +210,7 @@ fn compare_api(
     previous: &Bindings,
     candidate: &Bindings,
 ) -> Result<Vec<String>, String> {
-    let root = format!("teloxide-{kind}");
+    let root = if kind == "filters" { "teloxide".to_owned() } else { format!("teloxide-{kind}") };
     let declarations = |files: &Bindings, other: &Bindings| -> Result<_, String> {
         let mut api = BTreeMap::new();
         for (path, source) in files {
@@ -254,7 +254,7 @@ fn check() -> Result<(), String> {
     let previous = read_bindings()?;
     let candidate = generate_bindings(&json)?;
     let mut incompatible = false;
-    for kind in ["types", "methods", "addon"] {
+    for kind in ["types", "methods", "filters"] {
         let changes = compare_api(kind, &previous, &candidate)?;
         println!("Generated {kind}, {} public API changes", changes.len());
         for line in changes {
@@ -300,7 +300,7 @@ mod tests {
             .replace("Bold,", "")
             .replace("ThreadId", "i64")
             .replace("Message;", "True;");
-        let path = "teloxide-types/src/generated/a.rs";
+        let path = "teloxide-types/src/types/a.rs";
         let changed =
             compare_api("types", &bindings(path, old), &bindings(path, &new)).unwrap().join("\n");
         for name in ["A.color", "Kind::Bold", "A::parse", "A::Output", "A: Eq"] {
@@ -311,11 +311,10 @@ mod tests {
 
     #[test]
     fn compares_files_as_one_api_per_crate() {
-        let mut old = bindings("teloxide-types/src/generated/a.rs", "pub struct A;");
-        old.extend(bindings("teloxide-types/src/generated/b.rs", "pub enum B { X }"));
-        old.extend(bindings("teloxide-methods/src/generated/send.rs", "pub struct Send;"));
-        let new =
-            bindings("teloxide-types/src/generated/shared.rs", "pub enum B { X } pub struct A;");
+        let mut old = bindings("teloxide-types/src/types/a.rs", "pub struct A;");
+        old.extend(bindings("teloxide-types/src/types/b.rs", "pub enum B { X }"));
+        old.extend(bindings("teloxide-methods/src/payloads/send.rs", "pub struct Send;"));
+        let new = bindings("teloxide-types/src/types/shared.rs", "pub enum B { X } pub struct A;");
         assert!(compare_api("types", &old, &new).unwrap().is_empty());
         assert_eq!(compare_api("methods", &old, &new).unwrap(), ["- Send"]);
         assert_eq!(compare_api("methods", &new, &old).unwrap(), ["+ Send"]);
@@ -331,7 +330,7 @@ mod tests {
 
     #[test]
     fn reports_dispatcher_filter_changes() {
-        let path = "teloxide-addon/src/filter_ext.rs";
+        let path = "teloxide/src/dispatching/filter_ext.rs";
         let source = "
             pub trait UpdateFilterExt<Out> { fn filter_ping() -> Handler<Out>; }
             impl<Out> UpdateFilterExt<Out> for Update {
@@ -342,7 +341,7 @@ mod tests {
             }";
         let new =
             source.replace("filter_ping", "filter_pong").replace("message.text", "message.caption");
-        let changes = compare_api("addon", &bindings(path, source), &bindings(path, &new))
+        let changes = compare_api("filters", &bindings(path, source), &bindings(path, &new))
             .unwrap()
             .join("\n");
         assert!(changes.contains("- Update::filter_ping"));

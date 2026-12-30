@@ -107,7 +107,7 @@ pub(crate) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<Tok
             Empty {},
         ));
     }
-    let comparisons = schema.comparisons(object.upload, object.members());
+    let comparisons = schema.comparisons(object.members());
     let attr = if has_units {
         quote!(#[serde(tag = "type")])
     } else if external {

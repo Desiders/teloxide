@@ -1,5 +1,5 @@
 // Telegram describes these identifiers as ordinary integers and strings.
-// Keep the wrappers and conversions even if a field disappears from the API.
+// Keep the wrappers even if a field disappears from the API.
 use heck::ToSnakeCase;
 use proc_macro2::TokenStream;
 use quote::quote;
@@ -50,23 +50,10 @@ pub(super) fn identifier(name: &str, inner: &str) -> Result<TokenStream, String>
     Ok(quote! {
         use derive_more::Display;
         use serde::{Deserialize, Serialize};
-        use teloxide_core::types as core;
 
         #[derive(Clone, #copy Debug, Default, Display, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
         #wire
         pub struct #name(pub #inner);
-
-        impl From<core::#name> for #name {
-            fn from(id: core::#name) -> Self {
-                Self(id.0)
-            }
-        }
-
-        impl From<#name> for core::#name {
-            fn from(id: #name) -> Self {
-                Self(id.0)
-            }
-        }
 
         #strings
     })

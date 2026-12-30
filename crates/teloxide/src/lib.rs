@@ -136,9 +136,6 @@
 #[cfg(feature = "ctrlc_handler")]
 pub use repls::{repl, repl_with_listener};
 
-#[path = "dispatching/filter_ext.rs"]
-mod filter_ext;
-
 pub mod backoff;
 pub mod dispatching;
 pub mod error_handlers;
@@ -150,9 +147,8 @@ pub mod sugar;
 pub mod update_listeners;
 pub mod utils;
 
-use teloxide_core::prelude as api_prelude;
 #[doc(inline)]
-pub use teloxide_core::*;
+pub use teloxide_methods::*;
 
 #[cfg(feature = "macros")]
 pub use teloxide_macros as macros;
@@ -164,7 +160,7 @@ pub use dptree::{self, case as handler};
 #[cfg_attr(feature = "nightly", cfg_attr(feature = "nightly", doc = include_str!("../../../README.md")))]
 enum ReadmeDocTests {}
 
-use teloxide_core::requests::ResponseResult;
+use teloxide_methods::requests::ResponseResult;
 
 /// A shortcut for `ResponseResult::Ok(val)`.
 pub fn respond<T>(val: T) -> ResponseResult<T> {

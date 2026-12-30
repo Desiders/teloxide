@@ -3,10 +3,31 @@
 use chrono::{DateTime, Utc};
 use derive_more::Display;
 use serde::{Deserialize, Serialize};
-use teloxide_core::types as core;
 
 #[derive(Clone, Copy, Debug, Default, Eq, Hash, PartialEq)]
 pub struct True;
+
+#[derive(Clone, Copy, Debug, Default, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "bool", into = "bool")]
+pub struct False;
+
+impl TryFrom<bool> for False {
+    type Error = &'static str;
+
+    fn try_from(value: bool) -> Result<Self, Self::Error> {
+        if value {
+            Err("expected false")
+        } else {
+            Ok(Self)
+        }
+    }
+}
+
+impl From<False> for bool {
+    fn from(_: False) -> Self {
+        false
+    }
+}
 
 impl TryFrom<bool> for True {
     type Error = ();
@@ -43,12 +64,6 @@ impl Seconds {
     }
     pub fn chrono_duration(self) -> chrono::Duration {
         chrono::Duration::seconds(i64::from(self.0))
-    }
-}
-
-impl From<core::Seconds> for Seconds {
-    fn from(value: core::Seconds) -> Self {
-        Self(value.seconds())
     }
 }
 
@@ -161,8 +176,7 @@ impl TryFrom<u8> for Percentage {
     }
 }
 
-// Use core's channel packing and validation without exposing core types in
-// the generated records.
+/// A color encoded by Telegram as a big-endian `0xRRGGBB` integer.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(from = "u32", into = "u32")]
@@ -170,18 +184,6 @@ pub struct Rgb {
     pub r: u8,
     pub g: u8,
     pub b: u8,
-}
-
-impl From<core::Rgb> for Rgb {
-    fn from(color: core::Rgb) -> Self {
-        Self { r: color.r, g: color.g, b: color.b }
-    }
-}
-
-impl From<Rgb> for core::Rgb {
-    fn from(color: Rgb) -> Self {
-        Self { r: color.r, g: color.g, b: color.b }
-    }
 }
 
 impl From<u32> for Rgb {
@@ -196,6 +198,7 @@ impl From<Rgb> for u32 {
     }
 }
 
+/// A color encoded by Telegram as a big-endian `0xAARRGGBB` integer.
 #[repr(C)]
 #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
 #[serde(from = "u32", into = "u32")]
@@ -204,18 +207,6 @@ pub struct Argb {
     pub r: u8,
     pub g: u8,
     pub b: u8,
-}
-
-impl From<core::Argb> for Argb {
-    fn from(color: core::Argb) -> Self {
-        Self { a: color.a, r: color.r, g: color.g, b: color.b }
-    }
-}
-
-impl From<Argb> for core::Argb {
-    fn from(color: Argb) -> Self {
-        Self { a: color.a, r: color.r, g: color.g, b: color.b }
-    }
 }
 
 impl From<u32> for Argb {
@@ -231,31 +222,36 @@ impl From<Argb> for u32 {
 }
 
 impl Rgb {
-    pub fn from_u32(value: u32) -> Self {
-        core::Rgb::from_u32(value).into()
+    pub const fn from_u32(value: u32) -> Self {
+        let [_, r, g, b] = value.to_be_bytes();
+        Self { r, g, b }
     }
-    pub fn to_u32(self) -> u32 {
-        core::Rgb::from(self).to_u32()
+
+    pub const fn to_u32(self) -> u32 {
+        u32::from_be_bytes([0, self.r, self.g, self.b])
     }
 }
+
 impl Argb {
-    pub fn from_u32(value: u32) -> Self {
-        core::Argb::from_u32(value).into()
+    pub const fn from_u32(value: u32) -> Self {
+        let [a, r, g, b] = value.to_be_bytes();
+        Self { a, r, g, b }
     }
-    pub fn to_u32(self) -> u32 {
-        core::Argb::from(self).to_u32()
+
+    pub const fn to_u32(self) -> u32 {
+        u32::from_be_bytes([self.a, self.r, self.g, self.b])
     }
 }
 
 impl From<rgb::Argb<u8>> for Argb {
     fn from(c: rgb::Argb<u8>) -> Self {
-        core::Argb::from(c).into()
+        Self { a: c.a, r: c.r, g: c.g, b: c.b }
     }
 }
 
 impl From<rgb::RGB8> for Rgb {
     fn from(c: rgb::RGB8) -> Self {
-        core::Rgb::from(c).into()
+        Self { r: c.r, g: c.g, b: c.b }
     }
 }
 
@@ -267,20 +263,15 @@ pub enum ParseMode {
     Markdown,
 }
 
-#[allow(deprecated)]
-impl From<core::ParseMode> for ParseMode {
-    fn from(mode: core::ParseMode) -> Self {
-        match mode {
-            core::ParseMode::Html => Self::Html,
-            core::ParseMode::MarkdownV2 => Self::MarkdownV2,
-            core::ParseMode::Markdown => Self::Markdown,
-        }
-    }
-}
 impl std::str::FromStr for ParseMode {
     type Err = ();
     fn from_str(s: &str) -> Result<Self, ()> {
-        s.parse::<core::ParseMode>().map(Into::into)
+        match s.to_lowercase().as_str() {
+            "html" => Ok(Self::Html),
+            "markdown" => Ok(Self::Markdown),
+            "markdownv2" => Ok(Self::MarkdownV2),
+            _ => Err(()),
+        }
     }
 }
 impl TryFrom<&str> for ParseMode {

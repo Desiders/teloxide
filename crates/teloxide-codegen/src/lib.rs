@@ -28,8 +28,7 @@ pub fn generate_types(json: &str) -> Result<String, String> {
     file::types(&schema).map(|files| files.into_values().collect())
 }
 
-/// Generate request payloads and the Requester implementation for
-/// teloxide-core's Bot.
+/// Generate request payloads and the Requester implementation for Bot.
 pub fn generate_methods(json: &str) -> Result<String, String> {
     let schema = Schema::parse(json)?.normalize()?;
     file::methods(&schema).map(|files| files.into_values().collect())

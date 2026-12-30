@@ -7,42 +7,46 @@ license.workspace = true
 publish = false
 
 [features]
-cache_me = ["dep:futures", "dep:once_cell", "dep:pin-project", "dep:tokio"]
-throttle = [
-    "teloxide-core/throttle",
-    "dep:either",
-    "dep:futures",
-    "dep:log",
-    "dep:pin-project",
-    "dep:tokio",
-    "tokio/rt",
-    "tokio/sync",
-    "tokio/time",
-    "dep:vecrem",
-]
-erased = ["teloxide-core/erased"]
-trace_adaptor = ["teloxide-core/trace_adaptor", "dep:futures", "dep:log"]
-native-tls = ["teloxide-core/native-tls"]
-rustls = ["teloxide-core/rustls"]
-rustls-native-roots = ["teloxide-core/rustls-native-roots"]
-nightly = ["teloxide-core/nightly"]
+default = ["native-tls"]
+native-tls = ["reqwest/native-tls"]
+rustls = ["reqwest/rustls"]
+rustls-native-roots = ["reqwest/rustls"]
+nightly = []
+cache_me = ["dep:once_cell"]
+throttle = ["dep:vecrem", "tokio/rt", "tokio/sync", "tokio/time"]
+erased = []
+trace_adaptor = ["dep:bitflags"]
+full = ["throttle", "trace_adaptor", "erased", "cache_me"]
 
 [dependencies]
-either = { version = "1", optional = true }
+bitflags = { version = "2", optional = true }
+bytes = "1"
+derive_more = { version = "2", features = ["from"] }
+either = "1"
+futures = "0.3"
+log = "0.4"
+mime = "0.3"
 once_cell = { version = "1", optional = true }
-pin-project = { version = "1", optional = true }
-tokio = { version = "1.39", features = ["io-util"], optional = true }
-vecrem = { version = "0.1", optional = true }
-futures = { version = "0.3", optional = true }
-log = { version = "0.4", optional = true }
+pin-project = "1"
+reqwest = { version = "0.13.3", features = ["json", "stream", "multipart"], default-features = false }
 serde = { version = "1", features = ["derive"] }
-teloxide-core = { path = "../teloxide-core", default-features = false }
+serde_json = "1"
+serde_with = { version = "3.12.0", features = ["chrono_0_4"] }
+stacker = "0.1"
+take_mut = "0.2"
+thiserror = "2"
+tokio = { version = "1.39", features = ["fs", "io-util"] }
+vecrem = { version = "0.1", optional = true }
 teloxide-types = { path = "../teloxide-types" }
 chrono = { version = "0.4", default-features = false, features = ["serde"] }
 url = { version = "2", features = ["serde"] }
 
 [dev-dependencies]
-teloxide = { path = "../teloxide", default-features = false }
-serde_json = "1"
+# The shared transport and throttle doctests import the original client.
+teloxide-core = { path = "../teloxide-core", default-features = false, features = ["throttle"] }
+cool_asserts = "2.0.3"
 axum = { version = "0.8", default-features = false, features = ["http1", "json", "tokio"] }
 tokio = { version = "1.39", features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(dep_docsrs)'] }

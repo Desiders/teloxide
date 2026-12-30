@@ -38,7 +38,20 @@ impl Api {
         for path in fs::read_dir(Path::new(env!("CARGO_MANIFEST_DIR")).join(dir)).unwrap() {
             let path = path.unwrap().path();
             if path.extension().is_some_and(|s| s == "rs") {
-                self.read(&syn::parse_file(&fs::read_to_string(path).unwrap()).unwrap().items);
+                let contents = fs::read_to_string(&path).unwrap();
+                let file = syn::parse_file(&contents).unwrap();
+                self.read(&file.items);
+                for item in &file.items {
+                    let Item::Mod(module) = item else { continue };
+                    let Some(attr) = module.attrs.iter().find(|a| a.path().is_ident("path")) else {
+                        continue;
+                    };
+                    let path_attr = attr.meta.require_name_value().unwrap();
+                    let syn::Expr::Lit(value) = &path_attr.value else { continue };
+                    let syn::Lit::Str(relative) = &value.lit else { continue };
+                    let source = fs::read_to_string(path.with_file_name(relative.value())).unwrap();
+                    self.read(&syn::parse_file(&source).unwrap().items);
+                }
             }
         }
     }
@@ -118,7 +131,7 @@ fn legacy_fields_and_type_methods_keep_their_shapes() {
     core.read_directory("../teloxide-core/src/types");
     let mut generated = Api::default();
     generated.read_directory("../teloxide-types/src");
-    generated.read_directory("../teloxide-types/src/generated");
+    generated.read_directory("../teloxide-types/src/types");
     let mut missing = Vec::new();
     for ((owner, field), old) in &core.fields {
         let actual_owner = generated.aliases.get(owner).unwrap_or(owner);

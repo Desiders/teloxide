@@ -26,10 +26,13 @@ fn update_variants_and_filters_share_the_same_wire_names() {
         "stopped_message_generation"
     );
     assert_eq!(
-        AllowedUpdate::from(core::AllowedUpdate::EditedMessage),
-        AllowedUpdate::EditedMessage
+        to_value(AllowedUpdate::EditedMessage).unwrap(),
+        to_value(core::AllowedUpdate::EditedMessage).unwrap()
     );
-    assert_eq!(ChatAction::from(core::ChatAction::UploadVoice), ChatAction::UploadVoice);
+    assert_eq!(
+        to_value(ChatAction::UploadVoice).unwrap(),
+        to_value(core::ChatAction::UploadVoice).unwrap()
+    );
     assert_eq!(to_value(ChatAction::ChooseSticker).unwrap(), "choose_sticker");
 }
 

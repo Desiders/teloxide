@@ -15,7 +15,6 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
     let mut setters = Vec::new();
     let mut signatures = TokenStream::new();
     let mut implementations = TokenStream::new();
-    let mut addon = TokenStream::new();
     let mut names = BTreeSet::new();
 
     for method in &schema.methods {
@@ -31,27 +30,18 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
         let link = format!(" [Telegram documentation]({}).", method.href);
         let method_docs = format!(" For Telegram documentation see [`{payload}`].");
         let multipart = method.fields.iter().any(|field| field.upload);
-        let Parameters {
-            declarations,
-            setters: fields,
-            params,
-            generics,
-            inputs,
-            args,
-            addon_inputs,
-            addon_args,
-            init,
-        } = Parameters::from_fields(
-            wire_name,
-            &payload,
-            &method.fields,
-            multipart.then_some(schema),
-        )?;
+        let Parameters { declarations, setters: fields, params, generics, inputs, args, init } =
+            Parameters::from_fields(
+                wire_name,
+                &payload,
+                &method.fields,
+                multipart.then_some(schema),
+            )?;
         let request = if multipart { quote!(MultipartRequest) } else { quote!(JsonRequest) };
         let upload = multipart.then(|| uploads::payload(&payload, &method.fields));
         let setter_docs = format!(" Setters for [`{payload}`].");
         let legacy = legacy_setters(&method.name);
-        let comparisons = schema.comparisons(multipart, method.fields.iter().map(|f| &f.kind));
+        let comparisons = schema.comparisons(method.fields.iter().map(|f| &f.kind));
         let default = args.is_empty().then(|| quote!(Default,));
         let timeout = (wire_name == "getUpdates").then(|| {
             quote! {
@@ -118,12 +108,6 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
             type #payload = #request<#payload>;
             #signature { #execute }
         });
-        addon.extend(quote! {
-            #[doc = #method_docs]
-            pub fn #function #generics (self, #(#addon_inputs),*) -> #request<#payload> {
-                Requester::#function(self.0, #(#addon_args),*)
-            }
-        });
         exports.extend(quote! {
             mod #function;
             pub use #function::{#payload, #setter};
@@ -153,12 +137,6 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
                 #[doc = #alias_docs]
                 #alias_signature;
             });
-            addon.extend(quote! {
-                #[doc = #alias_docs]
-                pub fn #legacy #generics (self, #(#addon_inputs),*) -> #request<#payload> {
-                    self.#function(#(#args),*)
-                }
-            });
             implementations.extend(quote! {
                 type #legacy_payload = Self::#payload;
                 #alias_signature {
@@ -170,7 +148,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
     }
 
     files.push((
-        "payloads/mod".into(),
+        "payloads".into(),
         quote! {
             #exports
             /// Import the setter traits without introducing their names.
@@ -180,7 +158,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
         },
     ));
     files.push((
-        "requester".into(),
+        "requests/requester".into(),
         quote! {
             use crate::{payloads::*, requests::Request};
 
@@ -188,35 +166,24 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
             #[allow(clippy::too_many_arguments)]
             pub trait Requester {
                 /// Error type returned by every request.
-                type Err: std::error::Error + Send + teloxide_core::errors::AsResponseParameters;
+                type Err: std::error::Error + Send + crate::errors::AsResponseParameters;
                 #signatures
             }
         },
     ));
     files.push((
-        "addon".into(),
-        quote! {
-            use crate::{payloads::*, requests::{JsonRequest, MultipartRequest, Requester}, Addon};
-
-            #[allow(clippy::too_many_arguments)]
-            impl Addon<'_> {
-                #addon
-            }
-        },
-    ));
-    files.push((
-        "bot".into(),
+        "bot/api".into(),
         quote! {
             use crate::{payloads::*, requests::{JsonRequest, MultipartRequest, Requester}};
 
-            impl Requester for teloxide_core::Bot {
-                type Err = teloxide_core::RequestError;
+            impl Requester for crate::Bot {
+                type Err = crate::RequestError;
                 #implementations
             }
         },
     ));
     files.push(("attachments".into(), uploads::helpers(schema)));
-    files.push(("default_parse_modes".into(), visitors));
+    files.push(("adaptors/default_parse_modes".into(), visitors));
     files.extend(forwarding.render()?);
     Ok(files)
 }
@@ -257,8 +224,6 @@ struct Parameters {
     generics: Vec<TokenStream>,
     inputs: Vec<TokenStream>,
     args: Vec<Ident>,
-    addon_inputs: Vec<TokenStream>,
-    addon_args: Vec<TokenStream>,
     init: Vec<TokenStream>,
 }
 
@@ -326,19 +291,6 @@ impl Parameters {
                 } else {
                     input.clone()
                 };
-                // Keep concrete Requester and payload parameters so that
-                // get_file("id".into()) has an unambiguous target. Only
-                // addon(&bot) also accepts IDs and file sources from core.
-                if bound.is_none()
-                    && (matches!(ty, TypeKind::InputFile)
-                        || matches!(ty, TypeKind::Scalar(id) if id.ends_with("Id")))
-                {
-                    result.addon_inputs.push(quote!(#name: impl Into<#ty>));
-                    result.addon_args.push(quote!(#name.into()));
-                } else {
-                    result.addon_inputs.push(quote!(#name: #param));
-                    result.addon_args.push(quote!(#name));
-                }
                 result.inputs.push(quote!(#name: #param));
                 result.params.push(quote!(#name: #input));
                 result.args.push(name.clone());

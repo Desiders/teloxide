@@ -84,8 +84,8 @@ fn new_tagged_media_and_method_require_no_manual_upload_list() {
     assert!(!types.contains("VisitFiles"));
     let methods = generate_methods(&candidate.to_string()).unwrap();
     assert!(methods.contains("impl MultipartPayload for SendClips"));
-    assert!(methods.contains("fn take_clip_movie("));
-    assert!(methods.contains("fn copy_clip_movie("));
+    assert!(methods.contains("fn take_files_from_clip_movie("));
+    assert!(methods.contains("fn copy_files_from_clip_movie("));
 }
 
 #[test]
@@ -239,9 +239,10 @@ fn generated_modules_contain_direct_rust_implementations() {
             assert!(!code.contains(name), "{} contains {name}", path.display());
         }
     }
-    let methods = std::path::Path::new("teloxide-methods/src/generated");
+    let methods = std::path::Path::new("teloxide-methods/src");
     for name in ["cache_me", "throttle", "requester_arc", "default_parse_mode", "erased", "trace"] {
-        let path = methods.join(format!("{name}.rs"));
+        let group = if name.starts_with("requester_") { "requests" } else { "adaptors" };
+        let path = methods.join(group).join(format!("{name}.rs"));
         let source = &files[&path];
         assert!(source.contains("fn send_message<"), "{}", path.display());
     }

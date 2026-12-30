@@ -1,28 +1,30 @@
 //! Telegram Bot API requests for [`Bot`].
 #![forbid(unsafe_code)]
+#![cfg_attr(all(any(docsrs, dep_docsrs), feature = "nightly"), feature(doc_notable_trait))]
+#![cfg_attr(feature = "nightly", feature(impl_trait_in_assoc_type))]
 
 pub mod adaptors;
+mod attachments;
+mod bot;
+pub mod payloads;
+pub mod requests;
+mod serde_multipart;
 
-pub use teloxide_core::{errors, net, ApiError, Bot, DownloadError, RequestError};
+#[path = "../../teloxide-core/src"]
+mod transport {
+    pub mod errors;
+    pub mod net;
+}
+
+pub use bot::Bot;
+pub use payloads::*;
+pub use requests::Requester;
 pub use teloxide_types as types;
-
-/// Access generated methods without importing a second `Requester` trait.
-pub const fn addon(bot: &Bot) -> Addon<'_> {
-    Addon(bot)
-}
-
-/// Borrowed view of a [`Bot`]. Construct it with [`addon`].
-#[derive(Clone, Copy)]
-pub struct Addon<'a>(&'a Bot);
-
-/// Core request transports and the generated Telegram API.
-pub mod requests {
-    pub use crate::{adaptors::RequesterExt, Requester};
-    pub use teloxide_core::requests::{
-        HasPayload, JsonRequest, MultipartPayload, MultipartRequest, Output, Payload, Request,
-        ResponseResult,
-    };
-}
+pub use transport::{
+    errors,
+    errors::{ApiError, DownloadError, RequestError},
+    net,
+};
 
 /// Common imports for generated requests.
 pub mod prelude {
@@ -34,12 +36,6 @@ pub mod prelude {
         Bot,
     };
 }
-
-// Keep the original root imports usable without introducing another trait.
-pub use self::Requester as BotMethods;
-
-mod generated;
-pub use generated::{payloads, payloads::*, Requester};
 
 // setGameScore used u32 in core. Accept those calls without requiring
 // global integer conversions on core's ChatId or narrowing modern IDs.
@@ -97,25 +93,6 @@ fn serialize_optional_multipart_object<
         Some(value) => serialize_multipart_object(value, serializer),
         None => serializer.serialize_none(),
     }
-}
-
-// As a response MessageId is an object. Request fields and list entries
-// use bare integers, both for JSON and multipart.
-fn serialize_message_id<S: serde::Serializer>(
-    id: &(impl Copy + Into<Option<types::MessageId>>),
-    serializer: S,
-) -> Result<S::Ok, S::Error> {
-    match (*id).into() {
-        Some(id) => serializer.serialize_i32(id.0),
-        None => serializer.serialize_none(),
-    }
-}
-
-fn serialize_message_ids<S: serde::Serializer>(
-    ids: &[types::MessageId],
-    serializer: S,
-) -> Result<S::Ok, S::Error> {
-    serializer.collect_seq(ids.iter().map(|id| id.0))
 }
 
 // Core's internally tagged StickerType already contains a sticker_type

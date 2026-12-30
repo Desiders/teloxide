@@ -355,7 +355,7 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
     } else {
         quote!(serde::Serialize,)
     };
-    let comparisons = schema.comparisons(object.upload, object.members());
+    let comparisons = schema.comparisons(object.members());
     let copy = matches!(
         owner,
         "PaidMediaPreview" | "AcceptedGiftTypes" | "ReplyKeyboardRemove" | "MaskPosition"
@@ -442,33 +442,12 @@ impl Member {
         let rename = (id != key).then(|| quote!(#[serde(rename = #key)]));
         let doc = field.docs();
         let ty = &field.kind;
+        let reply_id = (owner, key) == ("ReplyParameters", "message_id");
         let attrs = match ty {
-            TypeKind::Scalar("MessageId") if field.required || owner == "ReplyParameters" => {
-                quote!(#[serde(with = "serde_with::As::<crate::wire::Id>")])
-            }
-            TypeKind::Scalar("MessageId") => {
-                quote!(#[serde(with = "serde_with::As::<Option<crate::wire::Id>>")])
-            }
-            TypeKind::Array(inner) if **inner == TypeKind::Scalar("MessageId") => {
-                quote!(#[serde(with = "serde_with::As::<Vec<crate::wire::Id>>")])
-            }
-            TypeKind::InputFile if field.required => {
-                quote!(#[serde(deserialize_with = "serde_with::As::<crate::wire::RemoteFile>::deserialize")])
-            }
-            TypeKind::InputFile => {
-                quote!(#[serde(deserialize_with = "serde_with::As::<Option<crate::wire::RemoteFile>>::deserialize")])
-            }
-            TypeKind::Mime if field.required => {
-                quote!(#[serde(with = "serde_with::As::<serde_with::DisplayFromStr>")])
-            }
-            TypeKind::Mime => {
-                quote!(#[serde(with = "serde_with::As::<Option<serde_with::DisplayFromStr>>")])
-            }
             TypeKind::WebhookUrl => {
                 quote!(#[serde(with = "serde_with::As::<serde_with::NoneAsEmptyString>")])
             }
             TypeKind::Scalar("StickerType") => quote!(#[serde(flatten)]),
-            TypeKind::DateTime => generator::timestamp(field.required),
             _ if field.flatten && owner == "PollAnswer" => {
                 quote!(#[serde(flatten,with = "crate::wire::voter")])
             }
@@ -502,7 +481,7 @@ impl Member {
             {
                 quote!(#[serde(default)])
             }
-            _ => quote!(),
+            _ => generator::wire_attrs(ty, !field.required && !reply_id, false),
         };
         let default_bool = !field.required && *ty == TypeKind::Boolean && flag(owner, field);
         let default_field = match (owner, key) {
@@ -514,7 +493,6 @@ impl Member {
         };
         let order_info =
             matches!((owner, key), ("SuccessfulPayment" | "PreCheckoutQuery", "order_info"));
-        let reply_id = (owner, key) == ("ReplyParameters", "message_id");
         let quantity = (owner, key) == ("KeyboardButtonRequestUsers", "max_quantity");
         // The current constructors require these fields, but older updates may
         // lack the original gift ID or distinguish missing rights from a denial.
@@ -590,7 +568,7 @@ fn named_union(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream
             }
         });
     }
-    let comparisons = schema.comparisons(object.upload, object.members());
+    let comparisons = schema.comparisons(object.members());
     let definition = quote! {
             #docs
             #[derive(Clone, Debug, #comparisons serde::Serialize, serde::Deserialize)]

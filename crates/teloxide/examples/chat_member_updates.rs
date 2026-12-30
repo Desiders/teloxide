@@ -1,5 +1,4 @@
-use teloxide::{prelude::*, types::ParseMode, utils::html};
-use teloxide_core::adaptors::DefaultParseMode;
+use teloxide::{adaptors::DefaultParseMode, prelude::*, types::ParseMode, utils::html};
 
 /// We use a type alias to be able to write just `bot: Bot` in handlers, instead
 /// of a lengthy `DefaultParseMode<Bot>`.

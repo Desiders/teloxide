@@ -64,9 +64,9 @@ impl Forwarding {
         }
         self.trace.extend(quote! {
             type #payload = TraceRequest<B::#payload>;
-            #signature { TraceRequest::new(#call, self.settings()) }
+            #signature { TraceRequest { inner: #call, settings: self.settings() } }
         });
-        let result = quote!(ErasedRequest<'a, payloads::#payload, E>);
+        let result = quote!(ErasedRequest<'a, payloads::#payload, Self::Err>);
         self.erased.extend(quote! {
             type #payload = #result;
             #signature { self.inner.#function(payloads::#payload::new(#(#args),*)) }
@@ -104,7 +104,7 @@ impl Forwarding {
             ("requester_rc", quote!(std::rc::Rc<B>)),
         ] {
             files.push((
-                name.into(),
+                format!("requests/{name}"),
                 quote! {
                     use crate::Requester;
 
@@ -115,8 +115,9 @@ impl Forwarding {
                 },
             ));
         }
+        let download = crate::core_adaptors::download(syn::parse_quote!(DefaultParseMode));
         files.push((
-            "default_parse_mode".into(),
+            "adaptors/default_parse_mode".into(),
             quote! {
                 use crate::{adaptors::{DefaultParseMode, DefaultParseModeRequest}, Requester};
 
@@ -126,41 +127,13 @@ impl Forwarding {
                     type Err = B::Err;
                     #parse_mode
                 }
+                #download
             },
         ));
+        files.push(("adaptors/trace".into(), crate::core_adaptors::trace(trace)?));
         files.push((
-            "trace".into(),
-            quote! {
-                use crate::{adaptors::{Trace, TraceRequest}, Requester};
-
-                impl<B: Requester> Requester for Trace<B> {
-                    type Err = B::Err;
-                    #trace
-                }
-            },
-        ));
-        files.push((
-            "erased".into(),
-            quote! {
-                use crate::{
-                    adaptors::erased::{ErasedRequest, ErasedRequester},
-                    payloads,
-                    requests::{Request, Requester},
-                };
-
-                pub(crate) trait Erasable<'a, E> {
-                    #dynamic
-                }
-                impl<'a, B: Requester<Err = E> + 'a, E> Erasable<'a, E> for B {
-                    #erase_impl
-                }
-                impl<'a, E> Requester for ErasedRequester<'a, E>
-                where E: std::error::Error + Send + teloxide_core::errors::AsResponseParameters
-                {
-                    type Err = E;
-                    #erased
-                }
-            },
+            "adaptors/erased".into(),
+            crate::core_adaptors::erased(erased, dynamic, erase_impl)?,
         ));
         Ok(files)
     }

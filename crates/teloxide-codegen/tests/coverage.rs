@@ -49,8 +49,9 @@ fn all_schema_types_are_public_and_unions_cover_every_subtype() {
     let mut items = BTreeMap::new();
     let mut unions = BTreeMap::new();
     let media = syn::parse_file(include_str!("../../teloxide-types/src/media.rs")).unwrap();
-    let files = syn::parse_file(include_str!("../../teloxide-types/src/files.rs")).unwrap();
-    for item in file.items.iter().chain(&media.items).chain(&files.items) {
+    let input_file =
+        syn::parse_file(include_str!("../../teloxide-core/src/types/input_file.rs")).unwrap();
+    for item in file.items.iter().chain(&media.items).chain(&input_file.items) {
         match item {
             Item::Struct(s) if matches!(s.vis, Visibility::Public(_)) => {
                 records.insert(s.ident.to_string());
@@ -231,8 +232,9 @@ fn requester_covers_the_schema_on_every_target() {
     let files = teloxide_codegen::read_bindings().unwrap();
     let mut file = syn::parse_file("").unwrap();
     for (path, body) in files {
-        if path.starts_with("teloxide-methods/src/generated/payloads")
-            || ["requester.rs", "bot.rs", "addon.rs"].iter().any(|name| path.ends_with(name))
+        if path.starts_with("teloxide-methods/src/payloads")
+            || path.ends_with("requests/requester.rs")
+            || path.ends_with("bot/api.rs")
         {
             file.items.extend(syn::parse_file(&body).unwrap().items);
         }
@@ -240,7 +242,6 @@ fn requester_covers_the_schema_on_every_target() {
     let mut records = BTreeMap::new();
     let mut payloads = BTreeMap::new();
     let mut methods = BTreeMap::new();
-    let mut addon = BTreeSet::new();
     let mut requests = BTreeMap::new();
     let mut multipart = BTreeSet::new();
     for item in &file.items {
@@ -252,15 +253,6 @@ fn requester_covers_the_schema_on_every_target() {
                 for member in &t.items {
                     if let TraitItem::Fn(f) = member {
                         methods.insert(f.sig.ident.to_string(), &f.sig);
-                    }
-                }
-            }
-            Item::Impl(i) if i.trait_.is_none() && shape(&i.self_ty) == "Addon" => {
-                for member in &i.items {
-                    if let ImplItem::Fn(f) = member {
-                        if matches!(f.vis, Visibility::Public(_)) {
-                            addon.insert(f.sig.ident.to_string());
-                        }
                     }
                 }
             }
@@ -284,7 +276,6 @@ fn requester_covers_the_schema_on_every_target() {
         }
     }
 
-    assert_eq!(addon, methods.keys().cloned().collect(), "Addon and Requester diverged");
     check_core_signatures(&methods);
     check_core_setters(&file);
     let uploads = upload_types(&schema.types);
@@ -556,6 +547,9 @@ fn upload_types(types: &BTreeMap<String, Object>) -> BTreeSet<&str> {
 
 impl Field {
     fn upload(&self, uploads: &BTreeSet<&str>) -> bool {
+        if self.description.contains("Only previously uploaded files may be used") {
+            return false;
+        }
         self.types.iter().any(|ty| uploads.contains(ty.trim_start_matches("Array of ")))
             || (self.types == ["String"] && self.description.contains("attach://"))
     }

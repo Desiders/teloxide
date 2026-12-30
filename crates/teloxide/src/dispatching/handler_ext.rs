@@ -156,13 +156,14 @@ where
 #[cfg(test)]
 #[cfg(feature = "macros")]
 mod tests {
-    use crate::{self as teloxide, dispatching::UpdateFilterExt, utils::command::BotCommands};
-    use chrono::DateTime;
-    use dptree::deps;
-    use teloxide_core::types::{
-        Chat, ChatId, ChatKind, ChatPrivate, LinkPreviewOptions, Me, MediaKind, MediaText, Message,
-        MessageCommon, MessageId, MessageKind, Update, UpdateId, UpdateKind, User, UserId,
+    use crate::{
+        self as teloxide,
+        dispatching::UpdateFilterExt,
+        types::{Me, Update},
+        utils::command::BotCommands,
     };
+    use dptree::deps;
+    use serde_json::{from_value, json};
 
     use super::HandlerExt;
 
@@ -173,90 +174,25 @@ mod tests {
     }
 
     fn make_update(text: String) -> Update {
-        let timestamp = 1_569_518_829;
-        let date = DateTime::from_timestamp(timestamp, 0).unwrap();
-        Update {
-            id: UpdateId(326_170_274),
-            kind: UpdateKind::Message(Message {
-                via_bot: None,
-                id: MessageId(5042),
-                thread_id: None,
-                from: Some(User {
-                    id: UserId(109_998_024),
-                    is_bot: false,
-                    first_name: String::from("Laster"),
-                    last_name: None,
-                    username: Some(String::from("laster_alex")),
-                    language_code: Some(String::from("en")),
-                    is_premium: false,
-                    added_to_attachment_menu: false,
-                }),
-                sender_chat: None,
-                is_topic_message: false,
-                is_paid_post: false,
-                suggested_post_info: None,
-                sender_business_bot: None,
-                date,
-                chat: Chat {
-                    id: ChatId(109_998_024),
-                    kind: ChatKind::Private(ChatPrivate {
-                        username: Some(String::from("Laster")),
-                        first_name: Some(String::from("laster_alex")),
-                        last_name: None,
-                    }),
-                },
-                direct_messages_topic: None,
-                kind: MessageKind::Common(MessageCommon {
-                    reply_to_message: None,
-                    forward_origin: None,
-                    external_reply: None,
-                    quote: None,
-                    edit_date: None,
-                    media_kind: MediaKind::Text(MediaText {
-                        text,
-                        entities: vec![],
-                        link_preview_options: Some(LinkPreviewOptions {
-                            is_disabled: true,
-                            url: None,
-                            prefer_small_media: false,
-                            prefer_large_media: false,
-                            show_above_text: false,
-                        }),
-                    }),
-                    reply_markup: None,
-                    author_signature: None,
-                    paid_star_count: None,
-                    effect_id: None,
-                    is_automatic_forward: false,
-                    has_protected_content: false,
-                    reply_to_checklist_task_id: None,
-                    reply_to_story: None,
-                    sender_boost_count: None,
-                    is_from_offline: false,
-                    business_connection_id: None,
-                }),
-            }),
-        }
+        from_value(json!({
+            "update_id": 326_170_274,
+            "message": {
+                "message_id": 5042,
+                "date": 1_569_518_829,
+                "from": {"id": 109_998_024, "is_bot": false, "first_name": "Laster"},
+                "chat": {"id": 109_998_024, "type": "private"},
+                "text": text,
+                "link_preview_options": {"is_disabled": true}
+            }
+        }))
+        .unwrap()
     }
 
     fn make_me() -> Me {
-        Me {
-            user: User {
-                id: UserId(42),
-                is_bot: true,
-                first_name: "First".to_owned(),
-                last_name: None,
-                username: Some("SomethingSomethingBot".to_owned()),
-                language_code: None,
-                is_premium: false,
-                added_to_attachment_menu: false,
-            },
-            can_join_groups: false,
-            can_read_all_group_messages: false,
-            supports_inline_queries: false,
-            can_connect_to_business: false,
-            has_main_web_app: false,
-        }
+        from_value(json!({
+            "id": 42, "is_bot": true, "first_name": "First", "username": "SomethingSomethingBot"
+        }))
+        .unwrap()
     }
 
     #[tokio::test]

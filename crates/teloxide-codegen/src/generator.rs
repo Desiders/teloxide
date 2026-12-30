@@ -8,14 +8,20 @@ use crate::{Field, NormalizedSchema, TypeKind};
 impl NormalizedSchema {
     pub(crate) fn comparisons<'a>(
         &self,
-        upload: bool,
-        mut members: impl Iterator<Item = &'a TypeKind>,
+        members: impl Iterator<Item = &'a TypeKind>,
     ) -> TokenStream {
-        if upload {
-            quote!()
-        } else if members.any(|kind| {
-            kind.is_float() || kind.reference().is_some_and(|ty| self.partial_only.contains(ty))
-        }) {
+        let mut partial_only = false;
+        for kind in members {
+            if let Some(name) = kind.reference() {
+                if self.contains_files.contains(name) {
+                    return quote!();
+                }
+                partial_only |= self.partial_only.contains(name);
+            } else {
+                partial_only |= kind.is_float();
+            }
+        }
+        if partial_only {
             quote!(PartialEq,)
         } else {
             quote!(PartialEq, Eq, Hash,)
@@ -84,16 +90,41 @@ pub(crate) fn method_attrs(field: &Field) -> TokenStream {
     if field.flatten {
         return quote!(#[serde(flatten)]);
     }
-    let serializer = match &field.kind {
-        TypeKind::Scalar("MessageId") => "crate::serialize_message_id",
-        TypeKind::Array(inner) if **inner == TypeKind::Scalar("MessageId") => {
-            "crate::serialize_message_ids"
-        }
-        TypeKind::Scalar("StickerType") => "crate::serialize_sticker_type",
-        TypeKind::DateTime => return timestamp(field.required),
+    if field.kind == TypeKind::Scalar("StickerType") {
+        return quote!(#[serde(serialize_with = "crate::serialize_sticker_type")]);
+    }
+    wire_attrs(&field.kind, !field.required, true)
+}
+
+// Keep the scalar representation through any number of array levels.
+// InputFile already serializes as an attachment, file ID or URL. Only
+// incoming records need to turn a remote reference back into an InputFile.
+pub(crate) fn wire_attrs(kind: &TypeKind, optional: bool, method: bool) -> TokenStream {
+    let mut scalar = kind;
+    let mut depth = 0;
+    while let TypeKind::Array(inner) = scalar {
+        depth += 1;
+        scalar = inner;
+    }
+    let adapter = match scalar {
+        TypeKind::Scalar("MessageId") => "crate::types::MessageId",
+        TypeKind::Mime => "serde_with::DisplayFromStr",
+        TypeKind::InputFile if !method => "crate::wire::RemoteFile",
+        TypeKind::DateTime if depth == 0 => return timestamp(!optional),
+        TypeKind::DateTime => "serde_with::TimestampSeconds",
         _ => return quote!(),
     };
-    quote!(#[serde(serialize_with = #serializer)])
+    let mut shape = format!("{}{adapter}{}", "Vec<".repeat(depth), ">".repeat(depth));
+    if optional {
+        shape = format!("Option<{shape}>");
+    }
+    let path = format!("serde_with::As::<{shape}>");
+    if *scalar == TypeKind::InputFile {
+        let path = format!("{path}::deserialize");
+        quote!(#[serde(deserialize_with = #path)])
+    } else {
+        quote!(#[serde(with = #path)])
+    }
 }
 
 pub(crate) fn timestamp(required: bool) -> TokenStream {

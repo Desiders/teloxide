@@ -113,7 +113,7 @@ mod tests {
     use std::ops::Deref;
 
     use super::*;
-    use teloxide_core::{prelude::*, Bot};
+    use crate::{prelude::*, Bot};
 
     #[test]
     fn test_reply_to() {
@@ -146,7 +146,7 @@ mod tests {
     #[test]
     #[cfg(feature = "trace-adaptor")]
     fn test_reply_to_adaptors() {
-        use teloxide_core::{adaptors::trace::Settings, requests::HasPayload};
+        use crate::{adaptors::trace::Settings, requests::HasPayload};
 
         let bot = Bot::new("TOKEN").trace(Settings::empty()).parse_mode(ParseMode::Html);
 
@@ -182,7 +182,7 @@ mod tests {
     #[test]
     #[cfg(feature = "trace-adaptor")]
     fn test_disable_link_preview_adaptors() {
-        use teloxide_core::{adaptors::trace::Settings, requests::HasPayload};
+        use crate::{adaptors::trace::Settings, requests::HasPayload};
 
         let link_preview_options = LinkPreviewOptions {
             is_disabled: true,

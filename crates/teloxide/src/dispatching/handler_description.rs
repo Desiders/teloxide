@@ -1,6 +1,7 @@
 use std::collections::HashSet;
 
-use crate::{filter_ext::ALLOWED_UPDATES, types::AllowedUpdate};
+use super::filter_ext::ALLOWED_UPDATES;
+use crate::types::AllowedUpdate;
 use dptree::{
     description::{EventKind, InterestSet},
     HandlerDescription,
@@ -62,12 +63,10 @@ mod tests {
     #[cfg(feature = "macros")]
     use crate::{
         self as teloxide, // fixup for the `BotCommands` macro
-        dispatching::{handler_description::Kind, HandlerExt, UpdateFilterExt},
+        dispatching::{HandlerExt, UpdateFilterExt},
         types::{AllowedUpdate::*, Update},
         utils::command::BotCommands,
     };
-    #[cfg(feature = "macros")]
-    use dptree::description::EventKind;
 
     #[cfg(feature = "macros")]
     #[derive(BotCommands, Clone)]
@@ -102,62 +101,14 @@ mod tests {
         panic!("this test requires `macros` feature")
     }
 
-    // Test that all possible updates are specified in `Kind::full_set()`
     #[test]
-    #[cfg(feature = "macros")]
     fn allowed_updates_full_set() {
-        let full_set = Kind::full_set();
-        let allowed_updates_reference = vec![
-            Message,
-            EditedMessage,
-            ChannelPost,
-            EditedChannelPost,
-            MessageReaction,
-            MessageReactionCount,
-            InlineQuery,
-            ChosenInlineResult,
-            CallbackQuery,
-            ShippingQuery,
-            PreCheckoutQuery,
-            PurchasedPaidMedia,
-            Poll,
-            PollAnswer,
-            MyChatMember,
-            ChatMember,
-            ChatJoinRequest,
-            ChatBoost,
-            RemovedChatBoost,
-        ];
+        use super::{EventKind, Kind, ALLOWED_UPDATES};
 
-        for update in allowed_updates_reference {
-            match update {
-                // CAUTION: Don't forget to add new `UpdateKind` to `allowed_updates_reference`!
-                Message
-                | EditedMessage
-                | ChannelPost
-                | EditedChannelPost
-                | MessageReaction
-                | MessageReactionCount
-                | InlineQuery
-                | ChosenInlineResult
-                | CallbackQuery
-                | ShippingQuery
-                | PreCheckoutQuery
-                | PurchasedPaidMedia
-                | Poll
-                | PollAnswer
-                | MyChatMember
-                | ChatMember
-                | ChatJoinRequest
-                | ChatBoost
-                | RemovedChatBoost
-                | BusinessMessage
-                | BusinessConnection
-                | EditedBusinessMessage
-                | DeletedBusinessMessages => {
-                    assert!(full_set.contains(&Kind(update)))
-                }
-            }
+        let full_set = Kind::full_set();
+        assert_eq!(full_set.len(), ALLOWED_UPDATES.len());
+        for &update in ALLOWED_UPDATES {
+            assert!(full_set.contains(&Kind(update)));
         }
     }
 }

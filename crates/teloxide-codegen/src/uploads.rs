@@ -20,7 +20,7 @@ impl Mode {
             Self::Copy => "copy",
             Self::Move => "take",
         };
-        format_ident!("{prefix}_{}", name.to_snake_case())
+        format_ident!("{prefix}_files_from_{}", name.to_snake_case())
     }
 
     fn mutable(self) -> TokenStream {
@@ -33,22 +33,17 @@ impl Mode {
     fn visit(self, kind: &TypeKind, value: TokenStream) -> TokenStream {
         match kind {
             TypeKind::InputFile => match self {
-                Self::Copy => quote!(into(crate::types::InputFile::clone(#value).into());),
-                // Core serializes the payload before moving the attachments.
-                // Only a placeholder remains in the discarded request.
-                Self::Move => quote!(into(std::mem::replace(
-                    #value,
-                    crate::types::InputFile::file_id(crate::types::FileId::default()),
-                ).into());),
+                Self::Copy => quote!(into(crate::types::InputFile::clone(#value));),
+                Self::Move => quote!(into(crate::serde_multipart::take_file(#value));),
             },
             TypeKind::Array(item) => {
-                let inner = self.visit(item, quote!(item));
-                quote!(for item in #value { #inner })
+                let inner = self.visit(item, quote!(element));
+                quote!(for element in #value { #inner })
             }
             TypeKind::Boxed(inner) => self.visit(inner, value),
             TypeKind::Telegram(name) => {
                 let function = self.function(name);
-                quote!(crate::generated::attachments::#function(#value, into);)
+                quote!(crate::attachments::#function(#value, into);)
             }
             _ => unreachable!("only file-bearing fields are traversed"),
         }
@@ -91,7 +86,7 @@ impl Mode {
             quote!(match value { #(#arms)* })
         };
         quote! {
-            pub(crate) fn #function(value: &#mutable types::#ty, into: &mut dyn FnMut(teloxide_core::types::InputFile)) {
+            pub(crate) fn #function(value: &#mutable types::#ty, into: &mut dyn FnMut(crate::types::InputFile)) {
                 #body
             }
         }
@@ -136,8 +131,8 @@ pub(crate) fn payload(payload: &Ident, fields: &[Field]) -> TokenStream {
     let take = Mode::Move.fields(fields, quote!(self));
     quote! {
         impl MultipartPayload for #payload {
-            fn copy_files(&self, into: &mut dyn FnMut(teloxide_core::types::InputFile)) { #copy }
-            fn move_files(&mut self, into: &mut dyn FnMut(teloxide_core::types::InputFile)) { #take }
+            fn copy_files(&self, into: &mut dyn FnMut(crate::types::InputFile)) { #copy }
+            fn move_files(&mut self, into: &mut dyn FnMut(crate::types::InputFile)) { #take }
         }
     }
 }

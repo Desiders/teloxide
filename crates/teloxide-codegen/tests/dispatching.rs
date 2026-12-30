@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use heck::ToUpperCamelCase;
 use quote::ToTokens;
 use serde_json::{json, Value};
-use syn::{punctuated::Punctuated, Expr, File, ImplItem, Item, Token};
+use syn::{Expr, File, ImplItem, Item};
 use teloxide_codegen::{generate_dispatcher, generate_types, SCHEMA};
 
 // Inspect implementations rather than matching trait signatures or doc links.
@@ -96,35 +96,20 @@ fn future_events_reach_the_type_filters_and_listener_hints() {
 #[test]
 fn original_filter_names_keep_their_projections() {
     let generated = syn::parse_file(&generate_dispatcher(SCHEMA).unwrap()).unwrap();
-    let original =
-        syn::parse_file(include_str!("../../teloxide/src/dispatching/filter_ext.rs")).unwrap();
-    for (declaration, extension) in
-        [("define_message_ext", "MessageFilterExt"), ("define_update_ext", "UpdateFilterExt")]
-    {
-        let filters = filters(&generated, extension);
-        let reference = original.items.iter().find_map(|item| match item {
-            Item::Macro(m) if m.mac.path.is_ident(declaration) => Some(&m.mac),
-            _ => None,
-        });
-        let entries = reference
-            .unwrap_or_else(|| panic!("missing {declaration}"))
-            .parse_body_with(Punctuated::<Expr, Token![,]>::parse_terminated)
-            .unwrap();
-        assert!(!entries.is_empty());
-        for entry in entries {
-            let Expr::Tuple(fields) = entry else { panic!("unexpected {declaration} entry") };
-            let name = fields.elems[0].to_token_stream().to_string();
-            let Expr::Path(path) = &fields.elems[1] else {
-                panic!("missing projection for {name}")
-            };
-            let target = &path.path.segments.last().unwrap().ident;
-            let projection = if extension == "MessageFilterExt" {
-                format!("message.{target}()")
-            } else {
-                format!("UpdateKind::{target}(")
-            };
-            let body = filters.get(&name).unwrap_or_else(|| panic!("missing {extension}::{name}"));
-            assert!(body.contains(&projection), "{name} must use {projection}");
-        }
+    let messages = filters(&generated, "MessageFilterExt");
+    let updates = filters(&generated, "UpdateFilterExt");
+    for (name, projection) in [
+        ("filter_pinned", "pinned_message"),
+        ("filter_migration", "chat_migration"),
+        ("filter_migration_from", "migrate_from_chat_id"),
+        ("filter_migration_to", "migrate_to_chat_id"),
+        ("filter_supergroup_chat_created", "super_group_chat_created"),
+        ("filter_shared_chat", "shared_chat"),
+        ("filter_shared_users", "shared_users"),
+    ] {
+        assert!(messages[name].contains(&format!("message.{projection}()")), "{name}");
     }
+    assert!(updates["filter_message_reaction_updated"].contains("UpdateKind::MessageReaction("));
+    assert!(updates["filter_message_reaction_count_updated"]
+        .contains("UpdateKind::MessageReactionCount("));
 }

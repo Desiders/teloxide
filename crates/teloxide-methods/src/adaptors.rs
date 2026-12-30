@@ -2,14 +2,29 @@
 use std::future::IntoFuture;
 
 use crate::{
-    requests::{HasPayload, Output, Request, Requester},
+    requests::{HasPayload, Output, Request},
     types::ParseMode,
 };
 
+mod default_parse_mode;
+mod default_parse_modes;
+
 #[cfg(feature = "cache_me")]
-pub use crate::generated::cache_me::{self, CacheMe};
+pub mod cache_me;
+#[cfg(feature = "cache_me")]
+pub use cache_me::CacheMe;
+#[cfg(feature = "erased")]
+pub mod erased;
+#[cfg(feature = "erased")]
+pub use erased::ErasedRequester;
 #[cfg(feature = "throttle")]
-pub use crate::generated::throttle::{self, Throttle};
+pub mod throttle;
+#[cfg(feature = "throttle")]
+pub use throttle::Throttle;
+#[cfg(feature = "trace_adaptor")]
+pub mod trace;
+#[cfg(feature = "trace_adaptor")]
+pub use trace::{Trace, TraceRequest};
 
 /// Requester that fills in missing modes when a message is sent.
 ///
@@ -38,98 +53,7 @@ impl<B> DefaultParseMode<B> {
     }
 }
 
-#[cfg(feature = "trace_adaptor")]
-pub mod trace {
-    pub use super::tracing::TraceRequest;
-    pub use teloxide_core::adaptors::trace::{Settings, Trace};
-}
-#[cfg(feature = "trace_adaptor")]
-mod tracing;
-#[cfg(feature = "trace_adaptor")]
-pub use trace::{Trace, TraceRequest};
-
-#[cfg(feature = "erased")]
-pub mod erased {
-    pub use super::ErasedRequester;
-    pub use teloxide_core::adaptors::erased::ErasedRequest;
-}
-
-/// A requester whose concrete type is hidden. Core erases the resulting
-/// requests and their futures, including multipart requests.
-#[cfg(feature = "erased")]
-pub struct ErasedRequester<'a, E> {
-    pub(crate) inner: std::sync::Arc<dyn crate::generated::erased::Erasable<'a, E> + 'a>,
-}
-
-#[cfg(feature = "erased")]
-impl<'a, E> ErasedRequester<'a, E> {
-    pub fn new<B: Requester<Err = E> + 'a>(requester: B) -> Self {
-        Self { inner: std::sync::Arc::new(requester) }
-    }
-}
-
-#[cfg(feature = "erased")]
-impl<E> Clone for ErasedRequester<'_, E> {
-    fn clone(&self) -> Self {
-        Self { inner: self.inner.clone() }
-    }
-}
-
-/// Adapt a generated requester without changing the configured HTTP client.
-pub trait RequesterExt: Requester {
-    /// Cache successful `get_me` responses across clones.
-    #[cfg(feature = "cache_me")]
-    #[must_use]
-    fn cache_me(self) -> CacheMe<Self>
-    where
-        Self: Sized,
-    {
-        CacheMe::new(self)
-    }
-
-    /// Spawn the rate-limit worker for messages sent to chats.
-    #[cfg(feature = "throttle")]
-    #[must_use]
-    fn throttle(self, limits: throttle::Limits) -> Throttle<Self>
-    where
-        Self: Sized + Clone + Send + Sync + 'static,
-        Self::GetChat: Send,
-    {
-        Throttle::new_spawn(self, limits)
-    }
-
-    /// Log requests and responses with the selected verbosity.
-    #[cfg(feature = "trace_adaptor")]
-    #[must_use]
-    fn trace(self, settings: trace::Settings) -> Trace<Self>
-    where
-        Self: Sized,
-    {
-        Trace::new(self, settings)
-    }
-
-    /// Erase the requester type while retaining its generated payloads.
-    #[cfg(feature = "erased")]
-    #[must_use]
-    fn erase<'a>(self) -> ErasedRequester<'a, Self::Err>
-    where
-        Self: Sized + 'a,
-    {
-        ErasedRequester::new(self)
-    }
-
-    /// Apply a default to text and captions without overriding explicit
-    /// formatting.
-    #[must_use]
-    fn parse_mode(self, mode: ParseMode) -> DefaultParseMode<Self>
-    where
-        Self: Sized,
-    {
-        DefaultParseMode::new(self, mode)
-    }
-}
-
-impl<R: Requester> RequesterExt for R {}
+pub use crate::requests::RequesterExt;
 
 // The private visitor in core only recognizes its own payloads.
 pub(crate) trait ApplyParseMode {

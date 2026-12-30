@@ -10,7 +10,7 @@ use heck::ToUpperCamelCase;
 use serde::Deserialize;
 
 use crate::ident;
-pub(crate) use fields::TypeKind;
+pub(crate) use fields::{TypeKind, STRING_IDS};
 pub(crate) use methods::Method;
 pub(crate) use unions::{Tag, Variant, VariantKind};
 
@@ -136,6 +136,7 @@ impl Schema {
         };
         schema.split_content()?;
         schema.group_fields()?;
+        schema.box_recursive_members();
         schema.resolve_properties();
         Ok(schema)
     }
@@ -198,6 +199,54 @@ impl Object {
 }
 
 impl NormalizedSchema {
+    // A Vec or an existing Box already breaks a layout cycle. Traverse only
+    // inline references, boxing the member that leads back to an ancestor.
+    fn box_recursive_members(&mut self) {
+        enum State {
+            Visiting,
+            Done,
+        }
+
+        fn visit<'a>(
+            object: &'a Object,
+            types: &'a BTreeMap<String, Object>,
+            states: &mut BTreeMap<&'a str, State>,
+            recursive: &mut Vec<(String, usize)>,
+        ) {
+            states.insert(&object.name, State::Visiting);
+            for (index, kind) in object.members().enumerate() {
+                let TypeKind::Telegram(name) = kind else { continue };
+                match states.get(name.as_str()) {
+                    Some(State::Visiting) => recursive.push((object.name.clone(), index)),
+                    Some(State::Done) => {}
+                    None => {
+                        if let Some(next) = types.get(name) {
+                            visit(next, types, states, recursive);
+                        }
+                    }
+                }
+            }
+            states.insert(&object.name, State::Done);
+        }
+
+        let mut states = BTreeMap::new();
+        let mut recursive = Vec::new();
+        for object in self.types.values() {
+            if !states.contains_key(object.name.as_str()) {
+                visit(object, &self.types, &mut states, &mut recursive);
+            }
+        }
+        for (name, index) in recursive {
+            let object = self.types.get_mut(&name).unwrap();
+            let kind = if index < object.fields.len() {
+                &mut object.fields[index].kind
+            } else {
+                &mut object.variants[index - object.fields.len()].kind
+            };
+            *kind = TypeKind::Boxed(Box::new(kind.clone()));
+        }
+    }
+
     // A type inherits its members' restrictions, even through recursive
     // references. Files need multipart transport and floats preclude Eq.
     fn resolve_properties(&mut self) {

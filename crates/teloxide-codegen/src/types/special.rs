@@ -1,11 +1,11 @@
 //! Wire objects whose mutually exclusive fields correspond to a Rust enum.
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use heck::ToUpperCamelCase;
 use proc_macro2::{Ident, TokenStream};
 use quote::quote;
 
-use crate::{generator, ident, Object, TypeKind};
+use crate::{generator, ident, Field, Object, TypeKind};
 
 pub(super) fn generate(
     object: &Object,
@@ -181,80 +181,109 @@ fn update(object: &Object, objects: &BTreeMap<String, Object>) -> Result<TokenSt
     })
 }
 
-// The schema has no structured list of entity tags or links between tags
-// and their payload fields. Keep the public variants and constructor argument
-// order independent of the wording and ordering of the field descriptions.
-const ENTITY_KINDS: &[(&str, &[&str])] = &[
-    ("mention", &[]),
-    ("hashtag", &[]),
-    ("cashtag", &[]),
-    ("bot_command", &[]),
-    ("url", &[]),
-    ("email", &[]),
-    ("phone_number", &[]),
-    ("bank_card_number", &[]),
-    ("ton_address", &[]),
-    ("bold", &[]),
-    ("italic", &[]),
-    ("underline", &[]),
-    ("strikethrough", &[]),
-    ("spoiler", &[]),
-    ("blockquote", &[]),
-    ("expandable_blockquote", &[]),
-    ("code", &[]),
-    ("pre", &["language"]),
-    ("text_link", &["url"]),
-    ("text_mention", &["user"]),
-    ("custom_emoji", &["custom_emoji_id"]),
-    ("date_time", &["unix_time", "date_time_format"]),
-];
+// Telegram sometimes documents alternatives inside a record instead of
+// declaring subtypes. Keep the listed order and match payloads only within
+// the clause that describes when the field is present.
+pub(super) fn documented_variants<'a>(
+    object: &'a Object,
+    shared: &[&str],
+    scope: impl Fn(&'a Field) -> Option<(&'a str, bool)>,
+) -> Result<Vec<(&'a str, Vec<Field>)>, String> {
+    let owner = &object.name;
+    let kind = object
+        .fields
+        .iter()
+        .find(|f| f.name == "type")
+        .ok_or_else(|| format!("missing {owner}.type"))?;
+    if !kind.required || kind.kind != TypeKind::String {
+        return Err(format!("{owner}.type must be a required string"));
+    }
+    let mut variants = quoted_tags(&kind.description, &format!("{owner}.type"))?
+        .into_iter()
+        .map(|tag| (tag, Vec::new()))
+        .collect::<Vec<_>>();
+    for field in &object.fields {
+        if field.name == "type" || shared.contains(&field.name.as_str()) {
+            continue;
+        }
+        let location = format!("{owner}.{}", field.name);
+        if field.required {
+            return Err(format!("{location} must be optional outside its variant"));
+        }
+        let (clause, required) = scope(field)
+            .ok_or_else(|| format!("cannot determine applicable types for {location}"))?;
+        for tag in quoted_tags(clause, &location)? {
+            let (_, fields) = variants
+                .iter_mut()
+                .find(|(key, _)| *key == tag)
+                .ok_or_else(|| format!("{location} refers to unknown {owner}.type {tag:?}"))?;
+            fields.push(Field { required, ..field.clone() });
+        }
+    }
+    Ok(variants)
+}
+
+fn quoted_tags<'a>(text: &'a str, location: &str) -> Result<Vec<&'a str>, String> {
+    let mut tags = Vec::new();
+    let mut names = BTreeSet::new();
+    let mut quotes = text.match_indices(['"', '“', '”', '`']);
+    while let Some((start, open)) = quotes.next() {
+        let Some((end, close)) = quotes.next() else {
+            return Err(format!("{location}: unterminated type tag"));
+        };
+        let tag = &text[start + open.len()..end];
+        if !matches!((open, close), ("“", "”") | ("\"", "\"") | ("`", "`"))
+            || !tag.starts_with(|c: char| c.is_ascii_lowercase())
+            || !tag.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
+        {
+            return Err(format!("{location}: invalid type tag {tag:?}"));
+        }
+        if !names.insert(tag.to_upper_camel_case()) {
+            return Err(format!("{location}: duplicate type tag {tag:?}"));
+        }
+        tags.push(tag);
+    }
+    if tags.is_empty() {
+        return Err(format!("{location}: expected quoted type tags"));
+    }
+    Ok(tags)
+}
 
 fn entity(object: &Object) -> Result<TokenStream, String> {
-    let mut remaining =
-        object.fields.iter().map(|field| (field.name.as_str(), field)).collect::<BTreeMap<_, _>>();
     for name in ["offset", "length"] {
-        let field =
-            remaining.remove(name).ok_or_else(|| format!("missing MessageEntity.{name}"))?;
+        let field = object
+            .fields
+            .iter()
+            .find(|f| f.name == name)
+            .ok_or_else(|| format!("missing MessageEntity.{name}"))?;
         if !field.required || !matches!(field.kind, TypeKind::Integer(_)) {
             return Err(format!("MessageEntity.{name} must be a required integer"));
         }
     }
-    let kind = remaining.remove("type").ok_or("missing MessageEntity.type")?;
-    if !kind.required || kind.kind != TypeKind::String {
-        return Err("MessageEntity.type must be a required string".into());
-    }
-    // Quotes are only a signal to review newly documented tags. Removing
-    // quotes or rewriting the description cannot delete a known variant.
-    for tag in kind.description.split(['"', '“', '”', '`']).skip(1).step_by(2) {
-        if !tag.is_empty()
-            && tag.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
-            && !ENTITY_KINDS.iter().any(|&(key, _)| key == tag)
-        {
-            return Err(format!(
-                "unknown MessageEntity.type {tag:?}, add its payload to ENTITY_KINDS"
-            ));
+    let kinds = documented_variants(object, &["offset", "length"], |field| {
+        let doc = field.description.trim_start_matches("Optional. ");
+        let (tags, rest) = doc.strip_prefix("For ")?.split_once(" only,")?;
+        if rest.contains(" only,") {
+            return None;
         }
-    }
+        // These two fields may still be omitted on their own variants.
+        let required = !matches!(field.name.as_str(), "language" | "date_time_format");
+        Some((tags, required))
+    })?;
     let mut variants = TokenStream::new();
     let mut constructors = TokenStream::new();
-    for &(key, payload) in ENTITY_KINDS {
+    for (key, mut payload) in kinds {
         let variant = ident(&key.to_upper_camel_case())?;
         let method = ident(key)?;
         let mut fields = TokenStream::new();
         let mut params = TokenStream::new();
         let mut args = TokenStream::new();
-        for &name in payload {
-            let field = remaining.remove(name).ok_or_else(|| {
-                format!("missing MessageEntity.{name} for {key}, review ENTITY_KINDS")
-            })?;
-            if field.required {
-                return Err(format!("MessageEntity.{name} must be optional outside {key}"));
-            }
-            let name = ident(name)?;
+        // Keep required arguments before optional formatting hints.
+        payload.sort_by_key(|field| !field.required);
+        for field in payload {
+            let name = ident(&field.name)?;
             let ty = &field.kind;
-            // Each extra field belongs to its variant. Only these values may
-            // still be omitted when their variant has been selected.
-            let (ty, attr) = if matches!(field.name.as_str(), "language" | "date_time_format") {
+            let (ty, attr) = if !field.required {
                 (quote!(Option<#ty>), quote!(#[serde(skip_serializing_if = "Option::is_none")]))
             } else if matches!(ty, TypeKind::DateTime) {
                 (quote!(#ty), generator::timestamp(true))
@@ -276,9 +305,6 @@ fn entity(object: &Object) -> Result<TokenStream, String> {
                 Self::new(MessageEntityKind::#variant #args, offset, length)
             }
         });
-    }
-    if let Some(name) = remaining.keys().next() {
-        return Err(format!("unmapped MessageEntity.{name}, add its tag to ENTITY_KINDS"));
     }
     let docs = object.docs();
     Ok(quote! {

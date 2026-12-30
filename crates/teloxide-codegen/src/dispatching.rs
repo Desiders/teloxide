@@ -11,7 +11,7 @@ use crate::{
 pub(super) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String> {
     let update = schema.types.get("Update").ok_or("missing Update")?;
     let message = schema.types.get("Message").ok_or("missing Message")?;
-    let parts = split_message(message)?;
+    let parts = split_message(message, schema)?;
     let mut messages = Filters::default();
     let mut updates = Filters::default();
     let mut allowed = Vec::new();

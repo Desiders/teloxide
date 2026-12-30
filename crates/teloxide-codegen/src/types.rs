@@ -35,7 +35,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
             _ if name.starts_with("PassportElementError") => continue,
             "ChatMember" => member::generate(object, &schema.types)?,
             "ChatPermissions" => member::permissions(object)?,
-            "Message" => message::generate(object)?,
+            "Message" => message::generate(object, schema)?,
             _ if !object.variants.is_empty() => unions::generate(object, schema)?,
             _ => match special::generate(object, &schema.types)? {
                 Some(tokens) => tokens,
@@ -393,6 +393,34 @@ fn record(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, Str
     })
 }
 
+// "True, if ..." describes a flag omitted when false. Request options that
+// also accept an explicit false normally need three states.
+fn flag(owner: &str, field: &Field) -> bool {
+    let key = field.name.as_str();
+    match owner {
+        "ChatAdministratorRights" => key == "can_manage_direct_messages",
+        "KeyboardButtonRequestUsers" | "KeyboardButtonRequestChat" => {
+            key.starts_with("request_") || key == "bot_is_member"
+        }
+        "InputChecklist"
+        | "ReplyKeyboardMarkup"
+        | "ReplyKeyboardRemove"
+        | "ForceReply"
+        | "Message" => true,
+        _ if (owner.starts_with("InputMedia") || owner.starts_with("InputPaidMedia"))
+            && matches!(key, "has_spoiler" | "show_caption_above_media") =>
+        {
+            true
+        }
+        _ if owner.starts_with("InlineQueryResult") && key == "show_caption_above_media" => true,
+        // Existing callers distinguish an absent flag on these objects.
+        "ForumTopicCreated" | "ForumTopic" | "WriteAccessAllowed" | "Gift" | "UniqueGift"
+        | "UniqueGiftInfo" | "BotCommand" | "RichMessage" => false,
+        _ if owner.starts_with("RichBlock") => false,
+        _ => field.description.trim_start_matches("Optional. ").starts_with("True, "),
+    }
+}
+
 struct Member {
     id: Ident,
     declaration: TokenStream,
@@ -476,47 +504,7 @@ impl Member {
             }
             _ => quote!(),
         };
-        let default_bool = !field.required
-            && *ty == TypeKind::Boolean
-            && (matches!(
-                owner,
-                "Message"
-                    | "User"
-                    | "PublicChatSupergroup"
-                    | "BusinessBotRights"
-                    | "SwitchInlineQueryChosenChat"
-                    | "LinkPreviewOptions"
-                    | "ForceReply"
-                    | "ReplyKeyboardRemove"
-                    | "ChatFullInfo"
-                    | "ChatFullInfoPrivate"
-                    | "ChatFullInfoPublicChannel"
-                    | "ChatFullInfoPublicSupergroup"
-                    | "ChatMemberUpdated"
-                    | "ChatMemberAdministrator"
-                    | "Sticker"
-                    | "ReplyKeyboardMarkup"
-                    | "BackgroundTypePattern"
-                    | "BackgroundTypeWallpaper"
-                    | "ChatBoostSourceGiveaway"
-                    | "Checklist"
-                    | "InputChecklist"
-                    | "ExternalReplyInfo"
-                    | "GiftInfo"
-                    | "Giveaway"
-                    | "GiveawayCompleted"
-                    | "GiveawayWinners"
-                    | "OwnedGiftRegular"
-                    | "OwnedGiftUnique"
-                    | "SuccessfulPayment"
-                    | "TextQuote"
-            ) || (owner == "ChatAdministratorRights" && key == "can_manage_direct_messages")
-                || (owner == "KeyboardButtonRequestUsers" && key.starts_with("request_"))
-                || (owner == "KeyboardButtonRequestChat"
-                    && (key.starts_with("request_") || key == "bot_is_member"))
-                || (owner.starts_with("InlineQueryResult") && key == "show_caption_above_media")
-                || (matches!(key, "has_spoiler" | "show_caption_above_media")
-                    && (owner.starts_with("InputMedia") || owner.starts_with("InputPaidMedia"))));
+        let default_bool = !field.required && *ty == TypeKind::Boolean && flag(owner, field);
         let default_field = match (owner, key) {
             ("File", "file_path") | ("ReplyKeyboardMarkup", "input_field_placeholder") => {
                 Some("String::is_empty")

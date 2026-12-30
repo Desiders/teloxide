@@ -246,3 +246,31 @@ fn generated_modules_contain_direct_rust_implementations() {
         assert!(source.contains("fn send_message<"), "{}", path.display());
     }
 }
+
+#[test]
+fn shared_inline_alternatives_follow_the_schema_across_records_and_methods() {
+    let schema = json!({
+        "types": {
+            "CardVideo": {"name": "CardVideo", "fields": [
+                {"name":"type","types":["String"],"required":true,"description":"Type, always \"video\"."},
+                {"name":"media","types":["String"],"required":true,"description":"Use attach://video."}
+            ]},
+            "CardText": {"name": "CardText","fields":[
+                {"name":"type","types":["String"],"required":true,"description":"Type, always \"text\"."}
+            ]},
+            "Preview": {"name":"Preview", "fields":[
+                {"name":"card","types":["CardVideo","CardText"],"required":true}
+            ]}
+        },
+        "methods": {"sendCards": {"name":"sendCards", "returns":["Boolean"],"fields":[
+            {"name":"card","types":["Array of Array of CardText","Array of Array of CardVideo"],"required":true}
+        ]}}
+    }).to_string();
+
+    let types = generate_types(&schema).unwrap();
+    assert_eq!(types.matches("pub enum Card {").count(), 1);
+    assert!(types.contains("pub card: crate::types::Card,"));
+    let methods = generate_methods(&schema).unwrap();
+    assert!(methods.contains("pub card: Vec<Vec<crate::types::Card>>"));
+    assert!(methods.contains("impl MultipartPayload for SendCards"));
+}

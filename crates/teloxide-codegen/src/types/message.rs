@@ -9,7 +9,7 @@ use super::Member;
 use crate::{
     ident,
     parser::message::{fallback, getter_name, split_message},
-    Field, Object, TypeKind,
+    Field, NormalizedSchema, Object, TypeKind,
 };
 
 #[derive(Default)]
@@ -104,8 +104,8 @@ fn getter(
     })
 }
 
-pub(super) fn generate(object: &Object) -> Result<TokenStream, String> {
-    let parts = split_message(object)?;
+pub(super) fn generate(object: &Object, schema: &NormalizedSchema) -> Result<TokenStream, String> {
+    let parts = split_message(object, schema)?;
     let mut envelope = TokenStream::new();
     let mut common = TokenStream::new();
     let mut getters = TokenStream::new();

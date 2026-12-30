@@ -13,25 +13,14 @@ const IDS: &[(&str, &str)] = &[
     ("RequestId", "i32"),
     ("ChecklistTaskId", "i32"),
     ("UpdateId", "u32"),
-    ("BoostId", "String"),
-    ("BusinessConnectionId", "String"),
-    ("CallbackQueryId", "String"),
-    ("CustomEmojiId", "String"),
-    ("EffectId", "String"),
-    ("FileId", "String"),
-    ("FileUniqueId", "String"),
-    ("GiftId", "String"),
-    ("InlineQueryId", "String"),
-    ("MediaGroupId", "String"),
-    ("OwnedGiftId", "String"),
-    ("PollId", "String"),
-    ("PreCheckoutQueryId", "String"),
-    ("ShippingQueryId", "String"),
-    ("TelegramTransactionId", "String"),
 ];
 
 pub(super) fn generate() -> Result<Vec<(String, TokenStream)>, String> {
-    IDS.iter().map(|&(name, inner)| Ok((name.to_snake_case(), identifier(name, inner)?))).collect()
+    IDS.iter()
+        .copied()
+        .chain(crate::parser::STRING_IDS.iter().map(|&name| (name, "String")))
+        .map(|(name, inner)| Ok((name.to_snake_case(), identifier(name, inner)?)))
+        .collect()
 }
 
 pub(super) fn identifier(name: &str, inner: &str) -> Result<TokenStream, String> {

@@ -1,7 +1,11 @@
 //! Split Telegram's flat Message into teloxide's envelope, service events
 //! and ordinary messages with a media kind. Field order has no wire meaning.
 
-use crate::{Field, Object, TypeKind};
+use std::collections::BTreeMap;
+
+use heck::ToSnakeCase;
+
+use crate::{parser::VariantKind, Field, NormalizedSchema, Object, TypeKind};
 
 #[derive(Default)]
 pub(crate) struct MessageParts<'a> {
@@ -40,40 +44,57 @@ pub(crate) fn getter_name(key: &str) -> Result<proc_macro2::Ident, String> {
     })
 }
 
-fn captioned(key: &str) -> bool {
-    matches!(
-        key,
-        "animation"
-            | "audio"
-            | "document"
-            | "live_photo"
-            | "paid_media"
-            | "photo"
-            | "video"
-            | "voice"
-            | "widget"
-    )
+// A message can carry the same content as an external reply. The corresponding
+// send method tells us whether Telegram accepts a caption for that content.
+fn media_kinds(schema: &NormalizedSchema) -> BTreeMap<String, bool> {
+    let mut media = BTreeMap::new();
+    if let Some(reply) = schema.types.get("ExternalReplyInfoKind") {
+        for variant in &reply.variants {
+            if let VariantKind::Field(key) = &variant.discriminator {
+                media.insert(key.clone(), false);
+            }
+        }
+    }
+    for method in &schema.methods {
+        let Some(kind) = method.wire_name.strip_prefix("send") else { continue };
+        if matches!(&method.output, TypeKind::Telegram(name) if name == "Message") {
+            *media.entry(kind.to_snake_case()).or_default() |=
+                method.fields.iter().any(|f| f.name == "caption");
+        }
+    }
+    media
 }
 
-// Only infer a new service event for optional objects that Telegram
-// explicitly identifies as such. Known keys keep their layout if the
-// wording changes, and ambiguous fields still require a decision.
-fn service_event(field: &Field) -> bool {
-    let description = field.description.trim_start_matches("Optional. ");
-    !field.required
-        && matches!(field.kind, TypeKind::Telegram(_))
-        && (description.starts_with("Service message:")
-            || description.starts_with("Message is a service message "))
+fn service_type(schema: &NormalizedSchema, name: &str) -> bool {
+    let Some(doc) = schema.types.get(name).and_then(|ty| ty.description.first()) else {
+        return false;
+    };
+    doc.starts_with("Describes a service message")
+        || doc.starts_with("This object represents a service message")
+        || doc.starts_with("This object represents the content of a service message")
 }
 
-pub(crate) fn split_message(object: &Object) -> Result<MessageParts<'_>, String> {
+fn common_metadata(field: &Field) -> bool {
+    let key = &field.name;
+    key.starts_with("reply_to_")
+        || key.starts_with("forward_")
+        || (field.kind == TypeKind::Boolean && (key.starts_with("is_") || key.starts_with("has_")))
+}
+
+pub(crate) fn split_message<'a>(
+    object: &'a Object,
+    schema: &NormalizedSchema,
+) -> Result<MessageParts<'a>, String> {
+    let media_kinds = media_kinds(schema);
     let mut parts = MessageParts::default();
     let mut captions = Vec::new();
     let mut text = Vec::new();
     for field in &object.fields {
-        match field.name.as_str() {
-            "message_id"
-            | "message_thread_id"
+        let key = field.name.as_str();
+        match key {
+            // Fields present on every message, including service events.
+            _ if field.required => parts.envelope.push(field),
+            "message_thread_id"
             | "direct_messages_topic"
             | "from"
             | "sender_chat"
@@ -81,113 +102,80 @@ pub(crate) fn split_message(object: &Object) -> Result<MessageParts<'_>, String>
             | "sender_tag"
             | "receiver_user"
             | "ephemeral_message_id"
-            | "date"
             | "guest_query_id"
-            | "chat"
             | "is_topic_message"
             | "is_paid_post"
             | "suggested_post_info"
             | "via_bot"
             | "guest_bot_caller_user"
-            | "guest_bot_caller_chat" => parts.envelope.push(field),
+            | "guest_bot_caller_chat" => {
+                parts.envelope.push(field);
+            }
+
+            "entities" | "link_preview_options" => text.push(field),
+            "caption" | "show_caption_above_media" | "has_media_spoiler" | "media_group_id" => {
+                captions.push(field);
+            }
+            "migrate_to_chat_id" | "migrate_from_chat_id" => parts.migration.push(field),
 
             "sender_boost_count"
             | "business_connection_id"
-            | "forward_origin"
-            | "is_automatic_forward"
-            | "reply_to_message"
             | "external_reply"
             | "quote"
-            | "reply_to_story"
-            | "reply_to_checklist_task_id"
-            | "reply_to_poll_option_id"
             | "edit_date"
-            | "has_protected_content"
-            | "is_from_offline"
             | "author_signature"
             | "paid_star_count"
             | "effect_id"
             | "reply_markup" => parts.common.push(field),
 
-            "entities" | "link_preview_options" => text.push(field),
-            "caption"
-            | "caption_entities"
-            | "show_caption_above_media"
-            | "has_media_spoiler"
-            | "media_group_id" => captions.push(field),
-
-            "migrate_to_chat_id" | "migrate_from_chat_id" => parts.migration.push(field),
-
-            // The schema puts ordinary media and service events in the same
-            // flat list. Group them by wire key to keep the Rust API stable
-            // across documentation changes. Core also exposes dice and
-            // invoice directly on MessageKind.
-            "dice"
-            | "new_chat_members"
+            // Teloxide exposes these as MessageKind even though they are also
+            // sendable or can appear in an external reply.
+            "dice" | "invoice" | "giveaway" | "giveaway_winners" => parts.events.push(field),
+            // These events have scalar or shared payloads, or their object
+            // documentation doesn't identify them as service messages.
+            "new_chat_members"
             | "left_chat_member"
-            | "chat_owner_left"
-            | "chat_owner_changed"
             | "new_chat_title"
             | "new_chat_photo"
             | "delete_chat_photo"
             | "group_chat_created"
             | "supergroup_chat_created"
             | "channel_chat_created"
-            | "message_auto_delete_timer_changed"
             | "pinned_message"
-            | "invoice"
             | "successful_payment"
             | "refunded_payment"
             | "users_shared"
             | "chat_shared"
-            | "gift"
-            | "unique_gift"
-            | "gift_upgrade_sent"
             | "connected_website"
-            | "write_access_allowed"
             | "passport_data"
-            | "proximity_alert_triggered"
-            | "boost_added"
             | "chat_background_set"
-            | "checklist_tasks_done"
-            | "checklist_tasks_added"
-            | "community_chat_added"
-            | "community_chat_joined"
-            | "community_chat_removed"
-            | "direct_message_price_changed"
-            | "forum_topic_created"
-            | "forum_topic_edited"
-            | "forum_topic_closed"
-            | "forum_topic_reopened"
-            | "general_forum_topic_hidden"
-            | "general_forum_topic_unhidden"
-            | "giveaway_created"
-            | "giveaway"
-            | "giveaway_winners"
-            | "giveaway_completed"
             | "managed_bot_created"
-            | "paid_message_price_changed"
-            | "paid_messages_waived"
-            | "poll_option_added"
-            | "poll_option_deleted"
-            | "suggested_post_approved"
-            | "suggested_post_approval_failed"
-            | "suggested_post_declined"
-            | "suggested_post_paid"
-            | "suggested_post_refunded"
-            | "ton_wallet_transfer"
-            | "video_chat_scheduled"
-            | "video_chat_started"
-            | "video_chat_ended"
-            | "video_chat_participants_invited"
             | "web_app_data" => parts.events.push(field),
-            "text" | "rich_message" | "animation" | "audio" | "document" | "live_photo"
-            | "paid_media" | "photo" | "sticker" | "story" | "video" | "video_note" | "voice"
-            | "widget" | "checklist" | "contact" | "game" | "poll" | "venue" | "location" => {
-                parts.media.push(Media { field, extras: Vec::new() });
+
+            "text" => parts.media.push(Media { field, extras: Vec::new() }),
+            _ => {
+                let description = field.description.trim_start_matches("Optional. ");
+                let service = description.starts_with("Service message:")
+                    || description.starts_with("Message is a service message");
+                let ty = field.kind.reference();
+                let event = service || ty.is_some_and(|ty| service_type(schema, ty));
+                let content = media_kinds.contains_key(key)
+                    || (!service
+                        && (description.starts_with("Message is a ")
+                            || description.starts_with("Message is an ")
+                            || description.starts_with("Message contains ")));
+                // Only infer a new variant for an object. A scalar might be
+                // metadata even if the description mentions a service event.
+                match (event, content) {
+                    (true, false) if ty.is_some() => parts.events.push(field),
+                    (false, true) if ty.is_some() => {
+                        parts.media.push(Media { field, extras: Vec::new() })
+                    }
+                    (false, false) if key.starts_with("caption_") => captions.push(field),
+                    (false, false) if common_metadata(field) => parts.common.push(field),
+                    _ => return Err(format!("classify Message.{key} in split_message")),
+                }
             }
-            _ if service_event(field) => parts.events.push(field),
-            key => return Err(format!("classify Message.{key} in split_message")),
         }
     }
 
@@ -205,7 +193,7 @@ pub(crate) fn split_message(object: &Object) -> Result<MessageParts<'_>, String>
         if matches!(key, "text" | "rich_message") {
             media.extras.extend_from_slice(&text);
         }
-        if captioned(key) {
+        if media_kinds.get(key) == Some(&true) {
             media.extras.extend_from_slice(&captions);
         }
     }
@@ -218,19 +206,73 @@ mod tests {
     use crate::{Schema, SCHEMA};
 
     #[test]
+    fn new_media_and_events_follow_the_schema() {
+        let schema = Schema::parse(r#"{
+            "types": {
+                "Message": {"name":"Message","fields":[
+                    {"name":"stamp","required":true,"types":["Integer"]},
+                    {"name":"clip","required":false,"types":["Clip"]},
+                    {"name":"preview","required":false,"types":["Preview"]},
+                    {"name":"badge","required":false,"types":["Badge"],"description":"Optional. Message is a badge"},
+                    {"name":"badge_updated","required":false,"types":["BadgeUpdated"]},
+                    {"name":"reply_to_badge_id","required":false,"types":["String"]},
+                    {"name":"is_private_copy","required":false,"types":["Boolean"]},
+                    {"name":"caption","required":false,"types":["String"]},
+                    {"name":"caption_style","required":false,"types":["String"]}
+                ]},
+                "ExternalReplyInfo": {"name":"ExternalReplyInfo","fields":[
+                    {"name":"preview","required":false,"types":["Preview"]}
+                ]},
+                "Clip": {"name":"Clip"},
+                "Preview": {"name":"Preview"},
+                "Badge": {"name":"Badge"},
+                "BadgeUpdated": {"name":"BadgeUpdated","description":["Describes a service message about a badge."]}
+            },
+            "methods": {
+                "sendClip": {"name":"sendClip","returns":["Message"],"fields":[
+                    {"name":"caption","required":false,"types":["String"]}
+                ]}
+            }
+        }"#).unwrap().normalize().unwrap();
+        let parts = split_message(&schema.types["Message"], &schema).unwrap();
+        let names = |fields: &[&Field]| fields.iter().map(|f| f.name.clone()).collect::<Vec<_>>();
+        assert_eq!(names(&parts.envelope), ["stamp"]);
+        assert_eq!(names(&parts.events), ["badge_updated"]);
+        assert_eq!(names(&parts.common), ["reply_to_badge_id", "is_private_copy"]);
+        assert!(parts.media.iter().map(|m| m.field.name.as_str()).eq(["clip", "preview", "badge"]));
+        assert_eq!(names(&parts.media[0].extras), ["caption", "caption_style"]);
+        assert!(parts.media[1..].iter().all(|m| m.extras.is_empty()));
+    }
+
+    #[test]
+    fn ambiguous_variants_require_a_decision() {
+        let mut schema = Schema::parse(SCHEMA).unwrap().normalize().unwrap();
+        let mut message = schema.types.remove("Message").unwrap();
+        let video = message.fields.iter_mut().find(|f| f.name == "video").unwrap();
+        video.description = "Optional. Service message: something changed".into();
+        let error = split_message(&message, &schema).err().unwrap();
+        assert!(error.contains("Message.video") && error.contains("split_message"), "{error}");
+    }
+
+    #[test]
     fn message_classification_is_independent_of_wording_and_order() {
         let mut schema = Schema::parse(SCHEMA).unwrap().normalize().unwrap();
-        let message = schema.types.get_mut("Message").unwrap();
+        let mut message = schema.types.remove("Message").unwrap();
         for field in &mut message.fields {
             field.description.clear();
         }
         for _ in 0..2 {
-            let parts = split_message(message).unwrap();
+            let parts = split_message(&message, &schema).unwrap();
             assert!(parts.events.iter().any(|f| f.name == "successful_payment"));
             assert!(parts.events.iter().any(|f| f.name == "new_chat_title"));
-            assert!(parts.media.iter().any(|m| m.field.name == "video"));
+            assert!(parts.events.iter().any(|f| f.name == "forum_topic_created"));
+            assert!(parts.events.iter().any(|f| f.name == "dice"));
             assert!(parts.common.iter().any(|f| f.name == "reply_markup"));
             let position = |name| parts.media.iter().position(|m| m.field.name == name).unwrap();
+            for name in ["video", "widget", "paid_media"] {
+                assert!(parts.media[position(name)].extras.iter().any(|f| f.name == "caption"));
+            }
+            assert!(parts.media[position("sticker")].extras.is_empty());
             assert!(position("animation") < position("document"));
             assert!(position("venue") < position("location"));
             assert!(position("rich_message") < position("text"));

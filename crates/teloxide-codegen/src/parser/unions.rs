@@ -1,5 +1,8 @@
 //! Resolve subtype names and discriminators.
-use std::{cmp::Reverse, collections::BTreeSet};
+use std::{
+    cmp::Reverse,
+    collections::{BTreeMap, BTreeSet},
+};
 
 use heck::ToUpperCamelCase;
 
@@ -58,56 +61,82 @@ impl RawType {
 }
 
 impl Schema {
-    // These unions occur inline in Telegram's fields. Give them names once,
-    // just like ordinary schema types, and share their constructors and uploads.
+    // Normalize inline alternatives before parsing fields. Share one enum
+    // across methods even if Telegram lists the alternatives in a different order.
     pub(super) fn compose_unions(&mut self) -> Result<(), String> {
-        let markup = self
-            .methods
+        let declared = self
+            .types
             .values()
-            .flat_map(|m| &m.fields)
-            .filter(|f| f.name == "reply_markup" && f.types.len() > 1);
-        let mut choices: Option<Vec<String>> = None;
-        for field in markup {
-            if let Some(previous) = &choices {
-                if previous.iter().collect::<BTreeSet<_>>()
-                    != field.types.iter().collect::<BTreeSet<_>>()
-                {
-                    return Err("reply_markup has inconsistent alternatives across methods".into());
-                }
+            .filter(|ty| !ty.subtypes.is_empty())
+            .map(|ty| (ty.name.clone(), ty.subtypes.iter().cloned().collect::<BTreeSet<_>>()))
+            .collect::<Vec<_>>();
+        let mut unions = BTreeMap::<String, RawType>::new();
+        let fields = self
+            .types
+            .values_mut()
+            .flat_map(|ty| &mut ty.fields)
+            .chain(self.methods.values_mut().flat_map(|method| &mut method.fields));
+        for field in fields.filter(|f| f.types.len() > 1) {
+            let first = &field.types[0];
+            let prefix = &first[..first.len() - first.trim_start_matches("Array of ").len()];
+            let Some(choices) = field
+                .types
+                .iter()
+                .map(|ty| {
+                    ty.strip_prefix(prefix)
+                        .filter(|item| !item.starts_with("Array of "))
+                        .map(str::to_owned)
+                })
+                .collect::<Option<Vec<_>>>()
+            else {
+                return Err(format!("{} has alternatives with different array depths", field.name));
+            };
+            // Pairs of primitives and file references have scalar representations.
+            if choices.iter().any(|ty| {
+                matches!(ty.as_str(), "String" | "Integer" | "Float" | "Boolean" | "InputFile")
+            }) {
+                continue;
+            }
+            let alternatives = choices.iter().cloned().collect::<BTreeSet<_>>();
+            let existing = declared.iter().find(|(_, set)| *set == alternatives).or_else(|| {
+                declared.iter().find(|(name, set)| {
+                    // Albums accept a subset of InputMedia. Keep the enum
+                    // when all elements are members of the named family.
+                    !prefix.is_empty()
+                        && alternatives.is_subset(set)
+                        && choices.iter().all(|ty| ty.starts_with(name))
+                })
+            });
+            let name = if let Some((name, _)) = existing {
+                name.clone()
             } else {
-                choices = Some(field.types.clone());
+                let (name, doc) = match field.name.as_str() {
+                    "reply_markup" => {
+                        ("ReplyMarkup".into(), "Keyboard choices accepted by reply_markup.")
+                    }
+                    "media" if choices.iter().all(|ty| ty.starts_with("InputMedia")) => {
+                        ("InputRichMedia".into(), "Media attached to a rich message.")
+                    }
+                    _ => (field.name.to_upper_camel_case(), field.description.as_str()),
+                };
+                let union = unions.entry(name.clone()).or_insert_with(|| RawType {
+                    name: name.clone(),
+                    description: vec![doc.to_owned()],
+                    subtypes: choices,
+                    ..RawType::default()
+                });
+                if union.subtypes.iter().cloned().collect::<BTreeSet<_>>() != alternatives {
+                    return Err(format!("{} has inconsistent alternatives", field.name));
+                }
+                name
+            };
+            field.types = vec![format!("{prefix}{name}")];
+        }
+        for (name, union) in unions {
+            if self.types.insert(name.clone(), union).is_some() {
+                return Err(format!("schema already declares synthetic type {name}"));
             }
         }
-        if let Some(choices) = choices {
-            self.add_union("ReplyMarkup", "Keyboard choices accepted by reply_markup.", choices)?;
-        }
-        if let Some(field) = self
-            .types
-            .get("InputRichMessageMedia")
-            .and_then(|ty| ty.fields.iter().find(|f| f.name == "media" && f.types.len() > 1))
-        {
-            self.add_union(
-                "InputRichMedia",
-                "Media attached to a rich message.",
-                field.types.clone(),
-            )?;
-        }
-        Ok(())
-    }
-
-    fn add_union(&mut self, name: &str, doc: &str, subtypes: Vec<String>) -> Result<(), String> {
-        if self.types.contains_key(name) {
-            return Err(format!("schema already declares synthetic type {name}"));
-        }
-        self.types.insert(
-            name.into(),
-            RawType {
-                name: name.into(),
-                description: vec![doc.into()],
-                subtypes,
-                ..RawType::default()
-            },
-        );
         Ok(())
     }
 

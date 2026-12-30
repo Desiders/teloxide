@@ -1463,10 +1463,10 @@ where
 
     type SendChatJoinRequestWebApp =
         ErasedRequest<'a, payloads::SendChatJoinRequestWebApp, Self::Err>;
-    fn send_chat_join_request_web_app<T0: Into<String>, T1: Into<String>>(
+    fn send_chat_join_request_web_app<T0: Into<String>>(
         &self,
         chat_join_request_query_id: T0,
-        web_app_url: T1,
+        web_app_url: url::Url,
     ) -> Self::SendChatJoinRequestWebApp {
         self.inner.send_chat_join_request_web_app(payloads::SendChatJoinRequestWebApp::new(
             chat_join_request_query_id,

@@ -13,7 +13,7 @@ impl<'de> serde::Deserialize<'de> for InputMediaLink {
             #[serde(rename = "type")]
             _tag: Tag,
             /// HTTP URL of the link
-            pub url: String,
+            pub url: url::Url,
         }
         let Wire { url, .. } = Wire::deserialize(deserializer)?;
         Ok(Self { url })
@@ -27,13 +27,13 @@ impl<'de> serde::Deserialize<'de> for InputMediaLink {
 #[serde(tag = "type", rename = "link")]
 pub struct InputMediaLink {
     /// HTTP URL of the link
-    pub url: String,
+    pub url: url::Url,
 }
 
 impl InputMediaLink {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn new<T0: Into<String>>(url: T0) -> Self {
-        Self { url: url.into() }
+    pub const fn new(url: url::Url) -> Self {
+        Self { url }
     }
 }

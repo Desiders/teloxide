@@ -19,7 +19,7 @@ pub struct EditSharedWidgetData {
     /// may be cached client-side; 5-3600. If omitted, then the current value is
     /// kept, which is 30 by default.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub cache_time: Option<u32>,
+    pub cache_time: Option<u16>,
 }
 
 impl EditSharedWidgetData {
@@ -53,7 +53,7 @@ pub trait EditSharedWidgetDataSetters: HasPayload<Payload = EditSharedWidgetData
 
     /// Setter for [`cache_time`](EditSharedWidgetData::cache_time) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
-    fn cache_time(mut self, cache_time: u32) -> Self {
+    fn cache_time(mut self, cache_time: u16) -> Self {
         self.payload_mut().cache_time = Some(cache_time);
         self
     }

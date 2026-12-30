@@ -15,10 +15,11 @@ pub struct LivePhoto {
     /// Video height as defined by the sender
     pub height: u32,
     /// Duration of the video in seconds as defined by the sender
-    pub duration: u32,
+    pub duration: crate::types::Seconds,
     /// Optional. MIME type of the file as defined by the sender
+    #[serde(with = "serde_with::As::<Option<serde_with::DisplayFromStr>>")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mime_type: Option<String>,
+    pub mime_type: Option<mime::Mime>,
 }
 
 impl LivePhoto {
@@ -29,8 +30,8 @@ impl LivePhoto {
     }
 
     #[must_use]
-    pub fn mime_type<T: Into<String>>(mut self, mime_type: T) -> Self {
-        self.mime_type = Some(mime_type.into());
+    pub fn mime_type(mut self, mime_type: mime::Mime) -> Self {
+        self.mime_type = Some(mime_type);
         self
     }
 }

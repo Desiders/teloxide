@@ -6,13 +6,13 @@
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Deserialize, serde::Serialize)]
 pub struct Link {
     /// URL of the link
-    pub url: String,
+    pub url: url::Url,
 }
 
 impl Link {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn new<T0: Into<String>>(url: T0) -> Self {
-        Self { url: url.into() }
+    pub const fn new(url: url::Url) -> Self {
+        Self { url }
     }
 }

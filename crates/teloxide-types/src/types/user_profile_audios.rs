@@ -6,7 +6,7 @@
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Deserialize, serde::Serialize)]
 pub struct UserProfileAudios {
     /// Total number of profile audios for the target user
-    pub total_count: i64,
+    pub total_count: u32,
     /// Requested profile audios
     pub audios: Vec<crate::types::Audio>,
 }
@@ -14,7 +14,7 @@ pub struct UserProfileAudios {
 impl UserProfileAudios {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn new<T0: IntoIterator<Item = crate::types::Audio>>(total_count: i64, audios: T0) -> Self {
+    pub fn new<T0: IntoIterator<Item = crate::types::Audio>>(total_count: u32, audios: T0) -> Self {
         Self { total_count, audios: audios.into_iter().collect() }
     }
 }

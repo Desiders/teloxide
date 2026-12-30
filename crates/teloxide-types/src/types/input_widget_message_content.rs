@@ -20,7 +20,7 @@ pub struct InputWidgetMessageContent {
     /// the widget isn't fixed. The height is clamped by the app to the range
     /// 50-600.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub height: Option<u32>,
+    pub height: Option<u16>,
     /// Optional. Public data of the widget, 0-1024 bytes, which will be
     /// available wherever the widget is shown. If the widget is shared, then
     /// all messages with it will have the same public data.
@@ -88,7 +88,7 @@ impl InputWidgetMessageContent {
     }
 
     #[must_use]
-    pub const fn height(mut self, height: u32) -> Self {
+    pub const fn height(mut self, height: u16) -> Self {
         self.height = Some(height);
         self
     }

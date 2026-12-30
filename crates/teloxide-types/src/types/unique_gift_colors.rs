@@ -11,24 +11,27 @@ pub struct UniqueGiftColors {
     /// Custom emoji identifier of the unique gift's symbol
     pub symbol_custom_emoji_id: crate::types::CustomEmojiId,
     /// Main color used in light themes; RGB format
-    pub light_theme_main_color: i64,
+    pub light_theme_main_color: crate::types::Rgb,
     /// List of 1-3 additional colors used in light themes; RGB format
-    pub light_theme_other_colors: Vec<i64>,
+    pub light_theme_other_colors: Vec<crate::types::Rgb>,
     /// Main color used in dark themes; RGB format
-    pub dark_theme_main_color: i64,
+    pub dark_theme_main_color: crate::types::Rgb,
     /// List of 1-3 additional colors used in dark themes; RGB format
-    pub dark_theme_other_colors: Vec<i64>,
+    pub dark_theme_other_colors: Vec<crate::types::Rgb>,
 }
 
 impl UniqueGiftColors {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn new<T0: IntoIterator<Item = i64>, T1: IntoIterator<Item = i64>>(
+    pub fn new<
+        T0: IntoIterator<Item = crate::types::Rgb>,
+        T1: IntoIterator<Item = crate::types::Rgb>,
+    >(
         model_custom_emoji_id: crate::types::CustomEmojiId,
         symbol_custom_emoji_id: crate::types::CustomEmojiId,
-        light_theme_main_color: i64,
+        light_theme_main_color: crate::types::Rgb,
         light_theme_other_colors: T0,
-        dark_theme_main_color: i64,
+        dark_theme_main_color: crate::types::Rgb,
         dark_theme_other_colors: T1,
     ) -> Self {
         Self {

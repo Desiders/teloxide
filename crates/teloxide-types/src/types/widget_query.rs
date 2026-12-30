@@ -30,7 +30,7 @@ pub struct WidgetQuery {
     /// message was sent. Can be either "sender" for a private chat with the
     /// inline query sender, "private", "group", "supergroup", or "channel".
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub chat_type: Option<String>,
+    pub chat_type: Option<crate::types::ChatType>,
     /// Type of the query
     #[serde(rename = "type")]
     pub type_: crate::types::WidgetQueryType,
@@ -85,8 +85,8 @@ impl WidgetQuery {
     }
 
     #[must_use]
-    pub fn chat_type<T: Into<String>>(mut self, chat_type: T) -> Self {
-        self.chat_type = Some(chat_type.into());
+    pub fn chat_type(mut self, chat_type: crate::types::ChatType) -> Self {
+        self.chat_type = Some(chat_type);
         self
     }
 

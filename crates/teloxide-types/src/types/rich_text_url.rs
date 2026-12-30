@@ -15,7 +15,7 @@ impl<'de> serde::Deserialize<'de> for RichTextUrl {
             /// The text
             pub text: crate::types::RichText,
             /// URL of the link
-            pub url: String,
+            pub url: url::Url,
         }
         let Wire { text, url, .. } = Wire::deserialize(deserializer)?;
         Ok(Self { text, url })
@@ -31,13 +31,13 @@ pub struct RichTextUrl {
     /// The text
     pub text: crate::types::RichText,
     /// URL of the link
-    pub url: String,
+    pub url: url::Url,
 }
 
 impl RichTextUrl {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub fn new<T0: Into<String>>(text: crate::types::RichText, url: T0) -> Self {
-        Self { text, url: url.into() }
+    pub const fn new(text: crate::types::RichText, url: url::Url) -> Self {
+        Self { text, url }
     }
 }

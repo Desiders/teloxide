@@ -7,13 +7,13 @@
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Deserialize, serde::Serialize)]
 pub struct VideoChatEnded {
     /// Video chat duration in seconds
-    pub duration: u32,
+    pub duration: crate::types::Seconds,
 }
 
 impl VideoChatEnded {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub const fn new(duration: u32) -> Self {
+    pub const fn new(duration: crate::types::Seconds) -> Self {
         Self { duration }
     }
 }

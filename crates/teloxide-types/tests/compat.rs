@@ -271,10 +271,11 @@ fn poll_formatting_is_exclusive_and_old_votes_still_decode() {
     let poll: Poll = from_value(json!({
         "id":"p","question":"q","options":[{"text":"a","voter_count":1}],
         "is_closed":true,"total_voter_count":1,"is_anonymous":true,
-        "type":"regular","allows_multiple_answers":false
+        "type":"regular","allows_multiple_answers":false,"country_codes":["DE","FT"]
     }))
     .unwrap();
     assert!(!poll.members_only);
+    assert_eq!(to_value(&poll).unwrap()["country_codes"], json!(["DE", "FT"]));
     assert_eq!(poll.options[0].voter_count, 1_u32);
 }
 

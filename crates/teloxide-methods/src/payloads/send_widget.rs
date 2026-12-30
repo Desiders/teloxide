@@ -30,7 +30,7 @@ pub struct SendWidget {
     /// Height of the widget in logical pixels; omit if the height of the widget
     /// isn't fixed. The height is clamped by the app to the range 50-600.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub height: Option<u32>,
+    pub height: Option<u16>,
     /// Public data of the widget, 0-1024 bytes, which will be available
     /// wherever the widget is shown. If the widget is shared, then all messages
     /// with it will have the same public data.
@@ -151,7 +151,7 @@ pub trait SendWidgetSetters: HasPayload<Payload = SendWidget> + Sized {
 
     /// Setter for [`height`](SendWidget::height) field.
     #[must_use = "Payloads and requests do nothing unless sent"]
-    fn height(mut self, height: u32) -> Self {
+    fn height(mut self, height: u16) -> Self {
         self.payload_mut().height = Some(height);
         self
     }

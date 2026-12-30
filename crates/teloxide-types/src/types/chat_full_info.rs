@@ -76,7 +76,7 @@ pub struct ChatFullInfo {
     /// Optional. The number of Telegram Stars a general user has to pay to send
     /// a message to the chat
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub paid_message_star_count: Option<i64>,
+    pub paid_message_star_count: Option<u32>,
     /// Optional. The bot that processes join request queries in the chat. The
     /// field is only available to chat administrators.
     #[serde(default, skip_serializing_if = "Option::is_none")]

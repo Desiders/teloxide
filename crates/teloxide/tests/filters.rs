@@ -94,7 +94,7 @@ async fn new_updates_inject_their_payloads_and_pass_unrecognized_events_on() {
 async fn message_filters_extract_media_and_service_events() {
     let handler = Update::filter_message()
         .branch(Message::filter_live_photo().endpoint(|photo: LivePhoto| async move {
-            assert_eq!(photo.duration, 2);
+            assert_eq!(photo.duration.seconds(), 2);
             "live_photo"
         }))
         .branch(Message::filter_poll_option_added().endpoint(

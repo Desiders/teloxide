@@ -1,5 +1,6 @@
 //! Normalize the Bot API schema before generating Rust.
 mod fields;
+mod integer;
 pub(crate) mod message;
 mod methods;
 mod unions;
@@ -10,7 +11,7 @@ use heck::ToUpperCamelCase;
 use serde::Deserialize;
 
 use crate::ident;
-pub(crate) use fields::{TypeKind, STRING_IDS};
+pub(crate) use fields::{TypeKind, INTEGER_IDS, STRING_IDS};
 pub(crate) use methods::Method;
 pub(crate) use unions::{Tag, Variant, VariantKind};
 

@@ -1,6 +1,6 @@
 //! One schema-to-Rust mapping for both request arguments and data objects.
 //! Teloxide's scalar wrappers and narrower integer widths live here.
-use heck::{ToSnakeCase, ToUpperCamelCase};
+use heck::ToSnakeCase;
 
 use super::RawField;
 
@@ -66,7 +66,10 @@ impl RawField {
         let key = self.name.as_str();
         let types = self.types.as_slice();
         match types {
-            [raw] => Ok(self.single_type(raw, owner, method, false)),
+            [raw] => {
+                let previous = crate::compat::field(owner, &self.name)?;
+                Ok(self.single_type(raw, owner, method, false, previous))
+            }
             [a, b] if pair(a, b, "InputFile", "String") => Ok(InputFile),
             [a, b] if pair(a, b, "Integer", "String") && named(key, "chat_id") => {
                 Ok(Scalar("Recipient"))
@@ -76,9 +79,16 @@ impl RawField {
         }
     }
 
-    fn single_type(&self, raw: &str, owner: &str, method: bool, array: bool) -> TypeKind {
-        if let Some(inner) = raw.strip_prefix("Array of ") {
-            return Array(Box::new(self.single_type(inner, owner, method, true)));
+    fn single_type(
+        &self,
+        raw: &str,
+        owner: &str,
+        method: bool,
+        array: bool,
+        previous: Option<&'static str>,
+    ) -> TypeKind {
+        if let Some(item) = raw.strip_prefix("Array of ") {
+            return Array(Box::new(self.single_type(item, owner, method, true, previous)));
         }
         let name = self.name.as_str();
         // A record's id and references to it share a wrapper. Apply the same
@@ -96,8 +106,8 @@ impl RawField {
         let description = self.description.trim().trim_end_matches('.');
         match raw {
             "String" if self.description.contains("attach://") => InputFile,
-            "String" => string(owner, key, method),
-            "Integer" => integer(owner, key, method, description, array),
+            "String" => string(owner, key, previous),
+            "Integer" => integer(key, description, array, previous),
             "Boolean"
                 if self.required
                     && !array
@@ -108,19 +118,7 @@ impl RawField {
             }
             // Vec already provides indirection for recursive element types.
             _ if array => TypeKind::parse(raw),
-            // These payloads accepted an inline keyboard already wrapped in ReplyMarkup.
-            "InlineKeyboardMarkup"
-                if method
-                    && key == "reply_markup"
-                    && matches!(
-                        owner,
-                        "sendGame"
-                            | "sendChecklist"
-                            | "editMessageChecklist"
-                            | "editMessageLiveLocation"
-                            | "stopMessageLiveLocation"
-                    ) =>
-            {
+            "InlineKeyboardMarkup" if previous == Some("ReplyMarkup") => {
                 Telegram("ReplyMarkup".into())
             }
             "Chat" if owner == "ChatFullInfo" && key == "personal_chat" => {
@@ -152,144 +150,76 @@ fn named(key: &str, suffix: &str) -> bool {
     key.strip_suffix(suffix).is_some_and(|prefix| prefix.is_empty() || prefix.ends_with('_'))
 }
 
-fn integer(owner: &str, key: &str, method: bool, description: &str, array: bool) -> TypeKind {
-    match (owner, key) {
-        // Compatibility exceptions where teloxide uses different Rust types
-        // for the same Telegram field on different objects.
-        ("BusinessConnection", "user_chat_id") => Scalar("UserId"),
-        ("ChatFullInfo", "linked_chat_id" | "paid_message_star_count")
-        | ("UserProfileAudios", "total_count")
-        | (
-            "Gift",
-            "personal_total_count" | "personal_remaining_count" | "unique_gift_variant_count",
-        )
-        | ("TransactionPartnerUser", "subscription_period" | "premium_subscription_duration") => {
-            Integer("i64")
-        }
-        ("GiftBackground" | "UniqueGiftColors", _) if named(key, "color") => Integer("i64"),
-        ("ChatInviteLink", "subscription_period")
-        | ("WebhookInfo", "max_connections")
-        | ("GameHighScore", "score")
-        | ("LivePhoto" | "VideoChatEnded" | "InputMediaVoiceNote", "duration") => Integer("u32"),
-        ("ReactionCount", "total_count") | ("UniqueGift", "number") => Integer("u64"),
-        (
-            "Sticker" | "InputMediaVideo" | "InputMediaAnimation" | "InputPaidMediaVideo",
-            "width" | "height",
-        )
-        | ("InputMediaVideo" | "InputMediaAnimation" | "InputMediaAudio", "duration") => {
-            Integer("u16")
-        }
-        ("getUpdates", "offset") | ("StarAmount", "amount" | "nanostar_amount") => Integer("i32"),
-        ("StarTransaction", "amount" | "nanostar_amount")
-        | ("SuggestedPostPaid" | "LabeledPrice", "amount")
-        | ("TransactionPartnerAffiliateProgram", "commission_per_mille") => Integer("u32"),
-        ("Dice", "value") | ("Birthdate", "day" | "month") => Integer("u8"),
-        ("Birthdate", "year") => Integer("u32"),
-        (_, "until_date") if owner.starts_with("ChatMember") => Scalar("UntilDate"),
+pub(crate) const INTEGER_IDS: &[(&str, &str)] = &[
+    ("ChatId", "i64"),
+    ("UserId", "u64"),
+    ("StoryId", "u64"),
+    ("RequestId", "i32"),
+    ("ChecklistTaskId", "i32"),
+    ("UpdateId", "u32"),
+];
 
-        _ if named(key, "task_id") && owner.starts_with("Checklist") => Scalar("ChecklistTaskId"),
-        _ => match key {
-            "ephemeral_message_id" => Integer("i64"),
-            _ if named(key, "message_id") => Scalar("MessageId"),
-            _ if key == "bot_full_info_id" || named(key, "user_id") => Scalar("UserId"),
-            _ if key == "chat_full_info_id" || named(key, "chat_id") => Scalar("ChatId"),
-            _ if named(key, "message_thread_id") => Scalar("ThreadId"),
-            _ if named(key, "topic_id") => Telegram("TopicId".into()),
-            _ if named(key, "story_id") => Scalar("StoryId"),
-            _ if named(key, "checklist_task_id") => Scalar("ChecklistTaskId"),
-            _ if named(key, "option_id") => Integer("u8"),
-            "request_id" => Scalar("RequestId"),
+// A prefixed reference may match several wrappers, e.g. OwnedGiftId
+// and GiftId. Prefer the longest complete snake_case suffix.
+fn id_suffix(key: &str, ids: impl Iterator<Item = &'static str>) -> Option<TypeKind> {
+    ids.filter(|id| named(key, &id.to_snake_case())).max_by_key(|id| id.len()).map(Scalar)
+}
 
-            _ if named(key, "date") || key == "unix_time" => DateTime,
-            "live_period" => Scalar("LivePeriod"),
-            "duration" | "open_period" | "offset" if method => Integer("u32"),
-            "slow_mode_delay"
-            | "message_auto_delete_time"
-            | "retry_after"
-            | "open_period"
-            | "active_period"
-            | "subscription_period" => Scalar("Seconds"),
-            _ if named(key, "start_timestamp") || named(key, "duration") => Scalar("Seconds"),
-            "timeout" | "cache_time" => Integer("u32"),
-
-            "icon_color" => Scalar("Rgb"),
-            "intensity" | "dark_theme_dimming" => Scalar("Percentage"),
-            _ if named(key, "accent_color_id") || named(key, "month_count") => Integer("u8"),
-            "limit" | "max_connections" | "max_quantity" | "max_reaction_count" => Integer("u8"),
-            _ if named(key, "boost_count") => Integer("u16"),
-            "additional_chat_count"
-            | "rotation_angle"
-            | "opening_minute"
-            | "closing_minute"
-            | "heading" => Integer("u16"),
-            _ if ["width", "height", "position", "count"]
-                .iter()
-                .any(|suffix| named(key, suffix)) =>
-            {
-                Integer("u32")
-            }
-            "length"
-            | "distance"
-            | "proximity_alert_radius"
-            | "photo_size"
-            | "total_amount"
-            | "max_tip_amount"
-            | "suggested_tip_amount"
-            | "subscription_price"
-            | "member_limit"
-            | "rarity_per_mille" => Integer("u32"),
-            "file_size" | "score" => Integer("u64"),
-            _ => described_integer(description, array),
-        },
+fn integer_id(key: &str) -> Option<TypeKind> {
+    match key {
+        "ephemeral_message_id" => None,
+        _ if named(key, "message_thread_id") => Some(Scalar("ThreadId")),
+        _ if named(key, "topic_id") => Some(Telegram("TopicId".into())),
+        _ if named(key, "option_id") => Some(Integer("u8")),
+        _ => id_suffix(key, INTEGER_IDS.iter().map(|&(name, _)| name).chain(["MessageId"])),
     }
 }
 
-fn described_integer(description: &str, array: bool) -> TypeKind {
+fn integer(key: &str, description: &str, array: bool, previous: Option<&'static str>) -> TypeKind {
     let text = description.to_ascii_lowercase();
+    // Wrappers carry semantics that a range alone cannot express.
+    if let Some(wrapper) = previous {
+        if INTEGER_IDS.iter().any(|&(name, _)| name == wrapper)
+            || matches!(wrapper, "UntilDate" | "Percentage" | "Seconds")
+        {
+            return Scalar(wrapper);
+        }
+    }
+    if key.ends_with("_id") && previous != Some("i64") {
+        if let Some(id) = integer_id(key) {
+            return id;
+        }
+    }
     if text.contains("argb") {
-        Scalar("Argb")
-    } else if text.contains("rgb") && !text.contains("rgba") {
-        Scalar("Rgb")
-    } else if text.contains("unix timestamp") || text.contains("unix time") {
-        DateTime
-    } else if text.contains("in seconds") || text.contains("number of seconds") {
-        Scalar("Seconds")
-    } else if array {
-        // Bounds on an array describe its length, not individual elements.
-        Integer("i64")
-    } else {
-        bounded_integer(&text).unwrap_or(Integer("i64"))
+        return Scalar("Argb");
     }
-}
+    if (text.contains("rgb") && !text.contains("rgba")) || key == "icon_color" {
+        return Scalar("Rgb");
+    }
+    if named(key, "date") || text.contains("unix timestamp") || text.contains("unix time") {
+        return DateTime;
+    }
+    if key == "live_period" {
+        return Scalar("LivePeriod");
+    }
 
-// Infer a width only for a single explicit range. A second range, an
-// arithmetic expression or additional conditions leave the default intact.
-fn bounded_integer(text: &str) -> Option<TypeKind> {
-    let (min, max) = match (text.split_once("between "), text.split_once("from ")) {
-        (Some((_, range)), None) => range.split_once(" and ")?,
-        (None, Some((_, range))) => range.split_once(" to ")?,
-        _ => return None,
-    };
-    let (min, max) = (min.parse::<i64>().ok()?, max.parse::<i64>().ok()?);
-    if min > max {
-        return None;
+    if let Some(ty) = super::integer::infer(&text, array, previous) {
+        return ty;
     }
-    let fits = |lo: i64, hi: i64| min >= lo && max <= hi;
-    Some(Integer(if fits(0, u8::MAX.into()) {
-        "u8"
-    } else if fits(0, u16::MAX.into()) {
-        "u16"
-    } else if fits(0, u32::MAX.into()) {
-        "u32"
-    } else if fits(i8::MIN.into(), i8::MAX.into()) {
-        "i8"
-    } else if fits(i16::MIN.into(), i16::MAX.into()) {
-        "i16"
-    } else if fits(i32::MIN.into(), i32::MAX.into()) {
-        "i32"
-    } else {
-        "i64"
-    }))
+    if text.contains("in seconds")
+        || text.contains("number of seconds")
+        || named(key, "duration")
+        || named(key, "start_timestamp")
+    {
+        return Scalar("Seconds");
+    }
+    if ["width", "height", "length", "position", "count", "offset"]
+        .iter()
+        .any(|suffix| named(key, suffix))
+    {
+        return Integer("u32");
+    }
+    Integer("i64")
 }
 
 // A single list drives both wrapper generation and field recognition.
@@ -311,33 +241,29 @@ pub(crate) const STRING_IDS: &[&str] = &[
     "TelegramTransactionId",
 ];
 
-fn string(owner: &str, key: &str, method: bool) -> TypeKind {
+fn string(owner: &str, key: &str, previous: Option<&'static str>) -> TypeKind {
+    match previous {
+        Some("String") => return String,
+        // Polls also accept non-ISO country codes for anonymous numbers.
+        Some("CountryCode") => return Scalar("CountryCode"),
+        Some(
+            wrapper @ ("MaskPoint"
+            | "SuggestedPostState"
+            | "SuggestedPostRefundReason"
+            | "UniqueGiftOrigin"),
+        ) => return Scalar(wrapper),
+        _ => {}
+    }
     match (owner, key) {
         ("WebhookInfo", "url") => WebhookUrl,
-        ("Link" | "LinkPreviewOptions" | "InputMediaLink" | "RichTextUrl", "url")
-        | ("createInvoiceLink", "photo_url")
-        | ("sendChatJoinRequestWebApp", "web_app_url")
-        | ("ReplyParameters", "quote_parse_mode")
-        | ("LivePhoto", "mime_type")
-        | ("Poll" | "sendPoll", "country_code")
-        | ("WidgetQuery", "chat_type") => String,
-
         (_, "star_transaction_id" | "telegram_payment_charge_id") => {
             Scalar("TelegramTransactionId")
         }
-        (_, "message_effect_id") => Scalar("EffectId"),
-        _ if named(key, "custom_emoji_id") => Scalar("CustomEmojiId"),
-        _ if named(key, "file_id") => Scalar("FileId"),
-        _ if named(key, "file_unique_id") => Scalar("FileUniqueId"),
-        _ if key.ends_with("_id") => {
-            let name = key.to_upper_camel_case();
-            STRING_IDS.iter().copied().find(|&id| id == name).map_or(String, Scalar)
-        }
+        _ if key.ends_with("_id") => id_suffix(key, STRING_IDS.iter().copied()).unwrap_or(String),
         _ if named(key, "parse_mode") => Scalar("ParseMode"),
         _ if named(key, "url") => Url,
         (_, "mime_type") => Mime,
-        (_, "ip_address") if !method => IpAddr,
-        (_, "country_code") => Scalar("CountryCode"),
+        (_, "ip_address") => IpAddr,
         (_, "allowed_update") => Telegram("AllowedUpdate".into()),
         (_, "chat_type") => Scalar("ChatType"),
         (_, "sticker_format") => Scalar("StickerFormat"),
@@ -346,10 +272,6 @@ fn string(owner: &str, key: &str, method: bool) -> TypeKind {
         (_, "type") if owner.ends_with("Poll") => Scalar("PollType"),
         (_, "emoji") if owner.ends_with("Dice") => Scalar("DiceEmoji"),
         (_, "action") if owner.ends_with("ChatAction") => Telegram("ChatAction".into()),
-        ("MaskPosition", "point") => Scalar("MaskPoint"),
-        ("SuggestedPostInfo", "state") => Scalar("SuggestedPostState"),
-        ("SuggestedPostRefunded", "reason") => Scalar("SuggestedPostRefundReason"),
-        ("UniqueGiftInfo", "origin") => Scalar("UniqueGiftOrigin"),
         _ => String,
     }
 }

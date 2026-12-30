@@ -15,19 +15,13 @@ pub struct SendChatJoinRequestWebApp {
     pub chat_join_request_query_id: String,
     /// An HTTPS URL of a Web App to be opened with additional data as specified
     /// in Initializing Web Apps
-    pub web_app_url: String,
+    pub web_app_url: url::Url,
 }
 
 impl SendChatJoinRequestWebApp {
     #[allow(clippy::too_many_arguments)]
-    pub fn new(
-        chat_join_request_query_id: impl Into<String>,
-        web_app_url: impl Into<String>,
-    ) -> Self {
-        Self {
-            chat_join_request_query_id: chat_join_request_query_id.into(),
-            web_app_url: web_app_url.into(),
-        }
+    pub fn new(chat_join_request_query_id: impl Into<String>, web_app_url: url::Url) -> Self {
+        Self { chat_join_request_query_id: chat_join_request_query_id.into(), web_app_url }
     }
 }
 
@@ -56,8 +50,8 @@ pub trait SendChatJoinRequestWebAppSetters:
     /// Setter for [`web_app_url`](SendChatJoinRequestWebApp::web_app_url)
     /// field.
     #[must_use = "Payloads and requests do nothing unless sent"]
-    fn web_app_url<T: Into<String>>(mut self, web_app_url: T) -> Self {
-        self.payload_mut().web_app_url = web_app_url.into();
+    fn web_app_url(mut self, web_app_url: url::Url) -> Self {
+        self.payload_mut().web_app_url = web_app_url;
         self
     }
 }

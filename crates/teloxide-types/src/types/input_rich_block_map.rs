@@ -16,13 +16,13 @@ impl<'de> serde::Deserialize<'de> for InputRichBlockMap {
             pub location: crate::types::Location,
             /// Optional. Map zoom level; 0-24
             #[serde(default, skip_serializing_if = "Option::is_none")]
-            pub zoom: Option<i64>,
+            pub zoom: Option<u8>,
             /// Optional. Map width; 0-10000
             #[serde(default, skip_serializing_if = "Option::is_none")]
-            pub width: Option<u32>,
+            pub width: Option<u16>,
             /// Optional. Map height; 0-10000
             #[serde(default, skip_serializing_if = "Option::is_none")]
-            pub height: Option<u32>,
+            pub height: Option<u16>,
             /// Optional. Caption of the block
             #[serde(default, skip_serializing_if = "Option::is_none")]
             pub caption: Option<crate::types::RichBlockCaption>,
@@ -44,13 +44,13 @@ pub struct InputRichBlockMap {
     pub location: crate::types::Location,
     /// Optional. Map zoom level; 0-24
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub zoom: Option<i64>,
+    pub zoom: Option<u8>,
     /// Optional. Map width; 0-10000
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub width: Option<u32>,
+    pub width: Option<u16>,
     /// Optional. Map height; 0-10000
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub height: Option<u32>,
+    pub height: Option<u16>,
     /// Optional. Caption of the block
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub caption: Option<crate::types::RichBlockCaption>,
@@ -64,19 +64,19 @@ impl InputRichBlockMap {
     }
 
     #[must_use]
-    pub const fn zoom(mut self, zoom: i64) -> Self {
+    pub const fn zoom(mut self, zoom: u8) -> Self {
         self.zoom = Some(zoom);
         self
     }
 
     #[must_use]
-    pub const fn width(mut self, width: u32) -> Self {
+    pub const fn width(mut self, width: u16) -> Self {
         self.width = Some(width);
         self
     }
 
     #[must_use]
-    pub const fn height(mut self, height: u32) -> Self {
+    pub const fn height(mut self, height: u16) -> Self {
         self.height = Some(height);
         self
     }

@@ -16,7 +16,7 @@ impl<'de> serde::Deserialize<'de> for InputRichBlockSectionHeading {
             pub text: crate::types::RichText,
             /// Relative size of the text font; 1-6, 1 is the largest, 6 is the
             /// smallest
-            pub size: i64,
+            pub size: u8,
         }
         let Wire { text, size, .. } = Wire::deserialize(deserializer)?;
         Ok(Self { text, size })
@@ -33,13 +33,13 @@ pub struct InputRichBlockSectionHeading {
     /// Text of the block
     pub text: crate::types::RichText,
     /// Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
-    pub size: i64,
+    pub size: u8,
 }
 
 impl InputRichBlockSectionHeading {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub const fn new(text: crate::types::RichText, size: i64) -> Self {
+    pub const fn new(text: crate::types::RichText, size: u8) -> Self {
         Self { text, size }
     }
 }

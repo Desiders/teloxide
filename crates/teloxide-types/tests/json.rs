@@ -35,6 +35,21 @@ fn star_balances_keep_signed_units() {
 }
 
 #[test]
+fn gift_palettes_use_rgb_for_single_colors_and_array_elements() {
+    use teloxide_types::{Rgb, UniqueGiftColors};
+
+    let data = json!({
+        "model_custom_emoji_id":"1", "symbol_custom_emoji_id":"2",
+        "light_theme_main_color":0x112233, "light_theme_other_colors":[0xFFFFFF],
+        "dark_theme_main_color":0x445566, "dark_theme_other_colors":[0, 0xAABBCC]
+    });
+    let palette: UniqueGiftColors = from_value(data.clone()).unwrap();
+    assert_eq!(palette.light_theme_main_color, Rgb::from_u32(0x112233));
+    assert_eq!(palette.dark_theme_other_colors[1], Rgb::from_u32(0xAABBCC));
+    assert_eq!(to_value(palette).unwrap(), data);
+}
+
+#[test]
 fn fixed_keyboard_flags_and_typed_stickers() {
     use teloxide_types::{ForceReply, InputFile, InputSticker, ReplyKeyboardRemove, StickerFormat};
 

@@ -29,7 +29,7 @@ impl<'de> serde::Deserialize<'de> for InputMediaVoiceNote {
             pub caption_entities: Option<Vec<crate::types::MessageEntity>>,
             /// Optional. Duration of the voice message in seconds
             #[serde(default, skip_serializing_if = "Option::is_none")]
-            pub duration: Option<u32>,
+            pub duration: Option<crate::types::Seconds>,
         }
         let Wire { media, caption, parse_mode, caption_entities, duration, .. } =
             Wire::deserialize(deserializer)?;
@@ -60,7 +60,7 @@ pub struct InputMediaVoiceNote {
     pub caption_entities: Option<Vec<crate::types::MessageEntity>>,
     /// Optional. Duration of the voice message in seconds
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub duration: Option<u32>,
+    pub duration: Option<crate::types::Seconds>,
 }
 
 impl InputMediaVoiceNote {
@@ -98,7 +98,7 @@ impl InputMediaVoiceNote {
     }
 
     #[must_use]
-    pub const fn duration(mut self, duration: u32) -> Self {
+    pub const fn duration(mut self, duration: crate::types::Seconds) -> Self {
         self.duration = Some(duration);
         self
     }

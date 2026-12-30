@@ -24,7 +24,7 @@ pub struct AffiliateInfo {
     /// by the affiliate; from -999999999 to 999999999; can be negative for
     /// refunds
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub nanostar_amount: Option<i64>,
+    pub nanostar_amount: Option<i32>,
 }
 
 impl AffiliateInfo {
@@ -53,7 +53,7 @@ impl AffiliateInfo {
     }
 
     #[must_use]
-    pub const fn nanostar_amount(mut self, nanostar_amount: i64) -> Self {
+    pub const fn nanostar_amount(mut self, nanostar_amount: i32) -> Self {
         self.nanostar_amount = Some(nanostar_amount);
         self
     }

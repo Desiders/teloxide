@@ -6,17 +6,9 @@ use quote::quote;
 
 use crate::ident;
 
-const IDS: &[(&str, &str)] = &[
-    ("ChatId", "i64"),
-    ("UserId", "u64"),
-    ("StoryId", "u64"),
-    ("RequestId", "i32"),
-    ("ChecklistTaskId", "i32"),
-    ("UpdateId", "u32"),
-];
-
 pub(super) fn generate() -> Result<Vec<(String, TokenStream)>, String> {
-    IDS.iter()
+    crate::parser::INTEGER_IDS
+        .iter()
         .copied()
         .chain(crate::parser::STRING_IDS.iter().map(|&name| (name, "String")))
         .map(|(name, inner)| Ok((name.to_snake_case(), identifier(name, inner)?)))

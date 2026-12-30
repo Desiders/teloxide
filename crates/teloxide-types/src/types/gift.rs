@@ -34,18 +34,18 @@ pub struct Gift {
     /// Optional. The total number of gifts of this type that can be sent by the
     /// bot; for limited gifts only
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub personal_total_count: Option<i64>,
+    pub personal_total_count: Option<u32>,
     /// Optional. The number of remaining gifts of this type that can be sent by
     /// the bot; for limited gifts only
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub personal_remaining_count: Option<i64>,
+    pub personal_remaining_count: Option<u32>,
     /// Optional. Background of the gift
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub background: Option<crate::types::GiftBackground>,
     /// Optional. The total number of different unique gifts that can be
     /// obtained by upgrading the gift
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub unique_gift_variant_count: Option<i64>,
+    pub unique_gift_variant_count: Option<u32>,
     /// Optional. Information about the chat that published the gift
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub publisher_chat: Option<crate::types::Chat>,
@@ -107,13 +107,13 @@ impl Gift {
     }
 
     #[must_use]
-    pub const fn personal_total_count(mut self, personal_total_count: i64) -> Self {
+    pub const fn personal_total_count(mut self, personal_total_count: u32) -> Self {
         self.personal_total_count = Some(personal_total_count);
         self
     }
 
     #[must_use]
-    pub const fn personal_remaining_count(mut self, personal_remaining_count: i64) -> Self {
+    pub const fn personal_remaining_count(mut self, personal_remaining_count: u32) -> Self {
         self.personal_remaining_count = Some(personal_remaining_count);
         self
     }
@@ -125,7 +125,7 @@ impl Gift {
     }
 
     #[must_use]
-    pub const fn unique_gift_variant_count(mut self, unique_gift_variant_count: i64) -> Self {
+    pub const fn unique_gift_variant_count(mut self, unique_gift_variant_count: u32) -> Self {
         self.unique_gift_variant_count = Some(unique_gift_variant_count);
         self
     }

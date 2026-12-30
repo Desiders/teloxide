@@ -2,6 +2,7 @@
 #![forbid(unsafe_code)]
 
 mod adaptors;
+mod compat;
 mod core_adaptors;
 mod dispatching;
 mod file;

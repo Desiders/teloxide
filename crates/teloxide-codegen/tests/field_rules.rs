@@ -10,6 +10,7 @@ fn new_records_and_methods_share_scalar_and_array_rules() {
         {"name":"pinned_message_ids","types":["Array of Integer"],"required":true},
         {"name":"invited_user_ids","types":["Array of Array of Integer"],"required":true},
         {"name":"cover_file_ids","types":["Array of String"],"required":true},
+        {"name":"original_owned_gift_id","types":["String"],"required":true},
         {"name":"profile_id","types":["String"],"required":true},
         {"name":"sample_url","types":["String"],"required":true},
         {"name":"mime_type","types":["String"],"required":true},
@@ -31,6 +32,7 @@ fn new_records_and_methods_share_scalar_and_array_rules() {
             "pinned_message_ids: Vec<crate::types::MessageId>",
             "invited_user_ids: Vec<Vec<crate::types::UserId>>",
             "cover_file_ids: Vec<crate::types::FileId>",
+            "original_owned_gift_id: crate::types::OwnedGiftId",
             "profile_id: String",
             "sample_url: url::Url",
             "mime_type: mime::Mime",
@@ -101,4 +103,69 @@ fn nested_wire_values_keep_their_scalar_format() {
     }
     assert!(types.contains("pub is_muted: bool"));
     assert!(methods.contains("pub is_muted: Option<bool>"));
+}
+
+#[test]
+fn integer_constraints_follow_the_description_in_records_and_requests() {
+    let field = |name, description| json!({"name": name, "types": ["Integer"], "required": true, "description": description});
+    let fields = json!([
+        field("limit", "Optional. Values between 1-1000 are accepted. Defaults to 10."),
+        field("width", "1-12 for still frames, 1-65536 for animations"),
+        field("value", "1-6 for dice, 1-5 for darts, 1-64 for slots"),
+        field("shift", "From -129 to 4 for one mode and -2 to 25 for another"),
+        field("tick", "Sequence number in a week; 0 - 7 * 24 * 60"),
+        field("total", "5-100000 for Stars or between 10000000 and 10000000000000 for nanograms"),
+        field("phase", "0–359 degrees"),
+        field("unbounded", "A numeric value"),
+        {"name": "samples", "types":["Array of Integer"], "required":true,
+         "description":"A list of 1-1000 elements, each between -10 and 10"},
+        {"name": "values", "types":["Array of Integer"], "required":true,
+         "description":"A list of 1-100 elements"},
+    ]);
+    let json = json!({
+        "types": {"Frame": {"name": "Frame", "fields": fields}},
+        "methods": {"encodeFrame": {"name":"encodeFrame","fields": fields,"returns":["Frame"]}}
+    })
+    .to_string();
+
+    for source in [generate_types(&json).unwrap(), generate_methods(&json).unwrap()] {
+        for field in [
+            "limit: u16",
+            "width: u32",
+            "value: u8",
+            "shift: i16",
+            "tick: i64",
+            "total: u64",
+            "phase: u16",
+            "unbounded: i64",
+            "samples: Vec<i8>",
+            "values: Vec<i64>",
+        ] {
+            assert!(source.contains(&format!("pub {field},")), "{field}");
+        }
+    }
+}
+
+#[test]
+fn legacy_widths_are_kept_only_while_they_cover_the_schema() {
+    let schema = json!({
+        "types": {"InputMediaVideo": {"name": "InputMediaVideo", "fields": [
+            {"name":"width","types":["Integer"],"required":false,"description":"1-100"},
+            {"name":"height","types":["Integer"],"required":false,"description":"1-100000"},
+            {"name":"duration","types":["Integer"],"required":false,"description":"Duration in seconds"}
+        ]}},
+        "methods": {"getUpdates": {"name":"getUpdates","returns":["Boolean"],"fields":[
+            {"name":"offset","types":["Integer"],"required":false},
+            {"name":"limit","types":["Integer"],"required":false,"description":"1-1000"},
+            {"name":"timeout","types":["Integer"],"required":false,"description":"Timeout in seconds"}
+        ]}}
+    }).to_string();
+    let types = generate_types(&schema).unwrap();
+    assert!(types.contains("pub width: Option<u16>"));
+    assert!(types.contains("pub height: Option<u32>"));
+    assert!(types.contains("pub duration: Option<u16>"));
+    let methods = generate_methods(&schema).unwrap();
+    assert!(methods.contains("pub offset: Option<i32>"));
+    assert!(methods.contains("pub limit: Option<u16>"));
+    assert!(methods.contains("pub timeout: Option<u32>"));
 }

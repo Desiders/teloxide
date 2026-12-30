@@ -6,17 +6,21 @@
 #[derive(Clone, Debug, PartialEq, Eq, Hash, serde::Deserialize, serde::Serialize)]
 pub struct GiftBackground {
     /// Center color of the background in RGB format
-    pub center_color: i64,
+    pub center_color: crate::types::Rgb,
     /// Edge color of the background in RGB format
-    pub edge_color: i64,
+    pub edge_color: crate::types::Rgb,
     /// Text color of the background in RGB format
-    pub text_color: i64,
+    pub text_color: crate::types::Rgb,
 }
 
 impl GiftBackground {
     #[must_use]
     #[allow(clippy::too_many_arguments)]
-    pub const fn new(center_color: i64, edge_color: i64, text_color: i64) -> Self {
+    pub const fn new(
+        center_color: crate::types::Rgb,
+        edge_color: crate::types::Rgb,
+        text_color: crate::types::Rgb,
+    ) -> Self {
         Self { center_color, edge_color, text_color }
     }
 }

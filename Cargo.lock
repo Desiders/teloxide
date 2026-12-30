@@ -2888,6 +2888,24 @@ dependencies = [
 ]
 
 [[package]]
+name = "teloxide-types"
+version = "0.1.0"
+dependencies = [
+ "bitflags",
+ "bytes",
+ "chrono",
+ "derive_more",
+ "mime",
+ "rgb",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "teloxide-core",
+ "tokio",
+ "url",
+]
+
+[[package]]
 name = "tempfile"
 version = "3.23.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

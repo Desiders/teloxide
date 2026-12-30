@@ -163,29 +163,72 @@ impl TryFrom<u8> for Percentage {
 
 // Use core's channel packing and validation without exposing core types in
 // the generated records.
-macro_rules! color {
-    ($name:ident { $($channel:ident),+ }) => {
-        #[repr(C)]
-        #[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
-        #[serde(from = "u32", into = "u32")]
-        pub struct $name { $(pub $channel: u8),+ }
-        impl From<core::$name> for $name {
-            fn from(c: core::$name) -> Self { Self { $($channel: c.$channel),+ } }
-        }
-        impl From<$name> for core::$name {
-            fn from(c: $name) -> Self { Self { $($channel: c.$channel),+ } }
-        }
-        impl From<u32> for $name {
-            fn from(value: u32) -> Self { Self::from_u32(value) }
-        }
-        impl From<$name> for u32 {
-            fn from(c: $name) -> u32 { c.to_u32() }
-        }
-    };
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
+#[serde(from = "u32", into = "u32")]
+pub struct Rgb {
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
 }
 
-color!(Rgb { r, g, b });
-color!(Argb { a, r, g, b });
+impl From<core::Rgb> for Rgb {
+    fn from(color: core::Rgb) -> Self {
+        Self { r: color.r, g: color.g, b: color.b }
+    }
+}
+
+impl From<Rgb> for core::Rgb {
+    fn from(color: Rgb) -> Self {
+        Self { r: color.r, g: color.g, b: color.b }
+    }
+}
+
+impl From<u32> for Rgb {
+    fn from(value: u32) -> Self {
+        Self::from_u32(value)
+    }
+}
+
+impl From<Rgb> for u32 {
+    fn from(color: Rgb) -> u32 {
+        color.to_u32()
+    }
+}
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
+#[serde(from = "u32", into = "u32")]
+pub struct Argb {
+    pub a: u8,
+    pub r: u8,
+    pub g: u8,
+    pub b: u8,
+}
+
+impl From<core::Argb> for Argb {
+    fn from(color: core::Argb) -> Self {
+        Self { a: color.a, r: color.r, g: color.g, b: color.b }
+    }
+}
+
+impl From<Argb> for core::Argb {
+    fn from(color: Argb) -> Self {
+        Self { a: color.a, r: color.r, g: color.g, b: color.b }
+    }
+}
+
+impl From<u32> for Argb {
+    fn from(value: u32) -> Self {
+        Self::from_u32(value)
+    }
+}
+
+impl From<Argb> for u32 {
+    fn from(color: Argb) -> u32 {
+        color.to_u32()
+    }
+}
 
 impl Rgb {
     pub fn from_u32(value: u32) -> Self {
@@ -269,25 +312,71 @@ pub enum DiceEmoji {
     SlotMachine,
 }
 
-macro_rules! choices {
-    ($( $(#[$attr:meta])* $name:ident { $($variant:ident),+ } )*) => {$(
-        #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
-        #[serde(rename_all = "snake_case")]
-        $(#[$attr])*
-        pub enum $name { $($variant),+ }
-    )*};
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ChatType {
+    Sender,
+    Private,
+    Group,
+    Supergroup,
+    Channel,
 }
 
-choices! {
-    ChatType { Sender, Private, Group, Supergroup, Channel }
-    PollType { Regular, Quiz }
-    MaskPoint { Forehead, Eyes, Mouth, Chin }
-    SuggestedPostState { Pending, Approved, Declined }
-    UniqueGiftOrigin { Upgrade, Transfer, Resale, GiftedUpgrade, Offer }
-    SuggestedPostRefundReason { PostDeleted, PaymentRefunded }
-    StickerFormat { Static, Animated, Video }
-    #[serde(tag = "sticker_type")]
-    StickerType { Regular, Mask, CustomEmoji }
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PollType {
+    Regular,
+    Quiz,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MaskPoint {
+    Forehead,
+    Eyes,
+    Mouth,
+    Chin,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuggestedPostState {
+    Pending,
+    Approved,
+    Declined,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum UniqueGiftOrigin {
+    Upgrade,
+    Transfer,
+    Resale,
+    GiftedUpgrade,
+    Offer,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum SuggestedPostRefundReason {
+    PostDeleted,
+    PaymentRefunded,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum StickerFormat {
+    Static,
+    Animated,
+    Video,
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case", tag = "sticker_type")]
+pub enum StickerType {
+    Regular,
+    Mask,
+    CustomEmoji,
 }
 
 impl StickerType {

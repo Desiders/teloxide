@@ -122,7 +122,8 @@ pub(crate) fn render(tokens: TokenStream) -> Result<String, String> {
     for line in source.lines() {
         let text = line.trim_start();
         let end = matches!(previous, "}" | "};" | "];")
-            || previous.starts_with("use ") && previous.ends_with(';')
+            || (previous.starts_with("use ") || previous.starts_with("pub struct "))
+                && previous.ends_with(';')
             || previous.ends_with(';') && text.starts_with("type ");
         let start = ["///", "#[", "impl", "pub ", "pub(", "fn ", "type ", "mod "]
             .iter()

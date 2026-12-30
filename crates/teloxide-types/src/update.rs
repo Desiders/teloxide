@@ -21,56 +21,52 @@ pub enum ChatAction {
     UploadVideoNote,
 }
 
-macro_rules! from_core {
-    ($name:ident { $($variant:ident),+ $(,)? }) => {
-        impl From<core::$name> for $name {
-            fn from(value: core::$name) -> Self {
-                match value {
-                    $(core::$name::$variant => Self::$variant,)+
-                }
-            }
+impl From<core::AllowedUpdate> for AllowedUpdate {
+    fn from(value: core::AllowedUpdate) -> Self {
+        match value {
+            core::AllowedUpdate::Message => Self::Message,
+            core::AllowedUpdate::EditedMessage => Self::EditedMessage,
+            core::AllowedUpdate::ChannelPost => Self::ChannelPost,
+            core::AllowedUpdate::EditedChannelPost => Self::EditedChannelPost,
+            core::AllowedUpdate::BusinessConnection => Self::BusinessConnection,
+            core::AllowedUpdate::BusinessMessage => Self::BusinessMessage,
+            core::AllowedUpdate::EditedBusinessMessage => Self::EditedBusinessMessage,
+            core::AllowedUpdate::DeletedBusinessMessages => Self::DeletedBusinessMessages,
+            core::AllowedUpdate::MessageReaction => Self::MessageReaction,
+            core::AllowedUpdate::MessageReactionCount => Self::MessageReactionCount,
+            core::AllowedUpdate::InlineQuery => Self::InlineQuery,
+            core::AllowedUpdate::ChosenInlineResult => Self::ChosenInlineResult,
+            core::AllowedUpdate::CallbackQuery => Self::CallbackQuery,
+            core::AllowedUpdate::ShippingQuery => Self::ShippingQuery,
+            core::AllowedUpdate::PreCheckoutQuery => Self::PreCheckoutQuery,
+            core::AllowedUpdate::PurchasedPaidMedia => Self::PurchasedPaidMedia,
+            core::AllowedUpdate::Poll => Self::Poll,
+            core::AllowedUpdate::PollAnswer => Self::PollAnswer,
+            core::AllowedUpdate::MyChatMember => Self::MyChatMember,
+            core::AllowedUpdate::ChatMember => Self::ChatMember,
+            core::AllowedUpdate::ChatJoinRequest => Self::ChatJoinRequest,
+            core::AllowedUpdate::ChatBoost => Self::ChatBoost,
+            core::AllowedUpdate::RemovedChatBoost => Self::RemovedChatBoost,
         }
-    };
+    }
 }
 
-from_core!(AllowedUpdate {
-    Message,
-    EditedMessage,
-    ChannelPost,
-    EditedChannelPost,
-    BusinessConnection,
-    BusinessMessage,
-    EditedBusinessMessage,
-    DeletedBusinessMessages,
-    MessageReaction,
-    MessageReactionCount,
-    InlineQuery,
-    ChosenInlineResult,
-    CallbackQuery,
-    ShippingQuery,
-    PreCheckoutQuery,
-    PurchasedPaidMedia,
-    Poll,
-    PollAnswer,
-    MyChatMember,
-    ChatMember,
-    ChatJoinRequest,
-    ChatBoost,
-    RemovedChatBoost,
-});
-
-from_core!(ChatAction {
-    Typing,
-    UploadPhoto,
-    RecordVideo,
-    UploadVideo,
-    RecordVoice,
-    UploadVoice,
-    UploadDocument,
-    FindLocation,
-    RecordVideoNote,
-    UploadVideoNote,
-});
+impl From<core::ChatAction> for ChatAction {
+    fn from(value: core::ChatAction) -> Self {
+        match value {
+            core::ChatAction::Typing => Self::Typing,
+            core::ChatAction::UploadPhoto => Self::UploadPhoto,
+            core::ChatAction::RecordVideo => Self::RecordVideo,
+            core::ChatAction::UploadVideo => Self::UploadVideo,
+            core::ChatAction::RecordVoice => Self::RecordVoice,
+            core::ChatAction::UploadVoice => Self::UploadVoice,
+            core::ChatAction::UploadDocument => Self::UploadDocument,
+            core::ChatAction::FindLocation => Self::FindLocation,
+            core::ChatAction::RecordVideoNote => Self::RecordVideoNote,
+            core::ChatAction::UploadVideoNote => Self::UploadVideoNote,
+        }
+    }
+}
 
 impl crate::ChatBoostSource {
     /// The user who provided this boost, if known.

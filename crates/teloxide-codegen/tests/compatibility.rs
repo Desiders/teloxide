@@ -123,10 +123,7 @@ fn legacy_fields_and_type_methods_keep_their_shapes() {
     for ((owner, field), old) in &core.fields {
         let actual_owner = generated.aliases.get(owner).unwrap_or(owner);
         let Some(new) = generated.fields.get(&(actual_owner.clone(), field.clone())) else {
-            // The color! macro defines these. The runtime color tests exercise them.
-            if !matches!(owner.as_str(), "Rgb" | "Argb") {
-                missing.push(format!("missing {owner}.{field}"));
-            }
+            missing.push(format!("missing {owner}.{field}"));
             continue;
         };
         let expected = match (owner.as_str(), field.as_str()) {

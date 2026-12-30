@@ -1,5 +1,6 @@
 mod encrypted;
 mod identity;
+mod ids;
 mod member;
 mod message;
 mod passport;
@@ -14,7 +15,7 @@ use crate::{generator, ident, unions, Field, NormalizedSchema, Object, TypeKind}
 pub(crate) use member::render_flags;
 
 pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenStream)>, String> {
-    let mut output = Vec::with_capacity(schema.types.len());
+    let mut output = ids::generate()?;
     for (name, object) in &schema.types {
         let tokens = match name.as_str() {
             "BotCommandScope" | "MenuButton" | "MessageOrigin" | "ReactionType" => {
@@ -24,7 +25,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<Vec<(String, TokenSt
             "KeyboardButtonPollType" | "ResponseParameters" => choice(object)?,
             "InputFile" if object.fields.is_empty() && object.variants.is_empty() => continue,
             "MessageId" if matches!(object.fields.as_slice(), [f] if f.name == "message_id" && f.required && f.kind == TypeKind::Scalar("MessageId")) => {
-                continue
+                ids::identifier(name, "i32")?
             }
             "InputFile" | "MessageId" => {
                 return Err(format!("review the custom {name} representation in teloxide-types"))

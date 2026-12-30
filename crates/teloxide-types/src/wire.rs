@@ -1,7 +1,7 @@
 use serde::{Deserialize, Deserializer, Serializer};
 use serde_with::{DeserializeAs, SerializeAs};
 
-use crate::{FileId, InputFile, MessageId};
+use crate::{Chat, FileId, InputFile, MaybeAnonymousUser, MessageId, User};
 
 // A method returning MessageId sends an object. Fields in other objects
 // carry only its integer, including lists of deleted messages.
@@ -56,47 +56,67 @@ impl<'de> Deserialize<'de> for Zero {
 
 // Telegram can supply a placeholder user alongside an anonymous chat. Prefer
 // the chat in that case, and always serialize under the original wire key.
-macro_rules! anonymous_user {
-    ($module:ident, $chat:ident) => {
-        pub(crate) mod $module {
-            use crate::{Chat, MaybeAnonymousUser, User};
-            use serde::{ser::SerializeMap, Deserialize, Deserializer, Serializer};
-
-            pub fn deserialize<'de, D: Deserializer<'de>>(
-                d: D,
-            ) -> Result<MaybeAnonymousUser, D::Error> {
-                #[derive(Deserialize)]
-                struct Actor {
-                    user: Option<User>,
-                    $chat: Option<Chat>,
-                }
-                let actor = Actor::deserialize(d)?;
-                actor
-                    .$chat
-                    .map(MaybeAnonymousUser::Chat)
-                    .or_else(|| actor.user.map(MaybeAnonymousUser::User))
-                    .ok_or_else(|| serde::de::Error::custom("missing user or chat"))
-            }
-
-            pub fn serialize<S: Serializer>(
-                actor: &MaybeAnonymousUser,
-                s: S,
-            ) -> Result<S::Ok, S::Error> {
-                let mut map = s.serialize_map(Some(1))?;
-                match actor {
-                    MaybeAnonymousUser::Chat(chat) => {
-                        map.serialize_entry(stringify!($chat), chat)?
-                    }
-                    MaybeAnonymousUser::User(user) => map.serialize_entry("user", user)?,
-                }
-                map.end()
-            }
-        }
-    };
+fn sender<E: serde::de::Error>(
+    user: Option<User>,
+    chat: Option<Chat>,
+) -> Result<MaybeAnonymousUser, E> {
+    chat.map(MaybeAnonymousUser::Chat)
+        .or_else(|| user.map(MaybeAnonymousUser::User))
+        .ok_or_else(|| E::custom("missing user or chat"))
 }
 
-anonymous_user!(actor, actor_chat);
-anonymous_user!(voter, voter_chat);
+fn serialize_sender<S: Serializer>(
+    sender: &MaybeAnonymousUser,
+    chat_key: &'static str,
+    serializer: S,
+) -> Result<S::Ok, S::Error> {
+    use serde::ser::SerializeMap;
+
+    let mut map = serializer.serialize_map(Some(1))?;
+    match sender {
+        MaybeAnonymousUser::Chat(chat) => map.serialize_entry(chat_key, chat)?,
+        MaybeAnonymousUser::User(user) => map.serialize_entry("user", user)?,
+    }
+    map.end()
+}
+
+pub(crate) mod actor {
+    use super::*;
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<MaybeAnonymousUser, D::Error> {
+        #[derive(Deserialize)]
+        struct Actor {
+            user: Option<User>,
+            actor_chat: Option<Chat>,
+        }
+
+        let actor = Actor::deserialize(d)?;
+        sender(actor.user, actor.actor_chat)
+    }
+
+    pub fn serialize<S: Serializer>(actor: &MaybeAnonymousUser, s: S) -> Result<S::Ok, S::Error> {
+        serialize_sender(actor, "actor_chat", s)
+    }
+}
+
+pub(crate) mod voter {
+    use super::*;
+
+    pub fn deserialize<'de, D: Deserializer<'de>>(d: D) -> Result<MaybeAnonymousUser, D::Error> {
+        #[derive(Deserialize)]
+        struct Voter {
+            user: Option<User>,
+            voter_chat: Option<Chat>,
+        }
+
+        let voter = Voter::deserialize(d)?;
+        sender(voter.user, voter.voter_chat)
+    }
+
+    pub fn serialize<S: Serializer>(voter: &MaybeAnonymousUser, s: S) -> Result<S::Ok, S::Error> {
+        serialize_sender(voter, "voter_chat", s)
+    }
+}
 
 pub(crate) const fn one() -> u8 {
     1

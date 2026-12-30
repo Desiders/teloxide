@@ -50,9 +50,6 @@ fn all_schema_types_are_public_and_unions_cover_every_subtype() {
     let mut unions = BTreeMap::new();
     let media = syn::parse_file(include_str!("../../teloxide-types/src/media.rs")).unwrap();
     let files = syn::parse_file(include_str!("../../teloxide-types/src/files.rs")).unwrap();
-    // MessageId has a tuple constructor for users and a separate object on the
-    // wire.
-    records.insert("MessageId".to_owned());
     for item in file.items.iter().chain(&media.items).chain(&files.items) {
         match item {
             Item::Struct(s) if matches!(s.vis, Visibility::Public(_)) => {

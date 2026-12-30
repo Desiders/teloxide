@@ -4,57 +4,12 @@ use derive_more::Display;
 use serde::{Deserialize, Serialize};
 use teloxide_core::types as core;
 
-macro_rules! id {
-    ($( $(#[$attr:meta])* $name:ident($inner:ty)),* $(,)?) => {$(
-        #[derive(Clone, Debug, Default, Display, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize, Deserialize)]
-        $(#[$attr])*
-        pub struct $name(pub $inner);
-
-        impl From<core::$name> for $name {
-            fn from(id: core::$name) -> Self { Self(id.0) }
-        }
-        impl From<$name> for core::$name {
-            fn from(id: $name) -> Self { Self(id.0) }
-        }
-    )*};
-}
-
-id! {
-    #[derive(Copy)] ChatId(i64),
-    #[derive(Copy)] UserId(u64),
-    #[derive(Copy)] StoryId(u64),
-    #[derive(Copy)] RequestId(i32),
-    #[derive(Copy)] ChecklistTaskId(i32),
-    #[derive(Copy)] UpdateId(u32),
-    #[derive(Copy)]
-    #[serde(from = "MessageIdObject", into = "MessageIdObject")]
-    MessageId(i32),
-}
-
-macro_rules! string_ids {
-    ($($name:ident),* $(,)?) => {
-        id! { $($name(String)),* }
-        $(
-            impl From<String> for $name {
-                fn from(id: String) -> Self { Self(id) }
-            }
-            impl From<&str> for $name {
-                fn from(id: &str) -> Self { Self(id.to_owned()) }
-            }
-        )*
-    };
-}
-
-string_ids! {
-    BoostId, BusinessConnectionId, CallbackQueryId, CustomEmojiId, EffectId,
-    FileId, FileUniqueId, GiftId, InlineQueryId, MediaGroupId, OwnedGiftId,
-    PollId, PreCheckoutQueryId, ShippingQueryId, TelegramTransactionId,
-}
+use crate::{ChatId, MessageId, UpdateId, UserId};
 
 // copyMessage returns an object. A thread or a field in a request carries
 // only its numeric value.
 #[derive(Serialize, Deserialize)]
-struct MessageIdObject {
+pub(crate) struct MessageIdObject {
     message_id: i32,
 }
 impl From<MessageIdObject> for MessageId {

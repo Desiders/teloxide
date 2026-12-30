@@ -5,6 +5,7 @@
 #[derive(Clone, Debug, Eq, Hash, PartialEq, serde::Serialize, serde::Deserialize)]
 #[serde(from = "ChatPermissionsRaw", into = "ChatPermissionsRaw")]
 pub struct ChatPermissions(u16);
+
 impl ChatPermissions {
     #[must_use]
     pub fn can_send_messages(&self) -> bool {

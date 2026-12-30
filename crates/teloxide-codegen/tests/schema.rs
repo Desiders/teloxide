@@ -196,3 +196,30 @@ fn response_fields_follow_teloxide_names_while_request_setters_use_wire_names() 
         assert!(src.contains("pub icon_color: Option<types::Rgb>"));
     }
 }
+
+#[test]
+fn new_requests_inherit_formatting_through_nested_records() {
+    let schema = json!({
+        "types": {
+            "Draft": {"name": "Draft", "fields": [
+                {"name": "body", "types": ["String"], "required": true},
+                {"name": "body_parse_mode", "types": ["String"], "required": false},
+                {"name": "body_entities", "types": ["Array of String"], "required": false},
+                {"name": "replies", "types": ["Array of Draft"], "required": false}
+            ]}
+        },
+        "methods": {
+            "submitDrafts": {"name": "submitDrafts", "returns": ["Boolean"], "fields": [
+                {"name": "drafts", "types": ["Array of Draft"], "required": true}
+            ]},
+            "deleteDrafts": {"name": "deleteDrafts", "returns": ["Boolean"]}
+        }
+    });
+    let methods = generate_methods(&schema.to_string()).unwrap();
+    assert!(methods.contains("self.body_entities.is_none()"));
+    assert!(methods.contains("self.body_parse_mode.get_or_insert(mode)"));
+    assert!(methods.contains("self.replies.apply_parse_mode(mode)"));
+    assert!(methods.contains("self.drafts.apply_parse_mode(mode)"));
+    assert!(methods.contains("DefaultParseModeRequest<B::SubmitDrafts>"));
+    assert!(!methods.contains("DefaultParseModeRequest<B::DeleteDrafts>"));
+}

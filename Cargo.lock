@@ -2916,6 +2916,8 @@ version = "0.1.0"
 dependencies = [
  "axum",
  "chrono",
+ "futures",
+ "log",
  "serde",
  "serde_json",
  "teloxide",

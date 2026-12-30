@@ -10,6 +10,8 @@ use quote::{format_ident, quote};
 use crate::{generator, ident, uploads, Field, NormalizedSchema, TypeKind};
 
 pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String> {
+    let (visitors, formatted) = crate::parse_mode::generate(schema);
+    let mut forwarding = crate::adaptors::Forwarding::default();
     let mut payloads = TokenStream::new();
     let mut exports = TokenStream::new();
     let mut setters = Vec::new();
@@ -89,6 +91,13 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
 
         let generics = (!generics.is_empty()).then(|| quote!(<#(#generics),*>));
         let signature = quote!(fn #function #generics (&self, #(#inputs),*) -> Self::#payload);
+        forwarding.push(
+            &function,
+            &payload,
+            &signature,
+            &args,
+            formatted.contains(&payload.to_string()),
+        );
         signatures.extend(quote! {
             type #payload: Request<Payload = #payload, Err = Self::Err>;
             #[doc = #docs]
@@ -123,6 +132,7 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
             let alias_signature = quote! {
                 fn #legacy #generics (&self, #(#inputs),*) -> Self::#legacy_payload
             };
+            forwarding.push(&legacy, &legacy_payload, &alias_signature, &args, false);
             signatures.extend(quote! {
                 type #legacy_payload: Request<Payload = #payload, Err = Self::Err>;
                 #[doc = concat!("Alias for [`Self::", stringify!(#function), "`].")]
@@ -144,8 +154,11 @@ pub(crate) fn generate(schema: &NormalizedSchema) -> Result<TokenStream, String>
         setters.push(setter);
     }
 
+    let forwarding = forwarding.render();
     Ok(quote! {
         #payloads
+        #visitors
+        #forwarding
 
         /// Arguments and setters for each generated request.
         pub mod payloads {

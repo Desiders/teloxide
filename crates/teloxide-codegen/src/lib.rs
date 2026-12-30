@@ -1,8 +1,10 @@
 //! Developer tools for generating bindings for the JSON schema used by telers.
 #![forbid(unsafe_code)]
 
+mod adaptors;
 mod generator;
 mod methods;
+mod parse_mode;
 mod parser;
 mod types;
 mod unions;

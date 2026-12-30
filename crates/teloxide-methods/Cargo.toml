@@ -6,7 +6,17 @@ rust-version.workspace = true
 license.workspace = true
 publish = false
 
+[features]
+erased = ["teloxide-core/erased"]
+trace_adaptor = ["teloxide-core/trace_adaptor", "dep:futures", "dep:log"]
+native-tls = ["teloxide-core/native-tls"]
+rustls = ["teloxide-core/rustls"]
+rustls-native-roots = ["teloxide-core/rustls-native-roots"]
+nightly = ["teloxide-core/nightly"]
+
 [dependencies]
+futures = { version = "0.3", optional = true }
+log = { version = "0.4", optional = true }
 serde = { version = "1", features = ["derive"] }
 teloxide-core = { path = "../teloxide-core", default-features = false }
 teloxide-types = { path = "../teloxide-types" }

@@ -5,7 +5,9 @@
 //! brings [`requests::Requester`] into scope for direct calls on [`Bot`].
 #![forbid(unsafe_code)]
 
-pub use teloxide_core::{errors, ApiError, Bot, DownloadError, RequestError};
+pub mod adaptors;
+
+pub use teloxide_core::{errors, net, ApiError, Bot, DownloadError, RequestError};
 pub use teloxide_types as types;
 
 /// Access generated methods without importing a second `Requester` trait.
@@ -32,7 +34,7 @@ pub struct Addon<'a>(&'a Bot);
 
 /// Core request transports and the generated Telegram API.
 pub mod requests {
-    pub use crate::Requester;
+    pub use crate::{adaptors::RequesterExt, Requester};
     pub use teloxide_core::requests::{
         HasPayload, JsonRequest, MultipartPayload, MultipartRequest, Output, Payload, Request,
         ResponseResult,
@@ -44,7 +46,7 @@ pub mod prelude {
     #[doc(no_inline)]
     pub use crate::{
         payloads::setters::*,
-        requests::{Request, Requester},
+        requests::{Request, Requester, RequesterExt},
         types::{ChatId, UserId},
         Bot,
     };

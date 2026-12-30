@@ -30,7 +30,11 @@ where
     P::Output: DeserializeOwned,
 {
     type Err = RequestError;
+
+    #[cfg(not(feature = "nightly"))]
     type Send = Self::SendRef;
+    #[cfg(feature = "nightly")]
+    type Send = impl std::future::Future<Output = ResponseResult<P::Output>> + Send + 'static;
 
     #[cfg(not(feature = "nightly"))]
     type SendRef = futures::future::BoxFuture<'static, ResponseResult<P::Output>>;
